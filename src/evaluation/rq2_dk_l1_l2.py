@@ -48,19 +48,40 @@ from evaluation import rq2_v5_matrix_runner as mr
 # NOTA: `rq2_k_l2_scoring` (il lato ground truth) NON si importa qui in alto: lo importa solo il
 # comando `l2b`, come nel protocollo congelato in cui L2a e L2b sono processi separati.
 
+# Piccolo glossario per leggere questo file:
+#   K        = lo stadio in cui il modello propone una regola candidata, partendo dalla traiettoria di D
+#   L1       = prima verifica, SENZA ground truth: classifica la candidata, dice se e' eseguibile e se puo' passare a L2
+#   L2a      = esegue le regole ammesse sui 11 incidenti sigillati (solo telemetria, mai ground truth) e scrive le decisioni
+#   L2b      = confronta con la ground truth e da' il verdetto, con i parametri congelati
+#   freeze   = il file del 16 novembre che congela codice, parametri e soglie, ciascuno con il suo hash
+#   addendum = documento aggiuntivo che congela i gruppi temporali e le regole per L2
+#   derivato = stesso schema e stessi parametri del file congelato, ma con gli elenchi delle candidate D->K
+# Come e' organizzato il file:
+#   1. lettura dei K senza causa -> load_dk_entries, k_outcome_counts
+#   2. codice congelato          -> frozen_code_problems (L1/L2 devono essere ancora quelli del freeze)
+#   3. freeze derivato e L1      -> build_derived_freeze, describe_candidates, run_dk_l1, report_is_intact
+#   4. confronto con il congelato -> side_counts, frozen_side, dk_side, overlap, l2_results_summary, build_comparison
+#   5. addendum derivato e L2    -> build_dk_addendum, verify_dk_chain
+#   6. uscita a video            -> render_l1, render_comparison
+#   7. riga di comando           -> cmd_l1, cmd_l2a, cmd_l2b, cmd_compare, main
+
+# Versione del codice e nome del protocollo: finiscono in ogni file scritto.
 VERSION = "rq2_dk_l1_l2_v1"
 PROTOCOL = "rq2_dk_l1_l2_exploratory_v1"
+# Cartella di uscita (dentro --drive-root) e nomi dei file scritti, uno per comando.
 OUT_RELATIVE = "data/rq2_dk_l1_l2_v1"
 L1_FILE = "l1_report_dk.json"
 ADDENDUM_FILE = "l2_addendum_dk.json"
 L2A_FILE = "l2a_decisions_dk.json"
 L2B_FILE = "l2b_evaluation_dk.json"
 FROZEN_L2B_RELATIVE = "data/rq2_k_l2_v1/l2b_evaluation.json"      # uguale a rq2_k_l2_scoring.L2B_RELATIVE
+# Nomi degli schemi dei file scritti: servono a riconoscere di che tipo di file si tratta.
 L1_SCHEMA = "rq2_dk_l1_report_v1"
 DERIVED_FREEZE_SCHEMA = "rq2_dk_derived_freeze_v1"
 ADDENDUM_SCHEMA = "rq2_dk_l2_addendum_v1"
 L2B_SCHEMA = "rq2_dk_l2b_evaluation_v1"
 
+# Avvertenza che compare in tutti i report: L2 qui NON e' cieco (i sigillati erano gia' stati aperti).
 NOT_BLIND = ("Gli 11 incidenti sigillati erano gia' stati aperti nel run congelato (L2a/L2b del 16 "
              "novembre): questa valutazione NON e' cieca. Cio' che resta cieco e' la produzione delle "
              "candidate: il modello di K ha visto solo la traiettoria dei 4 incidenti di discovery. "
@@ -72,10 +93,12 @@ class DKScopeError(ValueError):
 
 
 def _now() -> str:
+    """Ora attuale in UTC nel formato ISO, per esempio 2026-11-18T10:00:00Z."""
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def _read_json(path: Path) -> dict:
+    """Legge un file JSON e lo restituisce come dizionario."""
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
@@ -103,11 +126,13 @@ def load_dk_entries(store_root: Path, rows: list[dict]) -> tuple[list[dict], dic
         if record is None:
             problems.append(f"{stage_id}: record_assente")
             continue
+        # identita' del record: stage_id e campi di identita' devono coincidere con la riga del piano
         if record.get("stage_id") != stage_id:
             problems.append(f"{stage_id}: stage_id_diverso")
         for field in integ.IDENTITY_FIELDS:
             if record.get(field) != row[field]:
                 problems.append(f"{stage_id}: {field}_diverso")
+        # la provenienza deve dire che e' un K senza causa, con il prompt congelato, e deve esistere il claim
         provenance = record.get("provenance")
         if provenance is not None:
             if (provenance.get("variant") != "K_NO_CAUSE"
@@ -119,6 +144,7 @@ def load_dk_entries(store_root: Path, rows: list[dict]) -> tuple[list[dict], dic
         statuses[record.get("status")] += 1
         hashes.append(record["record_sha256"])
         entries.append(rk.read_k_record(record))
+    # ordine fisso: cosi' l'impronta e i report non dipendono dall'ordine di lettura dei file
     entries.sort(key=lambda e: (e["model"], e["harness"], e["case_id"]))
     return entries, {"ok": not problems, "problems": problems, "stages_in_plan": len(rows),
                      "records_found": len(hashes), "statuses": dict(sorted(statuses.items())),
@@ -139,16 +165,20 @@ def frozen_code_problems(freeze: dict, addendum: dict | None = None) -> list[str
     novembre. Nomina ogni file diverso.
     """
     problems = []
+    # 1) il freeze stesso non deve essere stato modificato (il suo hash interno deve tornare)
     if not proto.freeze_is_intact(freeze):
         problems.append("freeze_manomesso")
+    # 2) gli hash dei moduli L1 di oggi devono essere quelli registrati nel freeze
     current = proto.sources_sha256()
     different = sorted(k for k, v in current.items() if (freeze.get("sources_sha256") or {}).get(k) != v)
     if different:
         problems.append("sorgenti_L1_diversi_dal_freeze: " + ", ".join(different))
+    # 3) parametri e tabella semantica: stessi valori e stesso hash del freeze
     if freeze.get("parameters_sha256") != proto.parameters_sha256() or freeze.get("parameters") != proto.PARAMETERS:
         problems.append("parametri_diversi_dal_freeze")
     if freeze.get("semantic_table_sha256") != pf.semantic_table_sha256():
         problems.append("tabella_semantica_diversa_dal_freeze")
+    # 4) se c'e' l'addendum: integro, dello stesso freeze, con gli stessi moduli L2 e gli stessi parametri
     if addendum is not None:
         if not l2x.addendum_is_intact(addendum):
             problems.append("addendum_manomesso")
@@ -172,10 +202,12 @@ def build_derived_freeze(*, frozen_freeze: dict, table: dict, eligibility: dict,
     Non sostituisce il freeze del 16 novembre; serve a `proto.run_l1` e a L2, che leggono
     `l2_eligible`, `code_commit` e l'hash del corpo.
     """
+    # si costruisce solo se i K senza causa sono integri e si sa a quale commit del codice si riferisce
     if not integrity.get("ok"):
         raise DKScopeError("Integrita' dei K senza causa non verificata")
     if not code_commit:
         raise DKScopeError("Commit del codice sconosciuto")
+    # una voce per candidata, con l'esito di L1 e l'ammissibilita' a L2
     candidates = []
     for row in table["rows"]:
         candidates.append({
@@ -185,9 +217,11 @@ def build_derived_freeze(*, frozen_freeze: dict, table: dict, eligibility: dict,
             "reason": row["reason"], "caveats": row["caveats"],
             "required_history_seconds": row["required_history_seconds"],
             "eligibility": eligibility.get(row["stage_id"])})
+    # elenchi (ordinati, quindi confrontabili): le regole eseguibili e quelle eleggibili a L2
     executable = sorted((c["stage_id"], c["rule_sha256"]) for c in candidates if c["executable"])
     eligible = sorted((c["stage_id"], c["rule_sha256"], c["classes"][0]) for c in candidates
                       if (c["eligibility"] or {}).get("eligible_for_l2"))
+    # il corpo registra da quale freeze deriva e con quali hash; l'hash finale del corpo lo rende non modificabile
     body = {
         "schema": DERIVED_FREEZE_SCHEMA, "protocol": PROTOCOL, "version": VERSION,
         "created_utc": created_utc or _now(), "code_commit": code_commit,
@@ -214,12 +248,14 @@ def build_derived_freeze(*, frozen_freeze: dict, table: dict, eligibility: dict,
 
 def describe_candidates(entries: list[dict], table: dict, derived: dict, l1: dict) -> list[dict]:
     """Una riga per candidata: cella, regola, KPI citati, esito L1, ammissione."""
+    # tre elenchi della stessa candidata, ritrovati per stage_id: tabella semantica, freeze derivato, report L1
     rows = {r["stage_id"]: r for r in table["rows"]}
     cands = {c["stage_id"]: c for c in derived["candidates"]}
     l1_rules = {r["stage_id"]: r for r in l1["rules"]}
     admitted = set(l1["admitted_to_l2"])
     out = []
     for entry in entries:
+        # solo i K che hanno davvero proposto una regola (non astensioni o stadi non completati)
         if entry["outcome"] != "candidate":
             continue
         sid = entry["stage_id"]
@@ -243,17 +279,21 @@ def run_dk_l1(*, entries: list[dict], integrity: dict, frozen_freeze: dict, cata
               catalog_sha256: str, zip_path: Path, manifest_path: Path, code_commit: str,
               created_utc: str | None = None) -> dict:
     """L1 sulle candidate D->K con codice e parametri congelati. Nessuna etichetta in ingresso."""
+    # 1) tabella delle candidate (classificazione semantica), 2) storia disponibile nei dati,
+    # 3) ammissibilita' a L2 di ogni regola
     table = pf.build_table(entries, catalog)
     history = pf.history_report(zip_path, manifest_path, table["rows"])
     eligibility = proto.eligibility_for(table["rows"], history)
     derived = build_derived_freeze(frozen_freeze=frozen_freeze, table=table, eligibility=eligibility,
                                    integrity=integrity, catalog_sha256=catalog_sha256,
                                    code_commit=code_commit, created_utc=created_utc)
+    # 4) L1 vero e proprio, con il codice del protocollo congelato (esegue le regole sui 4 incidenti di discovery)
     l1 = proto.run_l1(freeze=derived, table=table, catalog=catalog, zip_path=zip_path,
                       manifest_path=manifest_path)
     body = {
         "schema": L1_SCHEMA, "protocol": PROTOCOL, "version": VERSION,
         "created_utc": created_utc or _now(), "code_commit": code_commit,
+        # dichiarazioni verificabili: questo report non usa la ground truth e non apre i sigillati
         "uses_ground_truth": False, "sealed_incidents_opened": False,
         "k_outcomes": k_outcome_counts(entries),
         "table_summary": {"candidates": table["candidates"], "outcome_counts": table["outcome_counts"],
@@ -266,6 +306,7 @@ def run_dk_l1(*, entries: list[dict], integrity: dict, frozen_freeze: dict, cata
 
 
 def report_is_intact(report: dict) -> bool:
+    """Vero se l'hash scritto nel report coincide con quello ricalcolato sul resto (il report non e' stato modificato)."""
     body = {k: v for k, v in report.items() if k != "sha256_of_body_without_this_field"}
     return report.get("sha256_of_body_without_this_field") == proto._sha(body)
 
@@ -296,6 +337,7 @@ def frozen_side(frozen_freeze: dict, frozen_l1: dict) -> list[dict]:
 
 
 def dk_side(dk_report: dict) -> list[dict]:
+    """Le candidate D->K nella stessa forma di `frozen_side` (aggiunge il campo `admitted`)."""
     return [{**c, "admitted": c["admitted_to_l2"]} for c in dk_report["candidates"]]
 
 
@@ -304,6 +346,8 @@ def overlap(frozen: list[dict], ablated: list[dict]) -> dict:
     by_stage = {c["stage_id"]: c for c in frozen}
     frozen_hashes = {c["rule_sha256"]: c["stage_id"] for c in frozen}
     cells = []
+    # per ogni candidata D->K si chiede: la stessa cella ha una candidata anche nel run con C?
+    # la regola e' la stessa (stesso hash) nella stessa cella o in un'altra cella?
     for c in ablated:
         twin = by_stage.get(c["stage_id"])
         cells.append({"stage_id": c["stage_id"], "case_id": c["case_id"], "model": c["model"],
@@ -338,6 +382,8 @@ def build_comparison(*, dk_report: dict, frozen_freeze: dict, frozen_l1: dict,
     """Confronto descrittivo D->C->K (congelato) contro D->K: L1 e, se esiste, L2."""
     frozen, ablated = frozen_side(frozen_freeze, frozen_l1), dk_side(dk_report)
     dk_l2 = l2_results_summary(dk_l2b["l2b"] if dk_l2b else None)
+    # stato di L2 per D->K: "eseguita" se c'e' il report L2b; "non_applicabile_nessuna_ammessa" se L1 non ha
+    # ammesso nessuna regola; altrimenti "non_ancora_eseguita"
     return {"with_cause": side_counts(frozen), "without_cause": side_counts(ablated),
             "overlap": overlap(frozen, ablated),
             "l2_with_cause": l2_results_summary(frozen_l2b), "l2_without_cause": dk_l2,
@@ -355,6 +401,7 @@ def build_dk_addendum(*, derived: dict, frozen_addendum: dict, l1_report_sha256:
     if not proto.freeze_is_intact(derived):
         raise DKScopeError("Freeze derivato manomesso")
     by_stage = {c["stage_id"]: c for c in derived["candidates"]}
+    # solo le regole eleggibili nel freeze derivato E ammesse da L1; ognuna deve avere una sola classe, coerente
     rules = []
     for stage_id, rule_sha, frozen_class in derived["l2_eligible"]:
         if stage_id not in admitted:
@@ -364,10 +411,12 @@ def build_dk_addendum(*, derived: dict, frozen_addendum: dict, l1_report_sha256:
             raise DKScopeError(f"Regola senza classe unica e coerente: {stage_id}")
         rules.append({"stage_id": stage_id, "rule_sha256": rule_sha, "rule_name": cand["rule_name"],
                       "target_fault_type": frozen_class, "caveats": cand["caveats"]})
+    # senza regole ammesse non c'e' nulla da valutare: errore esplicito invece di un addendum vuoto
     if not rules:
         raise DKScopeError("Nessuna regola D->K ammessa a L2")
     if sorted(admitted) != sorted(r["stage_id"] for r in rules):
         raise DKScopeError("Le regole ammesse da L1 non coincidono con quelle eleggibili del freeze derivato")
+    # gruppi, manifest e moduli L2 sono copiati dall'addendum congelato: l'addendum derivato non cambia le regole del gioco
     body = {
         "schema": ADDENDUM_SCHEMA, "protocol": PROTOCOL, "version": VERSION,
         "created_utc": created_utc or _now(),
@@ -395,6 +444,7 @@ def build_dk_addendum(*, derived: dict, frozen_addendum: dict, l1_report_sha256:
 def verify_dk_chain(*, derived: dict, addendum: dict, l2a: dict, frozen_freeze: dict,
                     frozen_addendum: dict, manifest_sha256: str) -> list[str]:
     """Catena freeze derivato -> addendum derivato -> decisioni L2a, piu' codice congelato."""
+    # prima i controlli di integrita' dei tre file della catena: se uno e' manomesso, e' inutile andare avanti
     problems = []
     if not proto.freeze_is_intact(derived):
         problems.append("freeze_derivato_manomesso")
@@ -404,6 +454,7 @@ def verify_dk_chain(*, derived: dict, addendum: dict, l2a: dict, frozen_freeze: 
         problems.append("decisioni_l2a_manomesse")
     if problems:
         return problems
+    # poi i collegamenti: ogni file deve puntare, con il suo hash, a quello da cui deriva
     sha = derived["sha256_of_body_without_this_field"]
     if derived["derived_from_freeze_sha256"] != frozen_freeze["sha256_of_body_without_this_field"]:
         problems.append("freeze_derivato_di_un_altro_freeze")
@@ -419,11 +470,13 @@ def verify_dk_chain(*, derived: dict, addendum: dict, l2a: dict, frozen_freeze: 
         problems.append("addendum_derivato_di_un_altro_addendum")
     if [r["rule_sha256"] for r in l2a["rules"]] != [r["rule_sha256"] for r in addendum["rules"]]:
         problems.append("regole_diverse_dall_addendum")
+    # ogni regola dell'addendum deve essere tra quelle eleggibili del freeze derivato
     eligible = {(x[0], x[1]) for x in derived["l2_eligible"]}
     if any((r["stage_id"], r["rule_sha256"]) not in eligible for r in addendum["rules"]):
         problems.append("regola_non_eleggibile_nel_freeze_derivato")
     if addendum["manifest_sha256"] != manifest_sha256 or frozen_addendum["manifest_sha256"] != manifest_sha256:
         problems.append("manifest_diverso_dall_addendum")
+    # infine il codice e i parametri di oggi devono essere ancora quelli congelati
     problems += frozen_code_problems(frozen_freeze, frozen_addendum)
     return problems
 
@@ -449,6 +502,7 @@ def render_l1(report: dict) -> str:
 def render_comparison(cmp: dict) -> str:
     """Tabella D->C->K contro D->K (L1 e L2)."""
     a, b = cmp["with_cause"], cmp["without_cause"]
+    # righe della tabella: (etichetta, chiave del conteggio); il rientro mostra l'imbuto candidate -> eseguibili -> ammesse
     names = [("candidate (K che propone una regola)", "candidates"),
              ("  non formalizzabili (fuori da nodo/container)", "non_formalizzabili"),
              ("  eseguibili", "eseguibili"),
@@ -484,6 +538,7 @@ def render_comparison(cmp: dict) -> str:
 # ---------------------------------------------------------------- riga di comando
 
 def _paths(args) -> dict:
+    """Tutti i percorsi usati dai comandi, calcolati a partire da --drive-root."""
     root = Path(args.drive_root)
     return {"root": root,
             "store": root / (args.namespace or dk.NAMESPACE.as_posix()),
@@ -498,12 +553,17 @@ def _paths(args) -> dict:
 
 
 def _frozen_inputs(paths: dict, *, need_addendum: bool) -> tuple[dict, dict | None, list[str]]:
+    """Legge il freeze congelato (e l'addendum, se serve) e verifica che il codice di oggi coincida.
+
+    Restituisce (freeze, addendum o None, elenco dei problemi); con problemi, i comandi non partono.
+    """
     freeze = _read_json(paths["freeze"])
     addendum = _read_json(paths["addendum"]) if need_addendum else None
     return freeze, addendum, frozen_code_problems(freeze, addendum)
 
 
 def _load_l1(paths: dict) -> dict:
+    """Rilegge il report L1 scritto in precedenza e rifiuta un file modificato o che dichiari l'uso di GT o sigillati."""
     report = _read_json(paths["out"] / L1_FILE)
     if not report_is_intact(report) or report.get("uses_ground_truth") or report.get("sealed_incidents_opened"):
         raise DKScopeError("Report L1 D->K manomesso o con GT/sigillati dichiarati")
@@ -511,12 +571,17 @@ def _load_l1(paths: dict) -> dict:
 
 
 def cmd_l1(args) -> int:
+    """Comando `l1`: senza ground truth. Verifica i K senza causa e il codice congelato, esegue L1,
+    stampa il report e il confronto, e scrive il report in modalita' create-only (salvo --no-write).
+    Ritorna 0 se va bene, 2 se i controlli non passano (in quel caso non parte nulla)."""
     paths = _paths(args)
+    # 1) i 60 K senza causa devono essere integri
     _, rows = dk.build_dk_plan()
     entries, integrity = load_dk_entries(paths["store"], rows)
     if not integrity["ok"]:
         print("K SENZA CAUSA NON INTEGRI, L1 non parte:", *integrity["problems"][:20], sep="\n  - ")
         return 2
+    # 2) codice, parametri e catalogo devono essere quelli del freeze
     freeze, _, problems = _frozen_inputs(paths, need_addendum=False)
     catalog_sha = proto._file_sha256(paths["catalog"])
     if catalog_sha != freeze["catalog_sha256"]:
@@ -524,6 +589,7 @@ def cmd_l1(args) -> int:
     if problems:
         print("CODICE O DATI NON COINCIDONO COL FREEZE, L1 non parte:", *problems, sep="\n  - ")
         return 2
+    # 3) commit del codice attuale (si scrive nel report), poi L1 e confronto con il run congelato
     code_commit = cat._git_head(Path(args.repo_dir))
     print(f"Verificati: {integrity['records_found']} record K senza causa, codice L1/L2 e parametri "
           f"congelati, catalogo.\n")
@@ -535,6 +601,7 @@ def cmd_l1(args) -> int:
                                   frozen_l1=_read_json(paths["frozen_l1"]),
                                   frozen_l2b=_safe_json(paths["frozen_l2b"]), dk_l2b=None)
     print("\n" + render_comparison(comparison))
+    # --no-write = solo a video, nessun file scritto
     if not args.no_write:
         target = paths["out"] / L1_FILE
         proto._write_new(target, report)
@@ -543,10 +610,15 @@ def cmd_l1(args) -> int:
 
 
 def _safe_json(path: Path) -> dict | None:
+    """Legge un JSON se il file esiste, altrimenti restituisce None."""
     return _read_json(path) if Path(path).exists() else None
 
 
 def cmd_l2a(args) -> int:
+    """Comando `l2a`: legge la telemetria dei sigillati (MAI la ground truth), scrive l'addendum derivato
+    e le decisioni sulle regole ammesse da L1. Richiede --authorize-sealed-telemetry.
+    Ritorna 0 se va bene (anche se nessuna regola e' ammessa: allora L2 non e' applicabile), 2 se un controllo non passa."""
+    # autorizzazione esplicita: senza il flag il comando non fa nulla
     if not args.authorize_sealed_telemetry:
         print("Serve --authorize-sealed-telemetry: L2a legge la telemetria dei sigillati (mai la ground truth).")
         return 2
@@ -555,23 +627,27 @@ def cmd_l2a(args) -> int:
     if problems:
         print("CODICE O DATI NON COINCIDONO COL FREEZE, L2a non parte:", *problems, sep="\n  - ")
         return 2
+    # regole ammesse a L2 dal report L1 gia' scritto
     l1_report = _load_l1(paths)
     admitted = l1_report["l1_report"]["admitted_to_l2"]
     if not admitted:
         print("Nessuna candidata D->K ammessa a L2: L2 NON APPLICABILE. Nessun file scritto.")
         return 0
     derived = l1_report["derived_freeze"]
+    # i K senza causa devono essere ancora gli stessi di quando e' stato fatto L1 (stessa impronta)
     _, rows = dk.build_dk_plan()
     entries, integrity = load_dk_entries(paths["store"], rows)
     if not integrity["ok"] or integrity["records_fingerprint_sha256"] != derived["run"]["records_fingerprint_sha256"]:
         print("I record dei K senza causa sono cambiati dopo L1: L2a non parte.")
         return 2
+    # anche l'elenco delle regole eseguibili deve coincidere con quello del freeze derivato
     catalog = _read_json(paths["catalog"])
     table = pf.build_table(entries, catalog)
     if proto._sha(sorted((r["stage_id"], r["rule_sha256"]) for r in table["rows"] if r["executable"])) \
             != derived["executable_sha256"]:
         print("L'elenco delle eseguibili non coincide col freeze derivato: L2a non parte.")
         return 2
+    # gruppi temporali, release e manifest devono essere identici a quelli dell'addendum congelato
     release_path = Path(args.repo_dir) / l2x.RELEASE_RELATIVE
     release = _read_json(release_path)
     cases = l2x.load_cases(paths["manifest"], release["test_case_ids"])
@@ -580,6 +656,7 @@ def cmd_l2a(args) -> int:
             or proto._file_sha256(paths["manifest"]) != frozen_addendum["manifest_sha256"]):
         print("Gruppi, release o manifest diversi dall'addendum congelato: L2a non parte.")
         return 2
+    # tutto verificato: si costruisce l'addendum derivato, si scrive, poi si eseguono le regole (L2a)
     head = cat._git_head(Path(args.repo_dir)) or "non_registrato"
     addendum = build_dk_addendum(derived=derived, frozen_addendum=frozen_addendum, admitted=admitted,
                                  l1_report_sha256=proto._file_sha256(paths["out"] / L1_FILE),
@@ -599,11 +676,17 @@ def cmd_l2a(args) -> int:
 
 
 def cmd_l2b(args) -> int:
+    """Comando `l2b`: da eseguire in un processo SEPARATO da l2a. Verifica la catena di hash, poi legge la
+    ground truth dei sigillati e produce il verdetto con i parametri congelati. Richiede --authorize-ground-truth.
+    Ritorna 0 se va bene, 2 se la catena non e' coerente (in quel caso la ground truth non viene nemmeno letta)."""
+    # autorizzazione esplicita: la ground truth si legge solo se richiesto
     if not args.authorize_ground_truth:
         print("Serve --authorize-ground-truth: L2b legge la ground truth dei sigillati.")
         return 2
     paths = _paths(args)
     freeze, frozen_addendum, problems = _frozen_inputs(paths, need_addendum=True)
+    # catena: freeze derivato (nel report L1) -> addendum derivato -> decisioni L2a.
+    # Se non torna, ci si ferma PRIMA di leggere la ground truth.
     l1_report = _load_l1(paths)
     addendum = _read_json(paths["out"] / ADDENDUM_FILE)
     l2a = _read_json(paths["out"] / L2A_FILE)
@@ -615,6 +698,7 @@ def cmd_l2b(args) -> int:
               *sorted(set(problems)), sep="\n  - ")
         return 2
     print("Catena freeze derivato -> addendum derivato -> decisioni L2a verificata; codice congelato.\n")
+    # da qui in poi si usa la ground truth: il modulo si importa solo a questo punto
     from evaluation import rq2_k_l2_scoring as l2b                      # lato ground truth: solo qui
     from evaluation.v2_case_window_audit import MANIFEST_COLUMNS, _read_csv
     derived = l1_report["derived_freeze"]
@@ -639,6 +723,7 @@ def cmd_l2b(args) -> int:
 
 
 def cmd_compare(args) -> int:
+    """Comando `compare`: solo lettura. Affianca D->C->K (congelato) e D->K per L1 e, se esiste, per L2."""
     paths = _paths(args)
     freeze = _read_json(paths["freeze"])
     comparison = build_comparison(
@@ -649,6 +734,8 @@ def cmd_compare(args) -> int:
 
 
 def _parser() -> argparse.ArgumentParser:
+    """Costruisce il parser con i quattro sotto-comandi (l1, l2a, l2b, compare)."""
+    # la descrizione e' la prima riga del docstring del modulo: se si cambia quella riga cambia anche --help
     parser = argparse.ArgumentParser(prog="rq2_dk_l1_l2", description=__doc__.splitlines()[0])
     sub = parser.add_subparsers(dest="command", required=True)
     for name in ("l1", "l2a", "l2b", "compare"):
@@ -667,12 +754,15 @@ def _parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Riga di comando: sceglie il sotto-comando (l1, l2a, l2b o compare) e lo esegue. Ritorna il suo codice di uscita."""
     args = _parser().parse_args(argv)
+    # l1 e l2a leggono il commit del codice: servono a registrare quale versione ha prodotto i file
     if args.command in ("l1", "l2a") and not args.repo_dir:
         print("--repo-dir obbligatorio")
         return 2
     return {"l1": cmd_l1, "l2a": cmd_l2a, "l2b": cmd_l2b, "compare": cmd_compare}[args.command](args)
 
 
+# eseguito da riga di comando: il valore restituito da main diventa il codice di uscita del programma
 if __name__ == "__main__":
     sys.exit(main())
