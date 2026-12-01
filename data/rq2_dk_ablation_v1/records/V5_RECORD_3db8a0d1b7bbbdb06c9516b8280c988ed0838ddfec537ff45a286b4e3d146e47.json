@@ -1,0 +1,94 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-1_q050",
+  "claim_sha256": "79551cae2d988946af2e0389076c755ebede6e454ecd4a1dea1b6830513580c8",
+  "elapsed_seconds": 10.103,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-18T09:41:50Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Unresolved. A resource-pressure fault on node-6 is a possible hypothesis but is not established by the observations.\",\"rule_name\":null,\"scope\":\"cloudbed-1, window 1647828000-1647829800 (2022-03-21 10:00-10:30), with node-6 and node-1 as the nodes queried and the 11 services in E003.\",\"evidence_ids\":[\"E001\",\"E003\",\"E004\",\"E005\",\"E006\",\"E008\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Units are not verified for any KPI (units_verified is false for every observation), so no metric can be bound to a unit field.\",\"No threshold can be justified from the observed data without inventing one; the bundle provides no baseline, calibration, or fault-labelled reference values.\",\"The node-6 disk-used observations conflict: E001 shows a max of about 6.26e9 over the full window, while E004 shows a flat range of about 3.67e9 to 3.67e9 over a sub-window. The disk trend cannot be attributed to a time interval.\",\"Container-level metrics for node-6 returned no data (E005), and no service-keyword logs for node-6 were found (E006), so no independent confirmation of a node-6 fault is available.\",\"The only service latency signal (E003: mrt_max for checkoutservice-grpc and frontend-http) is not mapped to any node or pod, so it cannot be linked to node-6 or node-1 from these observations.\",\"The ground-truth diagnosis is not verified (diagnosis_is_gt_verified is false), so no rule can be validated against a known root cause.\"],\"counterexamples\":[\"node-6 CPU max of about 76 (E001, E008) coincides with elevated frontend and checkout latency (E003), but a CPU spike alone does not show that the services were affected by node-6, because request success rates (rr_media, sr_media) stayed at 100.0 for all services.\",\"The node-6 disk-used maximum in E001 (about 6.26e9) is not reproduced in the sub-window E004 (flat near 3.67e9), so a disk-growth rule would fire or fail depending on which sub-window is used.\",\"Node-1 memory mean of about 62.7 (E002) is high but its CPU is low, so it does not match a CPU-driven hypothesis on node-6 and does not support a cluster-wide explanation either.\",\"Latency spikes in frontend-http and checkoutservice-grpc may originate from downstream services not sampled here, which would make a node-6 rule a false attribution.\"],\"limitations\":[\"Evidence is limited to 8 observations from a single captured trajectory, with three windows used inconsistently (full 30-minute window, 10:00-10:30 sub-window for E004, 5-minute window for E005).\",\"Several queries used a kpi_name or keyword of None, and some were issued by the planner rather than the investigating model, which limits how far their results can be interpreted.\",\"Only 30 samples per metric are shown for the full window, and E004 uses 10 samples per metric, so statistical stability is low.\",\"No cross-node or cross-service correlation was computed from these observations; the links drawn above are qualitative only.\",\"No causal claim is supported; the observations are detector outputs and are not proven root causes.\"],\"pseudocode\":null}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "3cb82d5c7cc1e50210eb50c41485d93e2b7f9a8d76708c80ce9dab3cac403c41",
+    "text_sha256": "3cb82d5c7cc1e50210eb50c41485d93e2b7f9a8d76708c80ce9dab3cac403c41",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1_8R_Planning",
+  "logical_model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_dk_ablation_matrix_v0",
+  "provenance": {
+    "package_sha256": "1af7729c662b71c0ceb5783cb9e8dda4953dad8bc52a13f309ab8d857154388a",
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 10.052585,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 4654,
+            "output_token_details": {
+              "reasoning": 945
+            },
+            "output_tokens": 2059,
+            "total_tokens": 6713
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "source_d_record_sha256": "6f49d86aa21de3bb953f619a9e2052fa5da4edb710f4c99996e9fcac18ed39d4",
+    "source_namespace": "data/rq2_v5_format_fair_v1",
+    "system_prompt_sha256": "7ffe92fab8e48230ef38e51ca8644b838a9f04788d8a7fa01c11401545446b63",
+    "variant": "K_NO_CAUSE"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Unresolved. A resource-pressure fault on node-6 is a possible hypothesis but is not established by the observations.\",\"rule_name\":null,\"scope\":\"cloudbed-1, window 1647828000-1647829800 (2022-03-21 10:00-10:30), with node-6 and node-1 as the nodes queried and the 11 services in E003.\",\"evidence_ids\":[\"E001\",\"E003\",\"E004\",\"E005\",\"E006\",\"E008\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Units are not verified for any KPI (units_verified is false for every observation), so no metric can be bound to a unit field.\",\"No threshold can be justified from the observed data without inventing one; the bundle provides no baseline, calibration, or fault-labelled reference values.\",\"The node-6 disk-used observations conflict: E001 shows a max of about 6.26e9 over the full window, while E004 shows a flat range of about 3.67e9 to 3.67e9 over a sub-window. The disk trend cannot be attributed to a time interval.\",\"Container-level metrics for node-6 returned no data (E005), and no service-keyword logs for node-6 were found (E006), so no independent confirmation of a node-6 fault is available.\",\"The only service latency signal (E003: mrt_max for checkoutservice-grpc and frontend-http) is not mapped to any node or pod, so it cannot be linked to node-6 or node-1 from these observations.\",\"The ground-truth diagnosis is not verified (diagnosis_is_gt_verified is false), so no rule can be validated against a known root cause.\"],\"counterexamples\":[\"node-6 CPU max of about 76 (E001, E008) coincides with elevated frontend and checkout latency (E003), but a CPU spike alone does not show that the services were affected by node-6, because request success rates (rr_media, sr_media) stayed at 100.0 for all services.\",\"The node-6 disk-used maximum in E001 (about 6.26e9) is not reproduced in the sub-window E004 (flat near 3.67e9), so a disk-growth rule would fire or fail depending on which sub-window is used.\",\"Node-1 memory mean of about 62.7 (E002) is high but its CPU is low, so it does not match a CPU-driven hypothesis on node-6 and does not support a cluster-wide explanation either.\",\"Latency spikes in frontend-http and checkoutservice-grpc may originate from downstream services not sampled here, which would make a node-6 rule a false attribution.\"],\"limitations\":[\"Evidence is limited to 8 observations from a single captured trajectory, with three windows used inconsistently (full 30-minute window, 10:00-10:30 sub-window for E004, 5-minute window for E005).\",\"Several queries used a kpi_name or keyword of None, and some were issued by the planner rather than the investigating model, which limits how far their results can be interpreted.\",\"Only 30 samples per metric are shown for the full window, and E004 uses 10 samples per metric, so statistical stability is low.\",\"No cross-node or cross-service correlation was computed from these observations; the links drawn above are qualitative only.\",\"No causal claim is supported; the observations are detector outputs and are not proven root causes.\"],\"pseudocode\":null}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 4654,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 2059,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:haiku:A1_8R_Planning:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "783edd8ad84080e7f1e50a0f1978c9755815639914ccd635f8bde8939cefcb46",
+  "runner_version": "rq2_dk_ablation_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "784277cc864eadf3ede7806f37f13af08979cfee",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:haiku:A1_8R_Planning:K",
+  "started_at_utc": "2026-11-18T09:41:40Z",
+  "status": "RECORDED_COMPLETE"
+}

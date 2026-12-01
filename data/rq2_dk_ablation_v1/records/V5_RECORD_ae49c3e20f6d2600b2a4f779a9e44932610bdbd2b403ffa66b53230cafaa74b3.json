@@ -1,0 +1,94 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-1_q050",
+  "claim_sha256": "fff6daa78deaa0eb01205716bbef2b04f5b62fcbbcf8627f520fb79bac5a1c70",
+  "elapsed_seconds": 15.864,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-18T09:40:32Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"candidate\",\"hypothesized_fault_type\":\"Possible container CPU limit/saturation (CFS throttling) on node-6.adservice2-0. This is only a detector observation; no causal link to the service latency has been shown.\",\"rule_name\":\"container_cfs_throttling_nonzero_exploratory\",\"scope\":\"Per container (cmdb_id of the form node-N.<service>-K) in cloudbed-1, evaluated over a 1800 s window like the discovery window 1647828000-1647829800. Derived from a single incident.\",\"evidence_ids\":[\"E013\",\"E009\",\"E008\",\"E011\",\"E012\"],\"required_signals\":[{\"metric\":\"container_cpu_cfs_throttled_seconds\",\"unit\":\"seconds (unverified, taken from the KPI name)\",\"aggregation\":\"max\",\"window_seconds\":1800},{\"metric\":\"container_cpu_cfs_throttled_periods\",\"unit\":\"periods (unverified, taken from the KPI name)\",\"aggregation\":\"max\",\"window_seconds\":1800}],\"conditions\":[{\"metric\":\"container_cpu_cfs_throttled_seconds\",\"operator\":\">\",\"threshold\":0,\"unit\":\"seconds (unverified, taken from the KPI name)\",\"aggregation\":\"max\",\"window_seconds\":1800},{\"metric\":\"container_cpu_cfs_throttled_periods\",\"operator\":\">\",\"threshold\":0,\"unit\":\"periods (unverified, taken from the KPI name)\",\"aggregation\":\"max\",\"window_seconds\":1800}],\"combination\":\"all\",\"abstain_when\":[\"The container KPI data for the component is missing, truncated or empty over the window.\",\"Units of the throttling KPIs cannot be confirmed.\",\"The container is not one that exports CFS throttling KPIs.\",\"Only the truncated bundle output is available and the throttling rows for the component are not visible.\"],\"counterexamples\":[\"A container shows nonzero throttled_seconds and throttled_periods but no latency increase and no error in its own or downstream spans: the rule would be a false positive for failure.\",\"The failure shows slow spans (E008, E011) on productcatalogservice or frontend while their containers show zero throttling (E009 shows 0 throttled_seconds for productcatalogservice-0): the rule would miss that failure.\",\"Brief throttling that is also present in a healthy baseline period would show the nonzero threshold is not discriminative.\",\"Containers with zero throttling throughout the window (e.g. node-5.adservice-2 in E004) are expected negatives and must not fire.\"],\"limitations\":[\"Based on one incident and one observed container (node-6.adservice2-0: throttled_seconds max about 2.85, throttled_periods max 39, around 1647828360).\",\"The threshold of 0 comes from the zero values seen in other containers, not from a calibrated baseline.\",\"Units are not verified; they are inferred from KPI names only.\",\"Much of the output was truncated (8 of 14 observations), so other anomalous components may have been missed.\",\"The slow GetProduct spans (about 0.5-1.5 s, around 1647828383) involve productcatalogservice and frontend, not adservice2. The relation of the throttling to those spans is unestablished.\",\"No error logs were found (E007, E014), so there is no corroborating log evidence.\",\"No baseline period was compared, and no ground-truth root cause is verified.\"],\"pseudocode\":\"for each container c in cloudbed-1: s = max(container_cpu_cfs_throttled_seconds[c], 1800s); p = max(container_cpu_cfs_throttled_periods[c], 1800s); if either series is missing: abstain; else if s > 0 and p > 0: flag c as a throttling candidate for human review (not a confirmed root cause).\"}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "bc8718dfe9f7c41ad806a7ec464e3bbf9cb8fe03a13ff34d4fec69768523414c",
+    "text_sha256": "bc8718dfe9f7c41ad806a7ec464e3bbf9cb8fe03a13ff34d4fec69768523414c",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A0",
+  "logical_model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_dk_ablation_matrix_v0",
+  "provenance": {
+    "package_sha256": "ae49e6ce0a2e02a3681f21400d9835c65c56b96f7e997e0cbc3dbc2880c99e3c",
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 15.738442,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 11331,
+            "output_token_details": {
+              "reasoning": 759
+            },
+            "output_tokens": 1997,
+            "total_tokens": 13328
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "source_d_record_sha256": "98aa8575a8ba039eb9f609059eb06d63f9261129feb935e6735756bdf64f0d3e",
+    "source_namespace": "data/rq2_v5_format_fair_v1",
+    "system_prompt_sha256": "7ffe92fab8e48230ef38e51ca8644b838a9f04788d8a7fa01c11401545446b63",
+    "variant": "K_NO_CAUSE"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"candidate\",\"hypothesized_fault_type\":\"Possible container CPU limit/saturation (CFS throttling) on node-6.adservice2-0. This is only a detector observation; no causal link to the service latency has been shown.\",\"rule_name\":\"container_cfs_throttling_nonzero_exploratory\",\"scope\":\"Per container (cmdb_id of the form node-N.<service>-K) in cloudbed-1, evaluated over a 1800 s window like the discovery window 1647828000-1647829800. Derived from a single incident.\",\"evidence_ids\":[\"E013\",\"E009\",\"E008\",\"E011\",\"E012\"],\"required_signals\":[{\"metric\":\"container_cpu_cfs_throttled_seconds\",\"unit\":\"seconds (unverified, taken from the KPI name)\",\"aggregation\":\"max\",\"window_seconds\":1800},{\"metric\":\"container_cpu_cfs_throttled_periods\",\"unit\":\"periods (unverified, taken from the KPI name)\",\"aggregation\":\"max\",\"window_seconds\":1800}],\"conditions\":[{\"metric\":\"container_cpu_cfs_throttled_seconds\",\"operator\":\">\",\"threshold\":0,\"unit\":\"seconds (unverified, taken from the KPI name)\",\"aggregation\":\"max\",\"window_seconds\":1800},{\"metric\":\"container_cpu_cfs_throttled_periods\",\"operator\":\">\",\"threshold\":0,\"unit\":\"periods (unverified, taken from the KPI name)\",\"aggregation\":\"max\",\"window_seconds\":1800}],\"combination\":\"all\",\"abstain_when\":[\"The container KPI data for the component is missing, truncated or empty over the window.\",\"Units of the throttling KPIs cannot be confirmed.\",\"The container is not one that exports CFS throttling KPIs.\",\"Only the truncated bundle output is available and the throttling rows for the component are not visible.\"],\"counterexamples\":[\"A container shows nonzero throttled_seconds and throttled_periods but no latency increase and no error in its own or downstream spans: the rule would be a false positive for failure.\",\"The failure shows slow spans (E008, E011) on productcatalogservice or frontend while their containers show zero throttling (E009 shows 0 throttled_seconds for productcatalogservice-0): the rule would miss that failure.\",\"Brief throttling that is also present in a healthy baseline period would show the nonzero threshold is not discriminative.\",\"Containers with zero throttling throughout the window (e.g. node-5.adservice-2 in E004) are expected negatives and must not fire.\"],\"limitations\":[\"Based on one incident and one observed container (node-6.adservice2-0: throttled_seconds max about 2.85, throttled_periods max 39, around 1647828360).\",\"The threshold of 0 comes from the zero values seen in other containers, not from a calibrated baseline.\",\"Units are not verified; they are inferred from KPI names only.\",\"Much of the output was truncated (8 of 14 observations), so other anomalous components may have been missed.\",\"The slow GetProduct spans (about 0.5-1.5 s, around 1647828383) involve productcatalogservice and frontend, not adservice2. The relation of the throttling to those spans is unestablished.\",\"No error logs were found (E007, E014), so there is no corroborating log evidence.\",\"No baseline period was compared, and no ground-truth root cause is verified.\"],\"pseudocode\":\"for each container c in cloudbed-1: s = max(container_cpu_cfs_throttled_seconds[c], 1800s); p = max(container_cpu_cfs_throttled_periods[c], 1800s); if either series is missing: abstain; else if s > 0 and p > 0: flag c as a throttling candidate for human review (not a confirmed root cause).\"}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 11331,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 1997,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:sonnet:A0:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "e570eb55a3f8a63b8757275d296a2018c05b75e7dc0b27aed52e73829106d2d8",
+  "runner_version": "rq2_dk_ablation_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "784277cc864eadf3ede7806f37f13af08979cfee",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:sonnet:A0:K",
+  "started_at_utc": "2026-11-18T09:40:16Z",
+  "status": "RECORDED_COMPLETE"
+}

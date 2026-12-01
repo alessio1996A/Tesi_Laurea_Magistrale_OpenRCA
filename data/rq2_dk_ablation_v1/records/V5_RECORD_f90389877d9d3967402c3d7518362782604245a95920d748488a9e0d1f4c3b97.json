@@ -1,0 +1,89 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-2_q026",
+  "claim_sha256": "94c58fee36f7daa80d1b691d6000b863fa0ed07fa5ad497eceabc39cdadaa749",
+  "elapsed_seconds": 1.964,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-18T09:42:11Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\n  \"schema_version\": \"rq2_candidate_rule_v0\",\n  \"status\": \"insufficient_evidence\",\n  \"hypothesized_fault_type\": null,\n  \"rule_name\": null,\n  \"scope\": null,\n  \"evidence_ids\": [\n    \"E001\",\n    \"E002\",\n    \"E003\",\n    \"E004\"\n  ],\n  \"required_signals\": [],\n  \"conditions\": [],\n  \"combination\": null,\n  \"abstain_when\": [\n    \"Evidence bundle contains only isolated node and container metric snapshots without a confirmed baseline or error rate correlation.\",\n    \"No proven mapping between observed metric ranges (e.g., system.cpu.iowait or container CPU metrics) and an actual service failure or root cause.\"\n  ],\n  \"counterexamples\": [\n    \"Elevated system.cpu.iowait or container CPU usage may occur during normal heavy batch processing without causing a user-visible service outage.\"\n  ],\n  \"limitations\": [\n    \"Observations are restricted to a short time window and lack cross-service dependency graphs or error rate metrics.\"\n  ],\n  \"pseudocode\": null\n}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "7f1b46d26ca94bb33d612d3a9462a53ef52257483bc374db27e1abe1d5c26e7a",
+    "text_sha256": "7f1b46d26ca94bb33d612d3a9462a53ef52257483bc374db27e1abe1d5c26e7a",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1_8R_Planning",
+  "logical_model": "gemini",
+  "model_id": "gemini-3.5-flash-lite",
+  "model_provider": "google",
+  "protocol": "rq2_dk_ablation_matrix_v0",
+  "provenance": {
+    "package_sha256": "627355665875ef7dcafc0fc100a22a0474d55b55dc615534b5ef996c1a5116aa",
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 1.898428,
+          "finish_reason": "STOP",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "input_tokens": 3911,
+            "output_token_details": null,
+            "output_tokens": 277,
+            "total_tokens": 4188
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "source_d_record_sha256": "59cad3366bfe0701d92a6c38d9d84984fde0351905fd56b998067b09b2235e72",
+    "source_namespace": "data/rq2_v5_format_fair_v1",
+    "system_prompt_sha256": "7ffe92fab8e48230ef38e51ca8644b838a9f04788d8a7fa01c11401545446b63",
+    "variant": "K_NO_CAUSE"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\n  \"schema_version\": \"rq2_candidate_rule_v0\",\n  \"status\": \"insufficient_evidence\",\n  \"hypothesized_fault_type\": null,\n  \"rule_name\": null,\n  \"scope\": null,\n  \"evidence_ids\": [\n    \"E001\",\n    \"E002\",\n    \"E003\",\n    \"E004\"\n  ],\n  \"required_signals\": [],\n  \"conditions\": [],\n  \"combination\": null,\n  \"abstain_when\": [\n    \"Evidence bundle contains only isolated node and container metric snapshots without a confirmed baseline or error rate correlation.\",\n    \"No proven mapping between observed metric ranges (e.g., system.cpu.iowait or container CPU metrics) and an actual service failure or root cause.\"\n  ],\n  \"counterexamples\": [\n    \"Elevated system.cpu.iowait or container CPU usage may occur during normal heavy batch processing without causing a user-visible service outage.\"\n  ],\n  \"limitations\": [\n    \"Observations are restricted to a short time window and lack cross-service dependency graphs or error rate metrics.\"\n  ],\n  \"pseudocode\": null\n}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 3911,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 277,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 0,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:gemini:A1_8R_Planning:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "2d00bdf4e9e666e3cc39efc2c708421b72bf02b40c3f799edad585de351fa324",
+  "runner_version": "rq2_dk_ablation_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "784277cc864eadf3ede7806f37f13af08979cfee",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:gemini:A1_8R_Planning:K",
+  "started_at_utc": "2026-11-18T09:42:09Z",
+  "status": "RECORDED_COMPLETE"
+}

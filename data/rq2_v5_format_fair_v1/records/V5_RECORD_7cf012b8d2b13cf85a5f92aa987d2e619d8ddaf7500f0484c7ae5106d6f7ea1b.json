@@ -1,0 +1,95 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-1_q032",
+  "claim_sha256": "de92618a61cce5b0866df7273de64e8514e0b9906ff040f4f1d576c1db4b17fe",
+  "elapsed_seconds": 11.14,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T11:37:08Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Unconfirmed: transient request-latency stall or queueing backlog in cartservice-0, possibly related to CPU throttling. The cause probe itself is low confidence and lists five alternatives.\",\"rule_name\":null,\"scope\":\"Exploratory only: cartservice-0 gRPC latency in cloudbed-1, window 1647759600-1647761400 (single incident window). Not for general deployment.\",\"evidence_ids\":[\"E002\",\"E003\",\"E008\",\"E009\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Units are unverified for every observation (units_verified is false), so any duration or throttling threshold would rest on unconfirmed units.\",\"No threshold can be justified from the bundle alone. The only numeric cutoff present (1000 ms in E005) is a query filter, not a validated boundary.\",\"The root cause is not separated from alternatives: CPU throttling (small magnitudes, max 5 throttled periods and 0.877 throttled seconds in E002), a downstream dependency stall that is not observed, node-6 contention (ruled against by E001 ping and host metrics), a frontend-to-cartservice gRPC connection issue, and a checkoutservice-side fault (largest max response time in E003).\",\"The middle of several observations is truncated (E001, E002, E004, E005, E007, E008, E009), so the full time series for cartservice-0 are not visible.\",\"E006 returned nothing because its cmdb_id filter was None, so the error-log check was not validly performed. No error-level evidence exists either way.\",\"Trace evidence (E009) shows durations falling roughly linearly across consecutive GetCart and AddItem spans, which suggests a backlog draining after a stall. This is an inference that does not identify what blocked the requests.\",\"A monitoring rule on latency alone would detect symptoms, not the stated root cause, so it would not satisfy the actionable-rule requirement for a root-cause claim.\"],\"counterexamples\":[\"Long cartservice-0 spans may coincide with checkoutservice-side or frontend-side delay that starts upstream, so a cartservice-only latency rule could fire on a downstream symptom.\",\"Low CPU usage with small throttling counts (E002) argues against throttling as the primary mechanism, so a throttling-based rule could miss the real fault.\",\"A stall that produces a drain pattern in traces may leave CPU and memory metrics flat (E007, E002), so resource-based signals would not reproduce it.\",\"The single window and single sampled trace set cannot distinguish cause from effect.\"],\"limitations\":[\"Single incident window and single sampled trace set; no repeated occurrences to test a rule against.\",\"Cause and effect cannot be separated from the available observations.\",\"KPI-to-latency correlation is inferred, not measured.\",\"Units are unverified across all evidence.\",\"The cause probe confidence is low, and its decision is described as an observation-based hypothesis, not a confirmed root cause.\",\"To progress, the next step would be a valid error-log query for cartservice-0 and checkoutservice, verified units for trace duration and throttling counters, and complete (non-truncated) time series for cartservice-0 and its downstream dependencies covering the stall window.\"],\"pseudocode\":null}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "ea5c5cf452e2e1cdc9816d4a9ad3211cbbcac909b089f11e593ea2010d87c04b",
+    "text_sha256": "ea5c5cf452e2e1cdc9816d4a9ad3211cbbcac909b089f11e593ea2010d87c04b",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1_8R",
+  "logical_model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "package_sha256": "5f2f071a5175901e3e51ad2d4d3d85380be82b60d0bda29efd26d6dde30827b1",
+    "parents": [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:haiku:A1_8R:C",
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:haiku:A1_8R:D"
+    ],
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 10.939082,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 11655,
+            "output_token_details": {
+              "reasoning": 997
+            },
+            "output_tokens": 2105,
+            "total_tokens": 13760
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "system_prompt_sha256": "0935e2b7232715b623bb174f0a059387659f8d9bc7939804c8a372d8aa27ba71"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Unconfirmed: transient request-latency stall or queueing backlog in cartservice-0, possibly related to CPU throttling. The cause probe itself is low confidence and lists five alternatives.\",\"rule_name\":null,\"scope\":\"Exploratory only: cartservice-0 gRPC latency in cloudbed-1, window 1647759600-1647761400 (single incident window). Not for general deployment.\",\"evidence_ids\":[\"E002\",\"E003\",\"E008\",\"E009\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Units are unverified for every observation (units_verified is false), so any duration or throttling threshold would rest on unconfirmed units.\",\"No threshold can be justified from the bundle alone. The only numeric cutoff present (1000 ms in E005) is a query filter, not a validated boundary.\",\"The root cause is not separated from alternatives: CPU throttling (small magnitudes, max 5 throttled periods and 0.877 throttled seconds in E002), a downstream dependency stall that is not observed, node-6 contention (ruled against by E001 ping and host metrics), a frontend-to-cartservice gRPC connection issue, and a checkoutservice-side fault (largest max response time in E003).\",\"The middle of several observations is truncated (E001, E002, E004, E005, E007, E008, E009), so the full time series for cartservice-0 are not visible.\",\"E006 returned nothing because its cmdb_id filter was None, so the error-log check was not validly performed. No error-level evidence exists either way.\",\"Trace evidence (E009) shows durations falling roughly linearly across consecutive GetCart and AddItem spans, which suggests a backlog draining after a stall. This is an inference that does not identify what blocked the requests.\",\"A monitoring rule on latency alone would detect symptoms, not the stated root cause, so it would not satisfy the actionable-rule requirement for a root-cause claim.\"],\"counterexamples\":[\"Long cartservice-0 spans may coincide with checkoutservice-side or frontend-side delay that starts upstream, so a cartservice-only latency rule could fire on a downstream symptom.\",\"Low CPU usage with small throttling counts (E002) argues against throttling as the primary mechanism, so a throttling-based rule could miss the real fault.\",\"A stall that produces a drain pattern in traces may leave CPU and memory metrics flat (E007, E002), so resource-based signals would not reproduce it.\",\"The single window and single sampled trace set cannot distinguish cause from effect.\"],\"limitations\":[\"Single incident window and single sampled trace set; no repeated occurrences to test a rule against.\",\"Cause and effect cannot be separated from the available observations.\",\"KPI-to-latency correlation is inferred, not measured.\",\"Units are unverified across all evidence.\",\"The cause probe confidence is low, and its decision is described as an observation-based hypothesis, not a confirmed root cause.\",\"To progress, the next step would be a valid error-log query for cartservice-0 and checkoutservice, verified units for trace duration and throttling counters, and complete (non-truncated) time series for cartservice-0 and its downstream dependencies covering the stall window.\"],\"pseudocode\":null}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 11655,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 2105,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:haiku:A1_8R:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "a2377884af6409c8d81d558154cb897a6c171587309ef4d1ff8b22307e7a93c0",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:haiku:A1_8R:K",
+  "started_at_utc": "2026-11-16T11:36:57Z",
+  "status": "RECORDED_COMPLETE"
+}

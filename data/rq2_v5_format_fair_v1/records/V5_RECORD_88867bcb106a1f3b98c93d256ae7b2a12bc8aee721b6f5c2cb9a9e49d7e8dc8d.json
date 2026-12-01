@@ -1,0 +1,94 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-2_q026",
+  "claim_sha256": "d52de39510b3b765b11d39c8d105cbeccfb9779073c9ae697b1ed89ca2870569",
+  "elapsed_seconds": 8.887,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T12:23:26Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_cause_probe_v0\",\"decision\":\"diagnosis\",\"predicted_fault_type\":\"CPU quota throttling of recommendationservice containers on node-5 (container CPU limit saturation)\",\"predicted_component\":\"node-5 recommendationservice pods (recommendationservice-0, -1, -2)\",\"confidence\":\"low\",\"evidence_ids\":[\"E007\",\"E008\",\"E009\"],\"alternatives\":[\"Disk write I/O contention on node-5 or node-6, since both show write-rate spikes (E004, E005), but node-5 disk usage is low and no I/O latency-to-failure link is established\",\"Normal bursty workload behavior in recommendationservice that does not constitute a fault, since throttling is non-zero in all three replicas but the failure symptom is not observed\",\"Node-level CPU exhaustion, which is not supported because node-5 pct_usage stays around 9% on average (E001)\",\"Network or TCP retransmission issues, which show only small, flat values (E001, E002, E003) and are not supported\"],\"limitations\":[\"No KPI or log directly shows the reported failure of cloudbed-2 (no latency, error-rate, or availability metric), so the link between throttling and the failure is unproven\",\"The exact root-cause datetime was not established; the throttling maxima fall near 1647786300-1647786480, the end of the window, but this is only a correlation\",\"Container-level throttling units and the cfs counter semantics were not verified (units_verified is false throughout)\",\"Observations E001, E002, E003, E007 are truncated in the middle, so some KPIs were not visible\",\"The service log query for node-5 returned no records (E006), and no logs for the recommendationservice were checked\",\"Throttling is consistent across all three replicas, which could indicate a deployment-wide limit or normal load rather than a localized fault\",\"The bundle contains no deterministic detector finding, so the diagnosis rests only on the captured observations\"]}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "3efda600eb28cc82b32cda4ac7e98fb4877ffe1c71f109fb413ac47be3d2f3f3",
+    "text_sha256": "3efda600eb28cc82b32cda4ac7e98fb4877ffe1c71f109fb413ac47be3d2f3f3",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1_8R_Planning",
+  "logical_model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "package_sha256": "fb19a61ae844ed3872cbf753796286c232ac778a72ec4efaaa0d6c06e1a1d5da",
+    "parents": [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:haiku:A1_8R_Planning:D"
+    ],
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 8.784157,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 9766,
+            "output_token_details": {
+              "reasoning": 932
+            },
+            "output_tokens": 1565,
+            "total_tokens": 11331
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "system_prompt_sha256": "81a5800500b3fafc23af4b7643e79a3d206c3ca6c80f6924514001ec85dc2a42"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_cause_probe_v0\",\"decision\":\"diagnosis\",\"predicted_fault_type\":\"CPU quota throttling of recommendationservice containers on node-5 (container CPU limit saturation)\",\"predicted_component\":\"node-5 recommendationservice pods (recommendationservice-0, -1, -2)\",\"confidence\":\"low\",\"evidence_ids\":[\"E007\",\"E008\",\"E009\"],\"alternatives\":[\"Disk write I/O contention on node-5 or node-6, since both show write-rate spikes (E004, E005), but node-5 disk usage is low and no I/O latency-to-failure link is established\",\"Normal bursty workload behavior in recommendationservice that does not constitute a fault, since throttling is non-zero in all three replicas but the failure symptom is not observed\",\"Node-level CPU exhaustion, which is not supported because node-5 pct_usage stays around 9% on average (E001)\",\"Network or TCP retransmission issues, which show only small, flat values (E001, E002, E003) and are not supported\"],\"limitations\":[\"No KPI or log directly shows the reported failure of cloudbed-2 (no latency, error-rate, or availability metric), so the link between throttling and the failure is unproven\",\"The exact root-cause datetime was not established; the throttling maxima fall near 1647786300-1647786480, the end of the window, but this is only a correlation\",\"Container-level throttling units and the cfs counter semantics were not verified (units_verified is false throughout)\",\"Observations E001, E002, E003, E007 are truncated in the middle, so some KPIs were not visible\",\"The service log query for node-5 returned no records (E006), and no logs for the recommendationservice were checked\",\"Throttling is consistent across all three replicas, which could indicate a deployment-wide limit or normal load rather than a localized fault\",\"The bundle contains no deterministic detector finding, so the diagnosis rests only on the captured observations\"]}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 9766,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 1565,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:haiku:A1_8R_Planning:C",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "fc9cb0ac4afcb9399f1e1b7824abf3cf4427300bde54b088c201a9159d67a312",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "C",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:haiku:A1_8R_Planning:C",
+  "started_at_utc": "2026-11-16T12:23:17Z",
+  "status": "RECORDED_COMPLETE"
+}

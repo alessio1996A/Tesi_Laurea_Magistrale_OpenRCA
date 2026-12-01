@@ -1,0 +1,240 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-2_q026",
+  "claim_sha256": "e45597b789a324725636d223be9842d162b5572c957cbab6b1e2cb93c39071d9",
+  "elapsed_seconds": 135.152,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T12:07:04Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\n  \"1\": {\n    \"root cause occurrence datetime\": \"2022-03-20 22:00:00\",\n    \"root cause component\": \"node-6\",\n    \"root cause reason\": \"system.cpu.iowait\"\n  }\n}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "1c7bc3a0f579df8a92ca7f93c40fd391c2210501732ef30aa18b7c16726481c1",
+    "text_sha256": "1c7bc3a0f579df8a92ca7f93c40fd391c2210501732ef30aa18b7c16726481c1",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1_8R",
+  "logical_model": "gemini",
+  "model_id": "gemini-3.5-flash-lite",
+  "model_provider": "google",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "max_tool_rounds": 6,
+    "max_verification_checks": 2,
+    "output_contract_mode": "v2_enforce",
+    "recursion_limit": 30,
+    "retry": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "elapsed_seconds": 135.124,
+          "error_message_sha256": null,
+          "error_type": null,
+          "stage_meter": {
+            "cost_estimate_usd_not_invoice": "UNKNOWN",
+            "input_tokens_observed": 64846,
+            "observed_model_requests": 7,
+            "output_tokens_observed": 463,
+            "schema": "rq2_v2_unified_stage_meter_v0",
+            "usage_complete": true,
+            "usd_hard_cap_guaranteed": false
+          },
+          "status": "RECORDED_COMPLETE"
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    }
+  },
+  "receipt": {
+    "artifact": {
+      "d_final_text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 0,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_d_final_text_meta_v0",
+        "text_blocks": 1
+      },
+      "diagnostic_run": {
+        "case_id": "cloudbed-2_q026",
+        "cloudbed": "cloudbed-2",
+        "error": null,
+        "evidence_sha256": "98f6c599c0154704c79e1aa102b7974bb2a2ddcd9735f69d485e1bd5a6d053a9",
+        "historical_variant": "A1",
+        "json_status": "valid_json",
+        "max_tool_rounds": 6,
+        "metrics": {
+          "duration_seconds": 121.878,
+          "end_to_end_seconds": 135.02,
+          "input_tokens": 64846,
+          "llm_calls": 7,
+          "output_tokens": 463,
+          "preprocessing_seconds": 13.05,
+          "token_usage_complete": true,
+          "tool_calls": 6,
+          "tool_rounds": 6,
+          "total_tokens": 65309
+        },
+        "model": "gemini-3.5-flash-lite",
+        "model_provider": "google",
+        "output_contract_mode": "v2_enforce",
+        "output_contract_v2": {
+          "chronological_order": null,
+          "contract": "openrca_v2_task_aware_v1",
+          "diagnosed_faults": 1,
+          "error": null,
+          "expected_faults": 1,
+          "extra_fields": [
+            "root cause component",
+            "root cause reason"
+          ],
+          "required_fields": [
+            "root cause occurrence datetime"
+          ],
+          "task_index": "task_1",
+          "temporal_outliers": [],
+          "timestamp_in_window": true,
+          "valid": true
+        },
+        "prediction": "{\"1\": {\"root cause occurrence datetime\": \"2022-03-20 22:00:00\", \"root cause component\": \"node-6\", \"root cause reason\": \"system.cpu.iowait\"}}",
+        "query_index": 26,
+        "raw_response": "{\n  \"1\": {\n    \"root cause occurrence datetime\": \"2022-03-20 22:00:00\",\n    \"root cause component\": \"node-6\",\n    \"root cause reason\": \"system.cpu.iowait\"\n  }\n}",
+        "system_prompt_sha256": "a4881d163ec88c3d34dd5cae39383987d3a13884dabeb9d6e3c0177c0255dc6b",
+        "task_index": "task_1",
+        "tool_trajectory": [
+          {
+            "nome": "tool_get_node_metrics",
+            "parametri": {
+              "end_unix": 1647786600,
+              "kpi_name": "system.cpu.iowait",
+              "max_rows": 50,
+              "start_unix": 1647784800
+            },
+            "tipo": "tool_call",
+            "tool_call_id": "call_2082933322366556957"
+          },
+          {
+            "nome": "tool_get_node_metrics",
+            "risposta": "Cloudbed: cloudbed-2\\nIntervallo Unix: 1647784800 - 1647786600\\nNodo: Tutti\\nFiltro KPI: system.cpu.iowait\\nRecord analizzati: 180\\nGruppi trovati: 6\\nGruppi mostrati: 6\\n\\ncmdb_id          kpi_name  campioni    media  minimo  massimo  primo_timestamp  ultimo_timestamp\n node-1 system.cpu.iowait        30 0.851000    0.35     6.48       1647784800        1647786540\n node-2 system.cpu.iowait        30 0.608333    0.35     1.61       1647784800        1647786540\n node-3 system.cpu.iowait        30 0.610000    0.31     1.02       1647784800        1647786540\n node-4 system.cpu.iowait        30 0.656667    0.33     1.15       1647784800        1647786540\n node-5 system.cpu.iowait        30 2.480000    0.00    10.17       1647784800        1647786540\n node-6 system.cpu.iowait        30 6.298000    5.45    10.95       1647784800        1647786540",
+            "tipo": "tool_result",
+            "tool_call_id": "call_2082933322366556957"
+          },
+          {
+            "nome": "tool_get_node_metrics",
+            "parametri": {
+              "end_unix": 1647785200,
+              "kpi_name": "system.cpu.iowait",
+              "max_rows": 30,
+              "start_unix": 1647784800
+            },
+            "tipo": "tool_call",
+            "tool_call_id": "call_11176647173486674559"
+          },
+          {
+            "nome": "tool_get_node_metrics",
+            "risposta": "Cloudbed: cloudbed-2\\nIntervallo Unix: 1647784800 - 1647785200\\nNodo: Tutti\\nFiltro KPI: system.cpu.iowait\\nRecord analizzati: 42\\nGruppi trovati: 6\\nGruppi mostrati: 6\\n\\ncmdb_id          kpi_name  campioni    media  minimo  massimo  primo_timestamp  ultimo_timestamp\n node-1 system.cpu.iowait         7 1.447143    0.46     6.48       1647784800        1647785160\n node-2 system.cpu.iowait         7 0.700000    0.35     1.61       1647784800        1647785160\n node-3 system.cpu.iowait         7 0.681429    0.50     1.02       1647784800        1647785160\n node-4 system.cpu.iowait         7 0.657143    0.38     1.15       1647784800        1647785160\n node-5 system.cpu.iowait         7 0.025714    0.00     0.06       1647784800        1647785160\n node-6 system.cpu.iowait         7 7.381429    5.51    10.95       1647784800        1647785160",
+            "tipo": "tool_result",
+            "tool_call_id": "call_11176647173486674559"
+          },
+          {
+            "nome": "tool_get_service_metrics",
+            "parametri": {
+              "end_unix": 1647786600,
+              "max_rows": 50,
+              "service_name": "recommendationservice",
+              "start_unix": 1647784800
+            },
+            "tipo": "tool_call",
+            "tool_call_id": "call_16289254363091763346"
+          },
+          {
+            "nome": "tool_get_service_metrics",
+            "risposta": "Nessuna metrica trovata per il servizio recommendationservice.",
+            "tipo": "tool_result",
+            "tool_call_id": "call_16289254363091763346"
+          },
+          {
+            "nome": "tool_get_traces",
+            "parametri": {
+              "end_unix": 1647786600,
+              "max_rows": 20,
+              "min_duration_ms": 100,
+              "start_unix": 1647784800
+            },
+            "tipo": "tool_call",
+            "tool_call_id": "call_17585098634656086381"
+          },
+          {
+            "nome": "tool_get_traces",
+            "risposta": "Intervallo: 1647784800 - 1647786600\nComponente: Tutti\nTrace ID: Tutti\nDurata Minima (ms): 100\nSpan trovati: 224\nSpan mostrati: 20\n\n    timestamp     cmdb_id          span_id                         trace_id  duration                                     operation_name      parent_span status_code\n1647785047168 frontend2-0 308a06f23255ff4f 38395bc55075b6f4877d2f69eafd4cc8   367.643                         hipstershop.Frontend/Recv.              NaN           0\n1647784945064 frontend2-0 cac0d67ba7069993 29ff165355fb8553d45a4d8b1b083412   344.548                         hipstershop.Frontend/Recv.              NaN           0\n1647784878587 frontend2-0 de726052bc82ed41 dd50af9f8a94804b0bbd36ed187ba2ff   332.847                         hipstershop.Frontend/Recv.              NaN           0\n1647785024085 frontend2-0 028caab59c3b41bf 8164e8536b92a7805487695fd699abc9   331.380                         hipstershop.Frontend/Recv.              NaN           0\n1647784920598 frontend2-0 a8fea41d94e9884f c70f0ae4bb625d6a149f845dba4fde50   324.007                         hipstershop.Frontend/Recv.              NaN           0\n1647784848637 frontend2-0 54054d4d5439412f cca5d9a26e47a9bf0bfb47083d5ff262   321.892                         hipstershop.Frontend/Recv.              NaN           0\n1647785043849 frontend2-0 abcd7d95034ac6e1 c7aa54f405af2970f231fad1e18a96f0   317.329                         hipstershop.Frontend/Recv.              NaN           0\n1647784810035 frontend2-0 de1c0e02e6cbdef2 8be8c9efda44b0edeb9a3ea4824b93f7   308.528                         hipstershop.Frontend/Recv.              NaN           0\n1647785033543 frontend2-0 c47d577e991f4ce7 9032782087a75485f90a1dd6d8570f00   304.945                         hipstershop.Frontend/Recv.              NaN           0\n1647785047168 frontend2-0 d31245c83632806f 38395bc55075b6f4877d2f69eafd4cc8   304.477 hipstershop.CurrencyService/GetSupportedCurrencies 308a06f23255ff4f           0\n1647784920598 frontend2-0 32f044a2d0c37258 c70f0ae4bb625d6a149f845dba4fde50   300.934 hipstershop.CurrencyService/GetSupportedCurrencies a8fea41d94e9884f           0\n1647784945071 frontend2-0 265ba2fc004cb6ab 29ff165355fb8553d45a4d8b1b083412   294.171 hipstershop.CurrencyService/GetSupportedCurrencies cac0d67ba7069993           0\n1647784878594 frontend2-0 501dd6fa6643d55a dd50af9f8a94804b0bbd36ed187ba2ff   287.772 hipstershop.CurrencyService/GetSupportedCurrencies de726052bc82ed41           0\n1647784820671 frontend2-0 92f9989f1e19f1a7 77425760500607197220a239b7417fc0   286.993                         hipstershop.Frontend/Recv.              NaN           0\n1647784810035 frontend2-0 39c9be265af6cffd 8be8c9efda44b0edeb9a3ea4824b93f7   284.921 hipstershop.CurrencyService/GetSupportedCurrencies de1c0e02e6cbdef2           0\n1647784848644 frontend2-0 d185c76143054fa8 cca5d9a26e47a9bf0bfb47083d5ff262   270.369 hipstershop.CurrencyService/GetSupportedCurrencies 54054d4d5439412f           0\n1647785024092 frontend2-0 9e93ec73b3c55e01 8164e8536b92a7805487695fd699abc9   266.299 hipstershop.CurrencyService/GetSupportedCurrencies 028caab59c3b41bf           0\n1647784815347 frontend2-0 3ec0aafd0f9d7eb0 64e23fcaa10b5fa4874b736262c2ffd5   265.520                         hipstershop.Frontend/Recv.              NaN           0\n1647784843370 frontend2-0 65e307ff56ab15fd b67ea0ebcf0b462ce4b2252e6695a749   265.015                         hipstershop.Frontend/Recv.              NaN           0\n1647785005566 frontend2-0 efef84b79b542781 8f7f410225230fc8f17c545ef6118c6b   262.347                         hipstershop.Frontend/Recv.              NaN           0",
+            "tipo": "tool_result",
+            "tool_call_id": "call_17585098634656086381"
+          },
+          {
+            "nome": "tool_get_traces",
+            "parametri": {
+              "cmdb_id": "recommendationservice-0",
+              "end_unix": 1647786600,
+              "max_rows": 20,
+              "min_duration_ms": 100,
+              "start_unix": 1647784800
+            },
+            "tipo": "tool_call",
+            "tool_call_id": "call_451964769200987585"
+          },
+          {
+            "nome": "tool_get_traces",
+            "risposta": "Nessuna traccia per cmdb_id=recommendationservice-0 e trace_id=None.",
+            "tipo": "tool_result",
+            "tool_call_id": "call_451964769200987585"
+          },
+          {
+            "nome": "tool_get_traces",
+            "parametri": {
+              "cmdb_id": "recommendationservice",
+              "end_unix": 1647786600,
+              "max_rows": 20,
+              "min_duration_ms": 100,
+              "start_unix": 1647784800
+            },
+            "tipo": "tool_call",
+            "tool_call_id": "call_11539679341889781781"
+          },
+          {
+            "nome": "tool_get_traces",
+            "risposta": "Nessuna traccia per cmdb_id=recommendationservice e trace_id=None.",
+            "tipo": "tool_result",
+            "tool_call_id": "call_11539679341889781781"
+          }
+        ],
+        "variant": "A1_8R",
+        "variant_scheme": "current"
+      },
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 64846,
+        "observed_model_requests": 7,
+        "output_tokens_observed": 463,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:gemini:A1_8R:D",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "cb0baefd499be4eac823bf83d6fdc9a8d291dda190852d104245d936b2b829e6",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "D",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:gemini:A1_8R:D",
+  "started_at_utc": "2026-11-16T12:04:49Z",
+  "status": "RECORDED_COMPLETE"
+}

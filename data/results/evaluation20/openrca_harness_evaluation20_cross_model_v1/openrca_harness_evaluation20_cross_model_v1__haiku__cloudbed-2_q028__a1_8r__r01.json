@@ -1,0 +1,176 @@
+{
+  "case_id": "cloudbed-2_q028",
+  "cloudbed": "cloudbed-2",
+  "error": null,
+  "evaluation20_provenance": {
+    "git_commit": "e4845e7fe9a399e10dd2db6f320dfeaeeddf3379",
+    "model_key": "haiku",
+    "model_name": "claude-haiku-5-5",
+    "plan_sha256": "d390d7acd3db6931c48a64bcd35757ebadf7a7dbdb12b718c1154b45e8757342",
+    "provider": "anthropic",
+    "provider_max_retries": 0,
+    "provider_versions": {
+      "anthropic": "2.6.0",
+      "langchain-anthropic": "1.7.7",
+      "langchain-core": "1.7.1",
+      "langgraph": "1.2.18"
+    },
+    "run_id": "openrca_harness_evaluation20_cross_model_v1__haiku__cloudbed-2_q028__a1_8r__r01"
+  },
+  "evidence_sha256": "9a18733d0a66c94e2acd5b3f42aa8da161f0a67d43401f44010d9fffd77248de",
+  "historical_variant": "A1",
+  "json_status": "invalid_v2_task_output: OutputContractError: JSON non analizzabile",
+  "max_tool_rounds": 6,
+  "metrics": {
+    "duration_seconds": 84.203,
+    "end_to_end_seconds": 96.577,
+    "input_tokens": 45963,
+    "llm_calls": 4,
+    "output_tokens": 2825,
+    "preprocessing_seconds": 12.327,
+    "token_usage_complete": true,
+    "tool_calls": 7,
+    "tool_rounds": 3,
+    "total_tokens": 48788
+  },
+  "model": "claude-haiku-5-5",
+  "model_provider": "anthropic",
+  "output_contract_mode": "v2_enforce",
+  "output_contract_v2": {
+    "chronological_order": null,
+    "contract": "openrca_v2_task_aware_v1",
+    "diagnosed_faults": null,
+    "error": "OutputContractError: JSON non analizzabile",
+    "expected_faults": 1,
+    "extra_fields": [],
+    "required_fields": [
+      "root cause occurrence datetime",
+      "root cause component",
+      "root cause reason"
+    ],
+    "task_index": "task_7",
+    "temporal_outliers": [],
+    "timestamp_in_window": null,
+    "valid": false
+  },
+  "prediction": null,
+  "query_index": 28,
+  "raw_response": "```json\n{\n  \"1\": {\n    \"root cause occurrence datetime\": \"2022-03-20 23:23:00\",\n    \"root cause component\": \"node-6\",\n    \"root cause reason\": \"disk write I/O saturation on node-6 (system.io.w_s spike to 362.5 vs. baseline median 18.75, with corroborating w_await and avg_q_sz increases)\"\n  }\n}\n```",
+  "system_prompt_sha256": "8262174d570649dd418e53387f31669b64c2aa498618306751ac7b3be6499321",
+  "task_index": "task_7",
+  "tool_trajectory": [
+    {
+      "nome": "tool_get_node_metrics",
+      "parametri": {
+        "cmdb_id": "node-6",
+        "end_unix": 1647790200,
+        "kpi_name": "system.io.w_s|system.io.w_await|system.io.avg_q_sz|system.cpu.iowait",
+        "max_rows": 100,
+        "start_unix": 1647788400
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "parametri": {
+        "cmdb_id": "node-5",
+        "end_unix": 1647790200,
+        "kpi_name": "system.io.w_s|system.io.w_await",
+        "max_rows": 100,
+        "start_unix": 1647788400
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "risposta": "Cloudbed: cloudbed-2\\nIntervallo Unix: 1647788400 - 1647790200\\nNodo: node-6\\nFiltro KPI: system.io.w_s|system.io.w_await|system.io.avg_q_sz|system.cpu.iowait\\nRecord analizzati: 120\\nGruppi trovati: 4\\nGruppi mostrati: 4\\n\\ncmdb_id           kpi_name  campioni     media  minimo  massimo  primo_timestamp  ultimo_timestamp\n node-6  system.cpu.iowait        30  6.128333    5.23    10.46       1647788400        1647790140\n node-6 system.io.avg_q_sz        30  7.621333    0.91    47.08       1647788400        1647790140\n node-6  system.io.w_await        30 10.445667    0.14    85.42       1647788400        1647790140\n node-6      system.io.w_s        30 66.433333    5.00   362.50       1647788400        1647790140",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "risposta": "Cloudbed: cloudbed-2\\nIntervallo Unix: 1647788400 - 1647790200\\nNodo: node-5\\nFiltro KPI: system.io.w_s|system.io.w_await\\nRecord analizzati: 60\\nGruppi trovati: 2\\nGruppi mostrati: 2\\n\\ncmdb_id          kpi_name  campioni     media  minimo  massimo  primo_timestamp  ultimo_timestamp\n node-5 system.io.w_await        30  7.316667     0.0   105.51       1647788400        1647790140\n node-5     system.io.w_s        30 29.750000     0.0   318.00       1647788400        1647790140",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "parametri": {
+        "cmdb_id": "node-6",
+        "end_unix": 1647790000,
+        "kpi_name": "system.io.w_s",
+        "max_rows": 20,
+        "start_unix": 1647789700
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "parametri": {
+        "cmdb_id": "node-5.adservice-1",
+        "end_unix": 1647790200,
+        "kpi_name": "container_memory_working_set_MB",
+        "max_rows": 30,
+        "start_unix": 1647788400
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_logs",
+      "parametri": {
+        "end_unix": 1647790200,
+        "log_type": "service",
+        "max_rows": 30,
+        "start_unix": 1647788400
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "risposta": "Cloudbed: cloudbed-2\\nIntervallo Unix: 1647789700 - 1647790000\\nNodo: node-6\\nFiltro KPI: system.io.w_s\\nRecord analizzati: 5\\nGruppi trovati: 1\\nGruppi mostrati: 1\\n\\ncmdb_id      kpi_name  campioni  media  minimo  massimo  primo_timestamp  ultimo_timestamp\n node-6 system.io.w_s         5  246.3    17.0    362.5       1647789720        1647789960",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "risposta": "Intervallo Unix (secondi): 1647788400 - 1647790200\nFiltro componente: node-5.adservice-1\nFiltro KPI: container_memory_working_set_MB\nRecord analizzati: 30\nGruppi componente/KPI trovati: 1\nGruppi mostrati: 1\n\n           cmdb_id                        kpi_name  campioni      media     minimo  timestamp_minimo    massimo  timestamp_massimo  primo_valore  primo_timestamp  ultimo_valore  ultimo_timestamp\nnode-5.adservice-1 container_memory_working_set_MB        30 200.358659 183.101562        1647788400 380.177734         1647788640    183.101562       1647788400     188.078125        1647790140",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_logs",
+      "risposta": "Intervallo Unix: 1647788400 - 1647790200\nTipo Log: service\nComponente: Tutti\nFiltro: Nessuna\nRecord trovati: 78799\nRecord mostrati: 30\n\n              log_id  timestamp       cmdb_id                            log_name                                                                                                                                  value\n-2bXp38BmS57GQLkpnkz 1647788400   adservice-0   log_adservice-service_application                                                                                 at hipstershop.AdService.access$500(AdService.java:64)\n-GbXp38BmS57GQLkpnkz 1647788400   adservice-0   log_adservice-service_application EVERE: Exception while executing runnable io.grpc.internal.ServerImpl$JumpToApplicationThreadServerStreamListener$1HalfClosed@7ef077e8\n-WbXp38BmS57GQLkpnkz 1647788400   adservice-0   log_adservice-service_application                                                                                                          ava.lang.NullPointerException\n-mbXp38BmS57GQLkpnkz 1647788400   adservice-0   log_adservice-service_application                                                                              at hipstershop.AdService.getRandomAds(AdService.java:193)\n92bXp38BmS57GQLkpnkz 1647788400   adservice-0   log_adservice-service_application                                                                        ar 20, 2022 3:00:00 PM io.grpc.internal.SerializingExecutor run\nA2bXp38BmS57GQLkpnoz 1647788400   adservice-0   log_adservice-service_application                                        at io.grpc.internal.ServerCallImpl$ServerStreamListenerImpl.halfClosed(ServerCallImpl.java:331)\nAGbXp38BmS57GQLkpnoz 1647788400   adservice-0   log_adservice-service_application                                              at io.grpc.ForwardingServerCallListener.onHalfClose(ForwardingServerCallListener.java:23)\nAWbXp38BmS57GQLkpnoz 1647788400   adservice-0   log_adservice-service_application           at io.grpc.ForwardingServerCallListener$SimpleForwardingServerCallListener.onHalfClose(ForwardingServerCallListener.java:40)\nAmbXp38BmS57GQLkpnoz 1647788400   adservice-0   log_adservice-service_application                                                     at io.grpc.Contexts$ContextualizedServerCallListener.onHalfClose(Contexts.java:86)\nB2bXp38BmS57GQLkpnoz 1647788400   adservice-0   log_adservice-service_application                                                     at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149)\nBGbXp38BmS57GQLkpnoz 1647788400   adservice-0   log_adservice-service_application               at io.grpc.internal.ServerImpl$JumpToApplicationThreadServerStreamListener$1HalfClosed.runInContext(ServerImpl.java:817)\nBWbXp38BmS57GQLkpnoz 1647788400   adservice-0   log_adservice-service_application                                                                       at io.grpc.internal.ContextRunnable.run(ContextRunnable.java:37)\nBmbXp38BmS57GQLkpnoz 1647788400   adservice-0   log_adservice-service_application                                                              at io.grpc.internal.SerializingExecutor.run(SerializingExecutor.java:123)\nCGbXp38BmS57GQLkpnoz 1647788400   adservice-0   log_adservice-service_application                                                     at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)\nCWbXp38BmS57GQLkpnoz 1647788400   adservice-0   log_adservice-service_application                                                                                               at java.lang.Thread.run(Thread.java:748)\nCmbXp38BmS57GQLkpnoz 1647788400   adservice-0   log_adservice-service_application                                                                                                                                    NaN\nW2bXp38BmS57GQLkvHyb 1647788400    frontend-1    log_frontend-service_application                                                                                              severity: debug, message: request started\nWGbXp38BmS57GQLkvHyb 1647788400    frontend-1    log_frontend-service_application                                                                                              severity: debug, message: request started\nWWbXp38BmS57GQLkvHyb 1647788400    frontend-1    log_frontend-service_application                                                                                             severity: debug, message: setting currency\nWmbXp38BmS57GQLkvHyb 1647788400    frontend-1    log_frontend-service_application                                                                                             severity: debug, message: request complete\nXGbXp38BmS57GQLkvHyb 1647788400    frontend-1    log_frontend-service_application                                                                                                          severity: info, message: home\nXWbXp38BmS57GQLkvHyb 1647788400    frontend-1    log_frontend-service_application                                                                                     severity: warning, message: failed to retrieve ads\nXmbXp38BmS57GQLkvHyb 1647788400    frontend-1    log_frontend-service_application                                                                                             severity: debug, message: request complete\n_2bXp38BmS57GQLkpnkz 1647788400   adservice-0   log_adservice-service_application                                at io.grpc.PartialForwardingServerCallListener.onHalfClose(PartialForwardingServerCallListener.java:35)\n_GbXp38BmS57GQLkpnkz 1647788400   adservice-0   log_adservice-service_application                                                                      at hipstershop.AdService$AdServiceImpl.getAds(AdService.java:166)\n_WbXp38BmS57GQLkpnkz 1647788400   adservice-0   log_adservice-service_application                                                             at hipstershop.AdServiceGrpc$MethodHandlers.invoke(AdServiceGrpc.java:217)\n_mbXp38BmS57GQLkpnkz 1647788400   adservice-0   log_adservice-service_application                           at io.grpc.stub.ServerCalls$UnaryServerCallHandler$UnaryServerCallListener.onHalfClose(ServerCalls.java:172)\nm2bXp38BmS57GQLkpXkZ 1647788400 cartservice-2 log_cartservice-service_application                                                              [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[1]\nn2bXp38BmS57GQLkpXkZ 1647788400 cartservice-2 log_cartservice-service_application                                                                    etCartAsync called with userId=71de8dba-3f2a-4def-9ed1-9d9223ccb2e1\nnGbXp38BmS57GQLkpXkZ 1647788400 cartservice-2 log_cartservice-service_application                                 Request starting HTTP/2 POST http://cartservice:7070/hipstershop.CartService/GetCart application/grpc ",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_logs",
+      "parametri": {
+        "end_unix": 1647790200,
+        "keyword": "NullPointerException",
+        "log_type": "service",
+        "max_rows": 30,
+        "start_unix": 1647788400
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_logs",
+      "parametri": {
+        "end_unix": 1647790200,
+        "keyword": "OutOfMemory",
+        "log_type": "service",
+        "max_rows": 30,
+        "start_unix": 1647788400
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_logs",
+      "risposta": "Intervallo Unix: 1647788400 - 1647790200\nTipo Log: service\nComponente: Tutti\nFiltro: NullPointerException\nRecord trovati: 695\nRecord mostrati: 30\n\n              log_id  timestamp     cmdb_id                          log_name                         value\n-WbXp38BmS57GQLkpnkz 1647788400 adservice-0 log_adservice-service_application ava.lang.NullPointerException\ny2bXp38BmS57GQLkrHro 1647788401 adservice-0 log_adservice-service_application ava.lang.NullPointerException\nf2bXp38BmS57GQLktHvK 1647788404 adservice-0 log_adservice-service_application ava.lang.NullPointerException\nYmbXp38BmS57GQLk0H7r 1647788409 adservice-0 log_adservice-service_application ava.lang.NullPointerException\nyGbXp38BmS57GQLk3H-4 1647788413 adservice-0 log_adservice-service_application ava.lang.NullPointerException\n9GbXp38BmS57GQLk3X9C 1647788415 adservice-0 log_adservice-service_application ava.lang.NullPointerException\nCGbXp38BmS57GQLk3YBC 1647788415 adservice-0 log_adservice-service_application ava.lang.NullPointerException\nEWbXp38BmS57GQLk_YNl 1647788420 adservice-0 log_adservice-service_application ava.lang.NullPointerException\nJWbXp38BmS57GQLk_YNl 1647788422 adservice-0 log_adservice-service_application ava.lang.NullPointerException\nuGbYp38BmS57GQLkCYSr 1647788425 adservice-0 log_adservice-service_application ava.lang.NullPointerException\nGWbYp38BmS57GQLkDYXK 1647788426 adservice-0 log_adservice-service_application ava.lang.NullPointerException\nn2bYp38BmS57GQLkGYbv 1647788429 adservice-0 log_adservice-service_application ava.lang.NullPointerException\nK2bYp38BmS57GQLkIoge 1647788431 adservice-0 log_adservice-service_application ava.lang.NullPointerException\nMmbYp38BmS57GQLkLomw 1647788435 adservice-0 log_adservice-service_application ava.lang.NullPointerException\n-mbYp38BmS57GQLkOolp 1647788437 adservice-0 log_adservice-service_application ava.lang.NullPointerException\nfmbYp38BmS57GQLkPopR 1647788439 adservice-0 log_adservice-service_application ava.lang.NullPointerException\n-mbYp38BmS57GQLkTIuc 1647788441 adservice-0 log_adservice-service_application ava.lang.NullPointerException\ngmbYp38BmS57GQLkUIyD 1647788443 adservice-0 log_adservice-service_application ava.lang.NullPointerException\nnGbYp38BmS57GQLkXI26 1647788445 adservice-0 log_adservice-service_application ava.lang.NullPointerException\nOmbYp38BmS57GQLkZI-c 1647788449 adservice-0 log_adservice-service_application ava.lang.NullPointerException\no2bYp38BmS57GQLkgJC- 1647788454 adservice-0 log_adservice-service_application ava.lang.NullPointerException\n6WbYp38BmS57GQLkgJDa 1647788456 adservice-0 log_adservice-service_application ava.lang.NullPointerException\nqGbYp38BmS57GQLkjJJ2 1647788458 adservice-0 log_adservice-service_application ava.lang.NullPointerException\nnmbYp38BmS57GQLkkJN0 1647788460 adservice-0 log_adservice-service_application ava.lang.NullPointerException\nj2bYp38BmS57GQLkrpZn 1647788464 adservice-0 log_adservice-service_application ava.lang.NullPointerException\no2bYp38BmS57GQLkrpZn 1647788466 adservice-0 log_adservice-service_application ava.lang.NullPointerException\nxmbYp38BmS57GQLkspZP 1647788468 adservice-0 log_adservice-service_application ava.lang.NullPointerException\nNWbYp38BmS57GQLktpeV 1647788469 adservice-0 log_adservice-service_application ava.lang.NullPointerException\nb2bYp38BmS57GQLkupd- 1647788470 adservice-0 log_adservice-service_application ava.lang.NullPointerException\nQWbYp38BmS57GQLk1ZnX 1647788474 adservice-0 log_adservice-service_application ava.lang.NullPointerException",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_logs",
+      "risposta": "Nessun log 'service' per cmdb_id=None e keyword='OutOfMemory'.",
+      "tipo": "tool_result"
+    }
+  ],
+  "variant": "A1_8R",
+  "variant_scheme": "current"
+}

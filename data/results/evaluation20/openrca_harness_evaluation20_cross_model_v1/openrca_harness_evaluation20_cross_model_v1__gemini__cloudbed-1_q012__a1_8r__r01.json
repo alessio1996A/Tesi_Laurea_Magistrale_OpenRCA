@@ -1,0 +1,140 @@
+{
+  "case_id": "cloudbed-1_q012",
+  "cloudbed": "cloudbed-1",
+  "error": null,
+  "evaluation20_provenance": {
+    "git_commit": "e4845e7fe9a399e10dd2db6f320dfeaeeddf3379",
+    "model_key": "gemini",
+    "model_name": "gemini-3.5-flash-lite",
+    "plan_sha256": "d390d7acd3db6931c48a64bcd35757ebadf7a7dbdb12b718c1154b45e8757342",
+    "provider": "google",
+    "provider_max_retries": 0,
+    "provider_versions": {
+      "google-genai": "2.34.0",
+      "langchain-core": "1.7.1",
+      "langchain-google-genai": "4.4.2",
+      "langgraph": "1.2.18"
+    },
+    "run_id": "openrca_harness_evaluation20_cross_model_v1__gemini__cloudbed-1_q012__a1_8r__r01"
+  },
+  "evidence_sha256": "4da930aaf523ea8732c60f75ea51d6f54ca045d01ba2e5831e08e3a9ae105d18",
+  "historical_variant": "A1",
+  "json_status": "valid_json",
+  "max_tool_rounds": 6,
+  "metrics": {
+    "duration_seconds": 78.007,
+    "end_to_end_seconds": 93.053,
+    "input_tokens": 30361,
+    "llm_calls": 6,
+    "output_tokens": 399,
+    "preprocessing_seconds": 15.002,
+    "token_usage_complete": true,
+    "tool_calls": 5,
+    "tool_rounds": 5,
+    "total_tokens": 30760
+  },
+  "model": "gemini-3.5-flash-lite",
+  "model_provider": "google",
+  "output_contract_mode": "v2_enforce",
+  "output_contract_v2": {
+    "chronological_order": null,
+    "contract": "openrca_v2_task_aware_v1",
+    "diagnosed_faults": 1,
+    "error": null,
+    "expected_faults": 1,
+    "extra_fields": [
+      "root cause component",
+      "root cause occurrence datetime"
+    ],
+    "required_fields": [
+      "root cause reason"
+    ],
+    "task_index": "task_2",
+    "temporal_outliers": [],
+    "timestamp_in_window": true,
+    "valid": true
+  },
+  "prediction": "{\"1\": {\"root cause occurrence datetime\": \"2022-03-20 16:00:00\", \"root cause component\": \"node-6\", \"root cause reason\": \"system resource pressure on node-6\"}}",
+  "query_index": 12,
+  "raw_response": "{\n  \"1\": {\n    \"root cause occurrence datetime\": \"2022-03-20 16:00:00\",\n    \"root cause component\": \"node-6\",\n    \"root cause reason\": \"system resource pressure on node-6\"\n  }\n}",
+  "system_prompt_sha256": "309f9b80b5073b5d476eea45f3fe065db0e2ca8ff0aec31958f4e2f6edb6f6fd",
+  "task_index": "task_2",
+  "tool_trajectory": [
+    {
+      "nome": "tool_get_node_metrics",
+      "parametri": {
+        "cmdb_id": "node-6",
+        "end_unix": 1647765000,
+        "kpi_name": "system.disk.pct_usage",
+        "start_unix": 1647763200
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "risposta": "Cloudbed: cloudbed-1\\nIntervallo Unix: 1647763200 - 1647765000\\nNodo: node-6\\nFiltro KPI: system.disk.pct_usage\\nRecord analizzati: 30\\nGruppi trovati: 1\\nGruppi mostrati: 1\\n\\ncmdb_id              kpi_name  campioni     media  minimo  massimo  primo_timestamp  ultimo_timestamp\n node-6 system.disk.pct_usage        30 19.086333   17.91    26.67       1647763200        1647764940",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_logs",
+      "parametri": {
+        "cmdb_id": "shippingservice2-0",
+        "end_unix": 1647765000,
+        "keyword": "error",
+        "log_type": "service",
+        "start_unix": 1647763200
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_logs",
+      "risposta": "Nessun log 'service' per cmdb_id=shippingservice2-0 e keyword='error'.",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "parametri": {
+        "end_unix": 1647765000,
+        "service_name": "shippingservice2",
+        "start_unix": 1647763200
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "risposta": "Nessuna metrica trovata per il servizio shippingservice2.",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "parametri": {
+        "cmdb_id": "node-6.shippingservice2-0",
+        "end_unix": 1647765000,
+        "kpi_name": "container_memory_working_set_MB",
+        "start_unix": 1647763200
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "risposta": "Intervallo Unix (secondi): 1647763200 - 1647765000\nFiltro componente: node-6.shippingservice2-0\nFiltro KPI: container_memory_working_set_MB\nRecord analizzati: 30\nGruppi componente/KPI trovati: 1\nGruppi mostrati: 1\n\n                  cmdb_id                        kpi_name  campioni     media    minimo  timestamp_minimo   massimo  timestamp_massimo  primo_valore  primo_timestamp  ultimo_valore  ultimo_timestamp\nnode-6.shippingservice2-0 container_memory_working_set_MB        30 39.654167 39.460938        1647764460 40.921875         1647763200     40.921875       1647763200      39.554688        1647764940",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_traces",
+      "parametri": {
+        "cmdb_id": "shippingservice2-0",
+        "end_unix": 1647765000,
+        "start_unix": 1647763200
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_traces",
+      "risposta": "Intervallo: 1647763200 - 1647765000\nComponente: shippingservice2-0\nTrace ID: Tutti\nDurata Minima (ms): Nessuna\nSpan trovati: 649\nSpan mostrati: 30\n\n    timestamp            cmdb_id          span_id                         trace_id  duration                        operation_name      parent_span status_code\n1647764940607 shippingservice2-0 ade1a35c9ad89545 dcec398af947360a6ab11ba85c38770e     0.444  hipstershop.ShippingService/GetQuote c35f1368ed83dd63           0\n1647764332842 shippingservice2-0 52daae612fafc0a4 10b3555312e07bb266a356440546cf22     0.357  hipstershop.ShippingService/GetQuote ce531c21195268d6           0\n1647764576215 shippingservice2-0 56ed044ffd0fbfc6 de6e3f527e740ce7104fb7fb0ddfbb3a     0.344  hipstershop.ShippingService/GetQuote 911d5915398a7554           0\n1647764819902 shippingservice2-0 51e6a9f4fee14e6b d1c403d8179cde68c72c09b25bc86b85     0.344  hipstershop.ShippingService/GetQuote 32a42fefbc1301f5           0\n1647763847902 shippingservice2-0 f3a5dd6b5217a96b bc9edbebf554ed38d9e8bcb294a066f0     0.300  hipstershop.ShippingService/GetQuote d8f9250a9e3dbced           0\n1647763239243 shippingservice2-0 82fc51c1ed813997 803d32e165d7abebb1633415b9363118     0.292  hipstershop.ShippingService/GetQuote d87e777b1447713f           0\n1647763500520 shippingservice2-0 3149ccc4d3303ed1 ac74c827be34e1c98a4039725dde2247     0.214  hipstershop.ShippingService/GetQuote 2296de2d73c93e62           0\n1647763483879 shippingservice2-0 6d264c460b6615d7 3dfc23e71232c06d5094c5db68a85e6b     0.146  hipstershop.ShippingService/GetQuote 9850296412bcfe68           0\n1647764232732 shippingservice2-0 be2ce0e596bedf27 a0b240dd245fbccb38487243a1cb4ff3     0.133  hipstershop.ShippingService/GetQuote 3b5b42c9c916d5f0           0\n1647764453995 shippingservice2-0 fc1bf5ec0e5f2199 ee27f887d41fcd20ae23e63042f6ba20     0.123  hipstershop.ShippingService/GetQuote 752e640a0e528ace           0\n1647763382149 shippingservice2-0 bfa583231ad66960 0ae33167cf83c816f7a05d18d3759366     0.108  hipstershop.ShippingService/GetQuote e8b6ff8c79694b44           0\n1647763970073 shippingservice2-0 fcb343aad0f11c9b ef34e1b4919e0da8669028bd28eee14d     0.107  hipstershop.ShippingService/GetQuote a57b3d0aa5a12d51           0\n1647763321821 shippingservice2-0 d679dd48d3e10555 46d1e49f7c44760d7b93fd9ee6c075b0     0.103  hipstershop.ShippingService/GetQuote 2ad98f2c8b1e065a           0\n1647764225598 shippingservice2-0 6050ef7497d46be7 0bba57f935158209796130d57aa15c34     0.103 hipstershop.ShippingService/ShipOrder 51d70302b2eafe2b           0\n1647764354879 shippingservice2-0 999a8c5edf8b740b 960b5084fe039b07b2c3dfafd6818916     0.103  hipstershop.ShippingService/GetQuote ea6acbcb2eed4119           0\n1647763709307 shippingservice2-0 fa617fbf9a2ebe4a 7fad8f3e58d252e7d9ce6474b34f4d2a     0.101 hipstershop.ShippingService/ShipOrder e3eddb3ea42441c9           0\n1647764914653 shippingservice2-0 d4f8067bac26eca6 91d40799b7de7d7840c5b4fcd0cf05b1     0.101  hipstershop.ShippingService/GetQuote e5262794612b2e19           0\n1647764027412 shippingservice2-0 5d675d5f615ebf2c 330fcab527378e8e2bb0ef405c13bb31     0.100  hipstershop.ShippingService/GetQuote 8b7b6a87d3c9b382           0\n1647764182617 shippingservice2-0 a7292b8a0f425262 fafc2fb52b39fe6a53a09b6444e71bb9     0.095 hipstershop.ShippingService/ShipOrder a6a29bf8fa19e097           0\n1647764532454 shippingservice2-0 2b5f0d6b825cbc81 b83575aadac4b8fa740675165e1b3837     0.094  hipstershop.ShippingService/GetQuote 94caa990f03b64dd           0\n1647764877295 shippingservice2-0 fc185f1ad89ec8db a8f4c57555de908d7867e3b87b355a35     0.094  hipstershop.ShippingService/GetQuote becc9942a8ac6e79           0\n1647763905399 shippingservice2-0 4f236a80cb870498 97057b0b9b5fef1e9ae9e51eec1c9129     0.091  hipstershop.ShippingService/GetQuote ab969850801567fe           0\n1647763367396 shippingservice2-0 b9146d173fc4a6be 858b17bfe674789267b8563437b650a7     0.089  hipstershop.ShippingService/GetQuote bd38c377449e63b5           0\n1647763414398 shippingservice2-0 c130baeade200fb3 5eca72439075fe1f719b258b908cdff6     0.089  hipstershop.ShippingService/GetQuote 1b57b884ae86e3d7           0\n1647763820878 shippingservice2-0 f050438d235e39df 07a65edf6bdc4add720126584a8671a3     0.088  hipstershop.ShippingService/GetQuote 4db65d7a789dd67d           0\n1647763282157 shippingservice2-0 37407f1178f1d256 6f234406b24a7162404533f00656996b     0.087  hipstershop.ShippingService/GetQuote 5c3fc224748fa306           0\n1647764114326 shippingservice2-0 4680f053c1c8a50b 256a1719c9e2acc43eb479cd2157a4e9     0.087  hipstershop.ShippingService/GetQuote 239a28f909a2e9b9           0\n1647764809670 shippingservice2-0 1960cdb070db4610 d93ec39b829ca048d1fbc7aa1ff3d9b6     0.087  hipstershop.ShippingService/GetQuote 8fe6aee4b961d6b8           0\n1647763813909 shippingservice2-0 aed93096f825777b acf5c7bf8fe7b10978e5fd6a3cf8ba61     0.086  hipstershop.ShippingService/GetQuote 3482e2261a1b2955           0\n1647764519191 shippingservice2-0 0f9e43a3c32c0d87 b885cb04a588a27b94b9e372a887071d     0.086  hipstershop.ShippingService/GetQuote 1979ea943589f833           0",
+      "tipo": "tool_result"
+    }
+  ],
+  "variant": "A1_8R",
+  "variant_scheme": "current"
+}

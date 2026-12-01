@@ -1,0 +1,158 @@
+{
+  "case_id": "cloudbed-1_q006",
+  "cloudbed": "cloudbed-1",
+  "error": null,
+  "evaluation20_provenance": {
+    "git_commit": "e4845e7fe9a399e10dd2db6f320dfeaeeddf3379",
+    "model_key": "gemini",
+    "model_name": "gemini-3.5-flash-lite",
+    "plan_sha256": "d390d7acd3db6931c48a64bcd35757ebadf7a7dbdb12b718c1154b45e8757342",
+    "provider": "google",
+    "provider_max_retries": 0,
+    "provider_versions": {
+      "google-genai": "2.34.0",
+      "langchain-core": "1.7.1",
+      "langchain-google-genai": "4.4.2",
+      "langgraph": "1.2.18"
+    },
+    "run_id": "openrca_harness_evaluation20_cross_model_v1__gemini__cloudbed-1_q006__a0__r01"
+  },
+  "evidence_sha256": null,
+  "historical_variant": "A0",
+  "json_status": "valid_json",
+  "max_tool_rounds": 6,
+  "metrics": {
+    "duration_seconds": 136.499,
+    "end_to_end_seconds": 136.536,
+    "input_tokens": 32210,
+    "llm_calls": 7,
+    "output_tokens": 479,
+    "preprocessing_seconds": 0.0,
+    "token_usage_complete": true,
+    "tool_calls": 6,
+    "tool_rounds": 6,
+    "total_tokens": 32689
+  },
+  "model": "gemini-3.5-flash-lite",
+  "model_provider": "google",
+  "output_contract_mode": "v2_enforce",
+  "output_contract_v2": {
+    "chronological_order": true,
+    "contract": "openrca_v2_task_aware_v1",
+    "diagnosed_faults": 2,
+    "error": null,
+    "expected_faults": 2,
+    "extra_fields": [
+      "root cause occurrence datetime"
+    ],
+    "required_fields": [
+      "root cause component",
+      "root cause reason"
+    ],
+    "task_index": "task_6",
+    "temporal_outliers": [],
+    "timestamp_in_window": true,
+    "valid": true
+  },
+  "prediction": "{\"1\": {\"root cause occurrence datetime\": \"2022-03-20 12:00:00\", \"root cause component\": \"recommendationservice\", \"root cause reason\": \"high latency degradation\"}, \"2\": {\"root cause occurrence datetime\": \"2022-03-20 12:00:00\", \"root cause component\": \"checkoutservice\", \"root cause reason\": \"high latency propagation\"}}",
+  "query_index": 6,
+  "raw_response": "{\n  \"1\": {\n    \"root cause occurrence datetime\": \"2022-03-20 12:00:00\",\n    \"root cause component\": \"recommendationservice\",\n    \"root cause reason\": \"high latency degradation\"\n  },\n  \"2\": {\n    \"root cause occurrence datetime\": \"2022-03-20 12:00:00\",\n    \"root cause component\": \"checkoutservice\",\n    \"root cause reason\": \"high latency propagation\"\n  }\n}",
+  "system_prompt_sha256": "bb678b8945c7a4e3741818b1f2de8d8742b70fd92a860a5cb3589354fe2ea876",
+  "task_index": "task_6",
+  "tool_trajectory": [
+    {
+      "nome": "tool_get_service_metrics",
+      "parametri": {
+        "end_unix": 1647750600,
+        "start_unix": 1647748800
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "risposta": "Intervallo Unix: 1647748800 - 1647750600\nServizi trovati: 11\nServizi mostrati: 11\n\n                   service  campioni  rr_media  sr_media  mrt_media    mrt_max\n            adservice-grpc        30     100.0     100.0   2.498727   2.694304\n            adservice-http        30     100.0     100.0   8.784306   8.995833\n          cartservice-grpc        30     100.0     100.0   1.103697   1.198118\n      checkoutservice-grpc        30     100.0     100.0  54.045413  67.533333\n      currencyservice-grpc        30     100.0     100.0   0.652042   0.730975\n         emailservice-grpc        30     100.0     100.0   1.077716   1.500000\n             frontend-http        30     100.0     100.0  96.921734 414.649454\n       paymentservice-grpc        30     100.0     100.0   1.121008   2.288462\nproductcatalogservice-grpc        30     100.0     100.0   4.182510   4.459036\nrecommendationservice-grpc        30     100.0     100.0  71.009309 510.304688\n      shippingservice-grpc        30     100.0     100.0   0.030315   0.117816",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_logs",
+      "parametri": {
+        "end_unix": 1647750600,
+        "log_type": "service",
+        "max_rows": 50,
+        "start_unix": 1647748800
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_logs",
+      "risposta": "Intervallo Unix: 1647748800 - 1647750600\nTipo Log: service\nComponente: Tutti\nFiltro: Nessuna\nRecord trovati: 170033\nRecord mostrati: 50\n\n              log_id  timestamp           cmdb_id                                log_name                                                                                                                                                                                                                                                                                       value\n0-h7pX8BDiVcQfZwZdif 1647748800     cartservice-2     log_cartservice-service_application                                                                                                                                                                                                                   [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[2]\n0-h7pX8BDiVcQfZwaNnW 1647748800     cartservice-2     log_cartservice-service_application                                                                                                                                                                                                                   [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[2]\n0-h7pX8BDiVcQfZwadqH 1647748800     cartservice-0     log_cartservice-service_application                                                                                                                                                                                                                              Executing endpoint 'gRPC - /hipstershop.CartService/EmptyCart'\n0Oh7pX8BDiVcQfZwZdif 1647748800     cartservice-2     log_cartservice-service_application                                                                                                                                                                                                                         etCartAsync called with userId=015332d6-56e2-4e4f-adf6-720e63d42415\n0Oh7pX8BDiVcQfZwaNnW 1647748800     cartservice-2     log_cartservice-service_application                                                                                                                                                                                                                         etCartAsync called with userId=047af6af-068d-4fe8-bb5d-fffbd5aee26b\n0Oh7pX8BDiVcQfZwadqH 1647748800     cartservice-0     log_cartservice-service_application                                                                                                                                                                                                                   [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[1]\n0eh7pX8BDiVcQfZwZdif 1647748800     cartservice-2     log_cartservice-service_application                                                                                                                                                                                                            [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]\n0eh7pX8BDiVcQfZwaNnW 1647748800     cartservice-2     log_cartservice-service_application                                                                                                                                                                                                            [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]\n0eh7pX8BDiVcQfZwadqH 1647748800     cartservice-0     log_cartservice-service_application                                                                                                                                                                                    Request starting HTTP/2 POST http://cartservice:7070/hipstershop.CartService/EmptyCart application/grpc \n0uh7pX8BDiVcQfZwZdif 1647748800     cartservice-2     log_cartservice-service_application                                                                                                                                                                                                                                 Executed endpoint 'gRPC - /hipstershop.CartService/GetCart'\n0uh7pX8BDiVcQfZwaNnW 1647748800     cartservice-2     log_cartservice-service_application                                                                                                                                                                                                                                 Executed endpoint 'gRPC - /hipstershop.CartService/GetCart'\n0uh7pX8BDiVcQfZwadqH 1647748800     cartservice-0     log_cartservice-service_application                                                                                                                                                                                                            [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]\n1-h7pX8BDiVcQfZwZdif 1647748800     cartservice-2     log_cartservice-service_application                                                                                                                                                                                                            [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]\n1-h7pX8BDiVcQfZwaNnW 1647748800        frontend-0        log_frontend-service_application                                                                                                                                                                                                                                                  severity: debug, message: request complete\n1-h7pX8BDiVcQfZwadqH 1647748800     cartservice-0     log_cartservice-service_application                                                                                                                                                                                                                   [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[2]\n1Oh7pX8BDiVcQfZwZdif 1647748800     cartservice-2     log_cartservice-service_application                                                                                                                                                                                                                                           Request finished in 0.8212ms 200 application/grpc\n1Oh7pX8BDiVcQfZwaNnW 1647748800     cartservice-2     log_cartservice-service_application                                                                                                                                                                                                                                           Request finished in 0.7465ms 200 application/grpc\n1Oh7pX8BDiVcQfZwadqH 1647748800     cartservice-0     log_cartservice-service_application                                                                                                                                                                                                                       mptyCartAsync called with userId=1a31861a-7c9d-41ee-954b-d456f46ddb78\n1eh7pX8BDiVcQfZwZdif 1647748800     cartservice-2     log_cartservice-service_application                                                                                                                                                                                                                   [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[1]\n1eh7pX8BDiVcQfZwaNnW 1647748800        frontend-0        log_frontend-service_application                                                                                                                                                                                                                                                   severity: debug, message: request started\n1eh7pX8BDiVcQfZwadqH 1647748800     cartservice-0     log_cartservice-service_application                                                                                                                                                                                                            [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]\n1uh7pX8BDiVcQfZwZdif 1647748800     cartservice-2     log_cartservice-service_application                                                                                                                                                                                      Request starting HTTP/2 POST http://cartservice:7070/hipstershop.CartService/GetCart application/grpc \n1uh7pX8BDiVcQfZwaNnW 1647748800        frontend-0        log_frontend-service_application                                                                                                                                                                                                                                              severity: debug, message: serving product page\n1uh7pX8BDiVcQfZwadqH 1647748800     cartservice-0     log_cartservice-service_application                                                                                                                                                                                                                               Executed endpoint 'gRPC - /hipstershop.CartService/EmptyCart'\n2-h7pX8BDiVcQfZwZdif 1647748800     cartservice-2     log_cartservice-service_application                                                                                                                                                                                                                                 Executed endpoint 'gRPC - /hipstershop.CartService/GetCart'\n2-h7pX8BDiVcQfZwaNnW 1647748800        frontend-2        log_frontend-service_application                                                                                                                                                                                                                                                   severity: debug, message: request started\n2Oh7pX8BDiVcQfZwZdif 1647748800     cartservice-2     log_cartservice-service_application                                                                                                                                                                                                                                Executing endpoint 'gRPC - /hipstershop.CartService/GetCart'\n2Oh7pX8BDiVcQfZwaNnW 1647748800        frontend-0        log_frontend-service_application                                                                                                                                                                                                                                                   severity: debug, message: request started\n2Oh7pX8BDiVcQfZwadqH 1647748800     cartservice-0     log_cartservice-service_application                                                                                                                                                                                                                                           Request finished in 0.7386ms 200 application/grpc\n2eh7pX8BDiVcQfZwZdif 1647748800     cartservice-2     log_cartservice-service_application                                                                                                                                                                                                                         etCartAsync called with userId=1a31861a-7c9d-41ee-954b-d456f46ddb78\n2eh7pX8BDiVcQfZwaNnW 1647748800        frontend-0        log_frontend-service_application                                                                                                                                                                                                                                              severity: debug, message: serving product page\n2uh7pX8BDiVcQfZwZdif 1647748800     cartservice-2     log_cartservice-service_application                                                                                                                                                                                                            [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]\n2uh7pX8BDiVcQfZwaNnW 1647748800        frontend-0        log_frontend-service_application                                                                                                                                                                                                                                                  severity: debug, message: request complete\n3-h7pX8BDiVcQfZwZdif 1647748800     cartservice-2     log_cartservice-service_application                                                                                                                                                                                      Request starting HTTP/2 POST http://cartservice:7070/hipstershop.CartService/GetCart application/grpc \n3-h7pX8BDiVcQfZwaNnW 1647748800        frontend-2        log_frontend-service_application                                                                                                                                                                                                                                                     severity: debug, message: placing order\n3Oh7pX8BDiVcQfZwZdif 1647748800     cartservice-2     log_cartservice-service_application                                                                                                                                                                                                                   [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[2]\n3Oh7pX8BDiVcQfZwaNnW 1647748800        frontend-2        log_frontend-service_application                                                                                                                                                                                                                                                    severity: debug, message: view user cart\n3eh7pX8BDiVcQfZwZdif 1647748800     cartservice-2     log_cartservice-service_application                                                                                                                                                                                                                                           Request finished in 0.8291ms 200 application/grpc\n3eh7pX8BDiVcQfZwaNnW 1647748800        frontend-2        log_frontend-service_application                                                                                                                                                                                                                                                  severity: debug, message: request complete\n3uh7pX8BDiVcQfZwZdif 1647748800     cartservice-2     log_cartservice-service_application                                                                                                                                                                                                                   [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[1]\n3uh7pX8BDiVcQfZwaNnW 1647748800        frontend-2        log_frontend-service_application                                                                                                                                                                                                                                                   severity: debug, message: request started\n4Oh7pX8BDiVcQfZwZdif 1647748800     cartservice-2     log_cartservice-service_application                                                                                                                                                                                                            [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]\n4Oh7pX8BDiVcQfZwdd8J 1647748800  paymentservice-2  log_paymentservice-service_application severity: info, message: PaymentService#Charge invoked with request {\"amount\":{\"currency_code\":\"CAD\",\"units\":\"164\",\"nanos\":474345863},\"credit_card\":{\"credit_card_number\":\"4432-8015-6152-0454\",\"credit_card_cvv\":672,\"credit_card_expiration_year\":2039,\"credit_card_expiration_month\":1}}\n4eh7pX8BDiVcQfZwdd8J 1647748800  paymentservice-2  log_paymentservice-service_application                                                                                                                                                                                               severity: info, message: Transaction processed: visa ending 0454     Amount: CAD164.474345863\n5-h7pX8BDiVcQfZwfeMu 1647748800 checkoutservice-2 log_checkoutservice-service_application                                                                                                                                                                                    severity: info, message: [PlaceOrder] user_id=\"1a31861a-7c9d-41ee-954b-d456f46ddb78\" user_currency=\"CAD\"\n6-h7pX8BDiVcQfZwadrH 1647748800     cartservice-1     log_cartservice-service_application                                                                                                                                                                                                                   [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[1]\n6Oh7pX8BDiVcQfZwfeMu 1647748800 checkoutservice-2 log_checkoutservice-service_application                                                                                                                                                                                        severity: info, message: payment went through (transaction_id: c7f03b99-d572-45e4-8541-2aac5412eafd)\n6eh7pX8BDiVcQfZwfeMu 1647748800 checkoutservice-2 log_checkoutservice-service_application                                                                                                                                                                                                             severity: info, message: order confirmation email sent to \"someone@example.com\"\n7-h7pX8BDiVcQfZwadrH 1647748800     cartservice-1     log_cartservice-service_application                                                                                                                                                                                                                         etCartAsync called with userId=9b74dd85-6841-4251-94f9-1770bd8954c2\n7Oh7pX8BDiVcQfZwadrH 1647748800     cartservice-1     log_cartservice-service_application                                                                                                                                                                                      Request starting HTTP/2 POST http://cartservice:7070/hipstershop.CartService/GetCart application/grpc ",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_logs",
+      "parametri": {
+        "end_unix": 1647750600,
+        "keyword": "error",
+        "log_type": "service",
+        "max_rows": 50,
+        "start_unix": 1647748800
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_logs",
+      "risposta": "Nessun log 'service' per cmdb_id=None e keyword='error'.",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_logs",
+      "parametri": {
+        "end_unix": 1647750600,
+        "keyword": "Exception",
+        "log_type": "service",
+        "max_rows": 50,
+        "start_unix": 1647748800
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_logs",
+      "risposta": "Nessun log 'service' per cmdb_id=None e keyword='Exception'.",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_logs",
+      "parametri": {
+        "end_unix": 1647750600,
+        "keyword": "fail",
+        "log_type": "service",
+        "max_rows": 50,
+        "start_unix": 1647748800
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_logs",
+      "risposta": "Nessun log 'service' per cmdb_id=None e keyword='fail'.",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_logs",
+      "parametri": {
+        "end_unix": 1647750600,
+        "keyword": "error",
+        "log_type": "proxy",
+        "max_rows": 50,
+        "start_unix": 1647748800
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_logs",
+      "risposta": "Nessun log 'proxy' per cmdb_id=None e keyword='error'.",
+      "tipo": "tool_result"
+    }
+  ],
+  "variant": "A0",
+  "variant_scheme": "current"
+}

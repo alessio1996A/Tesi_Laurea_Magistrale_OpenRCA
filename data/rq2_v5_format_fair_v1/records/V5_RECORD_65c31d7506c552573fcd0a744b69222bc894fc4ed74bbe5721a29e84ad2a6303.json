@@ -1,0 +1,203 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-1_q032",
+  "claim_sha256": "cf1647809f4ca032dc9ced87af6106e4a64bf1b7445fb230d8de63a7ccf71ea0",
+  "elapsed_seconds": 39.332,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T11:19:09Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\n  \"1\": {\n    \"root cause reason\": \"external network timeout or upstream dependency latency causing gRPC request duration spikes\"\n  }\n}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "3cb373178019fdec890a92675c8a0f0e1275c63fb029b61f8b2308f19b1425f2",
+    "text_sha256": "3cb373178019fdec890a92675c8a0f0e1275c63fb029b61f8b2308f19b1425f2",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1_PAVE",
+  "logical_model": "gemini",
+  "model_id": "gemini-3.5-flash-lite",
+  "model_provider": "google",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "max_tool_rounds": 6,
+    "max_verification_checks": 2,
+    "output_contract_mode": "v2_enforce",
+    "recursion_limit": 30,
+    "retry": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "elapsed_seconds": 39.298,
+          "error_message_sha256": null,
+          "error_type": null,
+          "stage_meter": {
+            "cost_estimate_usd_not_invoice": "UNKNOWN",
+            "input_tokens_observed": 43036,
+            "observed_model_requests": 4,
+            "output_tokens_observed": 231,
+            "schema": "rq2_v2_unified_stage_meter_v0",
+            "usage_complete": true,
+            "usd_hard_cap_guaranteed": false
+          },
+          "status": "RECORDED_COMPLETE"
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    }
+  },
+  "receipt": {
+    "artifact": {
+      "d_final_text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 0,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_d_final_text_meta_v0",
+        "text_blocks": 1
+      },
+      "diagnostic_run": {
+        "case_id": "cloudbed-1_q032",
+        "cloudbed": "cloudbed-1",
+        "error": null,
+        "evidence_sha256": "b1ddfb81ff894ea76d14057217489a687376f37e5e45988edfbbc494eef7fe86",
+        "exploration_round_limit": 4,
+        "historical_variant": "A1_VERIFY_ST",
+        "json_status": "valid_json",
+        "max_tool_rounds": 6,
+        "max_verification_checks": 2,
+        "metrics": {
+          "duration_seconds": 24.943,
+          "end_to_end_seconds": 39.196,
+          "exploration_tool_rounds": 2,
+          "input_tokens": 43036,
+          "llm_calls": 4,
+          "output_tokens": 231,
+          "preprocessing_seconds": 14.158,
+          "token_usage_complete": true,
+          "tool_calls": 2,
+          "tool_rounds": 2,
+          "total_tokens": 43267,
+          "verification_tool_calls": 0,
+          "verification_tool_results": 0,
+          "verification_tool_rounds": 0
+        },
+        "model": "gemini-3.5-flash-lite",
+        "model_provider": "google",
+        "output_contract_mode": "v2_enforce",
+        "output_contract_v2": {
+          "chronological_order": null,
+          "contract": "openrca_v2_task_aware_v1",
+          "diagnosed_faults": 1,
+          "error": null,
+          "expected_faults": 1,
+          "extra_fields": [],
+          "required_fields": [
+            "root cause reason"
+          ],
+          "task_index": "task_2",
+          "temporal_outliers": [],
+          "timestamp_in_window": null,
+          "valid": true
+        },
+        "prediction": "{\"1\": {\"root cause reason\": \"external network timeout or upstream dependency latency causing gRPC request duration spikes\"}}",
+        "query_index": 32,
+        "raw_response": "{\n  \"1\": {\n    \"root cause reason\": \"external network timeout or upstream dependency latency causing gRPC request duration spikes\"\n  }\n}",
+        "structural_temporal_context": {
+          "candidati_omessi_dal_report_regole": 0,
+          "causa_verificata": false,
+          "famiglie_potenzialmente_confrontabili": [
+            "cpu",
+            "memory",
+            "read_io"
+          ],
+          "nota": "Associazioni lessicali nodo-container e ordine dei segnali; non rappresentano una topologia di servizi verificata, un percorso di propagazione o una prova causale. L'assenza di una coppia non esclude un guasto.",
+          "propagazione_verificata": false,
+          "relazioni": [],
+          "relazioni_omesse_per_budget": 0,
+          "stato": "nessuna_relazione_osservata",
+          "totale_relazioni": 0,
+          "versione": "structural_temporal_context_v1"
+        },
+        "structural_temporal_context_sha256": "9d0f283f7729746810dffa6f261f3e22e8dbacb246c27186683522a550116fb9",
+        "system_prompt_sha256": "309f9b80b5073b5d476eea45f3fe065db0e2ca8ff0aec31958f4e2f6edb6f6fd",
+        "task_index": "task_2",
+        "tool_trajectory": [
+          {
+            "nome": "tool_get_container_metrics",
+            "origine": "llm",
+            "parametri": {
+              "cmdb_id": "node-6.cartservice-0",
+              "end_unix": 1647761400,
+              "start_unix": 1647759600
+            },
+            "tipo": "tool_call",
+            "tool_call_id": "call_11368791022244817795"
+          },
+          {
+            "nome": "tool_get_container_metrics",
+            "origine": "llm",
+            "risposta": "Intervallo Unix (secondi): 1647759600 - 1647761400\nFiltro componente: node-6.cartservice-0\nFiltro KPI: Nessuno\nRecord analizzati: 1976\nGruppi componente/KPI trovati: 64\nGruppi mostrati: 64\n\n             cmdb_id                                        kpi_name  campioni        media       minimo  timestamp_minimo      massimo  timestamp_massimo  primo_valore  primo_timestamp  ultimo_valore  ultimo_timestamp\nnode-6.cartservice-0                       container_cpu_cfs_periods        31 2.394355e+02 1.750000e+02        1647760200 2.700000e+02         1647760620  2.595000e+02       1647759600   2.655000e+02        1647761340\nnode-6.cartservice-0             container_cpu_cfs_throttled_periods        31 3.225810e-01 0.000000e+00        1647759600 5.000000e+00         1647760080  0.000000e+00       1647759600   0.000000e+00        1647761340\nnode-6.cartservice-0             container_cpu_cfs_throttled_seconds        31 5.660500e-02 0.000000e+00        1647759600 8.773820e-01         1647760080  0.000000e+00       1647759600   0.000000e+00        1647761340\nnode-6.cartservice-0                  container_cpu_load_average_10s        31 0.000000e+00 0.000000e+00        1647759600 0.000000e+00         1647759600  0.000000e+00       1647759600   0.000000e+00        1647761340\nnode-6.cartservice-0                    container_cpu_system_seconds        31 8.854800e-02 5.000000e-02        1647759960 1.500000e-01         1647760080  7.000000e-02       1647759600   1.050000e-01        1647761340\nnode-6.cartservice-0                     container_cpu_usage_seconds        31 4.239200e-01 2.171530e-01        1647761280 1.297013e+00         1647760080  6.378510e-01       1647759600   2.827410e-01        1647761340\nnode-6.cartservice-0                      container_cpu_user_seconds        31 3.238710e-01 1.400000e-01        1647761280 1.135000e+00         1647760080  5.400000e-01       1647759600   1.800000e-01        1647761340\nnode-6.cartservice-0                      container_file_descriptors        31 1.625161e+02 1.570000e+02        1647760080 1.630000e+02         1647760140  1.620000e+02       1647759600   1.630000e+02        1647761340\nnode-6.cartservice-0                   container_fs_inodes./dev/vda1        31 1.935480e-01 0.000000e+00        1647759600 2.000000e+00         1647760080  0.000000e+00       1647759600   0.000000e+00        1647761340\nnode-6.cartservice-0              container_fs_inodes_free./dev/vda1        31 0.000000e+00 0.000000e+00        1647759600 0.000000e+00         1647759600  0.000000e+00       1647759600   0.000000e+00        1647761340\nnode-6.cartservice-0               container_fs_io_current./dev/vda1        31 0.000000e+00 0.000000e+00        1647759600 0.000000e+00         1647759600  0.000000e+00       1647759600   0.000000e+00        1647761340\nnode-6.cartservice-0          container_fs_io_time_seconds./dev/vda1        31 0.000000e+00 0.000000e+00        1647759600 0.000000e+00         1647759600  0.000000e+00       1647759600   0.000000e+00        1647761340\nnode-6.cartservice-0 container_fs_io_time_weighted_seconds./dev/vda1        31 0.000000e+00 0.000000e+00        1647759600 0.000000e+00         1647759600  0.000000e+00       1647759600   0.000000e+00        1647761340\nnode-6.cartservice-0                 container_fs_limit_MB./dev/vda1        31 6.046307e+05 6.046307e+05        1647759600 6.046307e+05         1647759600  6.046307e+05       1647759600   6.046307e+05        1647761340\nnode-6.cartservice-0             container_fs_read_seconds./dev/vda1        31 0.000000e+00 0.000000e+00        1647759600 0.000000e+00         1647759600  0.000000e+00       1647759600   0.000000e+00        1647761340\nnode-6.cartservice-0                     container_fs_reads./dev/vda        31 3.548390e-01 0.000000e+00        1647759780 4.000000e+00         1647760080  1.000000e+00       1647759600   0.000000e+00        1647761340\nnode-6.cartservice-0                    container_fs_reads./dev/vda1        31 0.000000e+00 0.000000e+00        1647759600 0.000000e+00         1647759600  0.000000e+00       1647759600   0.000000e+00        1647761340\nnode-6.cartservice-0                  container_fs_reads_MB./dev/vda        31 1.102600e-02 0.000000e+00        1647759780 1.210940e-01         1647760080  3.320300e-02       1647759600   0.000000e+00        1647761340\nnode-6.cartservice-0             container_fs_reads_merged./dev/vda1        31 0.000000e+00 0.000000e+00        1647759600 0.000000e+00         1647759600  0.000000e+00       1647759600   0.000000e+00        1647761340\nnode-6.cartservice-0             container_fs_sector_reads./dev/vda1        31 0.000000e+00 0.000000e+00        1647759600 0.000000e+00         1647759600  0.000000e+00       1647759600   0.000000e+00        1647761340\nnode-6.cartservice-0            container_fs_sector_writes./dev/vda1        31 0.000000e+00 0.000000e+00        1647759600 0.000000e+00         1647759600  0.000000e+00       1647759600   0.000000e+00        1647761340\nnode-6.cartservice-0                 container_fs_usage_MB./dev/vda1        31 2.092805e+00 5.468800e-02        1647760080 4.417969e+00         1647760080  3.324219e+00       1647759600   2.746094e+00        1647761340\nnode-6.cartservice-0            container_fs_write_seconds./dev/vda1        31 0.000000e+00 0.000000e+00        1647759600 0.000000e+00         1647759600  0.000000e+00       1647759600   0.000000e+00        1647761340\nnode-6.cartservice-0                    container_fs_writes./dev/vda        31 0.000000e+00 0.000000e+00        1647759600 0.000000e+00         1647759600  0.000000e+00       1647759600   0.000000e+00        1647761340\nnode-6.cartservice-0                   container_fs_writes./dev/vda1        31 0.000000e+00 0.000000e+00        1647759600 0.000000e+00         1647759600  0.000000e+00       1647759600   0.000000e+00        1647761340\nnode-6.cartservice-0                 container_fs_writes_MB./dev/vda        31 0.000000e+00 0.000000e+00        1647759600 0.000000e+00         1647759600  0.000000e+00       1647759600   0.000000e+00        1647761340\nnode-6.cartservice-0            container_fs_writes_merged./dev/vda1        31 0.000000e+00 0.000000e+00        1647759600 0.000000e+00         1647759600  0.000000e+00       1647759600   0.000000e+00        1647761340\nnode-6.cartservice-0                             container_last_seen        31 1.647760e+09 1.647760e+09        1647759600 1.647761e+09         1647761340  1.647760e+09       1647759600   1.647761e+09        1647761340\nnode-6.cartservice-0                          container_memory_cache        31 1.779639e+07 1.622016e+07        1647760080 2.135654e+07         1647759720  2.122138e+07       1647759600   1.635533e+07        1647761340\nnode-6.cartservice-0                        container_memory_failcnt        31 0.000000e+00 0.000000e+00        1647759600 0.000000e+00         1647759600  0.000000e+00       1647759600   0.000000e+00        1647761340\nnode-6.cartservice-0     container_memory_failures.container.pgfault        31 2.842258e+02 0.000000e+00        1647760440 2.458500e+03         1647760080  6.600000e+01       1647759600   0.000000e+00        1647761340\nnode-6.cartservice-0  container_memory_failures.container.pgmajfault        31 0.000000e+00 0.000000e+00        1647759600 0.000000e+00         1647759600  0.000000e+00       1647759600   0.000000e+00        1647761340\nnode-6.cartservice-0     container_memory_failures.hierarchy.pgfault        31 2.842258e+02 0.000000e+00        1647760440 2.458500e+03         1647760080  6.600000e+01       1647759600   0.000000e+00        1647761340\nnode-6.cartservice-0  container_memory_failures.hierarchy.pgmajfault        31 0.000000e+00 0.000000e+00        1647759600 0.000000e+00         1647759600  0.000000e+00       1647759600   0.000000e+00        1647761340\nnode-6.cartservice-0                    container_memory_mapped_file        31 1.643817e+07 1.486848e+07        1647760080 2.027520e+07         1647759600  2.027520e+07       1647759600   1.486848e+07        1647761340\nnode-6.cartservice-0                   container_memory_max_usage_MB        31 1.132101e+02 4.457422e+01        1647760080 2.392930e+02         1647760080  2.370938e+02       1647759600   6.560156e+01        1647761340\nnode-6.cartservice-0                            container_memory_rss        31 9.243166e+07 2.359706e+07        1647760080 2.215485e+08         1647760080  2.193859e+08       1647759600   4.137574e+07        1647761340\nnode-6.cartservice-0                           container_memory_swap        31 0.000000e+00 0.000000e+00        1647759600 0.000000e+00         1647759600  0.000000e+00       1647759600   0.000000e+00        1647761340\nnode-6.cartservice-0                       container_memory_usage_MB        31 1.120225e+02 4.417969e+01        1647760080 2.388516e+02         1647760080  2.369902e+02       1647759600   6.200391e+01        1647761340\nnode-6.cartservice-0                 container_memory_working_set_MB        31 9.822159e+01 2.909766e+01        1647760080 2.284688e+02         1647760080  2.266719e+02       1647759600   4.679297e+01        1647761340\nnode-6.cartservice-0               container_network_receive_MB.eth0        30 1.041010e-01 6.995900e-02        1647761220 3.781120e-01         1647760920  8.381000e-02       1647759600   8.172600e-02        1647761340\nnode-6.cartservice-0           container_network_receive_errors.eth0        30 0.000000e+00 0.000000e+00        1647759600 0.000000e+00         1647759600  0.000000e+00       1647759600   0.000000e+00        1647761340\nnode-6.cartservice-0          container_network_receive_packets.eth0        30 6.305167e+02 5.250000e+02        1647761220 7.610000e+02         1647760140  6.395000e+02       1647759600   6.155000e+02        1647761340\nnode-6.cartservice-0  container_network_receive_packets_dropped.eth0        30 0.000000e+00 0.000000e+00        1647759600 0.000000e+00         1647759600  0.000000e+00       1647759600   0.000000e+00        1647761340\nnode-6.cartservice-0              container_network_transmit_MB.eth0        30 1.133086e+00 8.677240e-01        1647760500 1.617344e+00         1647759720  1.119931e+00       1647759600   1.120590e+00        1647761340\nnode-6.cartservice-0          container_network_transmit_errors.eth0        30 0.000000e+00 0.000000e+00        1647759600 0.000000e+00         1647759600  0.000000e+00       1647759600   0.000000e+00        1647761340\nnode-6.cartservice-0         container_network_transmit_packets.eth0        30 5.837000e+02 4.825000e+02        1647761220 7.110000e+02         1647760140  5.715000e+02       1647759600   5.655000e+02        1647761340\nnode-6.cartservice-0 container_network_transmit_packets_dropped.eth0        30 0.000000e+00 0.000000e+00        1647759600 0.000000e+00         1647759600  0.000000e+00       1647759600   0.000000e+00        1647761340\nnode-6.cartservice-0                               container_sockets        31 7.645161e+00 6.000000e+00        1647760080 8.000000e+00         1647760140  7.000000e+00       1647759600   8.000000e+00        1647761340\nnode-6.cartservice-0                       container_spec_cpu_period        31 1.000000e+05 1.000000e+05        1647759600 1.000000e+05         1647759600  1.000000e+05       1647759600   1.000000e+05        1647761340\nnode-6.cartservice-0                        container_spec_cpu_quota        31 6.000000e+04 6.000000e+04        1647759600 6.000000e+04         1647759600  6.000000e+04       1647759600   6.000000e+04        1647761340\nnode-6.cartservice-0                       container_spec_cpu_shares        31 4.090000e+02 4.090000e+02        1647759600 4.090000e+02         1647759600  4.090000e+02       1647759600   4.090000e+02        1647761340\nnode-6.cartservice-0                  container_spec_memory_limit_MB        31 2.560000e+02 2.560000e+02        1647759600 2.560000e+02         1647759600  2.560000e+02       1647759600   2.560000e+02        1647761340\nnode-6.cartservice-0      container_spec_memory_reservation_limit_MB        31 0.000000e+00 0.000000e+00        1647759600 0.000000e+00         1647759600  0.000000e+00       1647759600   0.000000e+00        1647761340\nnode-6.cartservice-0             container_spec_memory_swap_limit_MB        31 2.560000e+02 2.560000e+02        1647759600 2.560000e+02         1647759600  2.560000e+02       1647759600   2.560000e+02        1647761340\nnode-6.cartservice-0                    container_start_time_seconds        31 1.647739e+09 1.647687e+09        1647759600 1.647760e+09         1647760080  1.647687e+09       1647759600   1.647760e+09        1647761340\nnode-6.cartservice-0                 container_tasks_state.iowaiting        31 0.000000e+00 0.000000e+00        1647759600 0.000000e+00         1647759600  0.000000e+00       1647759600   0.000000e+00        1647761340\nnode-6.cartservice-0                   container_tasks_state.running        31 0.000000e+00 0.000000e+00        1647759600 0.000000e+00         1647759600  0.000000e+00       1647759600   0.000000e+00        1647761340\nnode-6.cartservice-0                  container_tasks_state.sleeping        31 0.000000e+00 0.000000e+00        1647759600 0.000000e+00         1647759600  0.000000e+00       1647759600   0.000000e+00        1647761340\nnode-6.cartservice-0                   container_tasks_state.stopped        31 0.000000e+00 0.000000e+00        1647759600 0.000000e+00         1647759600  0.000000e+00       1647759600   0.000000e+00        1647761340\nnode-6.cartservice-0           container_tasks_state.uninterruptible        31 0.000000e+00 0.000000e+00        1647759600 0.000000e+00         1647759600  0.000000e+00       1647759600   0.000000e+00        1647761340\nnode-6.cartservice-0                               container_threads        31 2.930645e+01 2.700000e+01        1647759660 3.700000e+01         1647760080  2.850000e+01       1647759600   2.950000e+01        1647761340\nnode-6.cartservice-0                           container_threads_max        31 0.000000e+00 0.000000e+00        1647759600 0.000000e+00         1647759600  0.000000e+00       1647759600   0.000000e+00        1647761340\nnode-6.cartservice-0           container_ulimits_soft.max_open_files        31 1.048576e+06 1.048576e+06        1647759600 1.048576e+06         1647759600  1.048576e+06       1647759600   1.048576e+06        1647761340",
+            "tipo": "tool_result",
+            "tool_call_id": "call_11368791022244817795"
+          },
+          {
+            "nome": "tool_get_logs",
+            "origine": "llm",
+            "parametri": {
+              "cmdb_id": "cartservice",
+              "end_unix": 1647761400,
+              "log_type": "service",
+              "max_rows": 50,
+              "start_unix": 1647759600
+            },
+            "tipo": "tool_call",
+            "tool_call_id": "call_1918425068914268569"
+          },
+          {
+            "nome": "tool_get_logs",
+            "origine": "llm",
+            "risposta": "Intervallo Unix: 1647759600 - 1647761400\nTipo Log: service\nComponente: cartservice\nFiltro: Nessuna\nRecord trovati: 79373\nRecord mostrati: 50\n\n              log_id  timestamp       cmdb_id                            log_name                                                                                                       value\n0Bkgpn8BDiVcQfZwNYQ4 1647759600 cartservice-2 log_cartservice-service_application                            [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]\n0Rkgpn8BDiVcQfZwNYQ4 1647759600 cartservice-2 log_cartservice-service_application                                                Executing endpoint 'gRPC - /hipstershop.CartService/GetCart'\n0hkgpn8BDiVcQfZwNYQ4 1647759600 cartservice-2 log_cartservice-service_application                                         etCartAsync called with userId=445c86fd-0d6c-41c7-89f0-bcfadbfcd09b\nBRkgpn8BDiVcQfZwN4UB 1647759600 cartservice-2 log_cartservice-service_application                            [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]\nBhkgpn8BDiVcQfZwN4UB 1647759600 cartservice-2 log_cartservice-service_application                                                 Executed endpoint 'gRPC - /hipstershop.CartService/GetCart'\nBxkgpn8BDiVcQfZwN4UB 1647759600 cartservice-2 log_cartservice-service_application                                   [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[2]\nCBkgpn8BDiVcQfZwN4UB 1647759600 cartservice-2 log_cartservice-service_application                                                           Request finished in 0.7867ms 200 application/grpc\nCRkgpn8BDiVcQfZwN4UB 1647759600 cartservice-2 log_cartservice-service_application                                   [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[1]\nChkgpn8BDiVcQfZwN4UB 1647759600 cartservice-2 log_cartservice-service_application      Request starting HTTP/2 POST http://cartservice:7070/hipstershop.CartService/GetCart application/grpc \nCxkgpn8BDiVcQfZwN4UB 1647759600 cartservice-2 log_cartservice-service_application                            [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]\nDBkgpn8BDiVcQfZwN4UB 1647759600 cartservice-2 log_cartservice-service_application                                                Executing endpoint 'gRPC - /hipstershop.CartService/GetCart'\nDRkgpn8BDiVcQfZwN4UB 1647759600 cartservice-2 log_cartservice-service_application                                         etCartAsync called with userId=819cf035-6525-4d99-b4c7-ddbe236e4301\nDhkgpn8BDiVcQfZwN4UB 1647759600 cartservice-2 log_cartservice-service_application                            [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]\nDxkgpn8BDiVcQfZwN4UB 1647759600 cartservice-2 log_cartservice-service_application                                                 Executed endpoint 'gRPC - /hipstershop.CartService/GetCart'\nEBkgpn8BDiVcQfZwN4UB 1647759600 cartservice-2 log_cartservice-service_application                                   [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[2]\nERkgpn8BDiVcQfZwN4UB 1647759600 cartservice-2 log_cartservice-service_application                                                           Request finished in 0.7272ms 200 application/grpc\nbRkgpn8BDiVcQfZwMYRQ 1647759600 cartservice-2 log_cartservice-service_application                                   [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[1]\nbhkgpn8BDiVcQfZwMYRQ 1647759600 cartservice-2 log_cartservice-service_application      Request starting HTTP/2 POST http://cartservice:7070/hipstershop.CartService/GetCart application/grpc \nbxkgpn8BDiVcQfZwMYRQ 1647759600 cartservice-2 log_cartservice-service_application                            [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]\ncBkgpn8BDiVcQfZwMYRQ 1647759600 cartservice-2 log_cartservice-service_application                                                Executing endpoint 'gRPC - /hipstershop.CartService/GetCart'\ncRkgpn8BDiVcQfZwMYRQ 1647759600 cartservice-2 log_cartservice-service_application                                         etCartAsync called with userId=61b96362-ee56-4603-9c03-ccf0408397ef\nchkgpn8BDiVcQfZwMYRQ 1647759600 cartservice-2 log_cartservice-service_application                            [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]\ncxkgpn8BDiVcQfZwMYRQ 1647759600 cartservice-2 log_cartservice-service_application                                                 Executed endpoint 'gRPC - /hipstershop.CartService/GetCart'\ndBkgpn8BDiVcQfZwMYRQ 1647759600 cartservice-2 log_cartservice-service_application                                   [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[2]\ndRkgpn8BDiVcQfZwMYRQ 1647759600 cartservice-2 log_cartservice-service_application                                                           Request finished in 0.7675ms 200 application/grpc\nhhkgpn8BDiVcQfZwMoS4 1647759600 cartservice-0 log_cartservice-service_application                                   [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[1]\nhxkgpn8BDiVcQfZwMoS4 1647759600 cartservice-0 log_cartservice-service_application      Request starting HTTP/2 POST http://cartservice:7070/hipstershop.CartService/GetCart application/grpc \niBkgpn8BDiVcQfZwMoS4 1647759600 cartservice-0 log_cartservice-service_application                            [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]\niRkgpn8BDiVcQfZwMoS4 1647759600 cartservice-0 log_cartservice-service_application                                                Executing endpoint 'gRPC - /hipstershop.CartService/GetCart'\nihkgpn8BDiVcQfZwMoS4 1647759600 cartservice-0 log_cartservice-service_application                                         etCartAsync called with userId=52deb3d0-33fb-4aa9-ae1b-4a599ba15681\nixkgpn8BDiVcQfZwMoS4 1647759600 cartservice-0 log_cartservice-service_application                            [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]\njBkgpn8BDiVcQfZwMoS4 1647759600 cartservice-0 log_cartservice-service_application                                                 Executed endpoint 'gRPC - /hipstershop.CartService/GetCart'\njRkgpn8BDiVcQfZwMoS4 1647759600 cartservice-0 log_cartservice-service_application                                   [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[2]\njhkgpn8BDiVcQfZwMoS4 1647759600 cartservice-0 log_cartservice-service_application                                                           Request finished in 0.6841ms 200 application/grpc\njxkgpn8BDiVcQfZwMoS4 1647759600 cartservice-0 log_cartservice-service_application                                   [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[1]\nkBkgpn8BDiVcQfZwMoS4 1647759600 cartservice-0 log_cartservice-service_application      Request starting HTTP/2 POST http://cartservice:7070/hipstershop.CartService/GetCart application/grpc \nkRkgpn8BDiVcQfZwMoS4 1647759600 cartservice-0 log_cartservice-service_application                            [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]\nkhkgpn8BDiVcQfZwMoS4 1647759600 cartservice-0 log_cartservice-service_application                                                Executing endpoint 'gRPC - /hipstershop.CartService/GetCart'\nkxkgpn8BDiVcQfZwMoS4 1647759600 cartservice-0 log_cartservice-service_application                                         etCartAsync called with userId=bf6299ab-9109-4b86-986b-3f3b22b45c7c\nlBkgpn8BDiVcQfZwMoS4 1647759600 cartservice-0 log_cartservice-service_application                            [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]\nlRkgpn8BDiVcQfZwMoS4 1647759600 cartservice-0 log_cartservice-service_application                                                 Executed endpoint 'gRPC - /hipstershop.CartService/GetCart'\nlhkgpn8BDiVcQfZwMoS4 1647759600 cartservice-0 log_cartservice-service_application                                   [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[2]\nlxkgpn8BDiVcQfZwMoS4 1647759600 cartservice-0 log_cartservice-service_application                                                           Request finished in 0.8601ms 200 application/grpc\nrRkgpn8BDiVcQfZwNYQ4 1647759600 cartservice-1 log_cartservice-service_application                                   [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[1]\nrxkgpn8BDiVcQfZwNYQ4 1647759600 cartservice-1 log_cartservice-service_application      Request starting HTTP/2 POST http://cartservice:7070/hipstershop.CartService/GetCart application/grpc \nsBkgpn8BDiVcQfZwNYQ4 1647759600 cartservice-1 log_cartservice-service_application                            [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]\nsRkgpn8BDiVcQfZwNYQ4 1647759600 cartservice-1 log_cartservice-service_application                                                Executing endpoint 'gRPC - /hipstershop.CartService/GetCart'\nsxkgpn8BDiVcQfZwNYQ4 1647759600 cartservice-1 log_cartservice-service_application                                         etCartAsync called with userId=33386f20-2c2c-472c-a3b8-8d6fa053d976\ntRkgpn8BDiVcQfZwNYQ4 1647759600 cartservice-1 log_cartservice-service_application                            [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]\nthkgpn8BDiVcQfZwNYQ4 1647759600 cartservice-1 log_cartservice-service_application                                                 Executed endpoint 'gRPC - /hipstershop.CartService/GetCart'",
+            "tipo": "tool_result",
+            "tool_call_id": "call_1918425068914268569"
+          }
+        ],
+        "variant": "A1_PAVE",
+        "variant_scheme": "current",
+        "verification": {
+          "causa_verificata": false,
+          "nota": "Controlli deterministici pre-finalizzazione: nessuna verifica causale garantita.",
+          "piano": [],
+          "risposte_tool_del_planner": 0,
+          "stato_piano": "proposte_non_eseguite",
+          "tool_chiamati_dal_planner": 0,
+          "versione": "pre_finalization_verification_v1"
+        }
+      },
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 43036,
+        "observed_model_requests": 4,
+        "output_tokens_observed": 231,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:gemini:A1_PAVE:D",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "b44c3904c19a3117c8f1c96d7eba29b7ab8ddcc624899ba21cb9a7b7a82b2983",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "D",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:gemini:A1_PAVE:D",
+  "started_at_utc": "2026-11-16T11:18:30Z",
+  "status": "RECORDED_COMPLETE"
+}

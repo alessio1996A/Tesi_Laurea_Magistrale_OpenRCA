@@ -1,0 +1,111 @@
+{
+  "case_id": "cloudbed-1_q015",
+  "cloudbed": "cloudbed-1",
+  "error": null,
+  "evaluation20_provenance": {
+    "git_commit": "e4845e7fe9a399e10dd2db6f320dfeaeeddf3379",
+    "model_key": "sonnet",
+    "model_name": "claude-sonnet-5-5",
+    "plan_sha256": "d390d7acd3db6931c48a64bcd35757ebadf7a7dbdb12b718c1154b45e8757342",
+    "provider": "anthropic",
+    "provider_max_retries": 0,
+    "provider_versions": {
+      "anthropic": "2.6.0",
+      "langchain-anthropic": "1.7.7",
+      "langchain-core": "1.7.1",
+      "langgraph": "1.2.18"
+    },
+    "run_id": "openrca_harness_evaluation20_cross_model_v1__sonnet__cloudbed-1_q015__a1_8r__r01"
+  },
+  "evidence_sha256": "2312b24a6d107e368cd93f4da4222e16a77931ef8f2d3b1287e0371750c2a49f",
+  "historical_variant": "A1",
+  "json_status": "valid_json",
+  "max_tool_rounds": 6,
+  "metrics": {
+    "duration_seconds": 24.296,
+    "end_to_end_seconds": 39.351,
+    "input_tokens": 26139,
+    "llm_calls": 3,
+    "output_tokens": 791,
+    "preprocessing_seconds": 15.017,
+    "token_usage_complete": true,
+    "tool_calls": 3,
+    "tool_rounds": 2,
+    "total_tokens": 26930
+  },
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "output_contract_mode": "v2_enforce",
+  "output_contract_v2": {
+    "chronological_order": null,
+    "contract": "openrca_v2_task_aware_v1",
+    "diagnosed_faults": 1,
+    "error": null,
+    "expected_faults": 1,
+    "extra_fields": [
+      "root cause component",
+      "root cause reason"
+    ],
+    "required_fields": [
+      "root cause occurrence datetime"
+    ],
+    "task_index": "task_1",
+    "temporal_outliers": [],
+    "timestamp_in_window": true,
+    "valid": true
+  },
+  "prediction": "{\"1\": {\"root cause occurrence datetime\": \"2022-03-20 17:41:00\", \"root cause component\": \"node-5\", \"root cause reason\": \"node disk write I/O consumption\"}}",
+  "query_index": 15,
+  "raw_response": "{\"1\": {\"root cause occurrence datetime\": \"2022-03-20 17:41:00\", \"root cause component\": \"node-5\", \"root cause reason\": \"node disk write I/O consumption\"}}",
+  "system_prompt_sha256": "a4881d163ec88c3d34dd5cae39383987d3a13884dabeb9d6e3c0177c0255dc6b",
+  "task_index": "task_1",
+  "tool_trajectory": [
+    {
+      "nome": "tool_get_node_metrics",
+      "parametri": {
+        "cmdb_id": "node-5",
+        "end_unix": 1647770400,
+        "kpi_name": "system.io.w_s|system.io.await|system.cpu.iowait|system.cpu.pct_usage",
+        "start_unix": 1647768600
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_logs",
+      "parametri": {
+        "end_unix": 1647770400,
+        "keyword": "error",
+        "max_rows": 20,
+        "start_unix": 1647768600
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "risposta": "Cloudbed: cloudbed-1\\nIntervallo Unix: 1647768600 - 1647770400\\nNodo: node-5\\nFiltro KPI: system.io.w_s|system.io.await|system.cpu.iowait|system.cpu.pct_usage\\nRecord analizzati: 120\\nGruppi trovati: 4\\nGruppi mostrati: 4\\n\\ncmdb_id             kpi_name  campioni     media  minimo  massimo  primo_timestamp  ultimo_timestamp\n node-5    system.cpu.iowait        30  0.737000    0.00     4.54       1647768600        1647770340\n node-5 system.cpu.pct_usage        30  8.330333    6.06    13.89       1647768600        1647770340\n node-5      system.io.await        30  8.955000    0.00    64.86       1647768600        1647770340\n node-5        system.io.w_s        30 56.533333    0.00   385.00       1647768600        1647770340",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_logs",
+      "risposta": "Nessun log 'service' per cmdb_id=None e keyword='error'.",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "parametri": {
+        "cmdb_id": "node-5",
+        "end_unix": 1647769600,
+        "kpi_name": "system.io.w_s",
+        "start_unix": 1647769000
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "risposta": "Cloudbed: cloudbed-1\\nIntervallo Unix: 1647769000 - 1647769600\\nNodo: node-5\\nFiltro KPI: system.io.w_s\\nRecord analizzati: 10\\nGruppi trovati: 1\\nGruppi mostrati: 1\\n\\ncmdb_id      kpi_name  campioni  media  minimo  massimo  primo_timestamp  ultimo_timestamp\n node-5 system.io.w_s        10 154.05     0.0    385.0       1647769020        1647769560",
+      "tipo": "tool_result"
+    }
+  ],
+  "variant": "A1_8R",
+  "variant_scheme": "current"
+}

@@ -1,0 +1,124 @@
+{
+  "case_id": "cloudbed-2_q036",
+  "cloudbed": "cloudbed-2",
+  "error": null,
+  "evaluation20_provenance": {
+    "git_commit": "e4845e7fe9a399e10dd2db6f320dfeaeeddf3379",
+    "model_key": "sonnet",
+    "model_name": "claude-sonnet-5-5",
+    "plan_sha256": "d390d7acd3db6931c48a64bcd35757ebadf7a7dbdb12b718c1154b45e8757342",
+    "provider": "anthropic",
+    "provider_max_retries": 0,
+    "provider_versions": {
+      "anthropic": "2.6.0",
+      "langchain-anthropic": "1.7.7",
+      "langchain-core": "1.7.1",
+      "langgraph": "1.2.18"
+    },
+    "run_id": "openrca_harness_evaluation20_cross_model_v1__sonnet__cloudbed-2_q036__a1_8r__r01"
+  },
+  "evidence_sha256": "65b50f4dbf08bd4f6afb874620a2d163a1cdd828acc1b48e1be229bae1aa08cf",
+  "historical_variant": "A1",
+  "json_status": "valid_json",
+  "max_tool_rounds": 6,
+  "metrics": {
+    "duration_seconds": 11.453,
+    "end_to_end_seconds": 24.754,
+    "input_tokens": 29717,
+    "llm_calls": 3,
+    "output_tokens": 1047,
+    "preprocessing_seconds": 13.262,
+    "token_usage_complete": true,
+    "tool_calls": 4,
+    "tool_rounds": 2,
+    "total_tokens": 30764
+  },
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "output_contract_mode": "v2_enforce",
+  "output_contract_v2": {
+    "chronological_order": null,
+    "contract": "openrca_v2_task_aware_v1",
+    "diagnosed_faults": 1,
+    "error": null,
+    "expected_faults": 1,
+    "extra_fields": [],
+    "required_fields": [
+      "root cause occurrence datetime",
+      "root cause component"
+    ],
+    "task_index": "task_5",
+    "temporal_outliers": [],
+    "timestamp_in_window": true,
+    "valid": true
+  },
+  "prediction": "{\"1\": {\"root cause occurrence datetime\": \"2022-03-21 02:09:00\", \"root cause component\": \"node-2\"}}",
+  "query_index": 36,
+  "raw_response": "{\"1\": {\"root cause occurrence datetime\": \"2022-03-21 02:09:00\", \"root cause component\": \"node-2\"}}",
+  "system_prompt_sha256": "79c7e6aafa6078f0051ab1f40eb63305fa2951ec63fee134831cc0b904f9eae8",
+  "task_index": "task_5",
+  "tool_trajectory": [
+    {
+      "nome": "tool_get_node_metrics",
+      "parametri": {
+        "cmdb_id": "node-2",
+        "end_unix": 1647801000,
+        "kpi_name": "system\\.(io\\.w_s|io\\.await|cpu\\.iowait|disk\\.used|disk\\.free|cpu\\.pct_usage)",
+        "start_unix": 1647799200
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "parametri": {
+        "end_unix": 1647801000,
+        "max_rows": 40,
+        "start_unix": 1647799200
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "risposta": "Cloudbed: cloudbed-2\\nIntervallo Unix: 1647799200 - 1647801000\\nNodo: node-2\\nFiltro KPI: system\\.(io\\.w_s|io\\.await|cpu\\.iowait|disk\\.used|disk\\.free|cpu\\.pct_usage)\\nRecord analizzati: 180\\nGruppi trovati: 6\\nGruppi mostrati: 6\\n\\ncmdb_id             kpi_name  campioni        media       minimo      massimo  primo_timestamp  ultimo_timestamp\n node-2    system.cpu.iowait        30 3.530333e+00 3.800000e-01 1.389000e+01       1647799200        1647800940\n node-2 system.cpu.pct_usage        30 6.983333e+00 3.090000e+00 1.899000e+01       1647799200        1647800940\n node-2     system.disk.free        30 1.503770e+09 1.148914e+09 1.521745e+09       1647799200        1647800940\n node-2     system.disk.used        30 4.292110e+09 2.951899e+09 4.383130e+09       1647799200        1647800940\n node-2      system.io.await        30 1.894833e+01 1.700000e-01 1.237800e+02       1647799200        1647800940\n node-2        system.io.w_s        30 1.258333e+02 4.000000e+00 7.375000e+02       1647799200        1647800940",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "risposta": "Intervallo Unix: 1647799200 - 1647801000\nServizi trovati: 11\nServizi mostrati: 11\n\n                   service  campioni  rr_media  sr_media  mrt_media   mrt_max\n            adservice-grpc        30     100.0  76.48904   2.449839  2.673780\n            adservice-http        30     100.0 100.00000   9.517986 10.510417\n          cartservice-grpc        30     100.0 100.00000   1.072967  1.222800\n      checkoutservice-grpc        30     100.0 100.00000  55.012560 90.833333\n      currencyservice-grpc        30     100.0 100.00000   3.347900  3.967671\n         emailservice-grpc        30     100.0 100.00000   1.066250  1.750000\n             frontend-http        30     100.0 100.00000  50.986820 54.923361\n       paymentservice-grpc        30     100.0 100.00000   0.514208  1.050000\nproductcatalogservice-grpc        30     100.0 100.00000   3.619741  3.754826\nrecommendationservice-grpc        30     100.0 100.00000   3.058997  3.282530\n      shippingservice-grpc        30     100.0 100.00000   0.043246  0.097674",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "parametri": {
+        "cmdb_id": "node-2",
+        "end_unix": 1647800200,
+        "kpi_name": "system\\.(io\\.w_s|disk\\.used|cpu\\.iowait)",
+        "max_rows": 100,
+        "start_unix": 1647799600
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "parametri": {
+        "cmdb_id": "node-6",
+        "end_unix": 1647801000,
+        "kpi_name": "system\\.(disk\\.used|disk\\.pct_usage|cpu\\.pct_usage)",
+        "start_unix": 1647799200
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "risposta": "Cloudbed: cloudbed-2\\nIntervallo Unix: 1647799600 - 1647800200\\nNodo: node-2\\nFiltro KPI: system\\.(io\\.w_s|disk\\.used|cpu\\.iowait)\\nRecord analizzati: 30\\nGruppi trovati: 3\\nGruppi mostrati: 3\\n\\ncmdb_id          kpi_name  campioni        media       minimo      massimo  primo_timestamp  ultimo_timestamp\n node-2 system.cpu.iowait        10 9.479000e+00 4.400000e-01 1.389000e+01       1647799620        1647800160\n node-2  system.disk.used        10 4.210434e+09 2.951899e+09 4.383130e+09       1647799620        1647800160\n node-2     system.io.w_s        10 3.336500e+02 1.400000e+01 7.375000e+02       1647799620        1647800160",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "risposta": "Cloudbed: cloudbed-2\\nIntervallo Unix: 1647799200 - 1647801000\\nNodo: node-6\\nFiltro KPI: system\\.(disk\\.used|disk\\.pct_usage|cpu\\.pct_usage)\\nRecord analizzati: 90\\nGruppi trovati: 3\\nGruppi mostrati: 3\\n\\ncmdb_id              kpi_name  campioni        media       minimo      massimo  primo_timestamp  ultimo_timestamp\n node-6  system.cpu.pct_usage        30 1.231433e+01 1.126000e+01 1.699000e+01       1647799200        1647800940\n node-6 system.disk.pct_usage        30 3.765100e+01 3.713000e+01 4.221000e+01       1647799200        1647800940\n node-6      system.disk.used        30 2.635455e+09 2.559176e+09 3.320389e+09       1647799200        1647800940",
+      "tipo": "tool_result"
+    }
+  ],
+  "variant": "A1_8R",
+  "variant_scheme": "current"
+}

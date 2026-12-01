@@ -1,0 +1,95 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-2_q045",
+  "claim_sha256": "a47999d9e0e6db7013666ce05d119a975f78be7bd117df25b5a4cd7f3096ccdb",
+  "elapsed_seconds": 11.04,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T12:52:09Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Unverified hypothesis: DNS resolution timeouts for the external TiDB endpoint (basic-tidb-external.tidb-cluster) affecting productcatalogservice queries, with latency propagating to frontend and recommendation paths. This is the model's own unverified cause probe and is not confirmed.\",\"rule_name\":null,\"scope\":null,\"evidence_ids\":[\"E001\",\"E004\",\"E006\",\"E007\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Any rule built on this evidence would require thresholds and units that the bundle does not verify. All observations report units_verified=false, and no threshold is supported by an observed baseline or by a validated fault window.\",\"No DNS server metrics or logs (for example for the resolver at 168.254.20.10) were captured, so the resolver-side hypothesis cannot be tested.\",\"No TiDB-side metrics or logs were captured, so the backend-side alternative (TiDB slow or unavailable, with DNS as a secondary symptom) cannot be ruled out.\",\"The DNS lookup error evidence is sparse: E004 has 2 warning records for productcatalogservice-0 and E007 has 5 lookup-error records across productcatalogservice-0 and -2. These counts do not establish frequency or a failure-window baseline.\",\"No container-level metrics exist for productcatalogservice (E005 returned no data), so the component's own resource state is unknown.\",\"Trace-to-log linkage is absent. E006 shows long GetProduct and ListProducts spans, but no observation ties those spans to the DNS timeout records by trace or timestamp.\"],\"counterexamples\":[\"DNS lookup timeouts occur in logs while productcatalogservice success rate and latency stay normal, which would weaken any DNS-to-latency rule.\",\"Productcatalog latency rises without any lookup-error records, which would suggest a different path such as TiDB query slowness or container CPU throttling.\",\"Adservice CPU throttling (E003, node-5.adservice-0) explains the adservice-grpc success-rate drop (sr_media 82.5 in E001) without involving DNS, so DNS cannot be the single explanation for all affected services.\",\"Node-1 metrics (E002) show no obvious saturation in the captured sample, but E002 is truncated, so node-level exhaustion is not fully excluded.\"],\"limitations\":[\"The model's cause probe is marked unverified and diagnosis_is_gt_verified=false. Its confidence is medium and it relies on temporal and co-occurrence reasoning, not on a causal test.\",\"Several observations are truncated (E002, E003, E006, E008). Magnitudes are indicative only.\",\"To make a candidate rule, the following would be needed: verified units for rr_media, sr_media and mrt_media; a baseline from non-fault windows; DNS resolver metrics and logs; TiDB health signals; and trace-to-log correlation that links lookup failures to the slow spans.\",\"Log filtering by keyword (for example 'lookup') is a retrieval choice, not a validated fault signature. It may miss or over-match related errors.\"],\"pseudocode\":null}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "78f43c658a92ab333c7115630719efa2f7ca1b2f4efbac800fb4c8430da4787e",
+    "text_sha256": "78f43c658a92ab333c7115630719efa2f7ca1b2f4efbac800fb4c8430da4787e",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1",
+  "logical_model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "package_sha256": "2a6d804a660c88bba116c374fe7ac07c8aba08d14efd0a98296b4d9fdf53d934",
+    "parents": [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:haiku:A1:C",
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:haiku:A1:D"
+    ],
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 10.960667,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 9499,
+            "output_token_details": {
+              "reasoning": 1162
+            },
+            "output_tokens": 2244,
+            "total_tokens": 11743
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "system_prompt_sha256": "0935e2b7232715b623bb174f0a059387659f8d9bc7939804c8a372d8aa27ba71"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Unverified hypothesis: DNS resolution timeouts for the external TiDB endpoint (basic-tidb-external.tidb-cluster) affecting productcatalogservice queries, with latency propagating to frontend and recommendation paths. This is the model's own unverified cause probe and is not confirmed.\",\"rule_name\":null,\"scope\":null,\"evidence_ids\":[\"E001\",\"E004\",\"E006\",\"E007\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Any rule built on this evidence would require thresholds and units that the bundle does not verify. All observations report units_verified=false, and no threshold is supported by an observed baseline or by a validated fault window.\",\"No DNS server metrics or logs (for example for the resolver at 168.254.20.10) were captured, so the resolver-side hypothesis cannot be tested.\",\"No TiDB-side metrics or logs were captured, so the backend-side alternative (TiDB slow or unavailable, with DNS as a secondary symptom) cannot be ruled out.\",\"The DNS lookup error evidence is sparse: E004 has 2 warning records for productcatalogservice-0 and E007 has 5 lookup-error records across productcatalogservice-0 and -2. These counts do not establish frequency or a failure-window baseline.\",\"No container-level metrics exist for productcatalogservice (E005 returned no data), so the component's own resource state is unknown.\",\"Trace-to-log linkage is absent. E006 shows long GetProduct and ListProducts spans, but no observation ties those spans to the DNS timeout records by trace or timestamp.\"],\"counterexamples\":[\"DNS lookup timeouts occur in logs while productcatalogservice success rate and latency stay normal, which would weaken any DNS-to-latency rule.\",\"Productcatalog latency rises without any lookup-error records, which would suggest a different path such as TiDB query slowness or container CPU throttling.\",\"Adservice CPU throttling (E003, node-5.adservice-0) explains the adservice-grpc success-rate drop (sr_media 82.5 in E001) without involving DNS, so DNS cannot be the single explanation for all affected services.\",\"Node-1 metrics (E002) show no obvious saturation in the captured sample, but E002 is truncated, so node-level exhaustion is not fully excluded.\"],\"limitations\":[\"The model's cause probe is marked unverified and diagnosis_is_gt_verified=false. Its confidence is medium and it relies on temporal and co-occurrence reasoning, not on a causal test.\",\"Several observations are truncated (E002, E003, E006, E008). Magnitudes are indicative only.\",\"To make a candidate rule, the following would be needed: verified units for rr_media, sr_media and mrt_media; a baseline from non-fault windows; DNS resolver metrics and logs; TiDB health signals; and trace-to-log correlation that links lookup failures to the slow spans.\",\"Log filtering by keyword (for example 'lookup') is a retrieval choice, not a validated fault signature. It may miss or over-match related errors.\"],\"pseudocode\":null}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 9499,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 2244,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:haiku:A1:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "e901c93ca8753a3506c320ff88c86176c8957b0206974c1433135386b233b3a0",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:haiku:A1:K",
+  "started_at_utc": "2026-11-16T12:51:58Z",
+  "status": "RECORDED_COMPLETE"
+}

@@ -1,0 +1,94 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-2_q045",
+  "claim_sha256": "7feb54f81fafcea2905a955ea26df2285f348cdca60cab7e08acd0d3b6143183",
+  "elapsed_seconds": 6.635,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T12:55:03Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_cause_probe_v0\",\"decision\":\"abstain\",\"predicted_fault_type\":null,\"predicted_component\":null,\"confidence\":\"unassessed\",\"evidence_ids\":[\"E003\",\"E005\",\"E006\",\"E012\"],\"alternatives\":[\"CPU contention or throttling on node-5 affecting adservice pods (E012 shows nonzero cfs_throttled_periods, max 116, but this is one pod in a later window and is not linked to the frontend failures)\",\"Latency or availability degradation in productcatalogservice-grpc (E003 shows sr_media 96.39 and mrt_max about 42277; E006 shows only node-5 productcatalogservice-0 container data with no throttling, so the cause is unresolved)\",\"Request errors at the frontend-http tier caused by downstream slowness rather than a local fault (E003 shows frontend-http rr/sr 97 with mrt_max about 38900; E005 shows only 7 frontend 'request error' records)\",\"Normal-looking node-1 host metrics (E007) argue against a host-level resource fault on node-1, but do not rule out faults on other nodes\"],\"limitations\":[\"No trace data was retrieved: E009 returned no traces, so the call paths producing the frontend and productcatalog latency spikes cannot be attributed.\",\"Service logs for the productcatalog and adservice components returned nothing (E008, E010, E013), so no application-level error cause was observed.\",\"E004 was truncated and E006, E007, E011 and E012 were partially truncated, so some evidence is incomplete.\",\"The container metrics for productcatalogservice-0 (E006) show no CFS throttling, which weakens a CPU-throttling hypothesis for that component.\",\"Observed metric units were not verified by the bundler (units_verified is false throughout), so magnitudes such as the latency maxima cannot be reliably compared across services.\",\"The evidence covers different time windows (the full 30-minute window and a later 8-minute window), so temporal correlation between the symptoms is unclear.\",\"No single component shows a clear, consistent, and causally linked fault signature that would support a specific fault type.\"]}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "14c6ed9a2832393147e17214bd3928851c2d1d58a9e60b6c81f52ad6e389b2c4",
+    "text_sha256": "14c6ed9a2832393147e17214bd3928851c2d1d58a9e60b6c81f52ad6e389b2c4",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1_8R",
+  "logical_model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "package_sha256": "5ea216849f031b8821b8a7fa60edd4659c3f192c91e4f4999aeef99788249e8a",
+    "parents": [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:haiku:A1_8R:D"
+    ],
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 6.538028,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 8538,
+            "output_token_details": {
+              "reasoning": 556
+            },
+            "output_tokens": 1257,
+            "total_tokens": 9795
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "system_prompt_sha256": "81a5800500b3fafc23af4b7643e79a3d206c3ca6c80f6924514001ec85dc2a42"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_cause_probe_v0\",\"decision\":\"abstain\",\"predicted_fault_type\":null,\"predicted_component\":null,\"confidence\":\"unassessed\",\"evidence_ids\":[\"E003\",\"E005\",\"E006\",\"E012\"],\"alternatives\":[\"CPU contention or throttling on node-5 affecting adservice pods (E012 shows nonzero cfs_throttled_periods, max 116, but this is one pod in a later window and is not linked to the frontend failures)\",\"Latency or availability degradation in productcatalogservice-grpc (E003 shows sr_media 96.39 and mrt_max about 42277; E006 shows only node-5 productcatalogservice-0 container data with no throttling, so the cause is unresolved)\",\"Request errors at the frontend-http tier caused by downstream slowness rather than a local fault (E003 shows frontend-http rr/sr 97 with mrt_max about 38900; E005 shows only 7 frontend 'request error' records)\",\"Normal-looking node-1 host metrics (E007) argue against a host-level resource fault on node-1, but do not rule out faults on other nodes\"],\"limitations\":[\"No trace data was retrieved: E009 returned no traces, so the call paths producing the frontend and productcatalog latency spikes cannot be attributed.\",\"Service logs for the productcatalog and adservice components returned nothing (E008, E010, E013), so no application-level error cause was observed.\",\"E004 was truncated and E006, E007, E011 and E012 were partially truncated, so some evidence is incomplete.\",\"The container metrics for productcatalogservice-0 (E006) show no CFS throttling, which weakens a CPU-throttling hypothesis for that component.\",\"Observed metric units were not verified by the bundler (units_verified is false throughout), so magnitudes such as the latency maxima cannot be reliably compared across services.\",\"The evidence covers different time windows (the full 30-minute window and a later 8-minute window), so temporal correlation between the symptoms is unclear.\",\"No single component shows a clear, consistent, and causally linked fault signature that would support a specific fault type.\"]}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 8538,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 1257,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:haiku:A1_8R:C",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "4d5b089c2862e31806519f489bfe0124f31d3fd6af9e21f6284e8b1f859fc65c",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "C",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:haiku:A1_8R:C",
+  "started_at_utc": "2026-11-16T12:54:56Z",
+  "status": "RECORDED_COMPLETE"
+}

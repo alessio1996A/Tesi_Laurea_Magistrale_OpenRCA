@@ -1,0 +1,95 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-2_q026",
+  "claim_sha256": "cd138d17e3338c644043ba0b9cfe564c46276d01753d1e13a846b4283168841d",
+  "elapsed_seconds": 9.966,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T12:25:00Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Unconfirmed. Two competing hypotheses: (a) CPU limit throttling of recommendationservice containers on node-5, supported by cfs_throttled_periods and cfs_periods peaks in E005, E007 and E008; (b) disk write I/O contention on node-5, supported only by E004 and rated low confidence in the unverified cause probe.\",\"rule_name\":null,\"scope\":\"cloudbed-2, node-5 and its recommendationservice-0/1/2 containers, window 1647784800-1647786600 (2022-03-20 22:00-22:30 UTC). Node-6 is comparison-only. No root-cause datetime is established.\",\"evidence_ids\":[\"E001\",\"E002\",\"E003\",\"E004\",\"E005\",\"E006\",\"E007\",\"E008\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Any candidate condition would require a threshold or unit that is not verified. All observations have units_verified=false, and the bundle does not supply units for container_cpu_cfs_throttled_periods, container_cpu_cfs_periods, system.io.w_s or system.io.w_await.\",\"Throttling is claimed without the container CPU limit or quota metric, so throttled periods cannot be normalized into a throttling ratio.\",\"The disk I/O hypothesis is claimed without a same-window node-6 write I/O comparison or peak timestamps for w_s and w_await.\",\"The observations are truncated (E001, E002, E005, E007, E008), so middle KPI rows are not visible and the full distribution cannot be checked.\",\"Service-level metrics for recommendationservice are missing (E003) and no service error logs exist (E006), so application impact is unknown.\",\"Cross-signal timing is not aligned: I/O peak timestamps are absent, and the throttling peaks (roughly 1647786120-1647786420 across replicas) are not tied to I/O spikes.\",\"The competing alternatives in the cause probe remain unresolved.\"],\"counterexamples\":[\"Throttled-period peaks on recommendationservice containers may occur without any disk I/O pressure, which would contradict the I/O hypothesis.\",\"High w_s and w_await on node-5 may coincide with a node-6 I/O profile that is equally high, which would make the I/O imbalance an artifact rather than a fault.\",\"Throttling peaks may reflect normal load bursts if the container CPU limit was never reached, which would make the throttling hypothesis a false alarm.\",\"Node-level CPU stays low (pct_usage mean about 9.4) while containers throttle, which is consistent with limit-based throttling rather than node saturation, but this does not confirm a fault.\"],\"limitations\":[\"Hypothesis labels come from an unverified, low-confidence cause probe and are not ground truth (diagnosis_is_gt_verified=false).\",\"The evidence bundle contains no units, no KPI-to-unit mapping and no physical thresholds, so no numeric condition can be justified without inventing values.\",\"Sampling covers 30 points per series at 60 s spacing, so short bursts may be under-represented.\",\"Only one node's I/O is observed, and the write-I/O comparison on node-6 was not captured.\",\"The root-cause occurrence time is not established by any single signal.\",\"Next steps that would enable a candidate: capture verified units, container CPU limit and quota metrics, the full untruncated container and I/O series, node-6 write I/O for the same window, and I/O peak timestamps.\"],\"pseudocode\":null}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "db97cec3f77d774b9c126ccb24b92ef5a48dbb8ef00d08a5a9d8631412f6cabb",
+    "text_sha256": "db97cec3f77d774b9c126ccb24b92ef5a48dbb8ef00d08a5a9d8631412f6cabb",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1_PAVE",
+  "logical_model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "package_sha256": "a51e42471d0511bb07c506e270e267ecf8c3b59ef114683ffdf03ba8b2cf0faa",
+    "parents": [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:haiku:A1_PAVE:C",
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:haiku:A1_PAVE:D"
+    ],
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 9.783309,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 8876,
+            "output_token_details": {
+              "reasoning": 788
+            },
+            "output_tokens": 1977,
+            "total_tokens": 10853
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "system_prompt_sha256": "0935e2b7232715b623bb174f0a059387659f8d9bc7939804c8a372d8aa27ba71"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Unconfirmed. Two competing hypotheses: (a) CPU limit throttling of recommendationservice containers on node-5, supported by cfs_throttled_periods and cfs_periods peaks in E005, E007 and E008; (b) disk write I/O contention on node-5, supported only by E004 and rated low confidence in the unverified cause probe.\",\"rule_name\":null,\"scope\":\"cloudbed-2, node-5 and its recommendationservice-0/1/2 containers, window 1647784800-1647786600 (2022-03-20 22:00-22:30 UTC). Node-6 is comparison-only. No root-cause datetime is established.\",\"evidence_ids\":[\"E001\",\"E002\",\"E003\",\"E004\",\"E005\",\"E006\",\"E007\",\"E008\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Any candidate condition would require a threshold or unit that is not verified. All observations have units_verified=false, and the bundle does not supply units for container_cpu_cfs_throttled_periods, container_cpu_cfs_periods, system.io.w_s or system.io.w_await.\",\"Throttling is claimed without the container CPU limit or quota metric, so throttled periods cannot be normalized into a throttling ratio.\",\"The disk I/O hypothesis is claimed without a same-window node-6 write I/O comparison or peak timestamps for w_s and w_await.\",\"The observations are truncated (E001, E002, E005, E007, E008), so middle KPI rows are not visible and the full distribution cannot be checked.\",\"Service-level metrics for recommendationservice are missing (E003) and no service error logs exist (E006), so application impact is unknown.\",\"Cross-signal timing is not aligned: I/O peak timestamps are absent, and the throttling peaks (roughly 1647786120-1647786420 across replicas) are not tied to I/O spikes.\",\"The competing alternatives in the cause probe remain unresolved.\"],\"counterexamples\":[\"Throttled-period peaks on recommendationservice containers may occur without any disk I/O pressure, which would contradict the I/O hypothesis.\",\"High w_s and w_await on node-5 may coincide with a node-6 I/O profile that is equally high, which would make the I/O imbalance an artifact rather than a fault.\",\"Throttling peaks may reflect normal load bursts if the container CPU limit was never reached, which would make the throttling hypothesis a false alarm.\",\"Node-level CPU stays low (pct_usage mean about 9.4) while containers throttle, which is consistent with limit-based throttling rather than node saturation, but this does not confirm a fault.\"],\"limitations\":[\"Hypothesis labels come from an unverified, low-confidence cause probe and are not ground truth (diagnosis_is_gt_verified=false).\",\"The evidence bundle contains no units, no KPI-to-unit mapping and no physical thresholds, so no numeric condition can be justified without inventing values.\",\"Sampling covers 30 points per series at 60 s spacing, so short bursts may be under-represented.\",\"Only one node's I/O is observed, and the write-I/O comparison on node-6 was not captured.\",\"The root-cause occurrence time is not established by any single signal.\",\"Next steps that would enable a candidate: capture verified units, container CPU limit and quota metrics, the full untruncated container and I/O series, node-6 write I/O for the same window, and I/O peak timestamps.\"],\"pseudocode\":null}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 8876,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 1977,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:haiku:A1_PAVE:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "70144384616bd33fa6c33873e7939e744664d52ace8e7ec05ee4c0bb8e19a054",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:haiku:A1_PAVE:K",
+  "started_at_utc": "2026-11-16T12:24:50Z",
+  "status": "RECORDED_COMPLETE"
+}

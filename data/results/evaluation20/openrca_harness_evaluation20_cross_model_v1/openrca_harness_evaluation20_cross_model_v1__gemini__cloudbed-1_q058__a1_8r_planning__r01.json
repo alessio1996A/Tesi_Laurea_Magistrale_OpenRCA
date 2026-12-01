@@ -1,0 +1,193 @@
+{
+  "case_id": "cloudbed-1_q058",
+  "cloudbed": "cloudbed-1",
+  "error": null,
+  "evaluation20_provenance": {
+    "git_commit": "e4845e7fe9a399e10dd2db6f320dfeaeeddf3379",
+    "model_key": "gemini",
+    "model_name": "gemini-3.5-flash-lite",
+    "plan_sha256": "d390d7acd3db6931c48a64bcd35757ebadf7a7dbdb12b718c1154b45e8757342",
+    "provider": "google",
+    "provider_max_retries": 0,
+    "provider_versions": {
+      "google-genai": "2.34.0",
+      "langchain-core": "1.7.1",
+      "langchain-google-genai": "4.4.2",
+      "langgraph": "1.2.18"
+    },
+    "run_id": "openrca_harness_evaluation20_cross_model_v1__gemini__cloudbed-1_q058__a1_8r_planning__r01"
+  },
+  "evidence_sha256": "8e6eadb464c21b00a93a0a2250ee8131e588b7aab8d52e79e02a06f0068ffd08",
+  "exploration_round_limit": 4,
+  "historical_variant": "A1_VERIFY",
+  "json_status": "valid_json",
+  "max_tool_rounds": 6,
+  "max_verification_checks": 2,
+  "metrics": {
+    "duration_seconds": 68.107,
+    "end_to_end_seconds": 84.502,
+    "exploration_tool_rounds": 2,
+    "input_tokens": 49410,
+    "llm_calls": 4,
+    "output_tokens": 205,
+    "preprocessing_seconds": 16.351,
+    "token_usage_complete": true,
+    "tool_calls": 4,
+    "tool_rounds": 4,
+    "total_tokens": 49615,
+    "verification_tool_calls": 2,
+    "verification_tool_results": 2,
+    "verification_tool_rounds": 2
+  },
+  "model": "gemini-3.5-flash-lite",
+  "model_provider": "google",
+  "output_contract_mode": "v2_enforce",
+  "output_contract_v2": {
+    "chronological_order": null,
+    "contract": "openrca_v2_task_aware_v1",
+    "diagnosed_faults": 1,
+    "error": null,
+    "expected_faults": 1,
+    "extra_fields": [
+      "root cause component",
+      "root cause reason"
+    ],
+    "required_fields": [
+      "root cause occurrence datetime"
+    ],
+    "task_index": "task_1",
+    "temporal_outliers": [],
+    "timestamp_in_window": true,
+    "valid": true
+  },
+  "prediction": "{\"1\": {\"root cause occurrence datetime\": \"2022-03-21 15:00:00\", \"root cause component\": \"node-6.adservice-0\", \"root cause reason\": \"container memory usage spike\"}}",
+  "query_index": 58,
+  "raw_response": "{\n  \"1\": {\n    \"root cause occurrence datetime\": \"2022-03-21 15:00:00\",\n    \"root cause component\": \"node-6.adservice-0\",\n    \"root cause reason\": \"container memory usage spike\"\n  }\n}",
+  "system_prompt_sha256": "a4881d163ec88c3d34dd5cae39383987d3a13884dabeb9d6e3c0177c0255dc6b",
+  "task_index": "task_1",
+  "tool_trajectory": [
+    {
+      "nome": "tool_get_traces",
+      "origine": "llm",
+      "parametri": {
+        "end_unix": 1647847800,
+        "max_rows": 20,
+        "start_unix": 1647846000
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "call_10717020852291336430"
+    },
+    {
+      "nome": "tool_get_traces",
+      "origine": "llm",
+      "risposta": "Intervallo: 1647846000 - 1647847800\nComponente: Tutti\nTrace ID: Tutti\nDurata Minima (ms): Nessuna\nSpan trovati: 279858\nSpan mostrati: 20\n\n    timestamp     cmdb_id          span_id                         trace_id  duration                                        operation_name      parent_span status_code\n1647846522834 frontend2-0 86cd5ca445517eb2 3da15ff2a9d86b9246d6ab1a0b795794 60000.883                            hipstershop.Frontend/Recv.              NaN          13\n1647846522733 frontend2-0 b349e865712b5c6e 31da89c440a369cb1a030265034c7a7f 60000.438                            hipstershop.Frontend/Recv.              NaN          13\n1647846523438 frontend2-0 3c30394c5861b9a1 8aca5012c8628e7f9415d6ad6a825c9e 60000.372                            hipstershop.Frontend/Recv.              NaN          13\n1647846522273 frontend2-0 a91aee7875ae72b9 def060e485f49b6418b72d9ab7b48477 60000.353                            hipstershop.Frontend/Recv.              NaN          13\n1647846529868 frontend2-0 45aa6521ac1cfcd4 d969489bc128a82dec14564ef1ded5d2 60000.268                            hipstershop.Frontend/Recv.              NaN          13\n1647846527132 frontend2-0 da85322ec5a19ac6 8daf76ed890c09b3788f1f03b8128e49 60000.252                            hipstershop.Frontend/Recv.              NaN          13\n1647846526547 frontend2-0 cc739ebf4170c32d b4f3d046d46f43f0962a44733009d9ae 60000.213                            hipstershop.Frontend/Recv.              NaN          13\n1647846524941 frontend2-0 bb0cdd1e1bf728f5 9d3b2a3546071b52c217b5fa3cd5d914 60000.196                            hipstershop.Frontend/Recv.              NaN          13\n1647846526303 frontend2-0 8ad7dbe81d6f47d7 f480f8b8515c388d1809973cfc5ad8de 60000.182                            hipstershop.Frontend/Recv.              NaN          13\n1647846529868 frontend2-0 c73be92a141bb567 d969489bc128a82dec14564ef1ded5d2 59999.898          hipstershop.ProductCatalogService/GetProduct 45aa6521ac1cfcd4           1\n1647846529343 frontend2-0 68c5c4ef32320133 276392327e50e7a17d8f732d7ab01e09 59999.825                            hipstershop.Frontend/Recv.              NaN          13\n1647846529343 frontend2-0 8992acf065c96f3a 276392327e50e7a17d8f732d7ab01e09 59999.121          hipstershop.ProductCatalogService/GetProduct 68c5c4ef32320133           1\n1647846522324 frontend2-0 3ccd432de6d9f161 def060e485f49b6418b72d9ab7b48477 59949.100 hipstershop.RecommendationService/ListRecommendations a91aee7875ae72b9           1\n1647846591350 frontend2-0 61f00229b7602cd5 d99a4eafe9b0aba28c907d104a6b7ca7 56923.204                            hipstershop.Frontend/Recv.              NaN          13\n1647846594680 frontend2-0 d3eee06313b32012 d99a4eafe9b0aba28c907d104a6b7ca7 53593.445        hipstershop.ProductCatalogService/ListProducts 61f00229b7602cd5           1\n1647846598839 frontend2-0 138c58b1bff87fde e2f7515b6e745837f649356777ba329e 52896.372                            hipstershop.Frontend/Recv.              NaN          13\n1647846598839 frontend2-0 f766bd9dd60bcaa2 e2f7515b6e745837f649356777ba329e 52895.736          hipstershop.ProductCatalogService/GetProduct 138c58b1bff87fde           1\n1647846539964 frontend2-0 981073709112398e f480f8b8515c388d1809973cfc5ad8de 46338.935 hipstershop.RecommendationService/ListRecommendations 8ad7dbe81d6f47d7           1\n1647846539964 frontend2-0 9243c4236818c2ec 9d3b2a3546071b52c217b5fa3cd5d914 44977.058 hipstershop.RecommendationService/ListRecommendations bb0cdd1e1bf728f5           1\n1647846543736 frontend2-0 996cc8a763d72e0f 8daf76ed890c09b3788f1f03b8128e49 43395.667 hipstershop.RecommendationService/ListRecommendations da85322ec5a19ac6           1",
+      "tipo": "tool_result",
+      "tool_call_id": "call_10717020852291336430"
+    },
+    {
+      "nome": "tool_get_logs",
+      "origine": "llm",
+      "parametri": {
+        "end_unix": 1647847800,
+        "log_type": "service",
+        "max_rows": 50,
+        "start_unix": 1647846000
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "call_18170387583437095785"
+    },
+    {
+      "nome": "tool_get_logs",
+      "origine": "llm",
+      "risposta": "Intervallo Unix: 1647846000 - 1647847800\nTipo Log: service\nComponente: Tutti\nFiltro: Nessuna\nRecord trovati: 191612\nRecord mostrati: 50\n\n              log_id  timestamp                 cmdb_id                                      log_name                                                                                                                                  value\nGPJGq38BDiVcQfZwkn9I 1647846000       currencyservice-0       log_currencyservice-service_application                                                                               severity: info, message: Getting supported currencies...\nG_JGq38BDiVcQfZwkn9I 1647846000       currencyservice-1       log_currencyservice-service_application                                                                                 severity: info, message: conversion request successful\nGfJGq38BDiVcQfZwkn9I 1647846000       currencyservice-1       log_currencyservice-service_application                                                                                   severity: info, message: received conversion request\nGvJGq38BDiVcQfZwkn9I 1647846000       currencyservice-0       log_currencyservice-service_application                                                                                   severity: info, message: received conversion request\nHPJGq38BDiVcQfZwjn1g 1647846000       currencyservice-2       log_currencyservice-service_application                                                                               severity: info, message: Getting supported currencies...\nHPJGq38BDiVcQfZwkn9I 1647846000       currencyservice-0       log_currencyservice-service_application                                                                                 severity: info, message: conversion request successful\nH_JGq38BDiVcQfZwjn1g 1647846000           cartservice-0           log_cartservice-service_application                                                       [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]\nH_JGq38BDiVcQfZwkn9I 1647846000       currencyservice-0       log_currencyservice-service_application                                                                                   severity: info, message: received conversion request\nHfJGq38BDiVcQfZwjn1g 1647846000           cartservice-0           log_cartservice-service_application                                                              [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[1]\nHfJGq38BDiVcQfZwkn9I 1647846000       currencyservice-1       log_currencyservice-service_application                                                                                   severity: info, message: received conversion request\nHvJGq38BDiVcQfZwjn1g 1647846000           cartservice-0           log_cartservice-service_application                                 Request starting HTTP/2 POST http://cartservice:7070/hipstershop.CartService/AddItem application/grpc \nHvJGq38BDiVcQfZwkn9I 1647846000       currencyservice-0       log_currencyservice-service_application                                                                               severity: info, message: Getting supported currencies...\nIPJGq38BDiVcQfZwjn1g 1647846000           cartservice-0           log_cartservice-service_application                                                                           Executing endpoint 'gRPC - /hipstershop.CartService/AddItem'\nIPJGq38BDiVcQfZwkn9I 1647846000       currencyservice-0       log_currencyservice-service_application                                                                                 severity: info, message: conversion request successful\nI_JGq38BDiVcQfZwjn1g 1647846000           cartservice-0           log_cartservice-service_application                                                                            Executed endpoint 'gRPC - /hipstershop.CartService/AddItem'\nI_JGq38BDiVcQfZwkn9I 1647846000       currencyservice-1       log_currencyservice-service_application                                                                                   severity: info, message: received conversion request\nIfJGq38BDiVcQfZwjn1g 1647846000           cartservice-0           log_cartservice-service_application                                  ddItemAsync called with userId=0a6ee3d4-6b35-4d1a-bc62-0cce14e69919, productId=6E92ZMYYFZ, quantity=2\nIfJGq38BDiVcQfZwkn9I 1647846000       currencyservice-1       log_currencyservice-service_application                                                                                 severity: info, message: conversion request successful\nIvJGq38BDiVcQfZwjn1g 1647846000           cartservice-0           log_cartservice-service_application                                                       [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]\nJPJGq38BDiVcQfZwjn1g 1647846000           cartservice-0           log_cartservice-service_application                                                              [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[2]\nJfJGq38BDiVcQfZwjn1g 1647846000           cartservice-0           log_cartservice-service_application                                                                                      Request finished in 1.1146ms 200 application/grpc\nJfJGq38BDiVcQfZwkn9I 1647846000       currencyservice-1       log_currencyservice-service_application                                                                                 severity: info, message: conversion request successful\nK_JGq38BDiVcQfZwkn9I 1647846000       currencyservice-2       log_currencyservice-service_application                                                                                 severity: info, message: conversion request successful\nKfJGq38BDiVcQfZwkn9I 1647846000       currencyservice-2       log_currencyservice-service_application                                                                               severity: info, message: Getting supported currencies...\nKvJGq38BDiVcQfZwkn9I 1647846000       currencyservice-2       log_currencyservice-service_application                                                                                   severity: info, message: received conversion request\nL_JGq38BDiVcQfZwjn1g 1647846000           cartservice-2           log_cartservice-service_application                                                              [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[1]\nMPJGq38BDiVcQfZwjn1g 1647846000           cartservice-2           log_cartservice-service_application                                 Request starting HTTP/2 POST http://cartservice:7070/hipstershop.CartService/GetCart application/grpc \nM_JGq38BDiVcQfZwjn1g 1647846000           cartservice-2           log_cartservice-service_application                                                                    etCartAsync called with userId=4f5968d5-6008-4bc8-885e-a348ee446d90\nMfJGq38BDiVcQfZwjn1g 1647846000           cartservice-2           log_cartservice-service_application                                                       [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]\nMvJGq38BDiVcQfZwjn1g 1647846000           cartservice-2           log_cartservice-service_application                                                                           Executing endpoint 'gRPC - /hipstershop.CartService/GetCart'\nNPJGq38BDiVcQfZwjn1g 1647846000           cartservice-2           log_cartservice-service_application                                                       [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]\nN_JGq38BDiVcQfZwjn1g 1647846000           cartservice-2           log_cartservice-service_application                                                                                      Request finished in 0.8115ms 200 application/grpc\nN_JGq38BDiVcQfZwkn9I 1647846000           cartservice-0           log_cartservice-service_application                                                              [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[1]\nNfJGq38BDiVcQfZwjn1g 1647846000           cartservice-2           log_cartservice-service_application                                                                            Executed endpoint 'gRPC - /hipstershop.CartService/GetCart'\nNvJGq38BDiVcQfZwjn1g 1647846000           cartservice-2           log_cartservice-service_application                                                              [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[2]\nOPJGq38BDiVcQfZwjn1g 1647846000 recommendationservice-0 log_recommendationservice-service_application severity: INFO, message: [Recv ListRecommendations] product_ids=['9SIQT8TOJO', '1YMWWN1N4O', 'L9ECAV7KIM', '2ZYFJ3GM2N', '0PUK6V6EV0']\nOPJGq38BDiVcQfZwkn9I 1647846000           cartservice-0           log_cartservice-service_application                                 Request starting HTTP/2 POST http://cartservice:7070/hipstershop.CartService/GetCart application/grpc \nO_JGq38BDiVcQfZwjn1g 1647846000              frontend-0              log_frontend-service_application                                                                                              severity: debug, message: request started\nO_JGq38BDiVcQfZwkn9I 1647846000           cartservice-0           log_cartservice-service_application                                                                    etCartAsync called with userId=6d0f2367-8bd8-4828-a5f6-0bca42dc19d2\nOfJGq38BDiVcQfZwjn1g 1647846000              frontend-0              log_frontend-service_application                                                                                              severity: debug, message: request started\nOfJGq38BDiVcQfZwkn9I 1647846000           cartservice-0           log_cartservice-service_application                                                       [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]\nOvJGq38BDiVcQfZwjn1g 1647846000              frontend-0              log_frontend-service_application                                                                                         severity: debug, message: serving product page\nOvJGq38BDiVcQfZwkn9I 1647846000           cartservice-0           log_cartservice-service_application                                                                           Executing endpoint 'gRPC - /hipstershop.CartService/GetCart'\nPPJGq38BDiVcQfZwjn1g 1647846000              frontend-0              log_frontend-service_application                                                                                               severity: debug, message: adding to cart\nPPJGq38BDiVcQfZwkn9I 1647846000           cartservice-0           log_cartservice-service_application                                                       [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]\nP_JGq38BDiVcQfZwjn1g 1647846000              frontend-0              log_frontend-service_application                                                                                               severity: debug, message: view user cart\nP_JGq38BDiVcQfZwkn9I 1647846000           cartservice-0           log_cartservice-service_application                                                                                      Request finished in 0.8289ms 200 application/grpc\nPfJGq38BDiVcQfZwjn1g 1647846000              frontend-0              log_frontend-service_application                                                                                             severity: debug, message: request complete\nPfJGq38BDiVcQfZwkn9I 1647846000           cartservice-0           log_cartservice-service_application                                                                            Executed endpoint 'gRPC - /hipstershop.CartService/GetCart'\nPvJGq38BDiVcQfZwjn1g 1647846000              frontend-0              log_frontend-service_application                                                                                              severity: debug, message: request started",
+      "tipo": "tool_result",
+      "tool_call_id": "call_18170387583437095785"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "origine": "planner",
+      "parametri": {
+        "cmdb_id": "node-5.frontend-2",
+        "end_unix": 1647847800,
+        "start_unix": 1647846000
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "planner-check-0"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "origine": "planner",
+      "risposta": "Intervallo Unix (secondi): 1647846000 - 1647847800\nFiltro componente: node-5.frontend-2\nFiltro KPI: Nessuno\nRecord analizzati: 1920\nGruppi componente/KPI trovati: 64\nGruppi mostrati: 64\n\n          cmdb_id                                        kpi_name  campioni        media       minimo  timestamp_minimo      massimo  timestamp_massimo  primo_valore  primo_timestamp  ultimo_valore  ultimo_timestamp\nnode-5.frontend-2                       container_cpu_cfs_periods        30 2.164833e+02 1.315000e+02        1647846420 3.068333e+02         1647846900  1.725000e+02       1647846000   2.635000e+02        1647847740\nnode-5.frontend-2             container_cpu_cfs_throttled_periods        30 3.333300e-02 0.000000e+00        1647846000 5.000000e-01         1647846960  0.000000e+00       1647846000   0.000000e+00        1647847740\nnode-5.frontend-2             container_cpu_cfs_throttled_seconds        30 2.330000e-04 0.000000e+00        1647846000 3.499000e-03         1647847020  0.000000e+00       1647846000   0.000000e+00        1647847740\nnode-5.frontend-2                  container_cpu_load_average_10s        30 0.000000e+00 0.000000e+00        1647846000 0.000000e+00         1647846000  0.000000e+00       1647846000   0.000000e+00        1647847740\nnode-5.frontend-2                    container_cpu_system_seconds        30 2.711670e-01 1.800000e-01        1647846420 4.083330e-01         1647846900  2.100000e-01       1647846000   2.950000e-01        1647847740\nnode-5.frontend-2                     container_cpu_usage_seconds        30 8.482470e-01 5.355550e-01        1647846420 1.222293e+00         1647846900  5.733630e-01       1647846000   1.029908e+00        1647847740\nnode-5.frontend-2                      container_cpu_user_seconds        30 4.353330e-01 2.750000e-01        1647846360 6.733330e-01         1647846900  3.100000e-01       1647846000   4.950000e-01        1647847740\nnode-5.frontend-2                      container_file_descriptors        30 2.058333e+01 2.000000e+01        1647846000 2.100000e+01         1647846780  2.000000e+01       1647846000   2.100000e+01        1647847740\nnode-5.frontend-2                   container_fs_inodes./dev/vda1        30 0.000000e+00 0.000000e+00        1647846000 0.000000e+00         1647846000  0.000000e+00       1647846000   0.000000e+00        1647847740\nnode-5.frontend-2              container_fs_inodes_free./dev/vda1        30 0.000000e+00 0.000000e+00        1647846000 0.000000e+00         1647846000  0.000000e+00       1647846000   0.000000e+00        1647847740\nnode-5.frontend-2               container_fs_io_current./dev/vda1        30 0.000000e+00 0.000000e+00        1647846000 0.000000e+00         1647846000  0.000000e+00       1647846000   0.000000e+00        1647847740\nnode-5.frontend-2          container_fs_io_time_seconds./dev/vda1        30 0.000000e+00 0.000000e+00        1647846000 0.000000e+00         1647846000  0.000000e+00       1647846000   0.000000e+00        1647847740\nnode-5.frontend-2 container_fs_io_time_weighted_seconds./dev/vda1        30 0.000000e+00 0.000000e+00        1647846000 0.000000e+00         1647846000  0.000000e+00       1647846000   0.000000e+00        1647847740\nnode-5.frontend-2                 container_fs_limit_MB./dev/vda1        30 6.046307e+05 6.046307e+05        1647846000 6.046307e+05         1647846000  6.046307e+05       1647846000   6.046307e+05        1647847740\nnode-5.frontend-2             container_fs_read_seconds./dev/vda1        30 0.000000e+00 0.000000e+00        1647846000 0.000000e+00         1647846000  0.000000e+00       1647846000   0.000000e+00        1647847740\nnode-5.frontend-2                     container_fs_reads./dev/vda        30 0.000000e+00 0.000000e+00        1647846000 0.000000e+00         1647846000  0.000000e+00       1647846000   0.000000e+00        1647847740\nnode-5.frontend-2                    container_fs_reads./dev/vda1        30 0.000000e+00 0.000000e+00        1647846000 0.000000e+00         1647846000  0.000000e+00       1647846000   0.000000e+00        1647847740\nnode-5.frontend-2                  container_fs_reads_MB./dev/vda        30 0.000000e+00 0.000000e+00        1647846000 0.000000e+00         1647846000  0.000000e+00       1647846000   0.000000e+00        1647847740\nnode-5.frontend-2             container_fs_reads_merged./dev/vda1        30 0.000000e+00 0.000000e+00        1647846000 0.000000e+00         1647846000  0.000000e+00       1647846000   0.000000e+00        1647847740\nnode-5.frontend-2             container_fs_sector_reads./dev/vda1        30 0.000000e+00 0.000000e+00        1647846000 0.000000e+00         1647846000  0.000000e+00       1647846000   0.000000e+00        1647847740\nnode-5.frontend-2            container_fs_sector_writes./dev/vda1        30 0.000000e+00 0.000000e+00        1647846000 0.000000e+00         1647846000  0.000000e+00       1647846000   0.000000e+00        1647847740\nnode-5.frontend-2                 container_fs_usage_MB./dev/vda1        30 3.062088e+01 2.881445e+01        1647846000 3.283008e+01         1647847740  2.881445e+01       1647846000   3.283008e+01        1647847740\nnode-5.frontend-2            container_fs_write_seconds./dev/vda1        30 0.000000e+00 0.000000e+00        1647846000 0.000000e+00         1647846000  0.000000e+00       1647846000   0.000000e+00        1647847740\nnode-5.frontend-2                    container_fs_writes./dev/vda        30 0.000000e+00 0.000000e+00        1647846000 0.000000e+00         1647846000  0.000000e+00       1647846000   0.000000e+00        1647847740\nnode-5.frontend-2                   container_fs_writes./dev/vda1        30 0.000000e+00 0.000000e+00        1647846000 0.000000e+00         1647846000  0.000000e+00       1647846000   0.000000e+00        1647847740\nnode-5.frontend-2                 container_fs_writes_MB./dev/vda        30 0.000000e+00 0.000000e+00        1647846000 0.000000e+00         1647846000  0.000000e+00       1647846000   0.000000e+00        1647847740\nnode-5.frontend-2            container_fs_writes_merged./dev/vda1        30 0.000000e+00 0.000000e+00        1647846000 0.000000e+00         1647846000  0.000000e+00       1647846000   0.000000e+00        1647847740\nnode-5.frontend-2                             container_last_seen        30 1.647847e+09 1.647846e+09        1647846000 1.647848e+09         1647847740  1.647846e+09       1647846000   1.647848e+09        1647847740\nnode-5.frontend-2                          container_memory_cache        30 2.255667e+07 2.255667e+07        1647846000 2.255667e+07         1647846000  2.255667e+07       1647846000   2.255667e+07        1647847740\nnode-5.frontend-2                        container_memory_failcnt        30 0.000000e+00 0.000000e+00        1647846000 0.000000e+00         1647846000  0.000000e+00       1647846000   0.000000e+00        1647847740\nnode-5.frontend-2     container_memory_failures.container.pgfault        30 0.000000e+00 0.000000e+00        1647846000 0.000000e+00         1647846000  0.000000e+00       1647846000   0.000000e+00        1647847740\nnode-5.frontend-2  container_memory_failures.container.pgmajfault        30 0.000000e+00 0.000000e+00        1647846000 0.000000e+00         1647846000  0.000000e+00       1647846000   0.000000e+00        1647847740\nnode-5.frontend-2     container_memory_failures.hierarchy.pgfault        30 0.000000e+00 0.000000e+00        1647846000 0.000000e+00         1647846000  0.000000e+00       1647846000   0.000000e+00        1647847740\nnode-5.frontend-2  container_memory_failures.hierarchy.pgmajfault        30 0.000000e+00 0.000000e+00        1647846000 0.000000e+00         1647846000  0.000000e+00       1647846000   0.000000e+00        1647847740\nnode-5.frontend-2                    container_memory_mapped_file        30 3.649536e+06 3.649536e+06        1647846000 3.649536e+06         1647846000  3.649536e+06       1647846000   3.649536e+06        1647847740\nnode-5.frontend-2                   container_memory_max_usage_MB        30 2.560000e+02 2.560000e+02        1647846000 2.560000e+02         1647846000  2.560000e+02       1647846000   2.560000e+02        1647847740\nnode-5.frontend-2                            container_memory_rss        30 1.807974e+07 1.807974e+07        1647846000 1.807974e+07         1647846000  1.807974e+07       1647846000   1.807974e+07        1647847740\nnode-5.frontend-2                           container_memory_swap        30 0.000000e+00 0.000000e+00        1647846000 0.000000e+00         1647846000  0.000000e+00       1647846000   0.000000e+00        1647847740\nnode-5.frontend-2                       container_memory_usage_MB        30 4.883203e+01 4.883203e+01        1647846000 4.883203e+01         1647846000  4.883203e+01       1647846000   4.883203e+01        1647847740\nnode-5.frontend-2                 container_memory_working_set_MB        30 3.568750e+01 3.568750e+01        1647846000 3.568750e+01         1647846000  3.568750e+01       1647846000   3.568750e+01        1647847740\nnode-5.frontend-2               container_network_receive_MB.eth0        30 4.712430e-01 2.848540e-01        1647846420 1.044176e+00         1647847200  3.185250e-01       1647846000   3.816240e-01        1647847740\nnode-5.frontend-2           container_network_receive_errors.eth0        30 0.000000e+00 0.000000e+00        1647846000 0.000000e+00         1647846000  0.000000e+00       1647846000   0.000000e+00        1647847740\nnode-5.frontend-2          container_network_receive_packets.eth0        30 2.559383e+03 1.643500e+03        1647846420 3.822333e+03         1647847560  1.815500e+03       1647846000   2.127500e+03        1647847740\nnode-5.frontend-2  container_network_receive_packets_dropped.eth0        30 0.000000e+00 0.000000e+00        1647846000 0.000000e+00         1647846000  0.000000e+00       1647846000   0.000000e+00        1647847740\nnode-5.frontend-2              container_network_transmit_MB.eth0        30 6.364806e+00 2.860645e+00        1647847260 8.841882e+00         1647847560  5.431827e+00       1647846000   5.086674e+00        1647847740\nnode-5.frontend-2          container_network_transmit_errors.eth0        30 0.000000e+00 0.000000e+00        1647846000 0.000000e+00         1647846000  0.000000e+00       1647846000   0.000000e+00        1647847740\nnode-5.frontend-2         container_network_transmit_packets.eth0        30 3.412217e+03 2.182000e+03        1647846420 5.162833e+03         1647847560  2.422000e+03       1647846000   2.880000e+03        1647847740\nnode-5.frontend-2 container_network_transmit_packets_dropped.eth0        30 0.000000e+00 0.000000e+00        1647846000 0.000000e+00         1647846000  0.000000e+00       1647846000   0.000000e+00        1647847740\nnode-5.frontend-2                               container_sockets        30 1.458333e+01 1.400000e+01        1647846000 1.500000e+01         1647846780  1.400000e+01       1647846000   1.500000e+01        1647847740\nnode-5.frontend-2                       container_spec_cpu_period        30 1.000000e+05 1.000000e+05        1647846000 1.000000e+05         1647846000  1.000000e+05       1647846000   1.000000e+05        1647847740\nnode-5.frontend-2                        container_spec_cpu_quota        30 4.000000e+04 4.000000e+04        1647846000 4.000000e+04         1647846000  4.000000e+04       1647846000   4.000000e+04        1647847740\nnode-5.frontend-2                       container_spec_cpu_shares        30 2.040000e+02 2.040000e+02        1647846000 2.040000e+02         1647846000  2.040000e+02       1647846000   2.040000e+02        1647847740\nnode-5.frontend-2                  container_spec_memory_limit_MB        30 2.560000e+02 2.560000e+02        1647846000 2.560000e+02         1647846000  2.560000e+02       1647846000   2.560000e+02        1647847740\nnode-5.frontend-2      container_spec_memory_reservation_limit_MB        30 0.000000e+00 0.000000e+00        1647846000 0.000000e+00         1647846000  0.000000e+00       1647846000   0.000000e+00        1647847740\nnode-5.frontend-2             container_spec_memory_swap_limit_MB        30 2.560000e+02 2.560000e+02        1647846000 2.560000e+02         1647846000  2.560000e+02       1647846000   2.560000e+02        1647847740\nnode-5.frontend-2                    container_start_time_seconds        30 1.647144e+09 1.647144e+09        1647846000 1.647144e+09         1647846000  1.647144e+09       1647846000   1.647144e+09        1647847740\nnode-5.frontend-2                 container_tasks_state.iowaiting        30 0.000000e+00 0.000000e+00        1647846000 0.000000e+00         1647846000  0.000000e+00       1647846000   0.000000e+00        1647847740\nnode-5.frontend-2                   container_tasks_state.running        30 0.000000e+00 0.000000e+00        1647846000 0.000000e+00         1647846000  0.000000e+00       1647846000   0.000000e+00        1647847740\nnode-5.frontend-2                  container_tasks_state.sleeping        30 0.000000e+00 0.000000e+00        1647846000 0.000000e+00         1647846000  0.000000e+00       1647846000   0.000000e+00        1647847740\nnode-5.frontend-2                   container_tasks_state.stopped        30 0.000000e+00 0.000000e+00        1647846000 0.000000e+00         1647846000  0.000000e+00       1647846000   0.000000e+00        1647847740\nnode-5.frontend-2           container_tasks_state.uninterruptible        30 0.000000e+00 0.000000e+00        1647846000 0.000000e+00         1647846000  0.000000e+00       1647846000   0.000000e+00        1647847740\nnode-5.frontend-2                               container_threads        30 2.300000e+01 2.300000e+01        1647846000 2.300000e+01         1647846000  2.300000e+01       1647846000   2.300000e+01        1647847740\nnode-5.frontend-2                           container_threads_max        30 0.000000e+00 0.000000e+00        1647846000 0.000000e+00         1647846000  0.000000e+00       1647846000   0.000000e+00        1647847740\nnode-5.frontend-2           container_ulimits_soft.max_open_files        30 6.553600e+04 6.553600e+04        1647846000 6.553600e+04         1647846000  6.553600e+04       1647846000   6.553600e+04        1647847740",
+      "tipo": "tool_result",
+      "tool_call_id": "planner-check-0"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "origine": "planner",
+      "parametri": {
+        "cmdb_id": "node-1",
+        "end_unix": 1647847800,
+        "kpi_name": "system.io.r_s",
+        "start_unix": 1647846000
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "planner-check-1"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "origine": "planner",
+      "risposta": "Cloudbed: cloudbed-1\\nIntervallo Unix: 1647846000 - 1647847800\\nNodo: node-1\\nFiltro KPI: system.io.r_s\\nRecord analizzati: 30\\nGruppi trovati: 1\\nGruppi mostrati: 1\\n\\ncmdb_id      kpi_name  campioni     media  minimo  massimo  primo_timestamp  ultimo_timestamp\n node-1 system.io.r_s        30 16.966667     0.0    456.5       1647846000        1647847740",
+      "tipo": "tool_result",
+      "tool_call_id": "planner-check-1"
+    }
+  ],
+  "variant": "A1_8R_Planning",
+  "variant_scheme": "current",
+  "verification": {
+    "causa_verificata": false,
+    "nota": "Controlli deterministici pre-finalizzazione: nessuna verifica causale garantita.",
+    "piano": [
+      {
+        "arguments": {
+          "cmdb_id": "node-5.frontend-2",
+          "end_unix": 1647847800,
+          "start_unix": 1647846000
+        },
+        "candidate_index": 0,
+        "category": "container CPU load",
+        "component": "node-5.frontend-2",
+        "provenance": "regole_diagnostiche_v0.candidati_riportati[0]",
+        "rule_id": "R01",
+        "scope": "container",
+        "signal_interval_unix": [
+          1647846720,
+          1647846840
+        ],
+        "tool": "tool_get_container_metrics"
+      },
+      {
+        "arguments": {
+          "cmdb_id": "node-1",
+          "end_unix": 1647847800,
+          "kpi_name": "system.io.r_s",
+          "start_unix": 1647846000
+        },
+        "candidate_index": 13,
+        "category": "node disk read I/O consumption",
+        "component": "node-1",
+        "provenance": "regole_diagnostiche_v0.candidati_riportati[13]",
+        "rule_id": "R09",
+        "scope": "node",
+        "signal_interval_unix": [
+          1647846720,
+          1647846840
+        ],
+        "tool": "tool_get_node_metrics"
+      }
+    ],
+    "risposte_tool_del_planner": 2,
+    "stato_piano": "proposte_non_eseguite",
+    "tool_chiamati_dal_planner": 2,
+    "versione": "pre_finalization_verification_v1"
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-1_q050",
+  "claim_sha256": "f674c2b0e674c0c70342099a580be658b1172c4378cb2aa38f4aeeb5273e8d41",
+  "elapsed_seconds": 13.724,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-18T09:40:56Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":null,\"rule_name\":null,\"scope\":null,\"evidence_ids\":[\"E001\",\"E004\",\"E005\",\"E006\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Units are unverified for every metric (units_verified=false), so no threshold can be tied to a physical unit.\",\"No baseline from a healthy period is available, so a normal range cannot be established.\",\"There is no per-service or per-container evidence tying the node-6 anomaly to user-visible impact.\"],\"counterexamples\":[\"E004 shows rr_media and sr_media at 100.0 for all services in the whole window. A node-6 resource anomaly therefore did not coincide with any observed service-level failure, which counts against a rule that treats it as a fault indicator.\",\"E006 shows node-6 system.disk.used and system.mem.used back at about 3.67e9 and about 7.19e3 in 1647828900-1647829200. In the same window CPU averaged about 33.5 with a max of about 55.1, so the transient disk and memory excursion does not coincide with the later CPU rise.\"],\"limitations\":[\"The only observed deviation is on node-6. system.disk.used ranged from about 3.67e9 to 6.26e9 (E001). It was elevated in the first 300 s (mean about 5.74e9, E005) and back near 3.67e9 later (E006). Memory used ranged from 7152 to 7876 (E001, E005). CPU peaked at about 76.2 (E001). This is one incident, so any threshold would simply be fitted to it.\",\"Node-1 (E002) shows no comparable disk deviation. Its disk.used range is narrow, from about 1.0957e10 to 1.0965e10.\",\"The container metrics (E003) were truncated, covering only 60 of 616 groups. Most of the visible content is not informative, so no container-level signal could be assessed.\",\"The aggregated tables give only min, max and mean over 5-30 samples. The onset and duration of the disk and CPU excursions cannot be determined precisely.\",\"No cause is established. The observed excursions are detector observations, not a verified diagnosis (diagnosis_is_gt_verified=false). Inventing a metric, unit or threshold would not be justified.\"],\"pseudocode\":null}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "1f40fd32e7f579e0ac5764a97ad789079786ebba21eddd8ac43f4c7bb8bd8919",
+    "text_sha256": "1f40fd32e7f579e0ac5764a97ad789079786ebba21eddd8ac43f4c7bb8bd8919",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1_8R",
+  "logical_model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_dk_ablation_matrix_v0",
+  "provenance": {
+    "package_sha256": "0e2a9c5b7d3c0a9aae8981f7bba4d506a769820369d9a29b00913af107d1bce8",
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 13.66103,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 6094,
+            "output_token_details": {
+              "reasoning": 737
+            },
+            "output_tokens": 1521,
+            "total_tokens": 7615
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "source_d_record_sha256": "6a73d62218544e1c02da2129973bdc633b5d0e6dd71a4d7ea8948c212267f6dc",
+    "source_namespace": "data/rq2_v5_format_fair_v1",
+    "system_prompt_sha256": "7ffe92fab8e48230ef38e51ca8644b838a9f04788d8a7fa01c11401545446b63",
+    "variant": "K_NO_CAUSE"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":null,\"rule_name\":null,\"scope\":null,\"evidence_ids\":[\"E001\",\"E004\",\"E005\",\"E006\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Units are unverified for every metric (units_verified=false), so no threshold can be tied to a physical unit.\",\"No baseline from a healthy period is available, so a normal range cannot be established.\",\"There is no per-service or per-container evidence tying the node-6 anomaly to user-visible impact.\"],\"counterexamples\":[\"E004 shows rr_media and sr_media at 100.0 for all services in the whole window. A node-6 resource anomaly therefore did not coincide with any observed service-level failure, which counts against a rule that treats it as a fault indicator.\",\"E006 shows node-6 system.disk.used and system.mem.used back at about 3.67e9 and about 7.19e3 in 1647828900-1647829200. In the same window CPU averaged about 33.5 with a max of about 55.1, so the transient disk and memory excursion does not coincide with the later CPU rise.\"],\"limitations\":[\"The only observed deviation is on node-6. system.disk.used ranged from about 3.67e9 to 6.26e9 (E001). It was elevated in the first 300 s (mean about 5.74e9, E005) and back near 3.67e9 later (E006). Memory used ranged from 7152 to 7876 (E001, E005). CPU peaked at about 76.2 (E001). This is one incident, so any threshold would simply be fitted to it.\",\"Node-1 (E002) shows no comparable disk deviation. Its disk.used range is narrow, from about 1.0957e10 to 1.0965e10.\",\"The container metrics (E003) were truncated, covering only 60 of 616 groups. Most of the visible content is not informative, so no container-level signal could be assessed.\",\"The aggregated tables give only min, max and mean over 5-30 samples. The onset and duration of the disk and CPU excursions cannot be determined precisely.\",\"No cause is established. The observed excursions are detector observations, not a verified diagnosis (diagnosis_is_gt_verified=false). Inventing a metric, unit or threshold would not be justified.\"],\"pseudocode\":null}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 6094,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 1521,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:sonnet:A1_8R:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "67e3a97a4f1ee96902d3fd4e976e4d9a2cbe32ebce207a2c401c4d8f4d4759e7",
+  "runner_version": "rq2_dk_ablation_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "784277cc864eadf3ede7806f37f13af08979cfee",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:sonnet:A1_8R:K",
+  "started_at_utc": "2026-11-18T09:40:43Z",
+  "status": "RECORDED_COMPLETE"
+}

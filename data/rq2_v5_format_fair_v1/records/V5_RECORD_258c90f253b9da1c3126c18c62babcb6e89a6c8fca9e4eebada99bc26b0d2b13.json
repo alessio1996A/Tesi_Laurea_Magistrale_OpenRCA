@@ -1,0 +1,94 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-1_q050",
+  "claim_sha256": "c464ce1a3c15c8cb1ae745dbb27d6113142b55543fb3adbf2c95a6097aa676d6",
+  "elapsed_seconds": 7.122,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T11:58:24Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_cause_probe_v0\",\"decision\":\"abstain\",\"predicted_fault_type\":null,\"predicted_component\":null,\"confidence\":\"unassessed\",\"evidence_ids\":[\"E002\",\"E003\"],\"alternatives\":[\"Latency-only degradation in checkoutservice-grpc and frontend-http caused by a downstream dependency that was not observed (for example a service outside the sampled set or the network path between services)\",\"Transient load or CPU contention on node-6 (E001 shows a single maximum CPU usage of about 76%, but the mean is about 18%, so this is weakly supported)\",\"Resource throttling or saturation inside node-6.currencyservice-0 (E003 shows low throttling and stable CPU, so this is unlikely but not excluded from the sample)\",\"Measurement artifact or sampling noise in the 30-sample service and container aggregates\"],\"limitations\":[\"E002 shows elevated mean and max response time for checkoutservice-grpc (mean about 54.9) and frontend-http (mean about 50.1) while success and service-rate values are 100.0 for all services; this is a latency anomaly without an error signal, so it does not identify a fault type.\",\"E003 shows currencyservice-0 with low mean latency-related and CPU-related values; its own metrics do not match the latency pattern seen at the frontend and checkout services, so it cannot be confirmed as the cause.\",\"E004 returned no service logs for node-6 and no keyword, so no log-based fault evidence is available.\",\"E005 covers node-1 only and does not overlap with the node-6 services that show the anomaly, so it does not support a cross-node explanation.\",\"E001 and E003 are truncated in the middle of the observation, so some KPIs may be missing from the analysis.\",\"Units are not verified for any observation (units_verified is false), so magnitudes such as disk bytes or CPU percentages cannot be compared reliably.\",\"The bundle has no traces or dependency-graph data linking frontend or checkout calls to specific downstream components, so the failing component cannot be localized.\",\"The original instruction describes a failure in general terms, and the evidence shows no clear error or outage, so the failure type cannot be matched to the observed telemetry.\"]}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "85fb3f98e4740ee78aedb39ab5da728f67974ef8db21827961a8ff6c5c080765",
+    "text_sha256": "85fb3f98e4740ee78aedb39ab5da728f67974ef8db21827961a8ff6c5c080765",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1_8R",
+  "logical_model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "package_sha256": "39cae227ac153ce2892d5039dc19f347d3f7545a5fe58f10544aff9a733e04df",
+    "parents": [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:haiku:A1_8R:D"
+    ],
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 7.050559,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 4801,
+            "output_token_details": {
+              "reasoning": 508
+            },
+            "output_tokens": 1235,
+            "total_tokens": 6036
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "system_prompt_sha256": "81a5800500b3fafc23af4b7643e79a3d206c3ca6c80f6924514001ec85dc2a42"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_cause_probe_v0\",\"decision\":\"abstain\",\"predicted_fault_type\":null,\"predicted_component\":null,\"confidence\":\"unassessed\",\"evidence_ids\":[\"E002\",\"E003\"],\"alternatives\":[\"Latency-only degradation in checkoutservice-grpc and frontend-http caused by a downstream dependency that was not observed (for example a service outside the sampled set or the network path between services)\",\"Transient load or CPU contention on node-6 (E001 shows a single maximum CPU usage of about 76%, but the mean is about 18%, so this is weakly supported)\",\"Resource throttling or saturation inside node-6.currencyservice-0 (E003 shows low throttling and stable CPU, so this is unlikely but not excluded from the sample)\",\"Measurement artifact or sampling noise in the 30-sample service and container aggregates\"],\"limitations\":[\"E002 shows elevated mean and max response time for checkoutservice-grpc (mean about 54.9) and frontend-http (mean about 50.1) while success and service-rate values are 100.0 for all services; this is a latency anomaly without an error signal, so it does not identify a fault type.\",\"E003 shows currencyservice-0 with low mean latency-related and CPU-related values; its own metrics do not match the latency pattern seen at the frontend and checkout services, so it cannot be confirmed as the cause.\",\"E004 returned no service logs for node-6 and no keyword, so no log-based fault evidence is available.\",\"E005 covers node-1 only and does not overlap with the node-6 services that show the anomaly, so it does not support a cross-node explanation.\",\"E001 and E003 are truncated in the middle of the observation, so some KPIs may be missing from the analysis.\",\"Units are not verified for any observation (units_verified is false), so magnitudes such as disk bytes or CPU percentages cannot be compared reliably.\",\"The bundle has no traces or dependency-graph data linking frontend or checkout calls to specific downstream components, so the failing component cannot be localized.\",\"The original instruction describes a failure in general terms, and the evidence shows no clear error or outage, so the failure type cannot be matched to the observed telemetry.\"]}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 4801,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 1235,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:haiku:A1_8R:C",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "8f09dfa47b9b4fb1e63d1f4e500c30fd52a9aa587c4b1b21e5a434f1fb6532d5",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "C",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:haiku:A1_8R:C",
+  "started_at_utc": "2026-11-16T11:58:17Z",
+  "status": "RECORDED_COMPLETE"
+}

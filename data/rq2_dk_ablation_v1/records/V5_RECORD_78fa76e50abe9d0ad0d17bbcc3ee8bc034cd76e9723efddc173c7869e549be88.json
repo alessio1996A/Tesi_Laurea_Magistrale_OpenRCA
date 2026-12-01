@@ -1,0 +1,94 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-1_q050",
+  "claim_sha256": "1c1d0cad82fd13785311d3f34119ed8079246ccf14d8a93b8b3348faee5c1dc2",
+  "elapsed_seconds": 12.39,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-18T09:36:44Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Unconfirmed: latency elevation concentrated on the productcatalogservice / frontend request path, with node-6 (hosting productcatalogservice-0) as a possible locus. No fault class is established.\",\"rule_name\":null,\"scope\":\"cloudbed-1, window 1647828000-1647829800 (Unix seconds), components productcatalogservice-0 and node-6 as the candidate locus\",\"evidence_ids\":[\"E001\",\"E006\",\"E009\",\"E010\",\"E011\",\"E012\",\"E013\",\"E015\",\"E016\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"No rule is emitted because the observations do not yet support a falsifiable, threshold-backed signal set.\",\"Trace evidence (E006, E010, E012) shows spans of roughly 1000 ms to 1500 ms for productcatalogservice GetProduct, but these are filtered samples (min_duration_ms 1000 or 200) with no baseline, no per-window duration distribution, and no timestamp alignment to the node-6 CPU peaks.\",\"Node-level evidence is inconsistent: node-6 system.cpu.pct_usage has a window maximum of 76.18 but a mean of 18.374 (E011), and system.cpu.user has a maximum of 71.57 but a mean of 13.342 (E013). Peaks are not shown to coincide with the latency samples.\",\"Container CFS evidence for productcatalogservice-0 shows cfs_periods present but cfs_throttled_periods and cfs_throttled_seconds equal to 0 (E009), so the CPU-throttling hypothesis is not supported by the observed data.\",\"Service-level metrics (E001) show rr_media and sr_media of 100.0 for every service, while mrt_max is high for checkoutservice-grpc (71.833333) and frontend-http (74.607854). The source of this latency is not localized by the observation.\",\"Required thresholds and units are absent: units_verified is false for every evidence item, and the bundle explicitly does not infer units or KPI names. Any threshold would be invented.\",\"Several observations are truncated (E004, E005, E007, E008, E009, E010, E012, E013, E015, E016 are marked truncated or partially truncated in the middle), so the full set of relevant series is not available.\",\"Tool-call rejections (E002, E003) mean the node-wide and container-wide metric sweeps returned no data, leaving those scopes unobserved.\",\"The original instruction asks for the root cause of a failure, but the bundle records diagnosis_is_gt_verified=false and no observation confirms a causal mechanism. Detector observations are not root causes.\"],\"counterexamples\":[\"Elevated productcatalogservice span durations could be a downstream effect of a slow dependency (for example, a datastore or a caller-side queue) rather than a fault on productcatalogservice-0 or node-6.\",\"The node-6 CPU peak could be coincidental background activity that does not overlap the slow spans, so a rule tying the two would be falsified.\",\"Service-level mrt_max for frontend-http and checkoutservice-grpc can be elevated without the productcatalogservice path being involved, which would falsify a productcatalog-centric rule.\",\"A low-mean CPU with high peak pattern on node-6 may not produce any span slowdown in the trace samples, which would falsify a node-6 CPU-based rule.\"],\"limitations\":[\"Only 16 captured tool observations are present, with 9 marked truncated; the middle of several large outputs is missing.\",\"All observations have units_verified=false, so metric units, including durations in milliseconds versus microseconds and CPU usage as percentage versus fraction, are not confirmed.\",\"Trace results are conditioned on the duration filter in each call (200 ms, 1000 ms, or none), so they are not a representative distribution.\",\"The window is 30 minutes and the sample count per series is 30 at a 60-second step, so short bursts may be averaged away.\",\"Timestamps in trace output are not aligned with node or container series in the same way, so cross-signal temporal correlation cannot be established.\",\"No baseline or reference window outside the incident period was observed, so 'elevated' cannot be defined from the evidence.\",\"Candidate rule formulation would require explicit thresholds and units from a verified source before it could be evaluated; none are available here.\"],\"pseudocode\":null}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "1fbb97cbf814d209d107e8eb83d8e1426dc74fe2427b958bbb4e98793a679f40",
+    "text_sha256": "1fbb97cbf814d209d107e8eb83d8e1426dc74fe2427b958bbb4e98793a679f40",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A0",
+  "logical_model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_dk_ablation_matrix_v0",
+  "provenance": {
+    "package_sha256": "4e16d15770c99800246cb5ef8dca8e8e383ccbc609ce6e9ef6863d16f14febe7",
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 12.123443,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 12306,
+            "output_token_details": {
+              "reasoning": 916
+            },
+            "output_tokens": 2386,
+            "total_tokens": 14692
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "source_d_record_sha256": "c4635b5bdc7f1b4b3e9486d673ac2fcf62bc0ace4b5e4bacdecc033c093684c0",
+    "source_namespace": "data/rq2_v5_format_fair_v1",
+    "system_prompt_sha256": "7ffe92fab8e48230ef38e51ca8644b838a9f04788d8a7fa01c11401545446b63",
+    "variant": "K_NO_CAUSE"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Unconfirmed: latency elevation concentrated on the productcatalogservice / frontend request path, with node-6 (hosting productcatalogservice-0) as a possible locus. No fault class is established.\",\"rule_name\":null,\"scope\":\"cloudbed-1, window 1647828000-1647829800 (Unix seconds), components productcatalogservice-0 and node-6 as the candidate locus\",\"evidence_ids\":[\"E001\",\"E006\",\"E009\",\"E010\",\"E011\",\"E012\",\"E013\",\"E015\",\"E016\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"No rule is emitted because the observations do not yet support a falsifiable, threshold-backed signal set.\",\"Trace evidence (E006, E010, E012) shows spans of roughly 1000 ms to 1500 ms for productcatalogservice GetProduct, but these are filtered samples (min_duration_ms 1000 or 200) with no baseline, no per-window duration distribution, and no timestamp alignment to the node-6 CPU peaks.\",\"Node-level evidence is inconsistent: node-6 system.cpu.pct_usage has a window maximum of 76.18 but a mean of 18.374 (E011), and system.cpu.user has a maximum of 71.57 but a mean of 13.342 (E013). Peaks are not shown to coincide with the latency samples.\",\"Container CFS evidence for productcatalogservice-0 shows cfs_periods present but cfs_throttled_periods and cfs_throttled_seconds equal to 0 (E009), so the CPU-throttling hypothesis is not supported by the observed data.\",\"Service-level metrics (E001) show rr_media and sr_media of 100.0 for every service, while mrt_max is high for checkoutservice-grpc (71.833333) and frontend-http (74.607854). The source of this latency is not localized by the observation.\",\"Required thresholds and units are absent: units_verified is false for every evidence item, and the bundle explicitly does not infer units or KPI names. Any threshold would be invented.\",\"Several observations are truncated (E004, E005, E007, E008, E009, E010, E012, E013, E015, E016 are marked truncated or partially truncated in the middle), so the full set of relevant series is not available.\",\"Tool-call rejections (E002, E003) mean the node-wide and container-wide metric sweeps returned no data, leaving those scopes unobserved.\",\"The original instruction asks for the root cause of a failure, but the bundle records diagnosis_is_gt_verified=false and no observation confirms a causal mechanism. Detector observations are not root causes.\"],\"counterexamples\":[\"Elevated productcatalogservice span durations could be a downstream effect of a slow dependency (for example, a datastore or a caller-side queue) rather than a fault on productcatalogservice-0 or node-6.\",\"The node-6 CPU peak could be coincidental background activity that does not overlap the slow spans, so a rule tying the two would be falsified.\",\"Service-level mrt_max for frontend-http and checkoutservice-grpc can be elevated without the productcatalogservice path being involved, which would falsify a productcatalog-centric rule.\",\"A low-mean CPU with high peak pattern on node-6 may not produce any span slowdown in the trace samples, which would falsify a node-6 CPU-based rule.\"],\"limitations\":[\"Only 16 captured tool observations are present, with 9 marked truncated; the middle of several large outputs is missing.\",\"All observations have units_verified=false, so metric units, including durations in milliseconds versus microseconds and CPU usage as percentage versus fraction, are not confirmed.\",\"Trace results are conditioned on the duration filter in each call (200 ms, 1000 ms, or none), so they are not a representative distribution.\",\"The window is 30 minutes and the sample count per series is 30 at a 60-second step, so short bursts may be averaged away.\",\"Timestamps in trace output are not aligned with node or container series in the same way, so cross-signal temporal correlation cannot be established.\",\"No baseline or reference window outside the incident period was observed, so 'elevated' cannot be defined from the evidence.\",\"Candidate rule formulation would require explicit thresholds and units from a verified source before it could be evaluated; none are available here.\"],\"pseudocode\":null}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 12306,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 2386,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:haiku:A0:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "0d0b30b13ec0acc7d60fd87a0af0c49be4a344c6f4019bc4d46f61b8ea8d265d",
+  "runner_version": "rq2_dk_ablation_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "784277cc864eadf3ede7806f37f13af08979cfee",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:haiku:A0:K",
+  "started_at_utc": "2026-11-18T09:36:32Z",
+  "status": "RECORDED_COMPLETE"
+}

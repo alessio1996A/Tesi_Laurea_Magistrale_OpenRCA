@@ -1,0 +1,1046 @@
+{
+  "candidates": [
+    {
+      "admitted_to_l2": false,
+      "case_id": "cloudbed-2_q026",
+      "classes": [],
+      "eligibility_notes": [],
+      "eligible_for_l2": false,
+      "executable": false,
+      "harness": "A0",
+      "hypothesized_fault_type": "Application-level exception in adservice (NullPointerException in AdService.getAds) associated with reduced success rate of adservice-grpc; not confirmed as root cause.",
+      "l1_failures": [],
+      "l1_outcome": "NON_FORMALIZZABILE_NODE_CONTAINER",
+      "l1_pass": null,
+      "metrics": [
+        "NullPointerException log record count (keyword filter on adservice service logs)",
+        "sr (service success rate, as labeled by tool_get_service_metrics for adservice-grpc)"
+      ],
+      "model": "haiku",
+      "reason": "kpi_fuori_dal_catalogo_node_container: NullPointerException log record count (keyword filter on adservice service logs), sr (service success rate, as labeled by tool_get_service_metrics for adservice-grpc)",
+      "rule_name": "adservice_grpc_sr_below_baseline_with_npe_logs",
+      "rule_sha256": "03d29b4950766e43ad8d5f2757538fc3b93fa43f59122f2d7cfafbfd6e4606a2",
+      "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:haiku:A0:K"
+    },
+    {
+      "admitted_to_l2": false,
+      "case_id": "cloudbed-1_q032",
+      "classes": [],
+      "eligibility_notes": [],
+      "eligible_for_l2": false,
+      "executable": false,
+      "harness": "A0",
+      "hypothesized_fault_type": "Possible memory/CPU resource pressure on the cartservice-0 container (memory near its limit with CPU throttling) causing very slow cart-related spans. This is a detector hypothesis, not a verified root cause.",
+      "l1_failures": [],
+      "l1_outcome": "NON_FORMALIZZABILE_NODE_CONTAINER",
+      "l1_pass": null,
+      "metrics": [
+        "container_cpu_cfs_throttled_periods",
+        "container_memory_usage_MB",
+        "span_duration_cartservice-0"
+      ],
+      "model": "sonnet",
+      "reason": "kpi_fuori_dal_catalogo_node_container: span_duration_cartservice-0",
+      "rule_name": "cartservice-0 high memory plus CPU throttling plus multi-second spans",
+      "rule_sha256": "1a58e7710d179eb355872c26e6f8f02ab77b563dfc7e8cfae86f0d265c1fb4ad",
+      "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:sonnet:A0:K"
+    },
+    {
+      "admitted_to_l2": false,
+      "case_id": "cloudbed-1_q050",
+      "classes": [],
+      "eligibility_notes": [
+        "unita_incoerente"
+      ],
+      "eligible_for_l2": false,
+      "executable": true,
+      "harness": "A0",
+      "hypothesized_fault_type": "Possible container CPU limit/saturation (CFS throttling) on node-6.adservice2-0. This is only a detector observation; no causal link to the service latency has been shown.",
+      "l1_failures": [],
+      "l1_outcome": "NON_CLASSIFICABILE",
+      "l1_pass": true,
+      "metrics": [
+        "container_cpu_cfs_throttled_periods",
+        "container_cpu_cfs_throttled_seconds"
+      ],
+      "model": "sonnet",
+      "reason": "nessuna_firma_diretta_delle_quattro_classi: container_cpu_cfs_throttled_periods, container_cpu_cfs_throttled_seconds",
+      "rule_name": "container_cfs_throttling_nonzero_exploratory",
+      "rule_sha256": "b50d2f9c9a1d9f2a38c25d8f46cc664137d986b7cd4a4b80b01b3d0e6dfd4e74",
+      "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:sonnet:A0:K"
+    },
+    {
+      "admitted_to_l2": false,
+      "case_id": "cloudbed-2_q045",
+      "classes": [],
+      "eligibility_notes": [],
+      "eligible_for_l2": false,
+      "executable": false,
+      "harness": "A0",
+      "hypothesized_fault_type": "Possible DNS resolution timeout or connectivity problem between productcatalogservice and its TiDB backend (basic-tidb-external). This is a detector hypothesis, not a proven root cause.",
+      "l1_failures": [],
+      "l1_outcome": "NON_FORMALIZZABILE_NODE_CONTAINER",
+      "l1_pass": null,
+      "metrics": [
+        "count of productcatalogservice service-log records matching 'lookup basic-tidb-external.tidb-cluster ... i/o timeout' or 'unexpected EOF'",
+        "productcatalogservice-grpc sr_media"
+      ],
+      "model": "sonnet",
+      "reason": "kpi_fuori_dal_catalogo_node_container: count of productcatalogservice service-log records matching 'lookup basic-tidb-external.tidb-cluster ... i/o timeout' or 'unexpected EOF', productcatalogservice-grpc sr_media",
+      "rule_name": "productcatalogservice DNS-lookup timeout logs with degraded gRPC success rate",
+      "rule_sha256": "efdd71c5d509d6e07c5011caba86b883d9a3ed1c38f80b656ecf38ca8acc03b9",
+      "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:sonnet:A0:K"
+    },
+    {
+      "admitted_to_l2": false,
+      "case_id": "cloudbed-2_q026",
+      "classes": [],
+      "eligibility_notes": [],
+      "eligible_for_l2": false,
+      "executable": true,
+      "harness": "A1",
+      "hypothesized_fault_type": "Exploratory: node-level disk I/O / disk-space pressure on node-5 (burst of write activity with disk.used growth). This is a detector observation, not a verified root cause.",
+      "l1_failures": [],
+      "l1_outcome": "NON_CLASSIFICABILE",
+      "l1_pass": true,
+      "metrics": [
+        "system.disk.used",
+        "system.io.util"
+      ],
+      "model": "sonnet",
+      "reason": "nessuna_firma_diretta_delle_quattro_classi: system.disk.used, system.io.util",
+      "rule_name": "node5_io_util_spike_with_disk_used_jump",
+      "rule_sha256": "681f46799ba207c3cc36713decf98ae73cee96a7fecec2e95971ccff564d687e",
+      "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:sonnet:A1:K"
+    },
+    {
+      "admitted_to_l2": false,
+      "case_id": "cloudbed-2_q045",
+      "classes": [],
+      "eligibility_notes": [],
+      "eligible_for_l2": false,
+      "executable": false,
+      "harness": "A1",
+      "hypothesized_fault_type": "Possible database connectivity fault between productcatalogservice pods and the TiDB backend (dropped or bad connections). This is a detector observation, not a proven root cause.",
+      "l1_failures": [],
+      "l1_outcome": "NON_FORMALIZZABILE_NODE_CONTAINER",
+      "l1_pass": null,
+      "metrics": [
+        "productcatalogservice_service_log_lines_matching_driver_bad_connection",
+        "productcatalogservice_service_log_lines_matching_mysql_packets.go_unexpected_EOF"
+      ],
+      "model": "sonnet",
+      "reason": "kpi_fuori_dal_catalogo_node_container: productcatalogservice_service_log_lines_matching_driver_bad_connection, productcatalogservice_service_log_lines_matching_mysql_packets.go_unexpected_EOF",
+      "rule_name": "productcatalogservice_db_connection_error_log_burst",
+      "rule_sha256": "7b0ac48da7c95bbfaeb8312fafd07e5f8c9dc6c641e84916eb4624a71ba0ef77",
+      "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:sonnet:A1:K"
+    },
+    {
+      "admitted_to_l2": false,
+      "case_id": "cloudbed-1_q032",
+      "classes": [],
+      "eligibility_notes": [],
+      "eligible_for_l2": false,
+      "executable": false,
+      "harness": "A1_8R",
+      "hypothesized_fault_type": "Possible CPU contention or throttling on the cartservice-0 container (node-6) that raises cartservice latency. This is a hypothesis from detector observations only, not a verified root cause.",
+      "l1_failures": [],
+      "l1_outcome": "NON_FORMALIZZABILE_NODE_CONTAINER",
+      "l1_pass": null,
+      "metrics": [
+        "container_cpu_cfs_throttled_seconds (node-6.cartservice-0)",
+        "container_cpu_usage_seconds (node-6.cartservice-0)",
+        "mrt_max (cartservice-grpc)"
+      ],
+      "model": "sonnet",
+      "reason": "kpi_fuori_dal_catalogo_node_container: container_cpu_cfs_throttled_seconds (node-6.cartservice-0), container_cpu_usage_seconds (node-6.cartservice-0), mrt_max (cartservice-grpc)",
+      "rule_name": "cartservice-0 CPU burst with cfs throttling and cartservice latency spike (exploratory)",
+      "rule_sha256": "cb632f7c150fcafcf8eb85c8651da1bb9ea1a5c81809fedac4af7f767a493f17",
+      "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:sonnet:A1_8R:K"
+    },
+    {
+      "admitted_to_l2": false,
+      "case_id": "cloudbed-1_q032",
+      "classes": [
+        "container process termination"
+      ],
+      "eligibility_notes": [
+        "unita_incoerente"
+      ],
+      "eligible_for_l2": false,
+      "executable": true,
+      "harness": "A1_8R_Planning",
+      "hypothesized_fault_type": "Possible container restart of node-6.cartservice-0, inferred only from a change in the container start-time KPI. This is an observation, not a verified cause.",
+      "l1_failures": [],
+      "l1_outcome": "FORMALIZZABILE",
+      "l1_pass": true,
+      "metrics": [
+        "container_start_time_seconds"
+      ],
+      "model": "sonnet",
+      "reason": "classe: container process termination",
+      "rule_name": "cartservice_container_start_time_changed",
+      "rule_sha256": "4efeb0d2bc21c9686e83d07b513679cb43cf83034044117c03cf88edff1a843f",
+      "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:sonnet:A1_8R_Planning:K"
+    }
+  ],
+  "code_commit": "570d83177a8c492abc566aaff6e40993c4095688",
+  "created_utc": "2026-11-18T10:06:16Z",
+  "derived_freeze": {
+    "candidates": [
+      {
+        "case_id": "cloudbed-2_q026",
+        "caveats": [],
+        "classes": [],
+        "eligibility": null,
+        "executable": false,
+        "harness": "A0",
+        "l1_outcome": "NON_FORMALIZZABILE_NODE_CONTAINER",
+        "model": "haiku",
+        "reason": "kpi_fuori_dal_catalogo_node_container: NullPointerException log record count (keyword filter on adservice service logs), sr (service success rate, as labeled by tool_get_service_metrics for adservice-grpc)",
+        "required_history_seconds": 1800,
+        "rule_name": "adservice_grpc_sr_below_baseline_with_npe_logs",
+        "rule_sha256": "03d29b4950766e43ad8d5f2757538fc3b93fa43f59122f2d7cfafbfd6e4606a2",
+        "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:haiku:A0:K"
+      },
+      {
+        "case_id": "cloudbed-1_q032",
+        "caveats": [],
+        "classes": [],
+        "eligibility": null,
+        "executable": false,
+        "harness": "A0",
+        "l1_outcome": "NON_FORMALIZZABILE_NODE_CONTAINER",
+        "model": "sonnet",
+        "reason": "kpi_fuori_dal_catalogo_node_container: span_duration_cartservice-0",
+        "required_history_seconds": 600,
+        "rule_name": "cartservice-0 high memory plus CPU throttling plus multi-second spans",
+        "rule_sha256": "1a58e7710d179eb355872c26e6f8f02ab77b563dfc7e8cfae86f0d265c1fb4ad",
+        "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:sonnet:A0:K"
+      },
+      {
+        "case_id": "cloudbed-1_q050",
+        "caveats": [],
+        "classes": [],
+        "eligibility": {
+          "classes": [],
+          "classification": "NON_CLASSIFICABILE",
+          "conditions_ok": true,
+          "eligible_for_l2": false,
+          "history_ok": true,
+          "notes": [
+            "unita_incoerente"
+          ],
+          "unit_ok": false
+        },
+        "executable": true,
+        "harness": "A0",
+        "l1_outcome": "NON_CLASSIFICABILE",
+        "model": "sonnet",
+        "reason": "nessuna_firma_diretta_delle_quattro_classi: container_cpu_cfs_throttled_periods, container_cpu_cfs_throttled_seconds",
+        "required_history_seconds": 1800,
+        "rule_name": "container_cfs_throttling_nonzero_exploratory",
+        "rule_sha256": "b50d2f9c9a1d9f2a38c25d8f46cc664137d986b7cd4a4b80b01b3d0e6dfd4e74",
+        "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:sonnet:A0:K"
+      },
+      {
+        "case_id": "cloudbed-2_q045",
+        "caveats": [],
+        "classes": [],
+        "eligibility": null,
+        "executable": false,
+        "harness": "A0",
+        "l1_outcome": "NON_FORMALIZZABILE_NODE_CONTAINER",
+        "model": "sonnet",
+        "reason": "kpi_fuori_dal_catalogo_node_container: count of productcatalogservice service-log records matching 'lookup basic-tidb-external.tidb-cluster ... i/o timeout' or 'unexpected EOF', productcatalogservice-grpc sr_media",
+        "required_history_seconds": 1800,
+        "rule_name": "productcatalogservice DNS-lookup timeout logs with degraded gRPC success rate",
+        "rule_sha256": "efdd71c5d509d6e07c5011caba86b883d9a3ed1c38f80b656ecf38ca8acc03b9",
+        "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:sonnet:A0:K"
+      },
+      {
+        "case_id": "cloudbed-2_q026",
+        "caveats": [],
+        "classes": [],
+        "eligibility": {
+          "classes": [],
+          "classification": "NON_CLASSIFICABILE",
+          "conditions_ok": true,
+          "eligible_for_l2": false,
+          "history_ok": true,
+          "notes": [],
+          "unit_ok": true
+        },
+        "executable": true,
+        "harness": "A1",
+        "l1_outcome": "NON_CLASSIFICABILE",
+        "model": "sonnet",
+        "reason": "nessuna_firma_diretta_delle_quattro_classi: system.disk.used, system.io.util",
+        "required_history_seconds": 120,
+        "rule_name": "node5_io_util_spike_with_disk_used_jump",
+        "rule_sha256": "681f46799ba207c3cc36713decf98ae73cee96a7fecec2e95971ccff564d687e",
+        "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:sonnet:A1:K"
+      },
+      {
+        "case_id": "cloudbed-2_q045",
+        "caveats": [],
+        "classes": [],
+        "eligibility": null,
+        "executable": false,
+        "harness": "A1",
+        "l1_outcome": "NON_FORMALIZZABILE_NODE_CONTAINER",
+        "model": "sonnet",
+        "reason": "kpi_fuori_dal_catalogo_node_container: productcatalogservice_service_log_lines_matching_driver_bad_connection, productcatalogservice_service_log_lines_matching_mysql_packets.go_unexpected_EOF",
+        "required_history_seconds": 60,
+        "rule_name": "productcatalogservice_db_connection_error_log_burst",
+        "rule_sha256": "7b0ac48da7c95bbfaeb8312fafd07e5f8c9dc6c641e84916eb4624a71ba0ef77",
+        "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:sonnet:A1:K"
+      },
+      {
+        "case_id": "cloudbed-1_q032",
+        "caveats": [],
+        "classes": [],
+        "eligibility": null,
+        "executable": false,
+        "harness": "A1_8R",
+        "l1_outcome": "NON_FORMALIZZABILE_NODE_CONTAINER",
+        "model": "sonnet",
+        "reason": "kpi_fuori_dal_catalogo_node_container: container_cpu_cfs_throttled_seconds (node-6.cartservice-0), container_cpu_usage_seconds (node-6.cartservice-0), mrt_max (cartservice-grpc)",
+        "required_history_seconds": 1800,
+        "rule_name": "cartservice-0 CPU burst with cfs throttling and cartservice latency spike (exploratory)",
+        "rule_sha256": "cb632f7c150fcafcf8eb85c8651da1bb9ea1a5c81809fedac4af7f767a493f17",
+        "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:sonnet:A1_8R:K"
+      },
+      {
+        "case_id": "cloudbed-1_q032",
+        "caveats": [
+          "Rileva un RIAVVIO OSSERVABILE del container; non dimostra di per se' la causa della terminazione del processo."
+        ],
+        "classes": [
+          "container process termination"
+        ],
+        "eligibility": {
+          "classes": [
+            "container process termination"
+          ],
+          "classification": "FORMALIZZABILE",
+          "conditions_ok": true,
+          "eligible_for_l2": false,
+          "history_ok": true,
+          "notes": [
+            "unita_incoerente"
+          ],
+          "unit_ok": false
+        },
+        "executable": true,
+        "harness": "A1_8R_Planning",
+        "l1_outcome": "FORMALIZZABILE",
+        "model": "sonnet",
+        "reason": "classe: container process termination",
+        "required_history_seconds": 600,
+        "rule_name": "cartservice_container_start_time_changed",
+        "rule_sha256": "4efeb0d2bc21c9686e83d07b513679cb43cf83034044117c03cf88edff1a843f",
+        "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:sonnet:A1_8R_Planning:K"
+      }
+    ],
+    "catalog_sha256": "d357a8371e276822c398d8296ee27ed67e26079643bf0eb3ec428840e6c480a6",
+    "code_commit": "570d83177a8c492abc566aaff6e40993c4095688",
+    "created_utc": "2026-11-18T10:05:57Z",
+    "derived_from_freeze_sha256": "38d23b4c8b4369fafd4e145107e21260403b9ba4601e361031cd533b2fd8ea78",
+    "executable": [
+      [
+        "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:sonnet:A1_8R_Planning:K",
+        "4efeb0d2bc21c9686e83d07b513679cb43cf83034044117c03cf88edff1a843f"
+      ],
+      [
+        "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:sonnet:A0:K",
+        "b50d2f9c9a1d9f2a38c25d8f46cc664137d986b7cd4a4b80b01b3d0e6dfd4e74"
+      ],
+      [
+        "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:sonnet:A1:K",
+        "681f46799ba207c3cc36713decf98ae73cee96a7fecec2e95971ccff564d687e"
+      ]
+    ],
+    "executable_sha256": "9229047156c812f9a04cc28899975be8329ad9ff6fcc4f0b2ddbd7b5f17602a2",
+    "frozen_code_commit": "88e46580c38dd89cbfae8076ba0752776c1c12b5",
+    "l2_eligible": [],
+    "l2_eligible_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "parameters": {
+      "grid_seconds": 60,
+      "group_decision": "positive se almeno una cella e' vera; negative solo se nessuna cella e' vera e nessuna e' sconosciuta nella popolazione; abstain altrimenti",
+      "h_note": "convenzione operativa uguale per tutte le regole, pari a 1 e 5 passi di campionamento (60 s); NON e' una tolleranza certificata dallo scorer Microsoft",
+      "h_pre_seconds": 60,
+      "h_seconds": 300,
+      "l1": {
+        "cases": [
+          "cloudbed-1_q032",
+          "cloudbed-1_q050",
+          "cloudbed-2_q026",
+          "cloudbed-2_q045"
+        ],
+        "pass_criteria": {
+          "components_total_matches_catalog": true,
+          "executes_without_error": true,
+          "history_files_present": true,
+          "min_evaluable_fraction": 0.95,
+          "population_nonempty_in_every_case": true
+        },
+        "uses_ground_truth": false
+      },
+      "l2": {
+        "claim": "caso di studio di verifica operativa preliminare su una sola candidata; nessuna affermazione di generalizzazione",
+        "interval": "Clopper-Pearson 95% (esatto)",
+        "negative_coverage_min_exploratory": 0.6666666666666666,
+        "negatives_scope": "un TN vale solo per i componenti osservabili, non per l'intero livello",
+        "reference_component_not_observable": "il positivo e' NON_VALUTABILE: fuori dai denominatori di TP/FN, contato e nominato a parte",
+        "reported_with": "numero di regole provate (rules_tested) = tutte le candidate",
+        "target_class": "quella della tabella semantica congelata; nessuna regola senza classe",
+        "unit": "temporal_window_group",
+        "verdict_gate": "VERIFICATA_OPERATIVAMENTE solo con 0 FN, 0 FP, ogni positivo valutabile rilevato E localizzato (componente di riferimento tra quelli che scattano, primo scatto in [t_gt - H_pre, t_gt + H]) e copertura dei negativi ammissibili >= soglia esplorativa; altrimenti NON_VERIFICATA (prova contraria) o NON_VALUTABILE (lacuna)"
+      },
+      "l3": "non rivendicato",
+      "population": "componenti del livello con almeno un campione finito per OGNI KPI della regola nella finestra di gruppo; gli esclusi sono tutti contati e nominati; la copertura e' popolazione/totale; un negativo vale solo per la popolazione",
+      "unknown_logic": "Kleene a tre valori: una lacuna non e' mai trasformata in falso",
+      "windows": "finestre causali (t - w, t], estremo sinistro escluso; storia caricata da start - max(window_seconds) della regola"
+    },
+    "parameters_sha256": "7875e28f6075eb6e6b1ff3b29f963a06b38dbbc933bfe453fb54041f656a5ce0",
+    "protocol": "rq2_dk_l1_l2_exploratory_v1",
+    "rules_tested": 8,
+    "rules_tested_both_pipelines": 16,
+    "run": {
+      "namespace": "data/rq2_dk_ablation_v1",
+      "records_fingerprint_sha256": "106836a30f96038a138cb874e8af6fe5a9dcc8075d14547dbab670bacbc3c390",
+      "stages": 60
+    },
+    "schema": "rq2_dk_derived_freeze_v1",
+    "semantic_table_sha256": "642b9d2c5f3bfd1b6bb70fe93d4410e142b0addf99c301ce34055ee87289c981",
+    "sha256_of_body_without_this_field": "0769f39cd0a015e615264cfc330ddb1d5ac58a410c6bbb39a4e83ef52f5b3b41",
+    "sources_sha256": {
+      "rq2_k_l1_preflight.py": "673ab046419f8866665c83b383c22f41a072efdbb1d89a7a92b6ea3d07953e46",
+      "rq2_k_l1_protocol.py": "8de0ab363bad887512e6cd2811045210f709b569ad8e714092114306f7991065",
+      "rq2_k_records.py": "3a0a1641dfd6cef7660ab75794b0518462f8391e969e4326f024ed3eb3451982",
+      "rq2_k_rule_evaluation.py": "43b1dd98379ff49a50ccabada609b2e05ae4193a57bad03f4a5828fd2acda5de",
+      "rq2_k_rule_executor.py": "ed105d707dabb91f700409565fb55f075fa474fb0b712129a3d5798c1c3df1d8",
+      "rq2_rule_group_scorer.py": "c66c921d6b7e9d7274a2cedd2f7092976818b44cd3b08755c344b044648a6020"
+    },
+    "statement": "Freeze DERIVATO per l'ablazione D->K, costruito DOPO aver visto il numero di candidate dei 60 K senza causa e DOPO l'apertura dei sigillati nel run congelato. Codice, tabella semantica, parametri e criteri sono quelli del freeze del 16 novembre, verificati per hash.",
+    "version": "rq2_dk_l1_l2_v1"
+  },
+  "k_outcomes": {
+    "candidate": 8,
+    "insufficient_evidence": 51,
+    "not_complete:INVALID_OUTPUT": 1
+  },
+  "l1_report": {
+    "admitted_to_l2": [],
+    "admitted_to_l2_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "cases": [
+      "cloudbed-1_q032",
+      "cloudbed-1_q050",
+      "cloudbed-2_q026",
+      "cloudbed-2_q045"
+    ],
+    "code_commit": "570d83177a8c492abc566aaff6e40993c4095688",
+    "freeze_sha256": "0769f39cd0a015e615264cfc330ddb1d5ac58a410c6bbb39a4e83ef52f5b3b41",
+    "history_files_missing": {},
+    "protocol_version": "rq2_k_l1_protocol_v1",
+    "rules": [
+      {
+        "caveats": [],
+        "classes": [],
+        "eligible_for_l2": false,
+        "l1_failures": [],
+        "l1_outcome": "NON_CLASSIFICABILE",
+        "l1_pass": true,
+        "per_case": {
+          "cloudbed-1_q032": {
+            "cells": {
+              "false": 697,
+              "total": 1200,
+              "true": 503,
+              "unknown": 0
+            },
+            "components_excluded": [
+              "node-6.redis-cart-0",
+              "node-6.redis-cart2-0"
+            ],
+            "components_in_population": 40,
+            "components_total": 42,
+            "components_total_in_catalog": 42,
+            "decision": "positive",
+            "evaluable_fraction": 1.0,
+            "excluded_missing_metrics": {
+              "node-6.redis-cart-0": [
+                "container_cpu_cfs_throttled_periods",
+                "container_cpu_cfs_throttled_seconds"
+              ],
+              "node-6.redis-cart2-0": [
+                "container_cpu_cfs_throttled_periods",
+                "container_cpu_cfs_throttled_seconds"
+              ]
+            },
+            "firing_component_count": 21,
+            "firing_components": [
+              "node-5.cartservice2-0",
+              "node-5.checkoutservice-2",
+              "node-5.shippingservice-2",
+              "node-6.cartservice-0",
+              "node-6.cartservice-2",
+              "node-6.checkoutservice-0",
+              "node-6.checkoutservice-1",
+              "node-6.checkoutservice2-0",
+              "node-6.currencyservice-0",
+              "node-6.currencyservice-1",
+              "node-6.currencyservice-2",
+              "node-6.currencyservice2-0",
+              "node-6.frontend-0",
+              "node-6.frontend2-0",
+              "node-6.productcatalogservice-0",
+              "node-6.productcatalogservice-1",
+              "node-6.productcatalogservice-2",
+              "node-6.productcatalogservice2-0",
+              "node-6.shippingservice-0",
+              "node-6.shippingservice-1",
+              "node-6.shippingservice2-0"
+            ],
+            "first_fire_unix_by_component": {
+              "node-5.cartservice2-0": 1647759600,
+              "node-5.checkoutservice-2": 1647759600,
+              "node-5.shippingservice-2": 1647761220,
+              "node-6.cartservice-0": 1647759600,
+              "node-6.cartservice-2": 1647759600,
+              "node-6.checkoutservice-0": 1647759600,
+              "node-6.checkoutservice-1": 1647759600,
+              "node-6.checkoutservice2-0": 1647759600,
+              "node-6.currencyservice-0": 1647759600,
+              "node-6.currencyservice-1": 1647759600,
+              "node-6.currencyservice-2": 1647759600,
+              "node-6.currencyservice2-0": 1647759600,
+              "node-6.frontend-0": 1647759600,
+              "node-6.frontend2-0": 1647759600,
+              "node-6.productcatalogservice-0": 1647760080,
+              "node-6.productcatalogservice-1": 1647759600,
+              "node-6.productcatalogservice-2": 1647759600,
+              "node-6.productcatalogservice2-0": 1647759600,
+              "node-6.shippingservice-0": 1647761220,
+              "node-6.shippingservice-1": 1647761220,
+              "node-6.shippingservice2-0": 1647759600
+            },
+            "level": "container",
+            "population_coverage": 0.9523809523809523,
+            "reason": {},
+            "unknown_by_cause": {}
+          },
+          "cloudbed-1_q050": {
+            "cells": {
+              "false": 697,
+              "total": 1200,
+              "true": 503,
+              "unknown": 0
+            },
+            "components_excluded": [
+              "node-6.redis-cart-0",
+              "node-6.redis-cart2-0"
+            ],
+            "components_in_population": 40,
+            "components_total": 42,
+            "components_total_in_catalog": 42,
+            "decision": "positive",
+            "evaluable_fraction": 1.0,
+            "excluded_missing_metrics": {
+              "node-6.redis-cart-0": [
+                "container_cpu_cfs_throttled_periods",
+                "container_cpu_cfs_throttled_seconds"
+              ],
+              "node-6.redis-cart2-0": [
+                "container_cpu_cfs_throttled_periods",
+                "container_cpu_cfs_throttled_seconds"
+              ]
+            },
+            "firing_component_count": 20,
+            "firing_components": [
+              "node-5.cartservice2-0",
+              "node-5.checkoutservice-2",
+              "node-5.shippingservice-2",
+              "node-6.adservice2-0",
+              "node-6.cartservice-0",
+              "node-6.cartservice-1",
+              "node-6.cartservice-2",
+              "node-6.checkoutservice-0",
+              "node-6.checkoutservice-1",
+              "node-6.checkoutservice2-0",
+              "node-6.currencyservice-0",
+              "node-6.currencyservice-1",
+              "node-6.currencyservice-2",
+              "node-6.currencyservice2-0",
+              "node-6.frontend2-0",
+              "node-6.paymentservice-1",
+              "node-6.productcatalogservice2-0",
+              "node-6.shippingservice-0",
+              "node-6.shippingservice-1",
+              "node-6.shippingservice2-0"
+            ],
+            "first_fire_unix_by_component": {
+              "node-5.cartservice2-0": 1647829440,
+              "node-5.checkoutservice-2": 1647828000,
+              "node-5.shippingservice-2": 1647828000,
+              "node-6.adservice2-0": 1647828000,
+              "node-6.cartservice-0": 1647828000,
+              "node-6.cartservice-1": 1647828000,
+              "node-6.cartservice-2": 1647828000,
+              "node-6.checkoutservice-0": 1647828000,
+              "node-6.checkoutservice-1": 1647828000,
+              "node-6.checkoutservice2-0": 1647828000,
+              "node-6.currencyservice-0": 1647828000,
+              "node-6.currencyservice-1": 1647828000,
+              "node-6.currencyservice-2": 1647828000,
+              "node-6.currencyservice2-0": 1647829200,
+              "node-6.frontend2-0": 1647828000,
+              "node-6.paymentservice-1": 1647828000,
+              "node-6.productcatalogservice2-0": 1647828000,
+              "node-6.shippingservice-0": 1647828000,
+              "node-6.shippingservice-1": 1647828000,
+              "node-6.shippingservice2-0": 1647828000
+            },
+            "level": "container",
+            "population_coverage": 0.9523809523809523,
+            "reason": {},
+            "unknown_by_cause": {}
+          },
+          "cloudbed-2_q026": {
+            "cells": {
+              "false": 834,
+              "total": 1200,
+              "true": 366,
+              "unknown": 0
+            },
+            "components_excluded": [
+              "node-5.redis-cart-0",
+              "node-5.redis-cart2-0"
+            ],
+            "components_in_population": 40,
+            "components_total": 42,
+            "components_total_in_catalog": 42,
+            "decision": "positive",
+            "evaluable_fraction": 1.0,
+            "excluded_missing_metrics": {
+              "node-5.redis-cart-0": [
+                "container_cpu_cfs_throttled_periods",
+                "container_cpu_cfs_throttled_seconds"
+              ],
+              "node-5.redis-cart2-0": [
+                "container_cpu_cfs_throttled_periods",
+                "container_cpu_cfs_throttled_seconds"
+              ]
+            },
+            "firing_component_count": 20,
+            "firing_components": [
+              "node-5.cartservice-0",
+              "node-5.cartservice-1",
+              "node-5.cartservice-2",
+              "node-5.checkoutservice-0",
+              "node-5.checkoutservice-1",
+              "node-5.checkoutservice-2",
+              "node-5.checkoutservice2-0",
+              "node-5.currencyservice-1",
+              "node-5.currencyservice-2",
+              "node-5.paymentservice-0",
+              "node-5.paymentservice-1",
+              "node-5.recommendationservice-0",
+              "node-5.recommendationservice-1",
+              "node-5.recommendationservice-2",
+              "node-6.adservice2-0",
+              "node-6.cartservice2-0",
+              "node-6.currencyservice2-0",
+              "node-6.frontend2-0",
+              "node-6.productcatalogservice2-0",
+              "node-6.recommendationservice2-0"
+            ],
+            "first_fire_unix_by_component": {
+              "node-5.cartservice-0": 1647784800,
+              "node-5.cartservice-1": 1647784800,
+              "node-5.cartservice-2": 1647784800,
+              "node-5.checkoutservice-0": 1647784800,
+              "node-5.checkoutservice-1": 1647784800,
+              "node-5.checkoutservice-2": 1647784800,
+              "node-5.checkoutservice2-0": 1647784800,
+              "node-5.currencyservice-1": 1647784800,
+              "node-5.currencyservice-2": 1647784800,
+              "node-5.paymentservice-0": 1647784800,
+              "node-5.paymentservice-1": 1647784800,
+              "node-5.recommendationservice-0": 1647786000,
+              "node-5.recommendationservice-1": 1647786000,
+              "node-5.recommendationservice-2": 1647786000,
+              "node-6.adservice2-0": 1647784800,
+              "node-6.cartservice2-0": 1647784800,
+              "node-6.currencyservice2-0": 1647784800,
+              "node-6.frontend2-0": 1647784800,
+              "node-6.productcatalogservice2-0": 1647784800,
+              "node-6.recommendationservice2-0": 1647786000
+            },
+            "level": "container",
+            "population_coverage": 0.9523809523809523,
+            "reason": {},
+            "unknown_by_cause": {}
+          },
+          "cloudbed-2_q045": {
+            "cells": {
+              "false": 921,
+              "total": 1200,
+              "true": 279,
+              "unknown": 0
+            },
+            "components_excluded": [
+              "node-5.redis-cart-0",
+              "node-5.redis-cart2-0"
+            ],
+            "components_in_population": 40,
+            "components_total": 42,
+            "components_total_in_catalog": 42,
+            "decision": "positive",
+            "evaluable_fraction": 1.0,
+            "excluded_missing_metrics": {
+              "node-5.redis-cart-0": [
+                "container_cpu_cfs_throttled_periods",
+                "container_cpu_cfs_throttled_seconds"
+              ],
+              "node-5.redis-cart2-0": [
+                "container_cpu_cfs_throttled_periods",
+                "container_cpu_cfs_throttled_seconds"
+              ]
+            },
+            "firing_component_count": 15,
+            "firing_components": [
+              "node-5.adservice-0",
+              "node-5.adservice-1",
+              "node-5.adservice-2",
+              "node-5.cartservice-0",
+              "node-5.cartservice-1",
+              "node-5.checkoutservice-0",
+              "node-5.checkoutservice-1",
+              "node-5.checkoutservice-2",
+              "node-5.checkoutservice2-0",
+              "node-5.currencyservice-0",
+              "node-6.adservice2-0",
+              "node-6.currencyservice2-0",
+              "node-6.frontend2-0",
+              "node-6.paymentservice2-0",
+              "node-6.productcatalogservice2-0"
+            ],
+            "first_fire_unix_by_component": {
+              "node-5.adservice-0": 1647822360,
+              "node-5.adservice-1": 1647822420,
+              "node-5.adservice-2": 1647822420,
+              "node-5.cartservice-0": 1647820800,
+              "node-5.cartservice-1": 1647820800,
+              "node-5.checkoutservice-0": 1647820800,
+              "node-5.checkoutservice-1": 1647820800,
+              "node-5.checkoutservice-2": 1647820800,
+              "node-5.checkoutservice2-0": 1647820800,
+              "node-5.currencyservice-0": 1647820800,
+              "node-6.adservice2-0": 1647820800,
+              "node-6.currencyservice2-0": 1647820800,
+              "node-6.frontend2-0": 1647820800,
+              "node-6.paymentservice2-0": 1647820800,
+              "node-6.productcatalogservice2-0": 1647820800
+            },
+            "level": "container",
+            "population_coverage": 0.9523809523809523,
+            "reason": {},
+            "unknown_by_cause": {}
+          }
+        },
+        "reporting": "descrittivo_solo_L1",
+        "rule_name": "container_cfs_throttling_nonzero_exploratory",
+        "rule_sha256": "b50d2f9c9a1d9f2a38c25d8f46cc664137d986b7cd4a4b80b01b3d0e6dfd4e74",
+        "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:sonnet:A0:K"
+      },
+      {
+        "caveats": [],
+        "classes": [],
+        "eligible_for_l2": false,
+        "l1_failures": [],
+        "l1_outcome": "NON_CLASSIFICABILE",
+        "l1_pass": true,
+        "per_case": {
+          "cloudbed-1_q032": {
+            "cells": {
+              "false": 180,
+              "total": 180,
+              "true": 0,
+              "unknown": 0
+            },
+            "components_excluded": [],
+            "components_in_population": 6,
+            "components_total": 6,
+            "components_total_in_catalog": 6,
+            "decision": "negative",
+            "evaluable_fraction": 1.0,
+            "excluded_missing_metrics": {},
+            "firing_component_count": 0,
+            "firing_components": [],
+            "first_fire_unix_by_component": {},
+            "level": "node",
+            "population_coverage": 1.0,
+            "reason": {},
+            "unknown_by_cause": {}
+          },
+          "cloudbed-1_q050": {
+            "cells": {
+              "false": 180,
+              "total": 180,
+              "true": 0,
+              "unknown": 0
+            },
+            "components_excluded": [],
+            "components_in_population": 6,
+            "components_total": 6,
+            "components_total_in_catalog": 6,
+            "decision": "negative",
+            "evaluable_fraction": 1.0,
+            "excluded_missing_metrics": {},
+            "firing_component_count": 0,
+            "firing_components": [],
+            "first_fire_unix_by_component": {},
+            "level": "node",
+            "population_coverage": 1.0,
+            "reason": {},
+            "unknown_by_cause": {}
+          },
+          "cloudbed-2_q026": {
+            "cells": {
+              "false": 177,
+              "total": 180,
+              "true": 3,
+              "unknown": 0
+            },
+            "components_excluded": [],
+            "components_in_population": 6,
+            "components_total": 6,
+            "components_total_in_catalog": 6,
+            "decision": "positive",
+            "evaluable_fraction": 1.0,
+            "excluded_missing_metrics": {},
+            "firing_component_count": 2,
+            "firing_components": [
+              "node-5",
+              "node-6"
+            ],
+            "first_fire_unix_by_component": {
+              "node-5": 1647786000,
+              "node-6": 1647784800
+            },
+            "level": "node",
+            "population_coverage": 1.0,
+            "reason": {},
+            "unknown_by_cause": {}
+          },
+          "cloudbed-2_q045": {
+            "cells": {
+              "false": 177,
+              "total": 180,
+              "true": 3,
+              "unknown": 0
+            },
+            "components_excluded": [],
+            "components_in_population": 6,
+            "components_total": 6,
+            "components_total_in_catalog": 6,
+            "decision": "positive",
+            "evaluable_fraction": 1.0,
+            "excluded_missing_metrics": {},
+            "firing_component_count": 2,
+            "firing_components": [
+              "node-5",
+              "node-6"
+            ],
+            "first_fire_unix_by_component": {
+              "node-5": 1647822420,
+              "node-6": 1647820800
+            },
+            "level": "node",
+            "population_coverage": 1.0,
+            "reason": {},
+            "unknown_by_cause": {}
+          }
+        },
+        "reporting": "descrittivo_solo_L1",
+        "rule_name": "node5_io_util_spike_with_disk_used_jump",
+        "rule_sha256": "681f46799ba207c3cc36713decf98ae73cee96a7fecec2e95971ccff564d687e",
+        "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:sonnet:A1:K"
+      },
+      {
+        "caveats": [
+          "Rileva un RIAVVIO OSSERVABILE del container; non dimostra di per se' la causa della terminazione del processo."
+        ],
+        "classes": [
+          "container process termination"
+        ],
+        "eligible_for_l2": false,
+        "l1_failures": [],
+        "l1_outcome": "FORMALIZZABILE",
+        "l1_pass": true,
+        "per_case": {
+          "cloudbed-1_q032": {
+            "cells": {
+              "false": 1190,
+              "total": 1200,
+              "true": 10,
+              "unknown": 0
+            },
+            "components_excluded": [
+              "node-6.redis-cart-0",
+              "node-6.redis-cart2-0"
+            ],
+            "components_in_population": 40,
+            "components_total": 42,
+            "components_total_in_catalog": 42,
+            "decision": "positive",
+            "evaluable_fraction": 1.0,
+            "excluded_missing_metrics": {
+              "node-6.redis-cart-0": [
+                "container_start_time_seconds"
+              ],
+              "node-6.redis-cart2-0": [
+                "container_start_time_seconds"
+              ]
+            },
+            "firing_component_count": 1,
+            "firing_components": [
+              "node-6.cartservice-0"
+            ],
+            "first_fire_unix_by_component": {
+              "node-6.cartservice-0": 1647760080
+            },
+            "level": "container",
+            "population_coverage": 0.9523809523809523,
+            "reason": {},
+            "unknown_by_cause": {}
+          },
+          "cloudbed-1_q050": {
+            "cells": {
+              "false": 1200,
+              "total": 1200,
+              "true": 0,
+              "unknown": 0
+            },
+            "components_excluded": [
+              "node-6.redis-cart-0",
+              "node-6.redis-cart2-0"
+            ],
+            "components_in_population": 40,
+            "components_total": 42,
+            "components_total_in_catalog": 42,
+            "decision": "negative",
+            "evaluable_fraction": 1.0,
+            "excluded_missing_metrics": {
+              "node-6.redis-cart-0": [
+                "container_start_time_seconds"
+              ],
+              "node-6.redis-cart2-0": [
+                "container_start_time_seconds"
+              ]
+            },
+            "firing_component_count": 0,
+            "firing_components": [],
+            "first_fire_unix_by_component": {},
+            "level": "container",
+            "population_coverage": 0.9523809523809523,
+            "reason": {},
+            "unknown_by_cause": {}
+          },
+          "cloudbed-2_q026": {
+            "cells": {
+              "false": 1200,
+              "total": 1200,
+              "true": 0,
+              "unknown": 0
+            },
+            "components_excluded": [
+              "node-5.redis-cart-0",
+              "node-5.redis-cart2-0"
+            ],
+            "components_in_population": 40,
+            "components_total": 42,
+            "components_total_in_catalog": 42,
+            "decision": "negative",
+            "evaluable_fraction": 1.0,
+            "excluded_missing_metrics": {
+              "node-5.redis-cart-0": [
+                "container_start_time_seconds"
+              ],
+              "node-5.redis-cart2-0": [
+                "container_start_time_seconds"
+              ]
+            },
+            "firing_component_count": 0,
+            "firing_components": [],
+            "first_fire_unix_by_component": {},
+            "level": "container",
+            "population_coverage": 0.9523809523809523,
+            "reason": {},
+            "unknown_by_cause": {}
+          },
+          "cloudbed-2_q045": {
+            "cells": {
+              "false": 1198,
+              "total": 1200,
+              "true": 2,
+              "unknown": 0
+            },
+            "components_excluded": [
+              "node-5.redis-cart-0",
+              "node-5.redis-cart2-0"
+            ],
+            "components_in_population": 40,
+            "components_total": 42,
+            "components_total_in_catalog": 42,
+            "decision": "positive",
+            "evaluable_fraction": 1.0,
+            "excluded_missing_metrics": {
+              "node-5.redis-cart-0": [
+                "container_start_time_seconds"
+              ],
+              "node-5.redis-cart2-0": [
+                "container_start_time_seconds"
+              ]
+            },
+            "firing_component_count": 1,
+            "firing_components": [
+              "node-6.adservice2-0"
+            ],
+            "first_fire_unix_by_component": {
+              "node-6.adservice2-0": 1647822480
+            },
+            "level": "container",
+            "population_coverage": 0.9523809523809523,
+            "reason": {},
+            "unknown_by_cause": {}
+          }
+        },
+        "reporting": "descrittivo_solo_L1",
+        "rule_name": "cartservice_container_start_time_changed",
+        "rule_sha256": "4efeb0d2bc21c9686e83d07b513679cb43cf83034044117c03cf88edff1a843f",
+        "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:sonnet:A1_8R_Planning:K"
+      }
+    ],
+    "schema": "rq2_k_l1_report_v1",
+    "sealed_incidents_opened": false,
+    "uses_ground_truth": false
+  },
+  "protocol": "rq2_dk_l1_l2_exploratory_v1",
+  "schema": "rq2_dk_l1_report_v1",
+  "sealed_incidents_opened": false,
+  "sha256_of_body_without_this_field": "f654bf355761724830f663df9b2753f31d99e68e6f4ddbbacc1b5d8d19643f4b",
+  "table_summary": {
+    "candidates": 8,
+    "executable_sha256": "9229047156c812f9a04cc28899975be8329ad9ff6fcc4f0b2ddbd7b5f17602a2",
+    "outcome_counts": {
+      "FORMALIZZABILE": 1,
+      "NON_CLASSIFICABILE": 2,
+      "NON_FORMALIZZABILE_NODE_CONTAINER": 5
+    }
+  },
+  "uses_ground_truth": false,
+  "version": "rq2_dk_l1_l2_v1"
+}

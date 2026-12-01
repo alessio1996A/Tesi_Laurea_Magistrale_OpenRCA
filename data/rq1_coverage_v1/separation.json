@@ -1,0 +1,31 @@
+{
+  "four_classes_outside_ood_holdout": 9,
+  "note": "Solo la riga di record.csv del caso (non i guasti aggiuntivi dei multiguasto); conteggi aggregati, nessun case_id.",
+  "per_split": {
+    "development": {
+      "cases": 92
+    },
+    "evaluation": {
+      "cases": 23
+    },
+    "mixed_quarantine": {
+      "cases": 18,
+      "class:container packet loss": 3,
+      "class:container process termination": 3,
+      "class:container write I/O load": 2,
+      "class:node CPU spike": 1,
+      "in_four_classes": 9
+    },
+    "ood_holdout": {
+      "cases": 15,
+      "class:container packet loss": 5,
+      "class:container process termination": 4,
+      "class:container write I/O load": 3,
+      "class:node CPU spike": 3,
+      "in_four_classes": 15
+    }
+  },
+  "provider_calls": 0,
+  "separation_holds": false,
+  "version": "rq1_coverage_stratification_v1_separation"
+}

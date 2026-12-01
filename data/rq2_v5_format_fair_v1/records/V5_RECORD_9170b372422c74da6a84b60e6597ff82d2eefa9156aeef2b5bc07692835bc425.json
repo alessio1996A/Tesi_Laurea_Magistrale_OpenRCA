@@ -1,0 +1,95 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-1_q050",
+  "claim_sha256": "63db96b33f2ec238e5bbb3c20c2a179cbfaf92ecf8e15334c13164c580648644",
+  "elapsed_seconds": 7.39,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T11:58:31Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":null,\"rule_name\":null,\"scope\":\"Latency anomaly observed on checkoutservice-grpc and frontend-http in cloudbed-1 during 1647828000-1647829800 (node-6 sample). Root cause not localized.\",\"evidence_ids\":[\"E001\",\"E002\",\"E003\",\"E004\",\"E005\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"No baseline or reference window is observed, so no threshold can be justified from the evidence.\",\"Units are not verified (units_verified is false for every observation), so magnitudes cannot be compared or thresholded.\",\"No error or availability signal is present: success and service-rate values are 100.0 for all 11 services in E002.\",\"No service logs exist for node-6 (E004), and no traces or dependency-graph data link frontend or checkout calls to a downstream component.\",\"The upstream cause probe (decision=abstain, predicted_fault_type=null, predicted_component=null) provides no verified fault type or component.\",\"E001 and E003 are truncated in the middle, so some KPIs may be missing from the analysis.\",\"E005 covers node-1 only and does not overlap with the node-6 services showing latency.\"],\"counterexamples\":[\"Mean response time for checkoutservice-grpc and frontend-http is elevated (E002) while node-6 CPU mean is about 18% (E001). A CPU-based rule would miss this latency-only pattern, and a latency-based rule has no verified baseline.\",\"currencyservice-0 shows low throttling and stable CPU (E003), so a container-saturation rule on that component would not explain the frontend and checkout latency.\",\"A latency-only anomaly with no error signal could arise from a downstream dependency outside the sampled set, network-path delay, or sampling artifacts, and this bundle cannot distinguish among them.\"],\"limitations\":[\"Single 30-minute window with 30 samples per group; no pre-incident baseline is available to define normal latency or CPU levels.\",\"Only five observations were captured, and the bundle has no traces, dependency graph, or verified units.\",\"The observed metric name for response time is a column label (mrt_media, mrt_max) with unverified units, so it cannot be used as a condition without assumed units or thresholds.\",\"The original instruction describes a failure in general terms, and the telemetry shows no clear outage, so the failure type cannot be matched to the observations.\",\"The upstream cause probe is explicitly unverified and its alternatives are not confirmed; no fault type or component is established.\",\"Any threshold chosen now would be invented, which the rule-drafting constraints prohibit.\"],\"pseudocode\":null}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "2177f653188f3ee7dd1e5d30d1c4cbbf3f1456fd4a29bb5e38545b752beb228e",
+    "text_sha256": "2177f653188f3ee7dd1e5d30d1c4cbbf3f1456fd4a29bb5e38545b752beb228e",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1_8R",
+  "logical_model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "package_sha256": "e4ae72cdfbf87beb02766ef9fcb9e2344dd1a2400ad782d2fcfb32876a7172b6",
+    "parents": [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:haiku:A1_8R:C",
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:haiku:A1_8R:D"
+    ],
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 7.312743,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 5770,
+            "output_token_details": {
+              "reasoning": 610
+            },
+            "output_tokens": 1511,
+            "total_tokens": 7281
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "system_prompt_sha256": "0935e2b7232715b623bb174f0a059387659f8d9bc7939804c8a372d8aa27ba71"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":null,\"rule_name\":null,\"scope\":\"Latency anomaly observed on checkoutservice-grpc and frontend-http in cloudbed-1 during 1647828000-1647829800 (node-6 sample). Root cause not localized.\",\"evidence_ids\":[\"E001\",\"E002\",\"E003\",\"E004\",\"E005\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"No baseline or reference window is observed, so no threshold can be justified from the evidence.\",\"Units are not verified (units_verified is false for every observation), so magnitudes cannot be compared or thresholded.\",\"No error or availability signal is present: success and service-rate values are 100.0 for all 11 services in E002.\",\"No service logs exist for node-6 (E004), and no traces or dependency-graph data link frontend or checkout calls to a downstream component.\",\"The upstream cause probe (decision=abstain, predicted_fault_type=null, predicted_component=null) provides no verified fault type or component.\",\"E001 and E003 are truncated in the middle, so some KPIs may be missing from the analysis.\",\"E005 covers node-1 only and does not overlap with the node-6 services showing latency.\"],\"counterexamples\":[\"Mean response time for checkoutservice-grpc and frontend-http is elevated (E002) while node-6 CPU mean is about 18% (E001). A CPU-based rule would miss this latency-only pattern, and a latency-based rule has no verified baseline.\",\"currencyservice-0 shows low throttling and stable CPU (E003), so a container-saturation rule on that component would not explain the frontend and checkout latency.\",\"A latency-only anomaly with no error signal could arise from a downstream dependency outside the sampled set, network-path delay, or sampling artifacts, and this bundle cannot distinguish among them.\"],\"limitations\":[\"Single 30-minute window with 30 samples per group; no pre-incident baseline is available to define normal latency or CPU levels.\",\"Only five observations were captured, and the bundle has no traces, dependency graph, or verified units.\",\"The observed metric name for response time is a column label (mrt_media, mrt_max) with unverified units, so it cannot be used as a condition without assumed units or thresholds.\",\"The original instruction describes a failure in general terms, and the telemetry shows no clear outage, so the failure type cannot be matched to the observations.\",\"The upstream cause probe is explicitly unverified and its alternatives are not confirmed; no fault type or component is established.\",\"Any threshold chosen now would be invented, which the rule-drafting constraints prohibit.\"],\"pseudocode\":null}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 5770,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 1511,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:haiku:A1_8R:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "852830e50938761175b78298ff14438fa814f5ff6be4accdeab43a36842eb30b",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:haiku:A1_8R:K",
+  "started_at_utc": "2026-11-16T11:58:24Z",
+  "status": "RECORDED_COMPLETE"
+}

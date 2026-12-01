@@ -1,0 +1,229 @@
+{
+  "case_id": "cloudbed-2_q054",
+  "cloudbed": "cloudbed-2",
+  "error": null,
+  "evaluation20_provenance": {
+    "git_commit": "e4845e7fe9a399e10dd2db6f320dfeaeeddf3379",
+    "model_key": "gemini",
+    "model_name": "gemini-3.5-flash-lite",
+    "plan_sha256": "d390d7acd3db6931c48a64bcd35757ebadf7a7dbdb12b718c1154b45e8757342",
+    "provider": "google",
+    "provider_max_retries": 0,
+    "provider_versions": {
+      "google-genai": "2.34.0",
+      "langchain-core": "1.7.1",
+      "langchain-google-genai": "4.4.2",
+      "langgraph": "1.2.18"
+    },
+    "run_id": "openrca_harness_evaluation20_cross_model_v1__gemini__cloudbed-2_q054__a1_8r_planning__r01"
+  },
+  "evidence_sha256": "c627e8a96683b548c72034c01d655e1b45d0741df66685b880d356e76c74df4d",
+  "exploration_round_limit": 4,
+  "historical_variant": "A1_VERIFY",
+  "json_status": "valid_json",
+  "max_tool_rounds": 6,
+  "max_verification_checks": 2,
+  "metrics": {
+    "duration_seconds": 67.692,
+    "end_to_end_seconds": 77.084,
+    "exploration_tool_rounds": 4,
+    "input_tokens": 45485,
+    "llm_calls": 5,
+    "output_tokens": 279,
+    "preprocessing_seconds": 9.352,
+    "token_usage_complete": true,
+    "tool_calls": 6,
+    "tool_rounds": 6,
+    "total_tokens": 45764,
+    "verification_tool_calls": 2,
+    "verification_tool_results": 2,
+    "verification_tool_rounds": 2
+  },
+  "model": "gemini-3.5-flash-lite",
+  "model_provider": "google",
+  "output_contract_mode": "v2_enforce",
+  "output_contract_v2": {
+    "chronological_order": null,
+    "contract": "openrca_v2_task_aware_v1",
+    "diagnosed_faults": 1,
+    "error": null,
+    "expected_faults": 1,
+    "extra_fields": [],
+    "required_fields": [
+      "root cause occurrence datetime",
+      "root cause component"
+    ],
+    "task_index": "task_5",
+    "temporal_outliers": [],
+    "timestamp_in_window": true,
+    "valid": true
+  },
+  "prediction": "{\"1\": {\"root cause occurrence datetime\": \"2022-03-21 12:57:00\", \"root cause component\": \"node-2\"}}",
+  "query_index": 54,
+  "raw_response": "{\n  \"1\": {\n    \"root cause occurrence datetime\": \"2022-03-21 12:57:00\",\n    \"root cause component\": \"node-2\"\n  }\n}",
+  "system_prompt_sha256": "79c7e6aafa6078f0051ab1f40eb63305fa2951ec63fee134831cc0b904f9eae8",
+  "task_index": "task_5",
+  "tool_trajectory": [
+    {
+      "nome": "tool_get_traces",
+      "origine": "llm",
+      "parametri": {
+        "end_unix": 1647838800,
+        "max_rows": 20,
+        "start_unix": 1647837000
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "call_5248431469932755781"
+    },
+    {
+      "nome": "tool_get_traces",
+      "origine": "llm",
+      "risposta": "Intervallo: 1647837000 - 1647838800\nComponente: Tutti\nTrace ID: Tutti\nDurata Minima (ms): Nessuna\nSpan trovati: 271785\nSpan mostrati: 20\n\n    timestamp           cmdb_id          span_id                         trace_id  duration                         operation_name      parent_span status_code\n1647838018788 checkoutservice-1 6f380ea86e773bcb dffc47fbf015c0ff38e0e76aec8dd064 60017.607 hipstershop.CheckoutService/PlaceOrder 72f949883e292514          13\n1647837986703 checkoutservice-1 56ba796db13fdd0c b69fe8b90176b6f5a2221a18fc707796 60014.110 hipstershop.CheckoutService/PlaceOrder 0ef802c89832e6f0          14\n1647838128841        frontend-1 303c59ddbff6bc6d 33a2809739abcd68215635aa24c45abc 60000.507             hipstershop.Frontend/Recv.              NaN          13\n1647838003880        frontend-0 cba08e6a9673dd8b 9684d6c001d1db46e20a1b162db6eb58 60000.401             hipstershop.Frontend/Recv.              NaN          13\n1647838002497        frontend-0 9f96720c926a94ee c20094e7fce859ef014a679716dd0c95 60000.398             hipstershop.Frontend/Recv.              NaN          13\n1647838072150        frontend-1 3058abec35b69d48 8f8afb46b60c9752a190e6708c86f7e5 60000.390             hipstershop.Frontend/Recv.              NaN          13\n1647838208267        frontend-2 1c627e442848ad11 ff9d80aadccd70447b1ecf90cc6df755 60000.378             hipstershop.Frontend/Recv.              NaN          13\n1647838122613        frontend-2 c5e2b7272456bbc7 afd3eabb8b9c89e2d4f67634fa55e55e 60000.358             hipstershop.Frontend/Recv.              NaN          13\n1647838018787        frontend-2 02a1715005443ee0 dffc47fbf015c0ff38e0e76aec8dd064 60000.343             hipstershop.Frontend/Recv.              NaN          13\n1647838244299        frontend-1 bdd8a88efb724193 123bfa76dbb2b65533e8dd4b85ab4d5c 60000.342             hipstershop.Frontend/Recv.              NaN          13\n1647838179605        frontend-2 e6d59f8c0d09ab4d ea4ad738eb248d186c8cb02e41b35411 60000.333             hipstershop.Frontend/Recv.              NaN          13\n1647838072642        frontend-2 ca7ffff9f103401c 896e53504319affb39e473cf29d7626e 60000.332             hipstershop.Frontend/Recv.              NaN          13\n1647838020037        frontend-2 825470f9c8ddeb9e 81a55cc5a4a8d5b99663245287488e00 60000.331             hipstershop.Frontend/Recv.              NaN          13\n1647838111832        frontend-2 aa0e1519e9c0448a 3a0c65ac173ad1433b5eb28e888d7eb0 60000.313             hipstershop.Frontend/Recv.              NaN          13\n1647838018607        frontend-0 b8f0cfe5b1372869 85c192c9679a89b03fce1abea88dd51c 60000.311             hipstershop.Frontend/Recv.              NaN          13\n1647838118687        frontend-2 187810bae933167a eae8edf62af69b15c9012513b3b52a43 60000.310             hipstershop.Frontend/Recv.              NaN          13\n1647838066405        frontend-1 6422be3cefa3e2a3 5d7374c48841327b996645d5a7f705bf 60000.279             hipstershop.Frontend/Recv.              NaN          13\n1647838170634        frontend-2 7bd4d351f5c6e5ca 1a7b591fef4a12803608df55f0071846 60000.275             hipstershop.Frontend/Recv.              NaN          13\n1647837986702        frontend-1 d33752d7a4e2c669 b69fe8b90176b6f5a2221a18fc707796 60000.266             hipstershop.Frontend/Recv.              NaN          13\n1647838123412        frontend-0 5b8a83490ac93a18 75ff0738b435d58a751db17bafe97402 60000.261             hipstershop.Frontend/Recv.              NaN          13",
+      "tipo": "tool_result",
+      "tool_call_id": "call_5248431469932755781"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "origine": "llm",
+      "parametri": {
+        "end_unix": 1647838800,
+        "service_name": "checkoutservice",
+        "start_unix": 1647837000
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "call_346229569062285396"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "origine": "llm",
+      "risposta": "Nessuna metrica trovata per il servizio checkoutservice.",
+      "tipo": "tool_result",
+      "tool_call_id": "call_346229569062285396"
+    },
+    {
+      "nome": "tool_get_logs",
+      "origine": "llm",
+      "parametri": {
+        "end_unix": 1647838800,
+        "keyword": "error",
+        "log_type": "service",
+        "max_rows": 20,
+        "start_unix": 1647837000
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "call_14159352655471572834"
+    },
+    {
+      "nome": "tool_get_logs",
+      "origine": "llm",
+      "risposta": "Intervallo Unix: 1647837000 - 1647838800\nTipo Log: service\nComponente: Tutti\nFiltro: error\nRecord trovati: 32\nRecord mostrati: 20\n\n              log_id  timestamp    cmdb_id                         log_name                                   value\n4_nNqn8B8vQa58bZMc_y 1647838046 frontend-1 log_frontend-service_application severity: error, message: request error\nQ_nNqn8B8vQa58bZb9vR 1647838062 frontend-0 log_frontend-service_application severity: error, message: request error\nUPnNqn8B8vQa58bZd92h 1647838063 frontend-0 log_frontend-service_application severity: error, message: request error\nSfnNqn8B8vQa58bZtuZP 1647838078 frontend-0 log_frontend-service_application severity: error, message: request error\ncvnNqn8B8vQa58bZvucN 1647838078 frontend-2 log_frontend-service_application severity: error, message: request error\ndvnNqn8B8vQa58bZvucN 1647838080 frontend-2 log_frontend-service_application severity: error, message: request error\nqfnNqn8B8vQa58bZ-O-Q 1647838096 frontend-0 log_frontend-service_application severity: error, message: request error\nSvnOqn8B8vQa58bZE_PQ 1647838104 frontend-2 log_frontend-service_application severity: error, message: request error\n6PnOqn8B8vQa58bZPvd2 1647838112 frontend-2 log_frontend-service_application severity: error, message: request error\nFvnOqn8B8vQa58bZaf3E 1647838125 frontend-0 log_frontend-service_application severity: error, message: request error\nKfnOqn8B8vQa58bZaf3E 1647838126 frontend-1 log_frontend-service_application severity: error, message: request error\nE_rOqn8B8vQa58bZfgDt 1647838132 frontend-2 log_frontend-service_application severity: error, message: request error\nFfrOqn8B8vQa58bZfgDt 1647838132 frontend-1 log_frontend-service_application severity: error, message: request error\n4vrOqn8B8vQa58bZpAJV 1647838141 frontend-0 log_frontend-service_application severity: error, message: request error\nu_rOqn8B8vQa58bZxgV_ 1647838150 frontend-0 log_frontend-service_application severity: error, message: request error\nOPrOqn8B8vQa58bZ_Qyu 1647838163 frontend-2 log_frontend-service_application severity: error, message: request error\niPrPqn8B8vQa58bZEQ3z 1647838169 frontend-0 log_frontend-service_application severity: error, message: request error\nuPrPqn8B8vQa58bZHg40 1647838171 frontend-2 log_frontend-service_application severity: error, message: request error\n0frPqn8B8vQa58bZOhJl 1647838178 frontend-2 log_frontend-service_application severity: error, message: request error\nQvrPqn8B8vQa58bZRxRq 1647838182 frontend-2 log_frontend-service_application severity: error, message: request error",
+      "tipo": "tool_result",
+      "tool_call_id": "call_14159352655471572834"
+    },
+    {
+      "nome": "tool_get_traces",
+      "origine": "llm",
+      "parametri": {
+        "end_unix": 1647838020,
+        "max_rows": 10,
+        "min_duration_ms": 50000,
+        "start_unix": 1647837900
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "call_8124740441292782325"
+    },
+    {
+      "nome": "tool_get_traces",
+      "origine": "llm",
+      "risposta": "Intervallo: 1647837900 - 1647838020\nComponente: Tutti\nTrace ID: Tutti\nDurata Minima (ms): 50000\nSpan trovati: 16\nSpan mostrati: 10\n\n    timestamp           cmdb_id          span_id                         trace_id  duration                         operation_name      parent_span status_code\n1647838018788 checkoutservice-1 6f380ea86e773bcb dffc47fbf015c0ff38e0e76aec8dd064 60017.607 hipstershop.CheckoutService/PlaceOrder 72f949883e292514          13\n1647837986703 checkoutservice-1 56ba796db13fdd0c b69fe8b90176b6f5a2221a18fc707796 60014.110 hipstershop.CheckoutService/PlaceOrder 0ef802c89832e6f0          14\n1647838003880        frontend-0 cba08e6a9673dd8b 9684d6c001d1db46e20a1b162db6eb58 60000.401             hipstershop.Frontend/Recv.              NaN          13\n1647838002497        frontend-0 9f96720c926a94ee c20094e7fce859ef014a679716dd0c95 60000.398             hipstershop.Frontend/Recv.              NaN          13\n1647838018787        frontend-2 02a1715005443ee0 dffc47fbf015c0ff38e0e76aec8dd064 60000.343             hipstershop.Frontend/Recv.              NaN          13\n1647838018607        frontend-0 b8f0cfe5b1372869 85c192c9679a89b03fce1abea88dd51c 60000.311             hipstershop.Frontend/Recv.              NaN          13\n1647837986702        frontend-1 d33752d7a4e2c669 b69fe8b90176b6f5a2221a18fc707796 60000.266             hipstershop.Frontend/Recv.              NaN          13\n1647838002497        frontend-0 03d82cf5fd29d25d c20094e7fce859ef014a679716dd0c95 60000.034 hipstershop.CheckoutService/PlaceOrder 9f96720c926a94ee           1\n1647838002498 checkoutservice-0 09392eb4ef70c80d c20094e7fce859ef014a679716dd0c95 59999.991 hipstershop.CheckoutService/PlaceOrder 03d82cf5fd29d25d          14\n1647838018787        frontend-2 72f949883e292514 dffc47fbf015c0ff38e0e76aec8dd064 59999.971 hipstershop.CheckoutService/PlaceOrder 02a1715005443ee0           1",
+      "tipo": "tool_result",
+      "tool_call_id": "call_8124740441292782325"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "origine": "planner",
+      "parametri": {
+        "cmdb_id": "node-5.shippingservice2-0",
+        "end_unix": 1647838800,
+        "start_unix": 1647837000
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "planner-check-0"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "origine": "planner",
+      "risposta": "Intervallo Unix (secondi): 1647837000 - 1647838800\nFiltro componente: node-5.shippingservice2-0\nFiltro KPI: Nessuno\nRecord analizzati: 1920\nGruppi componente/KPI trovati: 64\nGruppi mostrati: 64\n\n                  cmdb_id                                        kpi_name  campioni        media       minimo  timestamp_minimo      massimo  timestamp_massimo  primo_valore  primo_timestamp  ultimo_valore  ultimo_timestamp\nnode-5.shippingservice2-0                       container_cpu_cfs_periods        30 4.456667e+01 2.750000e+01        1647837240 7.150000e+01         1647838320  3.000000e+01       1647837000   6.850000e+01        1647838740\nnode-5.shippingservice2-0             container_cpu_cfs_throttled_periods        30 0.000000e+00 0.000000e+00        1647837000 0.000000e+00         1647837000  0.000000e+00       1647837000   0.000000e+00        1647838740\nnode-5.shippingservice2-0             container_cpu_cfs_throttled_seconds        30 0.000000e+00 0.000000e+00        1647837000 0.000000e+00         1647837000  0.000000e+00       1647837000   0.000000e+00        1647838740\nnode-5.shippingservice2-0                  container_cpu_load_average_10s        30 0.000000e+00 0.000000e+00        1647837000 0.000000e+00         1647837000  0.000000e+00       1647837000   0.000000e+00        1647838740\nnode-5.shippingservice2-0                    container_cpu_system_seconds        30 8.500000e-03 0.000000e+00        1647837060 3.000000e-02         1647838740  1.000000e-02       1647837000   3.000000e-02        1647838740\nnode-5.shippingservice2-0                     container_cpu_usage_seconds        30 3.355100e-02 1.757100e-02        1647837240 6.354000e-02         1647838440  2.974200e-02       1647837000   5.473700e-02        1647838740\nnode-5.shippingservice2-0                      container_cpu_user_seconds        30 2.016700e-02 1.000000e-02        1647837480 4.000000e-02         1647838740  2.000000e-02       1647837000   4.000000e-02        1647838740\nnode-5.shippingservice2-0                      container_file_descriptors        30 1.000000e+01 1.000000e+01        1647837000 1.000000e+01         1647837000  1.000000e+01       1647837000   1.000000e+01        1647838740\nnode-5.shippingservice2-0                   container_fs_inodes./dev/vda1        30 0.000000e+00 0.000000e+00        1647837000 0.000000e+00         1647837000  0.000000e+00       1647837000   0.000000e+00        1647838740\nnode-5.shippingservice2-0              container_fs_inodes_free./dev/vda1        30 0.000000e+00 0.000000e+00        1647837000 0.000000e+00         1647837000  0.000000e+00       1647837000   0.000000e+00        1647838740\nnode-5.shippingservice2-0               container_fs_io_current./dev/vda1        30 0.000000e+00 0.000000e+00        1647837000 0.000000e+00         1647837000  0.000000e+00       1647837000   0.000000e+00        1647838740\nnode-5.shippingservice2-0          container_fs_io_time_seconds./dev/vda1        30 0.000000e+00 0.000000e+00        1647837000 0.000000e+00         1647837000  0.000000e+00       1647837000   0.000000e+00        1647838740\nnode-5.shippingservice2-0 container_fs_io_time_weighted_seconds./dev/vda1        30 0.000000e+00 0.000000e+00        1647837000 0.000000e+00         1647837000  0.000000e+00       1647837000   0.000000e+00        1647838740\nnode-5.shippingservice2-0                 container_fs_limit_MB./dev/vda1        30 6.046307e+05 6.046307e+05        1647837000 6.046307e+05         1647837000  6.046307e+05       1647837000   6.046307e+05        1647838740\nnode-5.shippingservice2-0             container_fs_read_seconds./dev/vda1        30 0.000000e+00 0.000000e+00        1647837000 0.000000e+00         1647837000  0.000000e+00       1647837000   0.000000e+00        1647838740\nnode-5.shippingservice2-0                     container_fs_reads./dev/vda        30 0.000000e+00 0.000000e+00        1647837000 0.000000e+00         1647837000  0.000000e+00       1647837000   0.000000e+00        1647838740\nnode-5.shippingservice2-0                    container_fs_reads./dev/vda1        30 0.000000e+00 0.000000e+00        1647837000 0.000000e+00         1647837000  0.000000e+00       1647837000   0.000000e+00        1647838740\nnode-5.shippingservice2-0                  container_fs_reads_MB./dev/vda        30 0.000000e+00 0.000000e+00        1647837000 0.000000e+00         1647837000  0.000000e+00       1647837000   0.000000e+00        1647838740\nnode-5.shippingservice2-0             container_fs_reads_merged./dev/vda1        30 0.000000e+00 0.000000e+00        1647837000 0.000000e+00         1647837000  0.000000e+00       1647837000   0.000000e+00        1647838740\nnode-5.shippingservice2-0             container_fs_sector_reads./dev/vda1        30 0.000000e+00 0.000000e+00        1647837000 0.000000e+00         1647837000  0.000000e+00       1647837000   0.000000e+00        1647838740\nnode-5.shippingservice2-0            container_fs_sector_writes./dev/vda1        30 0.000000e+00 0.000000e+00        1647837000 0.000000e+00         1647837000  0.000000e+00       1647837000   0.000000e+00        1647838740\nnode-5.shippingservice2-0                 container_fs_usage_MB./dev/vda1        30 5.811107e+01 5.794531e+01        1647837000 5.833594e+01         1647838740  5.794531e+01       1647837000   5.833594e+01        1647838740\nnode-5.shippingservice2-0            container_fs_write_seconds./dev/vda1        30 0.000000e+00 0.000000e+00        1647837000 0.000000e+00         1647837000  0.000000e+00       1647837000   0.000000e+00        1647838740\nnode-5.shippingservice2-0                    container_fs_writes./dev/vda        30 0.000000e+00 0.000000e+00        1647837000 0.000000e+00         1647837000  0.000000e+00       1647837000   0.000000e+00        1647838740\nnode-5.shippingservice2-0                   container_fs_writes./dev/vda1        30 0.000000e+00 0.000000e+00        1647837000 0.000000e+00         1647837000  0.000000e+00       1647837000   0.000000e+00        1647838740\nnode-5.shippingservice2-0                 container_fs_writes_MB./dev/vda        30 0.000000e+00 0.000000e+00        1647837000 0.000000e+00         1647837000  0.000000e+00       1647837000   0.000000e+00        1647838740\nnode-5.shippingservice2-0            container_fs_writes_merged./dev/vda1        30 0.000000e+00 0.000000e+00        1647837000 0.000000e+00         1647837000  0.000000e+00       1647837000   0.000000e+00        1647838740\nnode-5.shippingservice2-0                             container_last_seen        30 1.647838e+09 1.647837e+09        1647837000 1.647839e+09         1647838740  1.647837e+09       1647837000   1.647839e+09        1647838740\nnode-5.shippingservice2-0                          container_memory_cache        30 1.803059e+07 1.803059e+07        1647837000 1.803059e+07         1647837000  1.803059e+07       1647837000   1.803059e+07        1647838740\nnode-5.shippingservice2-0                        container_memory_failcnt        30 2.397029e+06 2.397029e+06        1647837000 2.397029e+06         1647837000  2.397029e+06       1647837000   2.397029e+06        1647838740\nnode-5.shippingservice2-0     container_memory_failures.container.pgfault        30 9.210000e+01 1.400000e+01        1647837720 2.190000e+02         1647838560  1.270000e+02       1647837000   1.770000e+02        1647838740\nnode-5.shippingservice2-0  container_memory_failures.container.pgmajfault        30 0.000000e+00 0.000000e+00        1647837000 0.000000e+00         1647837000  0.000000e+00       1647837000   0.000000e+00        1647838740\nnode-5.shippingservice2-0     container_memory_failures.hierarchy.pgfault        30 9.210000e+01 1.400000e+01        1647837720 2.190000e+02         1647838560  1.270000e+02       1647837000   1.770000e+02        1647838740\nnode-5.shippingservice2-0  container_memory_failures.hierarchy.pgmajfault        30 0.000000e+00 0.000000e+00        1647837000 0.000000e+00         1647837000  0.000000e+00       1647837000   0.000000e+00        1647838740\nnode-5.shippingservice2-0                    container_memory_mapped_file        30 1.107012e+06 1.101824e+06        1647837000 1.126400e+06         1647838680  1.101824e+06       1647837000   1.126400e+06        1647838740\nnode-5.shippingservice2-0                   container_memory_max_usage_MB        30 1.280117e+02 1.280117e+02        1647837000 1.280117e+02         1647837000  1.280117e+02       1647837000   1.280117e+02        1647838740\nnode-5.shippingservice2-0                            container_memory_rss        30 1.453978e+07 1.427456e+07        1647838740 1.476813e+07         1647838320  1.445478e+07       1647837000   1.427456e+07        1647838740\nnode-5.shippingservice2-0                           container_memory_swap        30 0.000000e+00 0.000000e+00        1647837000 0.000000e+00         1647837000  0.000000e+00       1647837000   0.000000e+00        1647838740\nnode-5.shippingservice2-0                       container_memory_usage_MB        30 4.162389e+01 4.136719e+01        1647838740 4.189258e+01         1647838320  4.153906e+01       1647837000   4.136719e+01        1647838740\nnode-5.shippingservice2-0                 container_memory_working_set_MB        30 3.331139e+01 3.305469e+01        1647838740 3.358008e+01         1647838320  3.322656e+01       1647837000   3.305469e+01        1647838740\nnode-5.shippingservice2-0               container_network_receive_MB.eth0        30 6.068600e-02 3.012700e-02        1647837120 5.760130e-01         1647837840  3.218800e-02       1647837000   3.887300e-02        1647838740\nnode-5.shippingservice2-0           container_network_receive_errors.eth0        30 0.000000e+00 0.000000e+00        1647837000 0.000000e+00         1647837000  0.000000e+00       1647837000   0.000000e+00        1647838740\nnode-5.shippingservice2-0          container_network_receive_packets.eth0        30 3.690833e+02 2.870000e+02        1647837120 5.635000e+02         1647837840  2.990000e+02       1647837000   3.215000e+02        1647838740\nnode-5.shippingservice2-0  container_network_receive_packets_dropped.eth0        30 0.000000e+00 0.000000e+00        1647837000 0.000000e+00         1647837000  0.000000e+00       1647837000   0.000000e+00        1647838740\nnode-5.shippingservice2-0              container_network_transmit_MB.eth0        30 5.034320e-01 3.647540e-01        1647837120 6.930970e-01         1647838260  4.963840e-01       1647837000   3.935120e-01        1647838740\nnode-5.shippingservice2-0          container_network_transmit_errors.eth0        30 0.000000e+00 0.000000e+00        1647837000 0.000000e+00         1647837000  0.000000e+00       1647837000   0.000000e+00        1647838740\nnode-5.shippingservice2-0         container_network_transmit_packets.eth0        30 2.500667e+02 1.890000e+02        1647837120 3.905000e+02         1647837840  2.170000e+02       1647837000   2.140000e+02        1647838740\nnode-5.shippingservice2-0 container_network_transmit_packets_dropped.eth0        30 0.000000e+00 0.000000e+00        1647837000 0.000000e+00         1647837000  0.000000e+00       1647837000   0.000000e+00        1647838740\nnode-5.shippingservice2-0                               container_sockets        30 4.000000e+00 4.000000e+00        1647837000 4.000000e+00         1647837000  4.000000e+00       1647837000   4.000000e+00        1647838740\nnode-5.shippingservice2-0                       container_spec_cpu_period        30 1.000000e+05 1.000000e+05        1647837000 1.000000e+05         1647837000  1.000000e+05       1647837000   1.000000e+05        1647838740\nnode-5.shippingservice2-0                        container_spec_cpu_quota        30 2.000000e+04 2.000000e+04        1647837000 2.000000e+04         1647837000  2.000000e+04       1647837000   2.000000e+04        1647838740\nnode-5.shippingservice2-0                       container_spec_cpu_shares        30 1.020000e+02 1.020000e+02        1647837000 1.020000e+02         1647837000  1.020000e+02       1647837000   1.020000e+02        1647838740\nnode-5.shippingservice2-0                  container_spec_memory_limit_MB        30 1.280000e+02 1.280000e+02        1647837000 1.280000e+02         1647837000  1.280000e+02       1647837000   1.280000e+02        1647838740\nnode-5.shippingservice2-0      container_spec_memory_reservation_limit_MB        30 0.000000e+00 0.000000e+00        1647837000 0.000000e+00         1647837000  0.000000e+00       1647837000   0.000000e+00        1647838740\nnode-5.shippingservice2-0             container_spec_memory_swap_limit_MB        30 1.280000e+02 1.280000e+02        1647837000 1.280000e+02         1647837000  1.280000e+02       1647837000   1.280000e+02        1647838740\nnode-5.shippingservice2-0                    container_start_time_seconds        30 1.647523e+09 1.647523e+09        1647837000 1.647523e+09         1647837000  1.647523e+09       1647837000   1.647523e+09        1647838740\nnode-5.shippingservice2-0                 container_tasks_state.iowaiting        30 0.000000e+00 0.000000e+00        1647837000 0.000000e+00         1647837000  0.000000e+00       1647837000   0.000000e+00        1647838740\nnode-5.shippingservice2-0                   container_tasks_state.running        30 0.000000e+00 0.000000e+00        1647837000 0.000000e+00         1647837000  0.000000e+00       1647837000   0.000000e+00        1647838740\nnode-5.shippingservice2-0                  container_tasks_state.sleeping        30 0.000000e+00 0.000000e+00        1647837000 0.000000e+00         1647837000  0.000000e+00       1647837000   0.000000e+00        1647838740\nnode-5.shippingservice2-0                   container_tasks_state.stopped        30 0.000000e+00 0.000000e+00        1647837000 0.000000e+00         1647837000  0.000000e+00       1647837000   0.000000e+00        1647838740\nnode-5.shippingservice2-0           container_tasks_state.uninterruptible        30 0.000000e+00 0.000000e+00        1647837000 0.000000e+00         1647837000  0.000000e+00       1647837000   0.000000e+00        1647838740\nnode-5.shippingservice2-0                               container_threads        30 2.000000e+01 2.000000e+01        1647837000 2.000000e+01         1647837000  2.000000e+01       1647837000   2.000000e+01        1647838740\nnode-5.shippingservice2-0                           container_threads_max        30 0.000000e+00 0.000000e+00        1647837000 0.000000e+00         1647837000  0.000000e+00       1647837000   0.000000e+00        1647838740\nnode-5.shippingservice2-0           container_ulimits_soft.max_open_files        30 6.553600e+04 6.553600e+04        1647837000 6.553600e+04         1647837000  6.553600e+04       1647837000   6.553600e+04        1647838740",
+      "tipo": "tool_result",
+      "tool_call_id": "planner-check-0"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "origine": "planner",
+      "parametri": {
+        "cmdb_id": "node-2",
+        "end_unix": 1647838800,
+        "kpi_name": "system.io.w_s",
+        "start_unix": 1647837000
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "planner-check-1"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "origine": "planner",
+      "risposta": "Cloudbed: cloudbed-2\\nIntervallo Unix: 1647837000 - 1647838800\\nNodo: node-2\\nFiltro KPI: system.io.w_s\\nRecord analizzati: 30\\nGruppi trovati: 1\\nGruppi mostrati: 1\\n\\ncmdb_id      kpi_name  campioni     media  minimo  massimo  primo_timestamp  ultimo_timestamp\n node-2 system.io.w_s        30 17.933333     3.0     51.5       1647837000        1647838740",
+      "tipo": "tool_result",
+      "tool_call_id": "planner-check-1"
+    }
+  ],
+  "variant": "A1_8R_Planning",
+  "variant_scheme": "current",
+  "verification": {
+    "causa_verificata": false,
+    "nota": "Controlli deterministici pre-finalizzazione: nessuna verifica causale garantita.",
+    "piano": [
+      {
+        "arguments": {
+          "cmdb_id": "node-5.shippingservice2-0",
+          "end_unix": 1647838800,
+          "start_unix": 1647837000
+        },
+        "candidate_index": 0,
+        "category": "container CPU load",
+        "component": "node-5.shippingservice2-0",
+        "provenance": "regole_diagnostiche_v0.candidati_riportati[0]",
+        "rule_id": "R01",
+        "scope": "container",
+        "signal_interval_unix": [
+          1647838200,
+          1647838320
+        ],
+        "tool": "tool_get_container_metrics"
+      },
+      {
+        "arguments": {
+          "cmdb_id": "node-2",
+          "end_unix": 1647838800,
+          "kpi_name": "system.io.w_s",
+          "start_unix": 1647837000
+        },
+        "candidate_index": 4,
+        "category": "node disk write I/O consumption",
+        "component": "node-2",
+        "provenance": "regole_diagnostiche_v0.candidati_riportati[4]",
+        "rule_id": "R10",
+        "scope": "node",
+        "signal_interval_unix": [
+          1647838620,
+          1647838740
+        ],
+        "tool": "tool_get_node_metrics"
+      }
+    ],
+    "risposte_tool_del_planner": 2,
+    "stato_piano": "proposte_non_eseguite",
+    "tool_chiamati_dal_planner": 2,
+    "versione": "pre_finalization_verification_v1"
+  }
+}

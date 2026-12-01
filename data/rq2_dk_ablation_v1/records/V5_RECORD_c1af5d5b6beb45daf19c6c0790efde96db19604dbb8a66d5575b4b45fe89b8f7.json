@@ -1,0 +1,89 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-2_q045",
+  "claim_sha256": "74e50954e9c0c2b70ec23e26a3f2ffe9cfda8656df9c6d3cb957ee798659c36d",
+  "elapsed_seconds": 2.154,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-18T09:43:54Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\n  \"schema_version\": \"rq2_candidate_rule_v0\",\n  \"status\": \"insufficient_evidence\",\n  \"hypothesized_fault_type\": null,\n  \"rule_name\": null,\n  \"scope\": null,\n  \"evidence_ids\": [\n    \"E001\",\n    \"E003\",\n    \"E004\",\n    \"E005\"\n  ],\n  \"required_signals\": [],\n  \"conditions\": [],\n  \"combination\": null,\n  \"abstain_when\": [\n    \"The observed evidence contains textual service logs, trace durations, and service summary statistics without standardized, continuously exported metric names, exact metric units, or defined collection intervals required to formulate a deterministic monitoring rule.\"\n  ],\n  \"counterexamples\": [],\n  \"limitations\": [\n    \"No formal metric telemetry schemas or physical units are provided in the tool observations.\",\n    \"Root cause diagnosis and metric thresholds cannot be deterministically validated from raw log snippets and trace durations alone.\"\n  ],\n  \"pseudocode\": null\n}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "15050041368dbe768c6b07039b4e8da4e7351a399ccb709dd7e29293ad3f1a17",
+    "text_sha256": "15050041368dbe768c6b07039b4e8da4e7351a399ccb709dd7e29293ad3f1a17",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A0",
+  "logical_model": "gemini",
+  "model_id": "gemini-3.5-flash-lite",
+  "model_provider": "google",
+  "protocol": "rq2_dk_ablation_matrix_v0",
+  "provenance": {
+    "package_sha256": "ff4ef2db4fd4c3059af96caae9a6e1cdb72f3c816957d8201f9106a6f0b46b40",
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 2.085999,
+          "finish_reason": "STOP",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "input_tokens": 5348,
+            "output_token_details": null,
+            "output_tokens": 244,
+            "total_tokens": 5592
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "source_d_record_sha256": "ea47a319c2218cedf702548d07665f157a2cdc2f8c37295cb1819814af5cce30",
+    "source_namespace": "data/rq2_v5_format_fair_v1",
+    "system_prompt_sha256": "7ffe92fab8e48230ef38e51ca8644b838a9f04788d8a7fa01c11401545446b63",
+    "variant": "K_NO_CAUSE"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\n  \"schema_version\": \"rq2_candidate_rule_v0\",\n  \"status\": \"insufficient_evidence\",\n  \"hypothesized_fault_type\": null,\n  \"rule_name\": null,\n  \"scope\": null,\n  \"evidence_ids\": [\n    \"E001\",\n    \"E003\",\n    \"E004\",\n    \"E005\"\n  ],\n  \"required_signals\": [],\n  \"conditions\": [],\n  \"combination\": null,\n  \"abstain_when\": [\n    \"The observed evidence contains textual service logs, trace durations, and service summary statistics without standardized, continuously exported metric names, exact metric units, or defined collection intervals required to formulate a deterministic monitoring rule.\"\n  ],\n  \"counterexamples\": [],\n  \"limitations\": [\n    \"No formal metric telemetry schemas or physical units are provided in the tool observations.\",\n    \"Root cause diagnosis and metric thresholds cannot be deterministically validated from raw log snippets and trace durations alone.\"\n  ],\n  \"pseudocode\": null\n}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 5348,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 244,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 0,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:gemini:A0:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "f0121817e97fe1fe234112ef8ad6a52179e42088c40659b09cc9024350fa2724",
+  "runner_version": "rq2_dk_ablation_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "784277cc864eadf3ede7806f37f13af08979cfee",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:gemini:A0:K",
+  "started_at_utc": "2026-11-18T09:43:52Z",
+  "status": "RECORDED_COMPLETE"
+}

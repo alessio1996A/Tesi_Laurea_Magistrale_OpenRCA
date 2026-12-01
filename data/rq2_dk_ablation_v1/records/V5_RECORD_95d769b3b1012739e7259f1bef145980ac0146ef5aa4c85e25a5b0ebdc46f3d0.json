@@ -1,0 +1,94 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-2_q026",
+  "claim_sha256": "8613a1db4dea36e44310ea9eea3679806409ca0068c2d2ed2088f3d0fb60886a",
+  "elapsed_seconds": 8.971,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-18T09:43:52Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Unverified hypothesis: disk I/O pressure on node-5 (system.io.w_s and system.io.w_await maxima are elevated in E004). Not confirmed as a root cause.\",\"rule_name\":null,\"scope\":null,\"evidence_ids\":[\"E001\",\"E002\",\"E004\",\"E005\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Units for system.io.w_s, system.io.w_await, system.cpu.iowait and the other node metrics are not verified (units_verified is false for every observation), so no threshold can be stated safely.\",\"No baseline or comparison node shows the same I/O signals: node-6 was only retrieved with the general node-metric call (E002), and no node-6 w_s or w_await observation exists.\",\"No service-level metrics exist for the affected service: recommendationservice returned no metrics (E003), so the service impact of the node-5 I/O signal is not established.\",\"The observed node-5 I/O maxima occur at timestamps that are not aligned to a verified failure window, and the exact root-cause time is unknown per the original instruction.\",\"Middle portions of the node-metric and container-metric observations are truncated (E001, E002, E005, E007, E008), so some KPIs may be missing from the analysis.\",\"Container-level metrics for node-5 pods (E005, E007, E008) show no CFS throttling or CPU saturation pattern that would link the I/O signal to the workload.\"],\"counterexamples\":[\"node-5 system.io.w_s peaks (max 301.5) and w_await peaks (max 79.74) could coincide with normal batch or background activity rather than a fault, and the observations provided do not distinguish these cases.\",\"node-6 shows a higher mean cpu.iowait (6.298) than node-5 (2.480) in E001 and E002, so iowait alone does not single out node-5 as the faulty node.\",\"Container CPU throttling counters on node-5 pods are at or near zero in the sampled window (throttled_periods mean about 33 across pods but with a minimum of 0 and no sustained saturation shown), so CPU throttling does not explain the failure.\"],\"limitations\":[\"The diagnosis is not verified (diagnosis_is_gt_verified is false), and every observation is a detector observation, not a proven root cause.\",\"The evidence bundle truncates the middle of several observations, so the full KPI set is not available.\",\"Units are unverified and the bundle does not supply KPI definitions, so the meaning of w_s, w_await and the other metrics cannot be confirmed from the evidence.\",\"Only one service (recommendationservice) was queried, and it returned no metrics, so the cloudbed-2 failure could be in other services.\",\"No log evidence was found for node-5 (E006), so the failure mode cannot be cross-checked against logs.\",\"The sampling granularity is 30 samples per KPI over 1800 seconds, which is too coarse to pinpoint a failure occurrence time without further evidence.\",\"No threshold or window can be justified from the present data without inventing values, which the rule-drafting constraints prohibit.\"],\"pseudocode\":null}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "a7dc461c6c6b68c76db7ced9669c5edd115bc9c3f65f6c04d65a546430caa031",
+    "text_sha256": "a7dc461c6c6b68c76db7ced9669c5edd115bc9c3f65f6c04d65a546430caa031",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1_PAVE",
+  "logical_model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_dk_ablation_matrix_v0",
+  "provenance": {
+    "package_sha256": "7fe7e6c5e0c99a24fc141237ed0d7b2284acdb8bdc16610c9dbadae4176a80c1",
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 8.874823,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 8272,
+            "output_token_details": {
+              "reasoning": 649
+            },
+            "output_tokens": 1710,
+            "total_tokens": 9982
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "source_d_record_sha256": "4fe130551947cf929d5c65fb6d5e0287dd967dbf9b112e4dbc343872f3afaec0",
+    "source_namespace": "data/rq2_v5_format_fair_v1",
+    "system_prompt_sha256": "7ffe92fab8e48230ef38e51ca8644b838a9f04788d8a7fa01c11401545446b63",
+    "variant": "K_NO_CAUSE"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Unverified hypothesis: disk I/O pressure on node-5 (system.io.w_s and system.io.w_await maxima are elevated in E004). Not confirmed as a root cause.\",\"rule_name\":null,\"scope\":null,\"evidence_ids\":[\"E001\",\"E002\",\"E004\",\"E005\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Units for system.io.w_s, system.io.w_await, system.cpu.iowait and the other node metrics are not verified (units_verified is false for every observation), so no threshold can be stated safely.\",\"No baseline or comparison node shows the same I/O signals: node-6 was only retrieved with the general node-metric call (E002), and no node-6 w_s or w_await observation exists.\",\"No service-level metrics exist for the affected service: recommendationservice returned no metrics (E003), so the service impact of the node-5 I/O signal is not established.\",\"The observed node-5 I/O maxima occur at timestamps that are not aligned to a verified failure window, and the exact root-cause time is unknown per the original instruction.\",\"Middle portions of the node-metric and container-metric observations are truncated (E001, E002, E005, E007, E008), so some KPIs may be missing from the analysis.\",\"Container-level metrics for node-5 pods (E005, E007, E008) show no CFS throttling or CPU saturation pattern that would link the I/O signal to the workload.\"],\"counterexamples\":[\"node-5 system.io.w_s peaks (max 301.5) and w_await peaks (max 79.74) could coincide with normal batch or background activity rather than a fault, and the observations provided do not distinguish these cases.\",\"node-6 shows a higher mean cpu.iowait (6.298) than node-5 (2.480) in E001 and E002, so iowait alone does not single out node-5 as the faulty node.\",\"Container CPU throttling counters on node-5 pods are at or near zero in the sampled window (throttled_periods mean about 33 across pods but with a minimum of 0 and no sustained saturation shown), so CPU throttling does not explain the failure.\"],\"limitations\":[\"The diagnosis is not verified (diagnosis_is_gt_verified is false), and every observation is a detector observation, not a proven root cause.\",\"The evidence bundle truncates the middle of several observations, so the full KPI set is not available.\",\"Units are unverified and the bundle does not supply KPI definitions, so the meaning of w_s, w_await and the other metrics cannot be confirmed from the evidence.\",\"Only one service (recommendationservice) was queried, and it returned no metrics, so the cloudbed-2 failure could be in other services.\",\"No log evidence was found for node-5 (E006), so the failure mode cannot be cross-checked against logs.\",\"The sampling granularity is 30 samples per KPI over 1800 seconds, which is too coarse to pinpoint a failure occurrence time without further evidence.\",\"No threshold or window can be justified from the present data without inventing values, which the rule-drafting constraints prohibit.\"],\"pseudocode\":null}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 8272,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 1710,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:haiku:A1_PAVE:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "bba28014a2c5e1c6d3c52491e677b85e10a29851219cc7b6fb8d8db9681ff794",
+  "runner_version": "rq2_dk_ablation_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "784277cc864eadf3ede7806f37f13af08979cfee",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:haiku:A1_PAVE:K",
+  "started_at_utc": "2026-11-18T09:43:43Z",
+  "status": "RECORDED_COMPLETE"
+}

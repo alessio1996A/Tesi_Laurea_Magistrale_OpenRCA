@@ -1,0 +1,95 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-1_q032",
+  "claim_sha256": "1818acab2b7bbf26924dc97e66d52bab457f3943aa4c173363b646c873c02980",
+  "elapsed_seconds": 9.7,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T11:41:51Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Unconfirmed hypothesis: transient resource contention (memory and CPU) inside cartservice-0 on node-6, possibly causing request latency. The unverified cause probe proposes this, but no captured observation establishes it as a root cause.\",\"rule_name\":null,\"scope\":\"cartservice-0 container on node-6 in cloudbed-1, window 1647759600 to 1647761400 (Unix seconds). Diagnostic scope only, not a validated monitoring scope.\",\"evidence_ids\":[\"E001\",\"E002\",\"E005\",\"E006\",\"E007\",\"E009\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"No threshold can be derived from a baseline: the bundle covers only one 30-minute window, with no pre-incident or healthy-period samples for cartservice-0 or node-6.\",\"Units are unverified for every KPI (units_verified=false in all observations), so no unit can be attached to a condition without inventing it.\",\"Service-level metrics for cartservice are empty (E009), so no independent corroboration of the container signals exists.\",\"Service logs contain no error entries for the relevant component (E003, E004, E008), so a link from resource spikes to failure cannot be checked against logs.\",\"Tool outputs were truncated mid-body (E001, E002, E005, E007), so some KPIs and trace spans were never inspected.\",\"Container spikes and slow traces are close in time (about 1647760080 versus 1647760109 to 1647760113) but are not shown to be causally linked.\"],\"counterexamples\":[\"Latency could come from downstream or network calls from cartservice rather than in-container contention; the traces alone cannot separate these (the probe itself lists this as an alternative).\",\"Memory and CPU peaks at about 1647760080 could be a measurement artifact of the 1-minute sampling granularity, which the probe also lists.\",\"Node-6 CPU, disk and ping metrics stay largely normal (E001), which argues against node-level contention, though it does not rule out container-level contention.\",\"Injected or external load on cartservice-0, not visible in the captured logs, could produce the same signature.\"],\"limitations\":[\"Status is insufficient_evidence because the bundle lacks a baseline, verified units, service-level corroboration and untruncated data, so any threshold would be invented, which the rule forbids.\",\"The only supporting signals are container metrics (E006: rss, working set and pgfault peaks near 1647760080; E002: CPU throttling and usage peaks at the same time) and slow spans on cartservice in traces (E007).\",\"The unverified cause probe (confidence medium) is not ground truth; its predicted fault type is treated as a hypothesis only.\",\"To make a candidate rule, the next step would be to collect: a baseline window for cartservice-0 and node-6, verified units for each KPI, untruncated trace spans showing whether slow time is in-service or downstream, and any service-level metrics.\"],\"pseudocode\":null}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "b4c2e77ecbfd74f07f9c39b18f97e7a1e15e606a271faf5d24f0ae26d8d51db4",
+    "text_sha256": "b4c2e77ecbfd74f07f9c39b18f97e7a1e15e606a271faf5d24f0ae26d8d51db4",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1_PAVE",
+  "logical_model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "package_sha256": "553ac59f83844844464e5bd41104b4f092f03e2f30a8f489cc8e67add676f5fa",
+    "parents": [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:haiku:A1_PAVE:C",
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:haiku:A1_PAVE:D"
+    ],
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 9.623513,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 8738,
+            "output_token_details": {
+              "reasoning": 868
+            },
+            "output_tokens": 1877,
+            "total_tokens": 10615
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "system_prompt_sha256": "0935e2b7232715b623bb174f0a059387659f8d9bc7939804c8a372d8aa27ba71"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Unconfirmed hypothesis: transient resource contention (memory and CPU) inside cartservice-0 on node-6, possibly causing request latency. The unverified cause probe proposes this, but no captured observation establishes it as a root cause.\",\"rule_name\":null,\"scope\":\"cartservice-0 container on node-6 in cloudbed-1, window 1647759600 to 1647761400 (Unix seconds). Diagnostic scope only, not a validated monitoring scope.\",\"evidence_ids\":[\"E001\",\"E002\",\"E005\",\"E006\",\"E007\",\"E009\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"No threshold can be derived from a baseline: the bundle covers only one 30-minute window, with no pre-incident or healthy-period samples for cartservice-0 or node-6.\",\"Units are unverified for every KPI (units_verified=false in all observations), so no unit can be attached to a condition without inventing it.\",\"Service-level metrics for cartservice are empty (E009), so no independent corroboration of the container signals exists.\",\"Service logs contain no error entries for the relevant component (E003, E004, E008), so a link from resource spikes to failure cannot be checked against logs.\",\"Tool outputs were truncated mid-body (E001, E002, E005, E007), so some KPIs and trace spans were never inspected.\",\"Container spikes and slow traces are close in time (about 1647760080 versus 1647760109 to 1647760113) but are not shown to be causally linked.\"],\"counterexamples\":[\"Latency could come from downstream or network calls from cartservice rather than in-container contention; the traces alone cannot separate these (the probe itself lists this as an alternative).\",\"Memory and CPU peaks at about 1647760080 could be a measurement artifact of the 1-minute sampling granularity, which the probe also lists.\",\"Node-6 CPU, disk and ping metrics stay largely normal (E001), which argues against node-level contention, though it does not rule out container-level contention.\",\"Injected or external load on cartservice-0, not visible in the captured logs, could produce the same signature.\"],\"limitations\":[\"Status is insufficient_evidence because the bundle lacks a baseline, verified units, service-level corroboration and untruncated data, so any threshold would be invented, which the rule forbids.\",\"The only supporting signals are container metrics (E006: rss, working set and pgfault peaks near 1647760080; E002: CPU throttling and usage peaks at the same time) and slow spans on cartservice in traces (E007).\",\"The unverified cause probe (confidence medium) is not ground truth; its predicted fault type is treated as a hypothesis only.\",\"To make a candidate rule, the next step would be to collect: a baseline window for cartservice-0 and node-6, verified units for each KPI, untruncated trace spans showing whether slow time is in-service or downstream, and any service-level metrics.\"],\"pseudocode\":null}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 8738,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 1877,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:haiku:A1_PAVE:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "0cb7e0bc03a594c77fa3da3e7e1688d61b4c0388755f638d7917c99c7914aace",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:haiku:A1_PAVE:K",
+  "started_at_utc": "2026-11-16T11:41:41Z",
+  "status": "RECORDED_COMPLETE"
+}

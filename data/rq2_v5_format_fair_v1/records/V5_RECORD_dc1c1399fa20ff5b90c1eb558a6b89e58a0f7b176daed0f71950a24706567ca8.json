@@ -1,0 +1,94 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-1_q050",
+  "claim_sha256": "8b75702d4b8a69dd26c935b7912bdf25d506726edb12f07c855b6c9b2a20d2b6",
+  "elapsed_seconds": 7.643,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T11:59:34Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_cause_probe_v0\",\"decision\":\"diagnosis\",\"predicted_fault_type\":\"transient resource contention (CPU and disk load spike) on node-6\",\"predicted_component\":\"node-6 host\",\"confidence\":\"low\",\"evidence_ids\":[\"E001\",\"E004\",\"E008\",\"E003\"],\"alternatives\":[\"Service-level latency fault in frontend-http or checkoutservice-grpc not caused by node-6, since their max response times (about 74.6 and 71.8) are elevated while success rates stay at 100\",\"Network or inter-service communication delay, which the collected node and service KPIs do not measure\",\"Disk-related fault: E001 shows node-6 disk used reaching about 6.26e9 against a mean of about 4.02e9, but E004 shows disk flat near 3.67e9 in the later window, so a disk fault is weakly supported\",\"Measurement or sampling artifact, since E001 has only 30 samples per KPI and no failing transaction is recorded\",\"Fault on a node other than node-6, because node-1 metrics (E002, E007) were not elevated and the full set of nodes was not examined\"],\"limitations\":[\"No logs describe errors on node-6 (E006 returned none for service keyword) and container metrics were empty (E005), so no error mechanism is observed\",\"Success rates are 100 for all services (E003), so no service failure is directly observed; the cloud-level failure described in the instruction is not confirmed by these observations\",\"No KPI links node-6 load to the frontend or checkout latency; the causal link is inferred from timing and is unverified\",\"The node-6 CPU spike (max about 76 vs mean about 18, E001/E008) and CPU user spike (max about 71.6, E004) occur in short windows and may be transient or noise\",\"Units were not verified by the bundler, so magnitudes are reported only as relative comparisons\",\"Only 30 samples per KPI were analyzed, and the time coverage of the failure window is partial\"]}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "86c84b4c16da6e8b5f2d6127f9a1389789fbd35bd5637d7e530ec68017a42dba",
+    "text_sha256": "86c84b4c16da6e8b5f2d6127f9a1389789fbd35bd5637d7e530ec68017a42dba",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1_8R_Planning",
+  "logical_model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "package_sha256": "a0f482883b3cd4d3ebf5b9317d64acb28ed10050c57db1447ac830ca1b503e7e",
+    "parents": [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:haiku:A1_8R_Planning:D"
+    ],
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 7.591745,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 4436,
+            "output_token_details": {
+              "reasoning": 812
+            },
+            "output_tokens": 1454,
+            "total_tokens": 5890
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "system_prompt_sha256": "81a5800500b3fafc23af4b7643e79a3d206c3ca6c80f6924514001ec85dc2a42"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_cause_probe_v0\",\"decision\":\"diagnosis\",\"predicted_fault_type\":\"transient resource contention (CPU and disk load spike) on node-6\",\"predicted_component\":\"node-6 host\",\"confidence\":\"low\",\"evidence_ids\":[\"E001\",\"E004\",\"E008\",\"E003\"],\"alternatives\":[\"Service-level latency fault in frontend-http or checkoutservice-grpc not caused by node-6, since their max response times (about 74.6 and 71.8) are elevated while success rates stay at 100\",\"Network or inter-service communication delay, which the collected node and service KPIs do not measure\",\"Disk-related fault: E001 shows node-6 disk used reaching about 6.26e9 against a mean of about 4.02e9, but E004 shows disk flat near 3.67e9 in the later window, so a disk fault is weakly supported\",\"Measurement or sampling artifact, since E001 has only 30 samples per KPI and no failing transaction is recorded\",\"Fault on a node other than node-6, because node-1 metrics (E002, E007) were not elevated and the full set of nodes was not examined\"],\"limitations\":[\"No logs describe errors on node-6 (E006 returned none for service keyword) and container metrics were empty (E005), so no error mechanism is observed\",\"Success rates are 100 for all services (E003), so no service failure is directly observed; the cloud-level failure described in the instruction is not confirmed by these observations\",\"No KPI links node-6 load to the frontend or checkout latency; the causal link is inferred from timing and is unverified\",\"The node-6 CPU spike (max about 76 vs mean about 18, E001/E008) and CPU user spike (max about 71.6, E004) occur in short windows and may be transient or noise\",\"Units were not verified by the bundler, so magnitudes are reported only as relative comparisons\",\"Only 30 samples per KPI were analyzed, and the time coverage of the failure window is partial\"]}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 4436,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 1454,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:haiku:A1_8R_Planning:C",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "cde1cb7d365d6ebec557d4514abd7f16825c324ce38857b5bc3a547be5f6ca22",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "C",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:haiku:A1_8R_Planning:C",
+  "started_at_utc": "2026-11-16T11:59:26Z",
+  "status": "RECORDED_COMPLETE"
+}

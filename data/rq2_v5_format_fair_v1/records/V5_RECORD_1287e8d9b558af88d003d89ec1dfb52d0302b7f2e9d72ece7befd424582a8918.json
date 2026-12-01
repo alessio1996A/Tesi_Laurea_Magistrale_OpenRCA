@@ -1,0 +1,94 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-1_q050",
+  "claim_sha256": "f8031adbbded6c633c089ce1d0577c779da3be476a50162b211397b56236ec71",
+  "elapsed_seconds": 10.718,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T11:49:17Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_cause_probe_v0\",\"decision\":\"diagnosis\",\"predicted_fault_type\":\"node CPU spike (high CPU load on host)\",\"predicted_component\":\"node-6\",\"confidence\":\"low\",\"evidence_ids\":[\"E003\",\"E008\",\"E009\",\"E010\",\"E011\"],\"alternatives\":[\"Node disk space consumption on node-6: disk.used is about 6.26e9 at the start of the window and about 3.67e9 after ~10:04, i.e. a fill that was released (E005, E007). This may be a leftover from an earlier event rather than the fault in this window.\",\"Transient workload variation or a noisy neighbour rather than an injected fault.\",\"A fault on a different component (container or service) not covered by the truncated telemetry.\"],\"limitations\":[\"Units are not verified and the timezone mapping of the incident window is assumed.\",\"E001 and E004 are truncated, so other nodes and containers were not fully examined.\",\"Service-level metrics (E002) show 100% success and no obvious degradation, so the CPU spike has no clear downstream impact.\",\"The CPU elevation is inferred from window-aggregated statistics (E008-E011), not raw time series. It appears to span about 1647828900-1647829440, with a max of 76.18 against a baseline of about 9.\",\"The disk-used drop on node-6 is a competing explanation and cannot be excluded.\",\"No process-level or per-container evidence for node-6 identifies the CPU consumer.\"]}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "0b3c1d3de7a630d5c36eee3379c3a937f150cef12df03d931c9d61fc8201f4be",
+    "text_sha256": "0b3c1d3de7a630d5c36eee3379c3a937f150cef12df03d931c9d61fc8201f4be",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1",
+  "logical_model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "package_sha256": "2b09437c7a08d3e7d2be150044b1245364e1ae78ab0fb2a45eef35be439f2721",
+    "parents": [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:sonnet:A1:D"
+    ],
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 10.638669,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 7835,
+            "output_token_details": {
+              "reasoning": 791
+            },
+            "output_tokens": 1271,
+            "total_tokens": 9106
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "system_prompt_sha256": "81a5800500b3fafc23af4b7643e79a3d206c3ca6c80f6924514001ec85dc2a42"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_cause_probe_v0\",\"decision\":\"diagnosis\",\"predicted_fault_type\":\"node CPU spike (high CPU load on host)\",\"predicted_component\":\"node-6\",\"confidence\":\"low\",\"evidence_ids\":[\"E003\",\"E008\",\"E009\",\"E010\",\"E011\"],\"alternatives\":[\"Node disk space consumption on node-6: disk.used is about 6.26e9 at the start of the window and about 3.67e9 after ~10:04, i.e. a fill that was released (E005, E007). This may be a leftover from an earlier event rather than the fault in this window.\",\"Transient workload variation or a noisy neighbour rather than an injected fault.\",\"A fault on a different component (container or service) not covered by the truncated telemetry.\"],\"limitations\":[\"Units are not verified and the timezone mapping of the incident window is assumed.\",\"E001 and E004 are truncated, so other nodes and containers were not fully examined.\",\"Service-level metrics (E002) show 100% success and no obvious degradation, so the CPU spike has no clear downstream impact.\",\"The CPU elevation is inferred from window-aggregated statistics (E008-E011), not raw time series. It appears to span about 1647828900-1647829440, with a max of 76.18 against a baseline of about 9.\",\"The disk-used drop on node-6 is a competing explanation and cannot be excluded.\",\"No process-level or per-container evidence for node-6 identifies the CPU consumer.\"]}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 7835,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 1271,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:sonnet:A1:C",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "fb05a732227b6f2e6427b557a44384e838ed614d1d2d876b51e7815173b2bf51",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "C",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:sonnet:A1:C",
+  "started_at_utc": "2026-11-16T11:49:06Z",
+  "status": "RECORDED_COMPLETE"
+}

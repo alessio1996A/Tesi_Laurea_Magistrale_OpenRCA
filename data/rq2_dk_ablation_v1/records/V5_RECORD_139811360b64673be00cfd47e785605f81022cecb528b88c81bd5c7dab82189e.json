@@ -1,0 +1,94 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-1_q032",
+  "claim_sha256": "8c029c71de1ce5dbfe281a1949f0c8c02ac551bf5255c697b1a31bb0330a3b57",
+  "elapsed_seconds": 15.635,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-18T09:38:38Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":null,\"rule_name\":null,\"scope\":null,\"evidence_ids\":[\"E001\",\"E002\",\"E003\",\"E005\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Abstain when no baseline window from a healthy period is available for the same component and KPI, because the bundle contains only the 1647759600-1647761400 window and gives no basis for thresholds.\",\"Abstain when the middle of an observation is truncated and the KPI or component needed for the rule is not visible.\",\"Abstain when units are unverified (units_verified=false for every item) and the rule would need a physical threshold.\",\"Abstain when slow spans are spread across unrelated components (frontend-0, frontend-2, checkoutservice-0/1, cartservice-0) with no shared signal that discriminates among them.\"],\"counterexamples\":[\"Node-6 metrics in E001 look unremarkable (CPU mean about 10.3, disk readonly 0, io await max 0.94, memory used about 17%). Any rule that blames node-level resource exhaustion on node-6 is not supported.\",\"Cartservice-0 CFS throttling in E002 is small and brief (throttled_periods max 5 against about 175-270 periods; throttled_seconds max about 0.877 at 1647760080; mean throttled_periods about 0.32). Throttling this mild could be normal background behaviour, so a throttling rule could fire on healthy windows.\",\"Service-level success rates in E003 are about 100% for almost every service (cartservice-grpc 99.98993), so an error-rate rule would not detect this incident.\",\"Slow spans in E005 include a 26.8 s PaymentService/Charge chain at about 1647759840 and 15-19 s CartService AddItem/GetCart spans at about 1647760109-1647760113. The two episodes involve different services, so a single-component rule cannot be justified.\"],\"limitations\":[\"No tool output is a verified diagnosis, and diagnosis_is_gt_verified is false.\",\"Five of the six observations are truncated in the middle, so many KPIs and components are not visible.\",\"Only one 30-minute window was observed. There is no pre-incident baseline and no counterexample window to calibrate thresholds.\",\"Units are unverified for all evidence, so any numeric threshold would be invented.\",\"The 1647760080 spikes in cartservice-0 CPU usage (max about 1.297 against mean about 0.424) and throttling are temporally near the slow cart spans at 1647760109, but this is a co-occurrence and not shown to be causal.\",\"The logs in E004 (30 of 169796 records) show only routine info and debug lines in the visible portion.\",\"Traces were filtered to duration of at least 1000 ms and only 30 of 89 spans were shown, so the sample is biased.\"],\"pseudocode\":null}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "068d9404c40086d783768454da7ac6014fbac1a95724614af3f942b7b3094d1c",
+    "text_sha256": "068d9404c40086d783768454da7ac6014fbac1a95724614af3f942b7b3094d1c",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1",
+  "logical_model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_dk_ablation_matrix_v0",
+  "provenance": {
+    "package_sha256": "b347ef07cc1fdf96723ecad2bd8cf844f4485b91e35f57fff9d68d20877d4e27",
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 15.531436,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 8023,
+            "output_token_details": {
+              "reasoning": 784
+            },
+            "output_tokens": 1751,
+            "total_tokens": 9774
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "source_d_record_sha256": "50b1fb799d982b86626cf368bc759d46e0e5eaba7cc636e0dba32152a1c87233",
+    "source_namespace": "data/rq2_v5_format_fair_v1",
+    "system_prompt_sha256": "7ffe92fab8e48230ef38e51ca8644b838a9f04788d8a7fa01c11401545446b63",
+    "variant": "K_NO_CAUSE"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":null,\"rule_name\":null,\"scope\":null,\"evidence_ids\":[\"E001\",\"E002\",\"E003\",\"E005\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Abstain when no baseline window from a healthy period is available for the same component and KPI, because the bundle contains only the 1647759600-1647761400 window and gives no basis for thresholds.\",\"Abstain when the middle of an observation is truncated and the KPI or component needed for the rule is not visible.\",\"Abstain when units are unverified (units_verified=false for every item) and the rule would need a physical threshold.\",\"Abstain when slow spans are spread across unrelated components (frontend-0, frontend-2, checkoutservice-0/1, cartservice-0) with no shared signal that discriminates among them.\"],\"counterexamples\":[\"Node-6 metrics in E001 look unremarkable (CPU mean about 10.3, disk readonly 0, io await max 0.94, memory used about 17%). Any rule that blames node-level resource exhaustion on node-6 is not supported.\",\"Cartservice-0 CFS throttling in E002 is small and brief (throttled_periods max 5 against about 175-270 periods; throttled_seconds max about 0.877 at 1647760080; mean throttled_periods about 0.32). Throttling this mild could be normal background behaviour, so a throttling rule could fire on healthy windows.\",\"Service-level success rates in E003 are about 100% for almost every service (cartservice-grpc 99.98993), so an error-rate rule would not detect this incident.\",\"Slow spans in E005 include a 26.8 s PaymentService/Charge chain at about 1647759840 and 15-19 s CartService AddItem/GetCart spans at about 1647760109-1647760113. The two episodes involve different services, so a single-component rule cannot be justified.\"],\"limitations\":[\"No tool output is a verified diagnosis, and diagnosis_is_gt_verified is false.\",\"Five of the six observations are truncated in the middle, so many KPIs and components are not visible.\",\"Only one 30-minute window was observed. There is no pre-incident baseline and no counterexample window to calibrate thresholds.\",\"Units are unverified for all evidence, so any numeric threshold would be invented.\",\"The 1647760080 spikes in cartservice-0 CPU usage (max about 1.297 against mean about 0.424) and throttling are temporally near the slow cart spans at 1647760109, but this is a co-occurrence and not shown to be causal.\",\"The logs in E004 (30 of 169796 records) show only routine info and debug lines in the visible portion.\",\"Traces were filtered to duration of at least 1000 ms and only 30 of 89 spans were shown, so the sample is biased.\"],\"pseudocode\":null}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 8023,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 1751,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:sonnet:A1:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "444283fbd3e10dd9cd1fda5d0399401e9da1edbe0934f22710230a3fd38d5d73",
+  "runner_version": "rq2_dk_ablation_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "784277cc864eadf3ede7806f37f13af08979cfee",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:sonnet:A1:K",
+  "started_at_utc": "2026-11-18T09:38:22Z",
+  "status": "RECORDED_COMPLETE"
+}

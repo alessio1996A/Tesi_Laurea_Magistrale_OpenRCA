@@ -1,0 +1,14 @@
+{
+  "case_id": "cloudbed-1_q032",
+  "claim_sha256": "e22ba19c5b8040bf1050d7132a18f83e2a47f201351790cabe0748150a282817",
+  "claimed_at_utc": "2026-11-18T09:36:15Z",
+  "harness": "A0",
+  "logical_model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_dk_ablation_matrix_v0",
+  "schema": "rq2_v5_stage_claim_v0",
+  "source_commit": "784277cc864eadf3ede7806f37f13af08979cfee",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:haiku:A0:K"
+}

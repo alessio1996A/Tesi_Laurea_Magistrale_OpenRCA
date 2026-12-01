@@ -1,0 +1,261 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-2_q045",
+  "claim_sha256": "4082a1c2cc4557d397a780b806043318b4325f8b1252c787a83d92289df3341a",
+  "elapsed_seconds": 45.709,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T12:32:57Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\n  \"1\": {\n    \"root cause occurrence datetime\": \"2022-03-21 08:00:04\",\n    \"root cause component\": \"adservice-0\",\n    \"root cause reason\": \"NullPointerException in AdService.java\"\n  }\n}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "3b74da2463d1cb17800190b285e18653c1e131fa252bc4f204ada39bd78dae2a",
+    "text_sha256": "3b74da2463d1cb17800190b285e18653c1e131fa252bc4f204ada39bd78dae2a",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1_PAVE",
+  "logical_model": "gemini",
+  "model_id": "gemini-3.5-flash-lite",
+  "model_provider": "google",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "max_tool_rounds": 6,
+    "max_verification_checks": 2,
+    "output_contract_mode": "v2_enforce",
+    "recursion_limit": 30,
+    "retry": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "elapsed_seconds": 45.673,
+          "error_message_sha256": null,
+          "error_type": null,
+          "stage_meter": {
+            "cost_estimate_usd_not_invoice": "UNKNOWN",
+            "input_tokens_observed": 38361,
+            "observed_model_requests": 3,
+            "output_tokens_observed": 169,
+            "schema": "rq2_v2_unified_stage_meter_v0",
+            "usage_complete": true,
+            "usd_hard_cap_guaranteed": false
+          },
+          "status": "RECORDED_COMPLETE"
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    }
+  },
+  "receipt": {
+    "artifact": {
+      "d_final_text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 0,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_d_final_text_meta_v0",
+        "text_blocks": 1
+      },
+      "diagnostic_run": {
+        "case_id": "cloudbed-2_q045",
+        "cloudbed": "cloudbed-2",
+        "error": null,
+        "evidence_sha256": "c5b364da08333a18ceb052202fa0188993181d9ec3eaf2605e9b8958664a5710",
+        "exploration_round_limit": 4,
+        "historical_variant": "A1_VERIFY_ST",
+        "json_status": "valid_json",
+        "max_tool_rounds": 6,
+        "max_verification_checks": 2,
+        "metrics": {
+          "duration_seconds": 32.305,
+          "end_to_end_seconds": 45.567,
+          "exploration_tool_rounds": 1,
+          "input_tokens": 38361,
+          "llm_calls": 3,
+          "output_tokens": 169,
+          "preprocessing_seconds": 13.226,
+          "token_usage_complete": true,
+          "tool_calls": 3,
+          "tool_rounds": 3,
+          "total_tokens": 38530,
+          "verification_tool_calls": 2,
+          "verification_tool_results": 2,
+          "verification_tool_rounds": 2
+        },
+        "model": "gemini-3.5-flash-lite",
+        "model_provider": "google",
+        "output_contract_mode": "v2_enforce",
+        "output_contract_v2": {
+          "chronological_order": null,
+          "contract": "openrca_v2_task_aware_v1",
+          "diagnosed_faults": 1,
+          "error": null,
+          "expected_faults": 1,
+          "extra_fields": [
+            "root cause component",
+            "root cause occurrence datetime"
+          ],
+          "required_fields": [
+            "root cause reason"
+          ],
+          "task_index": "task_2",
+          "temporal_outliers": [],
+          "timestamp_in_window": true,
+          "valid": true
+        },
+        "prediction": "{\"1\": {\"root cause occurrence datetime\": \"2022-03-21 08:00:04\", \"root cause component\": \"adservice-0\", \"root cause reason\": \"NullPointerException in AdService.java\"}}",
+        "query_index": 45,
+        "raw_response": "{\n  \"1\": {\n    \"root cause occurrence datetime\": \"2022-03-21 08:00:04\",\n    \"root cause component\": \"adservice-0\",\n    \"root cause reason\": \"NullPointerException in AdService.java\"\n  }\n}",
+        "structural_temporal_context": {
+          "candidati_omessi_dal_report_regole": 6,
+          "causa_verificata": false,
+          "famiglie_potenzialmente_confrontabili": [
+            "cpu",
+            "memory",
+            "read_io"
+          ],
+          "nota": "Associazioni lessicali nodo-container e ordine dei segnali; non rappresentano una topologia di servizi verificata, un percorso di propagazione o una prova causale. L'assenza di una coppia non esclude un guasto.",
+          "propagazione_verificata": false,
+          "relazioni": [],
+          "relazioni_omesse_per_budget": 0,
+          "stato": "nessuna_relazione_osservata",
+          "totale_relazioni": 0,
+          "versione": "structural_temporal_context_v1"
+        },
+        "structural_temporal_context_sha256": "351e01441dbc2f556d773ef481c0b481d81267dd9b866abb311dac09f366350a",
+        "system_prompt_sha256": "309f9b80b5073b5d476eea45f3fe065db0e2ca8ff0aec31958f4e2f6edb6f6fd",
+        "task_index": "task_2",
+        "tool_trajectory": [
+          {
+            "nome": "tool_get_logs",
+            "origine": "llm",
+            "parametri": {
+              "cmdb_id": "adservice-0",
+              "end_unix": 1647822600,
+              "log_type": "service",
+              "max_rows": 50,
+              "start_unix": 1647820800
+            },
+            "tipo": "tool_call",
+            "tool_call_id": "call_6558387522545921822"
+          },
+          {
+            "nome": "tool_get_logs",
+            "origine": "llm",
+            "risposta": "Intervallo Unix: 1647820800 - 1647822600\nTipo Log: service\nComponente: adservice-0\nFiltro: Nessuna\nRecord trovati: 7680\nRecord mostrati: 50\n\n              log_id  timestamp     cmdb_id                          log_name                                                                                                                                  value\nM8PGqX8B8vQa58bZFn2P 1647820804 adservice-0 log_adservice-service_application                                                                          at hipstershop.AdService.getAdsByCategory(AdService.java:186)\nMMPGqX8B8vQa58bZFn2P 1647820804 adservice-0 log_adservice-service_application                                                                       ar 21, 2022 12:00:04 AM io.grpc.internal.SerializingExecutor run\nMcPGqX8B8vQa58bZFn2P 1647820804 adservice-0 log_adservice-service_application EVERE: Exception while executing runnable io.grpc.internal.ServerImpl$JumpToApplicationThreadServerStreamListener$1HalfClosed@64b513b5\nMsPGqX8B8vQa58bZFn2P 1647820804 adservice-0 log_adservice-service_application                                                                                                          ava.lang.NullPointerException\nN8PGqX8B8vQa58bZFn2P 1647820804 adservice-0 log_adservice-service_application                           at io.grpc.stub.ServerCalls$UnaryServerCallHandler$UnaryServerCallListener.onHalfClose(ServerCalls.java:172)\nNMPGqX8B8vQa58bZFn2P 1647820804 adservice-0 log_adservice-service_application                                                                                 at hipstershop.AdService.access$400(AdService.java:64)\nNcPGqX8B8vQa58bZFn2P 1647820804 adservice-0 log_adservice-service_application                                                                      at hipstershop.AdService$AdServiceImpl.getAds(AdService.java:161)\nNsPGqX8B8vQa58bZFn2P 1647820804 adservice-0 log_adservice-service_application                                                             at hipstershop.AdServiceGrpc$MethodHandlers.invoke(AdServiceGrpc.java:217)\nO8PGqX8B8vQa58bZFn2P 1647820804 adservice-0 log_adservice-service_application                                                     at io.grpc.Contexts$ContextualizedServerCallListener.onHalfClose(Contexts.java:86)\nOMPGqX8B8vQa58bZFn2P 1647820804 adservice-0 log_adservice-service_application                                at io.grpc.PartialForwardingServerCallListener.onHalfClose(PartialForwardingServerCallListener.java:35)\nOcPGqX8B8vQa58bZFn2P 1647820804 adservice-0 log_adservice-service_application                                              at io.grpc.ForwardingServerCallListener.onHalfClose(ForwardingServerCallListener.java:23)\nOsPGqX8B8vQa58bZFn2P 1647820804 adservice-0 log_adservice-service_application           at io.grpc.ForwardingServerCallListener$SimpleForwardingServerCallListener.onHalfClose(ForwardingServerCallListener.java:40)\nP8PGqX8B8vQa58bZFn2P 1647820804 adservice-0 log_adservice-service_application                                                              at io.grpc.internal.SerializingExecutor.run(SerializingExecutor.java:123)\nPMPGqX8B8vQa58bZFn2P 1647820804 adservice-0 log_adservice-service_application                                        at io.grpc.internal.ServerCallImpl$ServerStreamListenerImpl.halfClosed(ServerCallImpl.java:331)\nPcPGqX8B8vQa58bZFn2P 1647820804 adservice-0 log_adservice-service_application               at io.grpc.internal.ServerImpl$JumpToApplicationThreadServerStreamListener$1HalfClosed.runInContext(ServerImpl.java:817)\nPsPGqX8B8vQa58bZFn2P 1647820804 adservice-0 log_adservice-service_application                                                                       at io.grpc.internal.ContextRunnable.run(ContextRunnable.java:37)\nQ8PGqX8B8vQa58bZFn2P 1647820804 adservice-0 log_adservice-service_application                                                                                                                                    NaN\nQMPGqX8B8vQa58bZFn2P 1647820804 adservice-0 log_adservice-service_application                                                     at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149)\nQcPGqX8B8vQa58bZFn2P 1647820804 adservice-0 log_adservice-service_application                                                     at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)\nQsPGqX8B8vQa58bZFn2P 1647820804 adservice-0 log_adservice-service_application                                                                                               at java.lang.Thread.run(Thread.java:748)\nu8PGqX8B8vQa58bZGn14 1647820804 adservice-0 log_adservice-service_application                                                                          at hipstershop.AdService.getAdsByCategory(AdService.java:186)\nuMPGqX8B8vQa58bZGn14 1647820804 adservice-0 log_adservice-service_application                                                                       ar 21, 2022 12:00:04 AM io.grpc.internal.SerializingExecutor run\nucPGqX8B8vQa58bZGn14 1647820804 adservice-0 log_adservice-service_application EVERE: Exception while executing runnable io.grpc.internal.ServerImpl$JumpToApplicationThreadServerStreamListener$1HalfClosed@5abe03b7\nusPGqX8B8vQa58bZGn14 1647820804 adservice-0 log_adservice-service_application                                                                                                          ava.lang.NullPointerException\nv8PGqX8B8vQa58bZGn14 1647820804 adservice-0 log_adservice-service_application                           at io.grpc.stub.ServerCalls$UnaryServerCallHandler$UnaryServerCallListener.onHalfClose(ServerCalls.java:172)\nvMPGqX8B8vQa58bZGn14 1647820804 adservice-0 log_adservice-service_application                                                                                 at hipstershop.AdService.access$400(AdService.java:64)\nvcPGqX8B8vQa58bZGn14 1647820804 adservice-0 log_adservice-service_application                                                                      at hipstershop.AdService$AdServiceImpl.getAds(AdService.java:161)\nvsPGqX8B8vQa58bZGn14 1647820804 adservice-0 log_adservice-service_application                                                             at hipstershop.AdServiceGrpc$MethodHandlers.invoke(AdServiceGrpc.java:217)\nw8PGqX8B8vQa58bZGn14 1647820804 adservice-0 log_adservice-service_application                                                     at io.grpc.Contexts$ContextualizedServerCallListener.onHalfClose(Contexts.java:86)\nwMPGqX8B8vQa58bZGn14 1647820804 adservice-0 log_adservice-service_application                                at io.grpc.PartialForwardingServerCallListener.onHalfClose(PartialForwardingServerCallListener.java:35)\nwcPGqX8B8vQa58bZGn14 1647820804 adservice-0 log_adservice-service_application                                              at io.grpc.ForwardingServerCallListener.onHalfClose(ForwardingServerCallListener.java:23)\nwsPGqX8B8vQa58bZGn14 1647820804 adservice-0 log_adservice-service_application           at io.grpc.ForwardingServerCallListener$SimpleForwardingServerCallListener.onHalfClose(ForwardingServerCallListener.java:40)\nx8PGqX8B8vQa58bZGn14 1647820804 adservice-0 log_adservice-service_application                                                              at io.grpc.internal.SerializingExecutor.run(SerializingExecutor.java:123)\nxMPGqX8B8vQa58bZGn14 1647820804 adservice-0 log_adservice-service_application                                        at io.grpc.internal.ServerCallImpl$ServerStreamListenerImpl.halfClosed(ServerCallImpl.java:331)\nxcPGqX8B8vQa58bZGn14 1647820804 adservice-0 log_adservice-service_application               at io.grpc.internal.ServerImpl$JumpToApplicationThreadServerStreamListener$1HalfClosed.runInContext(ServerImpl.java:817)\nxsPGqX8B8vQa58bZGn14 1647820804 adservice-0 log_adservice-service_application                                                                       at io.grpc.internal.ContextRunnable.run(ContextRunnable.java:37)\ny8PGqX8B8vQa58bZGn14 1647820804 adservice-0 log_adservice-service_application                                                                                                                                    NaN\nyMPGqX8B8vQa58bZGn14 1647820804 adservice-0 log_adservice-service_application                                                     at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149)\nycPGqX8B8vQa58bZGn14 1647820804 adservice-0 log_adservice-service_application                                                     at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)\nysPGqX8B8vQa58bZGn14 1647820804 adservice-0 log_adservice-service_application                                                                                               at java.lang.Thread.run(Thread.java:748)\n-8PGqX8B8vQa58bZVYAc 1647820814 adservice-0 log_adservice-service_application                                                     at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)\n-MPGqX8B8vQa58bZVYAc 1647820814 adservice-0 log_adservice-service_application                                                                       at io.grpc.internal.ContextRunnable.run(ContextRunnable.java:37)\n-cPGqX8B8vQa58bZVYAc 1647820814 adservice-0 log_adservice-service_application                                                              at io.grpc.internal.SerializingExecutor.run(SerializingExecutor.java:123)\n-sPGqX8B8vQa58bZVYAc 1647820814 adservice-0 log_adservice-service_application                                                     at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149)\n68PGqX8B8vQa58bZVYAc 1647820814 adservice-0 log_adservice-service_application  EVERE: Exception while executing runnable io.grpc.internal.ServerImpl$JumpToApplicationThreadServerStreamListener$1HalfClosed@417f41e\n6sPGqX8B8vQa58bZVYAc 1647820814 adservice-0 log_adservice-service_application                                                                       ar 21, 2022 12:00:14 AM io.grpc.internal.SerializingExecutor run\n78PGqX8B8vQa58bZVYAc 1647820814 adservice-0 log_adservice-service_application                                                                      at hipstershop.AdService$AdServiceImpl.getAds(AdService.java:161)\n7MPGqX8B8vQa58bZVYAc 1647820814 adservice-0 log_adservice-service_application                                                                                                          ava.lang.NullPointerException\n7cPGqX8B8vQa58bZVYAc 1647820814 adservice-0 log_adservice-service_application                                                                          at hipstershop.AdService.getAdsByCategory(AdService.java:186)\n7sPGqX8B8vQa58bZVYAc 1647820814 adservice-0 log_adservice-service_application                                                                                 at hipstershop.AdService.access$400(AdService.java:64)",
+            "tipo": "tool_result",
+            "tool_call_id": "call_6558387522545921822"
+          },
+          {
+            "nome": "tool_get_container_metrics",
+            "origine": "planner",
+            "parametri": {
+              "cmdb_id": "node-5.adservice-0",
+              "end_unix": 1647822600,
+              "start_unix": 1647820800
+            },
+            "tipo": "tool_call",
+            "tool_call_id": "planner-check-0"
+          },
+          {
+            "nome": "tool_get_container_metrics",
+            "origine": "planner",
+            "risposta": "Intervallo Unix (secondi): 1647820800 - 1647822600\nFiltro componente: node-5.adservice-0\nFiltro KPI: Nessuno\nRecord analizzati: 1920\nGruppi componente/KPI trovati: 64\nGruppi mostrati: 64\n\n           cmdb_id                                        kpi_name  campioni        media       minimo  timestamp_minimo      massimo  timestamp_massimo  primo_valore  primo_timestamp  ultimo_valore  ultimo_timestamp\nnode-5.adservice-0                       container_cpu_cfs_periods        30 1.048333e+02 6.150000e+01        1647821580 5.530000e+02         1647822480  6.700000e+01       1647820800   5.260000e+02        1647822540\nnode-5.adservice-0             container_cpu_cfs_throttled_periods        30 7.983333e+00 0.000000e+00        1647820800 1.160000e+02         1647822540  0.000000e+00       1647820800   1.160000e+02        1647822540\nnode-5.adservice-0             container_cpu_cfs_throttled_seconds        30 3.054520e-01 0.000000e+00        1647820800 4.908912e+00         1647822540  0.000000e+00       1647820800   4.908912e+00        1647822540\nnode-5.adservice-0                  container_cpu_load_average_10s        30 0.000000e+00 0.000000e+00        1647820800 0.000000e+00         1647820800  0.000000e+00       1647820800   0.000000e+00        1647822540\nnode-5.adservice-0                    container_cpu_system_seconds        30 5.633330e-01 1.000000e-02        1647820920 8.260000e+00         1647822480  1.000000e-02       1647820800   7.820000e+00        1647822540\nnode-5.adservice-0                     container_cpu_usage_seconds        30 7.841430e-01 1.280890e-01        1647822120 9.286457e+00         1647822540  1.413630e-01       1647820800   9.286457e+00        1647822540\nnode-5.adservice-0                      container_cpu_user_seconds        30 1.800000e-01 1.150000e-01        1647820980 9.650000e-01         1647822540  1.250000e-01       1647820800   9.650000e-01        1647822540\nnode-5.adservice-0                      container_file_descriptors        30 9.621667e+01 9.450000e+01        1647821940 1.120000e+02         1647822480  9.500000e+01       1647820800   1.065000e+02        1647822540\nnode-5.adservice-0                   container_fs_inodes./dev/vda1        30 3.333300e-02 0.000000e+00        1647820800 1.000000e+00         1647822480  0.000000e+00       1647820800   0.000000e+00        1647822540\nnode-5.adservice-0              container_fs_inodes_free./dev/vda1        30 0.000000e+00 0.000000e+00        1647820800 0.000000e+00         1647820800  0.000000e+00       1647820800   0.000000e+00        1647822540\nnode-5.adservice-0               container_fs_io_current./dev/vda1        30 0.000000e+00 0.000000e+00        1647820800 0.000000e+00         1647820800  0.000000e+00       1647820800   0.000000e+00        1647822540\nnode-5.adservice-0          container_fs_io_time_seconds./dev/vda1        30 0.000000e+00 0.000000e+00        1647820800 0.000000e+00         1647820800  0.000000e+00       1647820800   0.000000e+00        1647822540\nnode-5.adservice-0 container_fs_io_time_weighted_seconds./dev/vda1        30 0.000000e+00 0.000000e+00        1647820800 0.000000e+00         1647820800  0.000000e+00       1647820800   0.000000e+00        1647822540\nnode-5.adservice-0                 container_fs_limit_MB./dev/vda1        30 6.046307e+05 6.046307e+05        1647820800 6.046307e+05         1647820800  6.046307e+05       1647820800   6.046307e+05        1647822540\nnode-5.adservice-0             container_fs_read_seconds./dev/vda1        30 0.000000e+00 0.000000e+00        1647820800 0.000000e+00         1647820800  0.000000e+00       1647820800   0.000000e+00        1647822540\nnode-5.adservice-0                     container_fs_reads./dev/vda        30 5.313333e+01 0.000000e+00        1647820800 6.040000e+02         1647822540  0.000000e+00       1647820800   6.040000e+02        1647822540\nnode-5.adservice-0                    container_fs_reads./dev/vda1        30 0.000000e+00 0.000000e+00        1647820800 0.000000e+00         1647820800  0.000000e+00       1647820800   0.000000e+00        1647822540\nnode-5.adservice-0                  container_fs_reads_MB./dev/vda        30 9.488280e-01 0.000000e+00        1647820800 1.263281e+01         1647822540  0.000000e+00       1647820800   1.263281e+01        1647822540\nnode-5.adservice-0             container_fs_reads_merged./dev/vda1        30 0.000000e+00 0.000000e+00        1647820800 0.000000e+00         1647820800  0.000000e+00       1647820800   0.000000e+00        1647822540\nnode-5.adservice-0             container_fs_sector_reads./dev/vda1        30 0.000000e+00 0.000000e+00        1647820800 0.000000e+00         1647820800  0.000000e+00       1647820800   0.000000e+00        1647822540\nnode-5.adservice-0            container_fs_sector_writes./dev/vda1        30 0.000000e+00 0.000000e+00        1647820800 0.000000e+00         1647820800  0.000000e+00       1647820800   0.000000e+00        1647822540\nnode-5.adservice-0                 container_fs_usage_MB./dev/vda1        30 3.755815e+02 7.776562e+01        1647820800 6.925676e+03         1647822540  7.776562e+01       1647820800   6.925676e+03        1647822540\nnode-5.adservice-0            container_fs_write_seconds./dev/vda1        30 0.000000e+00 0.000000e+00        1647820800 0.000000e+00         1647820800  0.000000e+00       1647820800   0.000000e+00        1647822540\nnode-5.adservice-0                    container_fs_writes./dev/vda        30 6.369000e+02 0.000000e+00        1647820800 9.648000e+03         1647822480  0.000000e+00       1647820800   8.985000e+03        1647822540\nnode-5.adservice-0                   container_fs_writes./dev/vda1        30 0.000000e+00 0.000000e+00        1647820800 0.000000e+00         1647820800  0.000000e+00       1647820800   0.000000e+00        1647822540\nnode-5.adservice-0                 container_fs_writes_MB./dev/vda        30 2.949577e+02 0.000000e+00        1647820800 4.481008e+03         1647822480  0.000000e+00       1647820800   4.172104e+03        1647822540\nnode-5.adservice-0            container_fs_writes_merged./dev/vda1        30 0.000000e+00 0.000000e+00        1647820800 0.000000e+00         1647820800  0.000000e+00       1647820800   0.000000e+00        1647822540\nnode-5.adservice-0                             container_last_seen        30 1.647822e+09 1.647821e+09        1647820800 1.647823e+09         1647822540  1.647821e+09       1647820800   1.647823e+09        1647822540\nnode-5.adservice-0                          container_memory_cache        30 6.141897e+07 4.525261e+07        1647820800 2.855199e+08         1647822480  4.525261e+07       1647820800   1.654620e+08        1647822540\nnode-5.adservice-0                        container_memory_failcnt        30 4.241080e+06 4.207630e+06        1647820800 4.851084e+06         1647822540  4.207630e+06       1647820800   4.851084e+06        1647822540\nnode-5.adservice-0     container_memory_failures.container.pgfault        30 4.378750e+03 5.000000e+01        1647821580 4.942400e+04         1647822540  6.450000e+01       1647820800   4.942400e+04        1647822540\nnode-5.adservice-0  container_memory_failures.container.pgmajfault        30 2.883333e+00 0.000000e+00        1647820800 3.650000e+01         1647822540  0.000000e+00       1647820800   3.650000e+01        1647822540\nnode-5.adservice-0     container_memory_failures.hierarchy.pgfault        30 4.378750e+03 5.000000e+01        1647821580 4.942400e+04         1647822540  6.450000e+01       1647820800   4.942400e+04        1647822540\nnode-5.adservice-0  container_memory_failures.hierarchy.pgmajfault        30 2.883333e+00 0.000000e+00        1647820800 3.650000e+01         1647822540  0.000000e+00       1647820800   3.650000e+01        1647822540\nnode-5.adservice-0                    container_memory_mapped_file        30 1.548534e+07 1.268941e+07        1647822540 1.573683e+07         1647820800  1.573683e+07       1647820800   1.268941e+07        1647822540\nnode-5.adservice-0                   container_memory_max_usage_MB        30 6.000039e+02 6.000039e+02        1647820800 6.000039e+02         1647820800  6.000039e+02       1647820800   6.000039e+02        1647822540\nnode-5.adservice-0                            container_memory_rss        30 1.586914e+08 1.469153e+08        1647821940 3.100221e+08         1647822480  1.469972e+08       1647820800   2.537964e+08        1647822540\nnode-5.adservice-0                           container_memory_swap        30 0.000000e+00 0.000000e+00        1647820800 0.000000e+00         1647820800  0.000000e+00       1647820800   0.000000e+00        1647822540\nnode-5.adservice-0                       container_memory_usage_MB        30 2.306801e+02 2.031680e+02        1647821940 5.999805e+02         1647822480  2.032773e+02       1647820800   4.308379e+02        1647822540\nnode-5.adservice-0                 container_memory_working_set_MB        30 1.969541e+02 1.839219e+02        1647821940 3.591055e+02         1647822480  1.840312e+02       1647820800   3.148418e+02        1647822540\nnode-5.adservice-0               container_network_receive_MB.eth0        30 9.018300e-02 2.312700e-02        1647821940 5.824760e-01         1647822540  5.740110e-01       1647820800   5.824760e-01        1647822540\nnode-5.adservice-0           container_network_receive_errors.eth0        30 0.000000e+00 0.000000e+00        1647820800 0.000000e+00         1647820800  0.000000e+00       1647820800   0.000000e+00        1647822540\nnode-5.adservice-0          container_network_receive_packets.eth0        30 3.706833e+02 2.585000e+02        1647821940 4.995000e+02         1647822540  4.455000e+02       1647820800   4.995000e+02        1647822540\nnode-5.adservice-0  container_network_receive_packets_dropped.eth0        30 0.000000e+00 0.000000e+00        1647820800 0.000000e+00         1647820800  0.000000e+00       1647820800   0.000000e+00        1647822540\nnode-5.adservice-0              container_network_transmit_MB.eth0        30 7.209800e-01 5.536710e-01        1647821940 8.931570e-01         1647822000  6.008110e-01       1647820800   8.432210e-01        1647822540\nnode-5.adservice-0          container_network_transmit_errors.eth0        30 0.000000e+00 0.000000e+00        1647820800 0.000000e+00         1647820800  0.000000e+00       1647820800   0.000000e+00        1647822540\nnode-5.adservice-0         container_network_transmit_packets.eth0        30 2.440167e+02 1.855000e+02        1647821940 3.930000e+02         1647822540  3.125000e+02       1647820800   3.930000e+02        1647822540\nnode-5.adservice-0 container_network_transmit_packets_dropped.eth0        30 0.000000e+00 0.000000e+00        1647820800 0.000000e+00         1647820800  0.000000e+00       1647820800   0.000000e+00        1647822540\nnode-5.adservice-0                               container_sockets        30 7.000000e+00 6.500000e+00        1647821940 7.500000e+00         1647822540  7.000000e+00       1647820800   7.500000e+00        1647822540\nnode-5.adservice-0                       container_spec_cpu_period        30 1.000000e+05 1.000000e+05        1647820800 1.000000e+05         1647820800  1.000000e+05       1647820800   1.000000e+05        1647822540\nnode-5.adservice-0                        container_spec_cpu_quota        30 6.000000e+04 6.000000e+04        1647820800 6.000000e+04         1647820800  6.000000e+04       1647820800   6.000000e+04        1647822540\nnode-5.adservice-0                       container_spec_cpu_shares        30 4.090000e+02 4.090000e+02        1647820800 4.090000e+02         1647820800  4.090000e+02       1647820800   4.090000e+02        1647822540\nnode-5.adservice-0                  container_spec_memory_limit_MB        30 6.000000e+02 6.000000e+02        1647820800 6.000000e+02         1647820800  6.000000e+02       1647820800   6.000000e+02        1647822540\nnode-5.adservice-0      container_spec_memory_reservation_limit_MB        30 0.000000e+00 0.000000e+00        1647820800 0.000000e+00         1647820800  0.000000e+00       1647820800   0.000000e+00        1647822540\nnode-5.adservice-0             container_spec_memory_swap_limit_MB        30 6.000000e+02 6.000000e+02        1647820800 6.000000e+02         1647820800  6.000000e+02       1647820800   6.000000e+02        1647822540\nnode-5.adservice-0                    container_start_time_seconds        30 1.647523e+09 1.647523e+09        1647820800 1.647523e+09         1647820800  1.647523e+09       1647820800   1.647523e+09        1647822540\nnode-5.adservice-0                 container_tasks_state.iowaiting        30 0.000000e+00 0.000000e+00        1647820800 0.000000e+00         1647820800  0.000000e+00       1647820800   0.000000e+00        1647822540\nnode-5.adservice-0                   container_tasks_state.running        30 0.000000e+00 0.000000e+00        1647820800 0.000000e+00         1647820800  0.000000e+00       1647820800   0.000000e+00        1647822540\nnode-5.adservice-0                  container_tasks_state.sleeping        30 0.000000e+00 0.000000e+00        1647820800 0.000000e+00         1647820800  0.000000e+00       1647820800   0.000000e+00        1647822540\nnode-5.adservice-0                   container_tasks_state.stopped        30 0.000000e+00 0.000000e+00        1647820800 0.000000e+00         1647820800  0.000000e+00       1647820800   0.000000e+00        1647822540\nnode-5.adservice-0           container_tasks_state.uninterruptible        30 0.000000e+00 0.000000e+00        1647820800 0.000000e+00         1647820800  0.000000e+00       1647820800   0.000000e+00        1647822540\nnode-5.adservice-0                               container_threads        30 2.718333e+01 2.400000e+01        1647821940 4.400000e+01         1647822540  2.600000e+01       1647820800   4.400000e+01        1647822540\nnode-5.adservice-0                           container_threads_max        30 0.000000e+00 0.000000e+00        1647820800 0.000000e+00         1647820800  0.000000e+00       1647820800   0.000000e+00        1647822540\nnode-5.adservice-0           container_ulimits_soft.max_open_files        30 6.553600e+04 6.553600e+04        1647820800 6.553600e+04         1647820800  6.553600e+04       1647820800   6.553600e+04        1647822540",
+            "tipo": "tool_result",
+            "tool_call_id": "planner-check-0"
+          },
+          {
+            "nome": "tool_get_container_metrics",
+            "origine": "planner",
+            "parametri": {
+              "cmdb_id": "node-5.adservice-1",
+              "end_unix": 1647822600,
+              "start_unix": 1647820800
+            },
+            "tipo": "tool_call",
+            "tool_call_id": "planner-check-1"
+          },
+          {
+            "nome": "tool_get_container_metrics",
+            "origine": "planner",
+            "risposta": "Intervallo Unix (secondi): 1647820800 - 1647822600\nFiltro componente: node-5.adservice-1\nFiltro KPI: Nessuno\nRecord analizzati: 1920\nGruppi componente/KPI trovati: 64\nGruppi mostrati: 64\n\n           cmdb_id                                        kpi_name  campioni        media       minimo  timestamp_minimo      massimo  timestamp_massimo  primo_valore  primo_timestamp  ultimo_valore  ultimo_timestamp\nnode-5.adservice-1                       container_cpu_cfs_periods        30 9.326667e+01 4.600000e+01        1647821940 5.795000e+02         1647822540  6.100000e+01       1647820800   5.795000e+02        1647822540\nnode-5.adservice-1             container_cpu_cfs_throttled_periods        30 8.033333e+00 0.000000e+00        1647820800 1.315000e+02         1647822540  0.000000e+00       1647820800   1.315000e+02        1647822540\nnode-5.adservice-1             container_cpu_cfs_throttled_seconds        30 3.369250e-01 0.000000e+00        1647820800 6.496037e+00         1647822540  0.000000e+00       1647820800   6.496037e+00        1647822540\nnode-5.adservice-1                  container_cpu_load_average_10s        30 0.000000e+00 0.000000e+00        1647820800 0.000000e+00         1647820800  0.000000e+00       1647820800   0.000000e+00        1647822540\nnode-5.adservice-1                    container_cpu_system_seconds        30 5.600000e-01 0.000000e+00        1647821820 8.755000e+00         1647822540  1.500000e-02       1647820800   8.755000e+00        1647822540\nnode-5.adservice-1                     container_cpu_usage_seconds        30 6.684820e-01 2.419100e-02        1647821940 1.024488e+01         1647822540  3.254600e-02       1647820800   1.024488e+01        1647822540\nnode-5.adservice-1                      container_cpu_user_seconds        30 6.966700e-02 1.000000e-02        1647820980 9.600000e-01         1647822540  2.000000e-02       1647820800   9.600000e-01        1647822540\nnode-5.adservice-1                      container_file_descriptors        30 9.211667e+01 9.050000e+01        1647821940 1.080000e+02         1647822480  9.100000e+01       1647820800   9.950000e+01        1647822540\nnode-5.adservice-1                   container_fs_inodes./dev/vda1        30 3.333300e-02 0.000000e+00        1647820800 5.000000e-01         1647822420  0.000000e+00       1647820800   0.000000e+00        1647822540\nnode-5.adservice-1              container_fs_inodes_free./dev/vda1        30 0.000000e+00 0.000000e+00        1647820800 0.000000e+00         1647820800  0.000000e+00       1647820800   0.000000e+00        1647822540\nnode-5.adservice-1               container_fs_io_current./dev/vda1        30 0.000000e+00 0.000000e+00        1647820800 0.000000e+00         1647820800  0.000000e+00       1647820800   0.000000e+00        1647822540\nnode-5.adservice-1          container_fs_io_time_seconds./dev/vda1        30 0.000000e+00 0.000000e+00        1647820800 0.000000e+00         1647820800  0.000000e+00       1647820800   0.000000e+00        1647822540\nnode-5.adservice-1 container_fs_io_time_weighted_seconds./dev/vda1        30 0.000000e+00 0.000000e+00        1647820800 0.000000e+00         1647820800  0.000000e+00       1647820800   0.000000e+00        1647822540\nnode-5.adservice-1                 container_fs_limit_MB./dev/vda1        30 6.046307e+05 6.046307e+05        1647820800 6.046307e+05         1647820800  6.046307e+05       1647820800   6.046307e+05        1647822540\nnode-5.adservice-1             container_fs_read_seconds./dev/vda1        30 0.000000e+00 0.000000e+00        1647820800 0.000000e+00         1647820800  0.000000e+00       1647820800   0.000000e+00        1647822540\nnode-5.adservice-1                     container_fs_reads./dev/vda        30 9.051667e+01 0.000000e+00        1647820800 9.295000e+02         1647822480  0.000000e+00       1647820800   8.725000e+02        1647822540\nnode-5.adservice-1                    container_fs_reads./dev/vda1        30 0.000000e+00 0.000000e+00        1647820800 0.000000e+00         1647820800  0.000000e+00       1647820800   0.000000e+00        1647822540\nnode-5.adservice-1                  container_fs_reads_MB./dev/vda        30 4.772790e-01 0.000000e+00        1647820800 4.865234e+00         1647822480  0.000000e+00       1647820800   4.650391e+00        1647822540\nnode-5.adservice-1             container_fs_reads_merged./dev/vda1        30 0.000000e+00 0.000000e+00        1647820800 0.000000e+00         1647820800  0.000000e+00       1647820800   0.000000e+00        1647822540\nnode-5.adservice-1             container_fs_sector_reads./dev/vda1        30 0.000000e+00 0.000000e+00        1647820800 0.000000e+00         1647820800  0.000000e+00       1647820800   0.000000e+00        1647822540\nnode-5.adservice-1            container_fs_sector_writes./dev/vda1        30 0.000000e+00 0.000000e+00        1647820800 0.000000e+00         1647820800  0.000000e+00       1647820800   0.000000e+00        1647822540\nnode-5.adservice-1                 container_fs_usage_MB./dev/vda1        30 2.275975e+02 2.513281e+01        1647820800 3.062104e+03         1647822480  2.513281e+01       1647820800   2.765812e+03        1647822540\nnode-5.adservice-1            container_fs_write_seconds./dev/vda1        30 0.000000e+00 0.000000e+00        1647820800 0.000000e+00         1647820800  0.000000e+00       1647820800   0.000000e+00        1647822540\nnode-5.adservice-1                    container_fs_writes./dev/vda        30 6.363833e+02 0.000000e+00        1647820800 1.001400e+04         1647822540  0.000000e+00       1647820800   1.001400e+04        1647822540\nnode-5.adservice-1                   container_fs_writes./dev/vda1        30 0.000000e+00 0.000000e+00        1647820800 0.000000e+00         1647820800  0.000000e+00       1647820800   0.000000e+00        1647822540\nnode-5.adservice-1                 container_fs_writes_MB./dev/vda        30 2.963264e+02 0.000000e+00        1647820800 4.654125e+03         1647822540  0.000000e+00       1647820800   4.654125e+03        1647822540\nnode-5.adservice-1            container_fs_writes_merged./dev/vda1        30 0.000000e+00 0.000000e+00        1647820800 0.000000e+00         1647820800  0.000000e+00       1647820800   0.000000e+00        1647822540\nnode-5.adservice-1                             container_last_seen        30 1.647822e+09 1.647821e+09        1647820800 1.647823e+09         1647822540  1.647821e+09       1647820800   1.647823e+09        1647822540\nnode-5.adservice-1                          container_memory_cache        30 4.578161e+07 2.761523e+07        1647820800 2.969518e+08         1647822480  2.761523e+07       1647820800   1.651384e+08        1647822540\nnode-5.adservice-1                        container_memory_failcnt        30 4.273464e+06 4.236927e+06        1647820800 4.941958e+06         1647822540  4.236927e+06       1647820800   4.941958e+06        1647822540\nnode-5.adservice-1     container_memory_failures.container.pgfault        30 4.367233e+03 8.000000e+00        1647821820 5.118150e+04         1647822540  1.150000e+01       1647820800   5.118150e+04        1647822540\nnode-5.adservice-1  container_memory_failures.container.pgmajfault        30 6.383333e+00 0.000000e+00        1647820800 6.550000e+01         1647822420  0.000000e+00       1647820800   6.050000e+01        1647822540\nnode-5.adservice-1     container_memory_failures.hierarchy.pgfault        30 4.367233e+03 8.000000e+00        1647821820 5.118150e+04         1647822540  1.150000e+01       1647820800   5.118150e+04        1647822540\nnode-5.adservice-1  container_memory_failures.hierarchy.pgmajfault        30 6.383333e+00 0.000000e+00        1647820800 6.550000e+01         1647822420  0.000000e+00       1647820800   6.050000e+01        1647822540\nnode-5.adservice-1                    container_memory_mapped_file        30 6.553600e+04 6.553600e+04        1647820800 6.553600e+04         1647820800  6.553600e+04       1647820800   6.553600e+04        1647822540\nnode-5.adservice-1                   container_memory_max_usage_MB        30 6.000000e+02 6.000000e+02        1647820800 6.000000e+02         1647820800  6.000000e+02       1647820800   6.000000e+02        1647822540\nnode-5.adservice-1                            container_memory_rss        30 1.477505e+08 1.368146e+08        1647821940 2.999992e+08         1647822480  1.368924e+08       1647820800   2.184294e+08        1647822540\nnode-5.adservice-1                           container_memory_swap        30 0.000000e+00 0.000000e+00        1647820800 0.000000e+00         1647820800  0.000000e+00       1647820800   0.000000e+00        1647822540\nnode-5.adservice-1                       container_memory_usage_MB        30 2.047518e+02 1.761562e+02        1647821940 5.999258e+02         1647822480  1.762617e+02       1647820800   3.959102e+02        1647822540\nnode-5.adservice-1                 container_memory_working_set_MB        30 1.757181e+02 1.629961e+02        1647821940 3.454062e+02         1647822480  1.631016e+02       1647820800   2.731797e+02        1647822540\nnode-5.adservice-1               container_network_receive_MB.eth0        30 4.739200e-02 2.331700e-02        1647821280 3.127290e-01         1647822180  2.513400e-02       1647820800   3.377500e-02        1647822540\nnode-5.adservice-1           container_network_receive_errors.eth0        30 0.000000e+00 0.000000e+00        1647820800 0.000000e+00         1647820800  0.000000e+00       1647820800   0.000000e+00        1647822540\nnode-5.adservice-1          container_network_receive_packets.eth0        30 3.024000e+02 2.330000e+02        1647821280 4.400000e+02         1647822180  2.545000e+02       1647820800   3.200000e+02        1647822540\nnode-5.adservice-1  container_network_receive_packets_dropped.eth0        30 0.000000e+00 0.000000e+00        1647820800 0.000000e+00         1647820800  0.000000e+00       1647820800   0.000000e+00        1647822540\nnode-5.adservice-1              container_network_transmit_MB.eth0        30 5.498160e-01 2.857530e-01        1647821280 8.213790e-01         1647822360  4.130820e-01       1647820800   6.141100e-01        1647822540\nnode-5.adservice-1          container_network_transmit_errors.eth0        30 0.000000e+00 0.000000e+00        1647820800 0.000000e+00         1647820800  0.000000e+00       1647820800   0.000000e+00        1647822540\nnode-5.adservice-1         container_network_transmit_packets.eth0        30 2.118333e+02 1.640000e+02        1647821280 3.185000e+02         1647822180  1.765000e+02       1647820800   2.555000e+02        1647822540\nnode-5.adservice-1 container_network_transmit_packets_dropped.eth0        30 0.000000e+00 0.000000e+00        1647820800 0.000000e+00         1647820800  0.000000e+00       1647820800   0.000000e+00        1647822540\nnode-5.adservice-1                               container_sockets        30 5.983333e+00 5.500000e+00        1647821940 6.000000e+00         1647820800  6.000000e+00       1647820800   6.000000e+00        1647822540\nnode-5.adservice-1                       container_spec_cpu_period        30 1.000000e+05 1.000000e+05        1647820800 1.000000e+05         1647820800  1.000000e+05       1647820800   1.000000e+05        1647822540\nnode-5.adservice-1                        container_spec_cpu_quota        30 6.000000e+04 6.000000e+04        1647820800 6.000000e+04         1647820800  6.000000e+04       1647820800   6.000000e+04        1647822540\nnode-5.adservice-1                       container_spec_cpu_shares        30 4.090000e+02 4.090000e+02        1647820800 4.090000e+02         1647820800  4.090000e+02       1647820800   4.090000e+02        1647822540\nnode-5.adservice-1                  container_spec_memory_limit_MB        30 6.000000e+02 6.000000e+02        1647820800 6.000000e+02         1647820800  6.000000e+02       1647820800   6.000000e+02        1647822540\nnode-5.adservice-1      container_spec_memory_reservation_limit_MB        30 0.000000e+00 0.000000e+00        1647820800 0.000000e+00         1647820800  0.000000e+00       1647820800   0.000000e+00        1647822540\nnode-5.adservice-1             container_spec_memory_swap_limit_MB        30 6.000000e+02 6.000000e+02        1647820800 6.000000e+02         1647820800  6.000000e+02       1647820800   6.000000e+02        1647822540\nnode-5.adservice-1                    container_start_time_seconds        30 1.647523e+09 1.647523e+09        1647820800 1.647523e+09         1647820800  1.647523e+09       1647820800   1.647523e+09        1647822540\nnode-5.adservice-1                 container_tasks_state.iowaiting        30 0.000000e+00 0.000000e+00        1647820800 0.000000e+00         1647820800  0.000000e+00       1647820800   0.000000e+00        1647822540\nnode-5.adservice-1                   container_tasks_state.running        30 0.000000e+00 0.000000e+00        1647820800 0.000000e+00         1647820800  0.000000e+00       1647820800   0.000000e+00        1647822540\nnode-5.adservice-1                  container_tasks_state.sleeping        30 0.000000e+00 0.000000e+00        1647820800 0.000000e+00         1647820800  0.000000e+00       1647820800   0.000000e+00        1647822540\nnode-5.adservice-1                   container_tasks_state.stopped        30 0.000000e+00 0.000000e+00        1647820800 0.000000e+00         1647820800  0.000000e+00       1647820800   0.000000e+00        1647822540\nnode-5.adservice-1           container_tasks_state.uninterruptible        30 0.000000e+00 0.000000e+00        1647820800 0.000000e+00         1647820800  0.000000e+00       1647820800   0.000000e+00        1647822540\nnode-5.adservice-1                               container_threads        30 2.180000e+01 1.900000e+01        1647821940 3.400000e+01         1647822480  2.100000e+01       1647820800   2.750000e+01        1647822540\nnode-5.adservice-1                           container_threads_max        30 0.000000e+00 0.000000e+00        1647820800 0.000000e+00         1647820800  0.000000e+00       1647820800   0.000000e+00        1647822540\nnode-5.adservice-1           container_ulimits_soft.max_open_files        30 6.553600e+04 6.553600e+04        1647820800 6.553600e+04         1647820800  6.553600e+04       1647820800   6.553600e+04        1647822540",
+            "tipo": "tool_result",
+            "tool_call_id": "planner-check-1"
+          }
+        ],
+        "variant": "A1_PAVE",
+        "variant_scheme": "current",
+        "verification": {
+          "causa_verificata": false,
+          "nota": "Controlli deterministici pre-finalizzazione: nessuna verifica causale garantita.",
+          "piano": [
+            {
+              "arguments": {
+                "cmdb_id": "node-5.adservice-0",
+                "end_unix": 1647822600,
+                "start_unix": 1647820800
+              },
+              "candidate_index": 0,
+              "category": "container CPU load",
+              "component": "node-5.adservice-0",
+              "provenance": "regole_diagnostiche_v0.candidati_riportati[0]",
+              "rule_id": "R01",
+              "scope": "container",
+              "signal_interval_unix": [
+                1647822360,
+                1647822480
+              ],
+              "tool": "tool_get_container_metrics"
+            },
+            {
+              "arguments": {
+                "cmdb_id": "node-5.adservice-1",
+                "end_unix": 1647822600,
+                "start_unix": 1647820800
+              },
+              "candidate_index": 1,
+              "category": "container CPU load",
+              "component": "node-5.adservice-1",
+              "provenance": "regole_diagnostiche_v0.candidati_riportati[1]",
+              "rule_id": "R01",
+              "scope": "container",
+              "signal_interval_unix": [
+                1647822420,
+                1647822540
+              ],
+              "tool": "tool_get_container_metrics"
+            }
+          ],
+          "risposte_tool_del_planner": 2,
+          "stato_piano": "proposte_non_eseguite",
+          "tool_chiamati_dal_planner": 2,
+          "versione": "pre_finalization_verification_v1"
+        }
+      },
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 38361,
+        "observed_model_requests": 3,
+        "output_tokens_observed": 169,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:gemini:A1_PAVE:D",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "b0a14e245c3e596328474cc23e32dad9d0608469cddb85e4842cf0f09a8571bf",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "D",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:gemini:A1_PAVE:D",
+  "started_at_utc": "2026-11-16T12:32:12Z",
+  "status": "RECORDED_COMPLETE"
+}

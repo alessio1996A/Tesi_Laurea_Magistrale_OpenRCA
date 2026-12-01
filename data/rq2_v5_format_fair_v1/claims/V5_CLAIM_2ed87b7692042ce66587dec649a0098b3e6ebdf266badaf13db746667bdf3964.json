@@ -1,0 +1,14 @@
+{
+  "case_id": "cloudbed-1_q050",
+  "claim_sha256": "acf8b9934e1a56dc709b7f0ed2a32ecc65316b9cf98fe442c0cee9d41a6e5bf2",
+  "claimed_at_utc": "2026-11-16T11:51:30Z",
+  "harness": "A1_PAVE",
+  "logical_model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "schema": "rq2_v5_stage_claim_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "D",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:sonnet:A1_PAVE:D"
+}

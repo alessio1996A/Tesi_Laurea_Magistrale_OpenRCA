@@ -1,0 +1,94 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-1_q032",
+  "claim_sha256": "241b5d165bb89072ed35ceea7e847520e77a3ec5301a3b99c41eb761806f44dd",
+  "elapsed_seconds": 8.189,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T11:36:57Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_cause_probe_v0\",\"decision\":\"diagnosis\",\"predicted_fault_type\":\"transient request-latency stall or queueing backlog in cartservice-0, possibly from CPU throttling\",\"predicted_component\":\"cartservice-0 (cartservice gRPC service on node-6)\",\"confidence\":\"low\",\"evidence_ids\":[\"E009\",\"E002\",\"E008\",\"E003\"],\"alternatives\":[\"CPU limit throttling of cartservice-0 (container_cpu_cfs_throttled_periods and throttled_seconds show nonzero peaks, but the magnitudes are small and CPU usage is low)\",\"Downstream dependency stall (for example a cache or database behind cartservice) that the bundle does not directly observe\",\"Node-level resource contention on node-6, although node-6 host metrics and ping look normal (E001)\",\"Network or gRPC connection-level issue between frontend and cartservice, which the traces alone cannot separate from service-side delay\",\"Checkout-side fault (checkoutservice-grpc has the largest max response time in E003), with cartservice latency being a downstream symptom\"],\"limitations\":[\"The evidence bundle is truncated in the middle for E001, E002, E004, E005, E007, E008 and E009, so the full series are not visible.\",\"Trace durations in E009 fall roughly linearly across consecutive GetCart and AddItem spans, which fits a queue draining after a stall, but it does not identify what blocked the requests.\",\"No error-level log lines were found (E006 returned nothing, but its cmdb_id filter was None, so the query may be malformed); the log sample in E008 shows only normal request handling.\",\"Throttling metrics in E002 are small (maximum 5 throttled periods, 0.877 throttled seconds) and do not clearly account for multi-second latency.\",\"Units are not verified (units_verified is false in all observations), and KPI-to-latency correlation is inferred, not measured.\",\"Cause and effect could not be separated from the single time window and single sampled trace set; the diagnosis is an observation-based hypothesis, not a confirmed root cause.\"]}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "02d10d737ed4dfe6c073972f56ba5a8d4d657c26ef1988b5736392b1cb4332f1",
+    "text_sha256": "02d10d737ed4dfe6c073972f56ba5a8d4d657c26ef1988b5736392b1cb4332f1",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1_8R",
+  "logical_model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "package_sha256": "59962d49cec7f3dd16bfaa16bd2910be171f796678f0be64b69ca3900d2541b6",
+    "parents": [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:haiku:A1_8R:D"
+    ],
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 7.991521,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 10721,
+            "output_token_details": {
+              "reasoning": 715
+            },
+            "output_tokens": 1407,
+            "total_tokens": 12128
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "system_prompt_sha256": "81a5800500b3fafc23af4b7643e79a3d206c3ca6c80f6924514001ec85dc2a42"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_cause_probe_v0\",\"decision\":\"diagnosis\",\"predicted_fault_type\":\"transient request-latency stall or queueing backlog in cartservice-0, possibly from CPU throttling\",\"predicted_component\":\"cartservice-0 (cartservice gRPC service on node-6)\",\"confidence\":\"low\",\"evidence_ids\":[\"E009\",\"E002\",\"E008\",\"E003\"],\"alternatives\":[\"CPU limit throttling of cartservice-0 (container_cpu_cfs_throttled_periods and throttled_seconds show nonzero peaks, but the magnitudes are small and CPU usage is low)\",\"Downstream dependency stall (for example a cache or database behind cartservice) that the bundle does not directly observe\",\"Node-level resource contention on node-6, although node-6 host metrics and ping look normal (E001)\",\"Network or gRPC connection-level issue between frontend and cartservice, which the traces alone cannot separate from service-side delay\",\"Checkout-side fault (checkoutservice-grpc has the largest max response time in E003), with cartservice latency being a downstream symptom\"],\"limitations\":[\"The evidence bundle is truncated in the middle for E001, E002, E004, E005, E007, E008 and E009, so the full series are not visible.\",\"Trace durations in E009 fall roughly linearly across consecutive GetCart and AddItem spans, which fits a queue draining after a stall, but it does not identify what blocked the requests.\",\"No error-level log lines were found (E006 returned nothing, but its cmdb_id filter was None, so the query may be malformed); the log sample in E008 shows only normal request handling.\",\"Throttling metrics in E002 are small (maximum 5 throttled periods, 0.877 throttled seconds) and do not clearly account for multi-second latency.\",\"Units are not verified (units_verified is false in all observations), and KPI-to-latency correlation is inferred, not measured.\",\"Cause and effect could not be separated from the single time window and single sampled trace set; the diagnosis is an observation-based hypothesis, not a confirmed root cause.\"]}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 10721,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 1407,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:haiku:A1_8R:C",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "1fab13ea4e1d084f4fbf0afdb82b9b0a456222559af85d3514c78af4e4f2aafd",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "C",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:haiku:A1_8R:C",
+  "started_at_utc": "2026-11-16T11:36:49Z",
+  "status": "RECORDED_COMPLETE"
+}

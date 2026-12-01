@@ -1,0 +1,156 @@
+{
+  "case_id": "cloudbed-1_q062",
+  "cloudbed": "cloudbed-1",
+  "error": null,
+  "evaluation20_provenance": {
+    "git_commit": "e4845e7fe9a399e10dd2db6f320dfeaeeddf3379",
+    "model_key": "gemini",
+    "model_name": "gemini-3.5-flash-lite",
+    "plan_sha256": "d390d7acd3db6931c48a64bcd35757ebadf7a7dbdb12b718c1154b45e8757342",
+    "provider": "google",
+    "provider_max_retries": 0,
+    "provider_versions": {
+      "google-genai": "2.34.0",
+      "langchain-core": "1.7.1",
+      "langchain-google-genai": "4.4.2",
+      "langgraph": "1.2.18"
+    },
+    "run_id": "openrca_harness_evaluation20_cross_model_v1__gemini__cloudbed-1_q062__a1_8r__r01"
+  },
+  "evidence_sha256": "689413559fe0a67d39099a22da2d8d7308b1cc31360f37105298e31baad40e61",
+  "historical_variant": "A1",
+  "json_status": "valid_json",
+  "max_tool_rounds": 6,
+  "metrics": {
+    "duration_seconds": 139.094,
+    "end_to_end_seconds": 158.445,
+    "input_tokens": 68621,
+    "llm_calls": 7,
+    "output_tokens": 446,
+    "preprocessing_seconds": 19.287,
+    "token_usage_complete": true,
+    "tool_calls": 6,
+    "tool_rounds": 6,
+    "total_tokens": 69067
+  },
+  "model": "gemini-3.5-flash-lite",
+  "model_provider": "google",
+  "output_contract_mode": "v2_enforce",
+  "output_contract_v2": {
+    "chronological_order": null,
+    "contract": "openrca_v2_task_aware_v1",
+    "diagnosed_faults": 1,
+    "error": null,
+    "expected_faults": 1,
+    "extra_fields": [
+      "root cause component",
+      "root cause reason"
+    ],
+    "required_fields": [
+      "root cause occurrence datetime"
+    ],
+    "task_index": "task_1",
+    "temporal_outliers": [],
+    "timestamp_in_window": true,
+    "valid": true
+  },
+  "prediction": "{\"1\": {\"root cause occurrence datetime\": \"2022-03-21 20:00:00\", \"root cause component\": \"node-6\", \"root cause reason\": \"disk I/O and memory resource contention\"}}",
+  "query_index": 62,
+  "raw_response": "{\n  \"1\": {\n    \"root cause occurrence datetime\": \"2022-03-21 20:00:00\",\n    \"root cause component\": \"node-6\",\n    \"root cause reason\": \"disk I/O and memory resource contention\"\n  }\n}",
+  "system_prompt_sha256": "a4881d163ec88c3d34dd5cae39383987d3a13884dabeb9d6e3c0177c0255dc6b",
+  "task_index": "task_1",
+  "tool_trajectory": [
+    {
+      "nome": "tool_get_node_metrics",
+      "parametri": {
+        "end_unix": 1647865800,
+        "kpi_name": "system.cpu.iowait",
+        "max_rows": 50,
+        "start_unix": 1647864000
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "risposta": "Cloudbed: cloudbed-1\\nIntervallo Unix: 1647864000 - 1647865800\\nNodo: Tutti\\nFiltro KPI: system.cpu.iowait\\nRecord analizzati: 180\\nGruppi trovati: 6\\nGruppi mostrati: 6\\n\\ncmdb_id          kpi_name  campioni     media  minimo  massimo  primo_timestamp  ultimo_timestamp\n node-1 system.cpu.iowait        30  0.423000    0.04     0.98       1647864000        1647865740\n node-2 system.cpu.iowait        30  2.966333    0.46     6.62       1647864000        1647865740\n node-3 system.cpu.iowait        30  2.849667    0.42    17.89       1647864000        1647865740\n node-4 system.cpu.iowait        30  2.253000    0.38     5.59       1647864000        1647865740\n node-5 system.cpu.iowait        30  0.010333    0.00     0.15       1647864000        1647865740\n node-6 system.cpu.iowait        30 10.412667    5.61    14.55       1647864000        1647865740",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "parametri": {
+        "cmdb_id": "node-6",
+        "end_unix": 1647865800,
+        "max_rows": 50,
+        "start_unix": 1647864000
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "risposta": "Cloudbed: cloudbed-1\\nIntervallo Unix: 1647864000 - 1647865800\\nNodo: node-6\\nFiltro KPI: Nessuno\\nRecord analizzati: 1722\\nGruppi trovati: 59\\nGruppi mostrati: 50\\n\\ncmdb_id                      kpi_name  campioni        media       minimo      massimo  primo_timestamp  ultimo_timestamp\n node-6              ping.can_connect        30 1.000000e+00 1.000000e+00 1.000000e+00       1647864000        1647865740\n node-6             system.cpu.iowait        30 1.041267e+01 5.610000e+00 1.455000e+01       1647864000        1647865740\n node-6          system.cpu.pct_usage        30 2.430267e+01 1.897000e+01 3.009000e+01       1647864000        1647865740\n node-6             system.cpu.system        30 7.576667e+00 6.950000e+00 8.830000e+00       1647864000        1647865740\n node-6               system.cpu.user        30 6.311333e+00 4.240000e+00 1.233000e+01       1647864000        1647865740\n node-6              system.disk.free        30 2.086006e+09 2.008347e+09 2.465444e+09       1647864000        1647865740\n node-6         system.disk.pct_usage        30 2.850500e+01 2.719000e+01 3.405000e+01       1647864000        1647865740\n node-6          system.disk.readonly        30 0.000000e+00 0.000000e+00 0.000000e+00       1647864000        1647865740\n node-6             system.disk.total        30 8.703791e+09 8.303561e+09 1.070494e+10       1647864000        1647865740\n node-6              system.disk.used        30 6.600047e+09 6.273504e+09 8.225251e+09       1647864000        1647865740\n node-6         system.fs.inodes.free        30 6.819642e+09 6.480057e+09 8.497883e+09       1647864000        1647865740\n node-6       system.fs.inodes.in_use        30 9.900000e-01 8.900000e-01 1.010000e+00       1647864000        1647865740\n node-6        system.fs.inodes.total        30 6.822038e+09 6.482362e+09 8.500735e+09       1647864000        1647865740\n node-6         system.fs.inodes.used        30 2.396331e+06 2.304944e+06 2.853104e+06       1647864000        1647865740\n node-6            system.io.avg_q_sz        30 3.031067e+01 1.719000e+01 3.599000e+01       1647864000        1647865740\n node-6               system.io.await        30 3.738600e+01 1.393000e+01 4.681000e+01       1647864000        1647865740\n node-6             system.io.r_await        30 1.651333e+00 0.000000e+00 1.700000e+01       1647864000        1647865740\n node-6                 system.io.r_s        30 2.026667e+01 0.000000e+00 2.480000e+02       1647864000        1647865740\n node-6               system.io.rkb_s        30 8.106667e+01 0.000000e+00 9.920000e+02       1647864000        1647865740\n node-6               system.io.svctm        30 5.953330e-01 2.400000e-01 7.300000e-01       1647864000        1647865740\n node-6                system.io.util        30 4.871667e+01 3.515000e+01 5.120000e+01       1647864000        1647865740\n node-6             system.io.w_await        30 3.824100e+01 1.628000e+01 4.681000e+01       1647864000        1647865740\n node-6                 system.io.w_s        30 4.117333e+02 3.425000e+02 6.090000e+02       1647864000        1647865740\n node-6                 system.load.1        30 3.732667e+00 3.130000e+00 4.610000e+00       1647864000        1647865740\n node-6                system.load.15        30 3.775000e+00 3.650000e+00 3.910000e+00       1647864000        1647865740\n node-6                 system.load.5        30 3.760667e+00 3.490000e+00 4.150000e+00       1647864000        1647865740\n node-6               system.mem.free        30 4.236033e+03 1.837000e+03 5.163000e+03       1647864000        1647865740\n node-6          system.mem.pct_usage        30 2.217333e+01 2.116000e+01 3.215000e+01       1647864000        1647865740\n node-6    system.mem.real.pct_useage        30 1.873067e+01 1.772000e+01 2.872000e+01       1647864000        1647865740\n node-6          system.mem.real.used         6 5.700500e+03 5.690000e+03 5.707000e+03       1647864000        1647865500\n node-6              system.mem.total        30 3.211700e+04 3.211700e+04 3.211700e+04       1647864000        1647865740\n node-6             system.mem.usable         6 2.531100e+04 2.530700e+04 2.531900e+04       1647864000        1647865500\n node-6               system.mem.used        30 7.121533e+03 6.797000e+03 1.032500e+04       1647864000        1647865740\n node-6         system.net.bytes_rcvd        30 1.289456e+05 5.521069e+04 1.365651e+05       1647864000        1647865740\n node-6         system.net.bytes_sent        30 1.591667e+05 5.504103e+04 4.032668e+05       1647864000        1647865740\n node-6   system.net.packets_in.count        30 1.290903e+02 7.400000e+01 1.431400e+02       1647864000        1647865740\n node-6   system.net.packets_in.error        30 0.000000e+00 0.000000e+00 0.000000e+00       1647864000        1647865740\n node-6  system.net.packets_out.count        30 1.203513e+02 8.520000e+01 1.331800e+02       1647864000        1647865740\n node-6  system.net.packets_out.error        30 0.000000e+00 0.000000e+00 0.000000e+00       1647864000        1647865740\n node-6        system.net.tcp.in_segs        30 2.760387e+02 2.308300e+02 6.305200e+02       1647864000        1647865740\n node-6       system.net.tcp.out_segs        30 1.195396e+03 3.646300e+02 9.122270e+03       1647864000        1647865740\n node-6   system.net.tcp.retrans_segs        30 1.087333e+00 0.000000e+00 2.205000e+01       1647864000        1647865740\n node-6   system.net.udp.in_datagrams        30 1.154013e+03 7.544500e+02 1.249540e+03       1647864000        1647865740\n node-6      system.net.udp.in_errors        30 0.000000e+00 0.000000e+00 0.000000e+00       1647864000        1647865740\n node-6  system.net.udp.out_datagrams        30 1.462000e+02 1.073200e+02 1.566000e+02       1647864000        1647865740\n node-6 system.net.udp.rcv_buf_errors        30 0.000000e+00 0.000000e+00 0.000000e+00       1647864000        1647865740\n node-6 system.net.udp.snd_buf_errors        30 0.000000e+00 0.000000e+00 0.000000e+00       1647864000        1647865740\n node-6      system.os.nofile.current        30 1.286933e+04 1.276800e+04 1.299200e+04       1647864000        1647865740\n node-6          system.os.nofile.max        30 6.553600e+06 6.553600e+06 6.553600e+06       1647864000        1647865740\n node-6     system.os.nofile.used_pct        30 1.963670e-01 1.950000e-01 1.980000e-01       1647864000        1647865740",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "parametri": {
+        "end_unix": 1647865800,
+        "max_rows": 50,
+        "start_unix": 1647864000
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "risposta": "Intervallo Unix: 1647864000 - 1647865800\nServizi trovati: 11\nServizi mostrati: 11\n\n                   service  campioni  rr_media   sr_media  mrt_media     mrt_max\n            adservice-grpc        30     100.0 100.000000   2.764189    3.182319\n            adservice-http        30     100.0 100.000000   9.631042   13.383333\n          cartservice-grpc        30     100.0 100.000000   1.154430    1.631325\n      checkoutservice-grpc        30     100.0  99.824561 454.965372 5416.131579\n      currencyservice-grpc        30     100.0 100.000000   0.580000    0.782221\n         emailservice-grpc        30     100.0 100.000000   1.156964    3.068750\n             frontend-http        30     100.0 100.000000 193.683063 1793.537600\n       paymentservice-grpc        30     100.0 100.000000   1.449788    4.686111\nproductcatalogservice-grpc        30     100.0 100.000000   4.503780    4.918978\nrecommendationservice-grpc        30     100.0 100.000000   3.527905    3.717219\n      shippingservice-grpc        30     100.0  98.899159   0.031892    0.108276",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_logs",
+      "parametri": {
+        "end_unix": 1647864300,
+        "log_type": "service",
+        "max_rows": 20,
+        "start_unix": 1647864000
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_logs",
+      "risposta": "Intervallo Unix: 1647864000 - 1647864300\nTipo Log: service\nComponente: Tutti\nFiltro: Nessuna\nRecord trovati: 11902\nRecord mostrati: 20\n\n              log_id  timestamp           cmdb_id                                log_name                                                  value\n74JZrH8B4OJPLTSqNdNG 1647864000        frontend-1        log_frontend-service_application             severity: debug, message: request complete\n7oJZrH8B4OJPLTSqNdNG 1647864000        frontend-1        log_frontend-service_application                severity: error, message: request error\n-4JZrH8B4OJPLTSqQtMX 1647864002 currencyservice-1 log_currencyservice-service_application   severity: info, message: received conversion request\n-IJZrH8B4OJPLTSqQtMX 1647864002 currencyservice-1 log_currencyservice-service_application severity: info, message: conversion request successful\n-YJZrH8B4OJPLTSqQtMX 1647864002 currencyservice-1 log_currencyservice-service_application   severity: info, message: received conversion request\n-oJZrH8B4OJPLTSqQtMX 1647864002 currencyservice-1 log_currencyservice-service_application severity: info, message: conversion request successful\n94JZrH8B4OJPLTSqQtMX 1647864002 currencyservice-1 log_currencyservice-service_application   severity: info, message: received conversion request\nA4JZrH8B4OJPLTSqQtQX 1647864002 currencyservice-2 log_currencyservice-service_application severity: info, message: conversion request successful\nAIJZrH8B4OJPLTSqQtQX 1647864002 currencyservice-2 log_currencyservice-service_application   severity: info, message: received conversion request\nAYJZrH8B4OJPLTSqQtQX 1647864002 currencyservice-2 log_currencyservice-service_application severity: info, message: conversion request successful\nAoJZrH8B4OJPLTSqQtQX 1647864002 currencyservice-2 log_currencyservice-service_application   severity: info, message: received conversion request\nB4JZrH8B4OJPLTSqQtQX 1647864002 currencyservice-0 log_currencyservice-service_application severity: info, message: conversion request successful\nBIJZrH8B4OJPLTSqQtQX 1647864002 currencyservice-0 log_currencyservice-service_application   severity: info, message: received conversion request\nBYJZrH8B4OJPLTSqQtQX 1647864002 currencyservice-0 log_currencyservice-service_application severity: info, message: conversion request successful\nBoJZrH8B4OJPLTSqQtQX 1647864002 currencyservice-0 log_currencyservice-service_application   severity: info, message: received conversion request\nC4JZrH8B4OJPLTSqQtQX 1647864002        frontend-1        log_frontend-service_application             severity: debug, message: setting currency\nCIJZrH8B4OJPLTSqQtQX 1647864002 currencyservice-0 log_currencyservice-service_application   severity: info, message: received conversion request\nCYJZrH8B4OJPLTSqQtQX 1647864002 currencyservice-0 log_currencyservice-service_application severity: info, message: conversion request successful\nCoJZrH8B4OJPLTSqQtQX 1647864002        frontend-1        log_frontend-service_application              severity: debug, message: request started\nD4JZrH8B4OJPLTSqQtQX 1647864002        frontend-1        log_frontend-service_application             severity: debug, message: request complete",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_traces",
+      "parametri": {
+        "end_unix": 1647864060,
+        "max_rows": 20,
+        "min_duration_ms": 1000,
+        "start_unix": 1647864000
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_traces",
+      "risposta": "Intervallo: 1647864000 - 1647864060\nComponente: Tutti\nTrace ID: Tutti\nDurata Minima (ms): 1000\nSpan trovati: 16\nSpan mostrati: 16\n\n    timestamp           cmdb_id          span_id                         trace_id  duration                         operation_name      parent_span status_code\n1647864020330        frontend-1 6ea2fc9a35777e71 02b6c889ea77ac537503c444b298080e 60000.303             hipstershop.Frontend/Recv.              NaN          13\n1647864028461        frontend-0 aa6b4eac7d652518 ef6cae1138e8c3734194d7b7dce517f5 60000.107             hipstershop.Frontend/Recv.              NaN          13\n1647864016830        frontend-2 5960526be22030f2 4220a682b9c6cdfe892d12959df30101 59999.850             hipstershop.Frontend/Recv.              NaN          13\n1647864016831        frontend-2 3e3c5edb9e99f2c0 4220a682b9c6cdfe892d12959df30101 59999.437 hipstershop.CheckoutService/PlaceOrder 5960526be22030f2           1\n1647864016832 checkoutservice-0 a98eef7dbe199e76 4220a682b9c6cdfe892d12959df30101 59999.308 hipstershop.CheckoutService/PlaceOrder 3e3c5edb9e99f2c0          13\n1647864024979        frontend-2 e5f52f70cb0597b5 e992e2534cfbfed21c54c89741865bb4 59988.182             hipstershop.Frontend/Recv.              NaN          13\n1647864016857 checkoutservice-0 5f083b6b5cdee023 4220a682b9c6cdfe892d12959df30101 59974.153   hipstershop.ShippingService/GetQuote a98eef7dbe199e76           1\n1647864028506        frontend-0 e6ea5b19af452917 ef6cae1138e8c3734194d7b7dce517f5 59955.389   hipstershop.ShippingService/GetQuote aa6b4eac7d652518           1\n1647864020377        frontend-1 ec0d4cc75b2882ac 02b6c889ea77ac537503c444b298080e 59953.671   hipstershop.ShippingService/GetQuote 6ea2fc9a35777e71           1\n1647864025027        frontend-2 c17ec51a95ca0625 e992e2534cfbfed21c54c89741865bb4 59940.685   hipstershop.ShippingService/GetQuote e5f52f70cb0597b5           1\n1647864037900        frontend-2 1076437dcf3fe14e 8811d00eba6226815964abd1b03c717b 18959.433             hipstershop.Frontend/Recv.              NaN           0\n1647864037946        frontend-2 2f7309475e6f08f0 8811d00eba6226815964abd1b03c717b 18892.671   hipstershop.ShippingService/GetQuote 1076437dcf3fe14e           0\n1647864011383        frontend-0 1d26e327054b114d 977e7284e9acf08778ba86331fb8cd07 12708.984             hipstershop.Frontend/Recv.              NaN           0\n1647864011427        frontend-0 13d7f89db0b007dd 977e7284e9acf08778ba86331fb8cd07 12643.302   hipstershop.ShippingService/GetQuote 1d26e327054b114d           0\n1647864039114        frontend-1 2fcc0b3b568b16e1 ee1497e11b8f3438f2e56c06df409372  9545.246             hipstershop.Frontend/Recv.              NaN           0\n1647864039160        frontend-1 f409bd349fcf0585 ee1497e11b8f3438f2e56c06df409372  9486.545   hipstershop.ShippingService/GetQuote 2fcc0b3b568b16e1           0",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_traces",
+      "parametri": {
+        "end_unix": 1647864020,
+        "max_rows": 5,
+        "min_duration_ms": 1000,
+        "start_unix": 1647864000,
+        "trace_id": "4220a682b9c6cdfe892d12959df30101"
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_traces",
+      "risposta": "Intervallo: 1647864000 - 1647864020\nComponente: Tutti\nTrace ID: 4220a682b9c6cdfe892d12959df30101\nDurata Minima (ms): 1000\nSpan trovati: 4\nSpan mostrati: 4\n\n    timestamp           cmdb_id          span_id                         trace_id  duration                         operation_name      parent_span status_code\n1647864016830        frontend-2 5960526be22030f2 4220a682b9c6cdfe892d12959df30101 59999.850             hipstershop.Frontend/Recv.              NaN          13\n1647864016831        frontend-2 3e3c5edb9e99f2c0 4220a682b9c6cdfe892d12959df30101 59999.437 hipstershop.CheckoutService/PlaceOrder 5960526be22030f2           1\n1647864016832 checkoutservice-0 a98eef7dbe199e76 4220a682b9c6cdfe892d12959df30101 59999.308 hipstershop.CheckoutService/PlaceOrder 3e3c5edb9e99f2c0          13\n1647864016857 checkoutservice-0 5f083b6b5cdee023 4220a682b9c6cdfe892d12959df30101 59974.153   hipstershop.ShippingService/GetQuote a98eef7dbe199e76           1",
+      "tipo": "tool_result"
+    }
+  ],
+  "variant": "A1_8R",
+  "variant_scheme": "current"
+}

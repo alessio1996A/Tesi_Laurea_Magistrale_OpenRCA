@@ -1,0 +1,94 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-2_q045",
+  "claim_sha256": "d2e1c6de849702d6bf71a8ee6628efd08b28e249a0f1e5ebcd15ee1066a3186c",
+  "elapsed_seconds": 6.046,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T12:36:22Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_cause_probe_v0\",\"decision\":\"diagnosis\",\"predicted_fault_type\":\"DNS resolution failure / network packet loss (UDP DNS lookup timeouts) between productcatalogservice and its TiDB backend, causing connection drops and cascading latency\",\"predicted_component\":\"productcatalogservice (productcatalogservice-1/-2 pods, DNS lookup of basic-tidb-external.tidb-cluster)\",\"confidence\":\"low\",\"evidence_ids\":[\"E001\",\"E005\",\"E009\"],\"alternatives\":[\"Network fault injected on productcatalogservice pods (loss/delay), with DNS timeouts being a symptom\",\"TiDB backend or database connectivity fault (unexpected EOF on mysql connections)\",\"Cluster DNS (kube-dns/168.254.20.10) degradation\",\"Resource exhaustion in productcatalogservice (CPU/memory), unsupported by the visible metrics\"],\"limitations\":[\"Most logs, metrics and traces are truncated in the middle, so evidence is partial\",\"Container metrics for productcatalogservice-1 show no obvious anomaly in the visible rows, and the network error/drop counters visible are zero\",\"Node-5 metrics show no clear anomaly in the visible rows\",\"Units are unverified\",\"Only a short window of logs, around 1647821906-1647821995, shows the errors, and the DNS lookup and EOF messages could be symptoms rather than the root cause\",\"Proxy logs show envoy connections to TiDB, but the truncated sample gives no failure details\",\"The DNS i/o timeout is the strongest signal, but the evidence does not distinguish a network fault from a DNS or database problem\"]}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "df01783dc335b611f79961ef8ff928a5de69a0c3eff445e0c8f9b272b4f81192",
+    "text_sha256": "df01783dc335b611f79961ef8ff928a5de69a0c3eff445e0c8f9b272b4f81192",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A0",
+  "logical_model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "package_sha256": "5fe9b7d55a4adfb39109905a1487ff0f3c914a283c5a03b5933a3150f90752ad",
+    "parents": [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:sonnet:A0:D"
+    ],
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 5.762646,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 10166,
+            "output_token_details": {
+              "reasoning": 0
+            },
+            "output_tokens": 563,
+            "total_tokens": 10729
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "system_prompt_sha256": "81a5800500b3fafc23af4b7643e79a3d206c3ca6c80f6924514001ec85dc2a42"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_cause_probe_v0\",\"decision\":\"diagnosis\",\"predicted_fault_type\":\"DNS resolution failure / network packet loss (UDP DNS lookup timeouts) between productcatalogservice and its TiDB backend, causing connection drops and cascading latency\",\"predicted_component\":\"productcatalogservice (productcatalogservice-1/-2 pods, DNS lookup of basic-tidb-external.tidb-cluster)\",\"confidence\":\"low\",\"evidence_ids\":[\"E001\",\"E005\",\"E009\"],\"alternatives\":[\"Network fault injected on productcatalogservice pods (loss/delay), with DNS timeouts being a symptom\",\"TiDB backend or database connectivity fault (unexpected EOF on mysql connections)\",\"Cluster DNS (kube-dns/168.254.20.10) degradation\",\"Resource exhaustion in productcatalogservice (CPU/memory), unsupported by the visible metrics\"],\"limitations\":[\"Most logs, metrics and traces are truncated in the middle, so evidence is partial\",\"Container metrics for productcatalogservice-1 show no obvious anomaly in the visible rows, and the network error/drop counters visible are zero\",\"Node-5 metrics show no clear anomaly in the visible rows\",\"Units are unverified\",\"Only a short window of logs, around 1647821906-1647821995, shows the errors, and the DNS lookup and EOF messages could be symptoms rather than the root cause\",\"Proxy logs show envoy connections to TiDB, but the truncated sample gives no failure details\",\"The DNS i/o timeout is the strongest signal, but the evidence does not distinguish a network fault from a DNS or database problem\"]}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 10166,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 563,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "str",
+        "nontext_blocks": 0,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:sonnet:A0:C",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "dda42e062d5ab7ab045d390d0f2fd9b0ce6611bdfa5bc69cf3768bd1e3ef0f3e",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "C",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:sonnet:A0:C",
+  "started_at_utc": "2026-11-16T12:36:16Z",
+  "status": "RECORDED_COMPLETE"
+}

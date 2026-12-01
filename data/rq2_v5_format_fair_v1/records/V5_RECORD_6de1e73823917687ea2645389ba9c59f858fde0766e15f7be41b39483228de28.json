@@ -1,0 +1,90 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-1_q032",
+  "claim_sha256": "012477729f92702ea699893b0e541387a7a19790483450252525939c0afc91ff",
+  "elapsed_seconds": 1.243,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T11:15:43Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\n  \"schema_version\": \"rq2_candidate_rule_v0\",\n  \"status\": \"insufficient_evidence\",\n  \"hypothesized_fault_type\": null,\n  \"rule_name\": null,\n  \"scope\": null,\n  \"evidence_ids\": [\n    \"E001\",\n    \"E002\",\n    \"E003\",\n    \"E004\",\n    \"E005\",\n    \"E006\"\n  ],\n  \"required_signals\": [],\n  \"conditions\": [],\n  \"combination\": null,\n  \"abstain_when\": [\n    \"The evidence bundle refers to microservices (cartservice, checkoutservice, paymentservice, frontend) while the instruction references 'Cloudbed-1', which is entirely absent from the observed telemetry and CMDB mapping.\",\n    \"Traces show elevated duration spans, but no explicit error logs or root-cause failure mechanisms are present to substantiate a deterministic rule.\"\n  ],\n  \"counterexamples\": [],\n  \"limitations\": [\n    \"Mismatch between target entity in instruction ('Cloudbed-1') and available telemetry IDs.\",\n    \"Lack of verified units, metric definitions, and baseline thresholds in the observation bundle.\"\n  ],\n  \"pseudocode\": null\n}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "9d3b9d28991fc0434e30ee8d4a7be1ad08b7ed15f20b736fbfe9d239ee6c8194",
+    "text_sha256": "9d3b9d28991fc0434e30ee8d4a7be1ad08b7ed15f20b736fbfe9d239ee6c8194",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1",
+  "logical_model": "gemini",
+  "model_id": "gemini-3.5-flash-lite",
+  "model_provider": "google",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "package_sha256": "4332f0de13636184ed37483125c51194b475a5527a02b0525930f1eb6415d346",
+    "parents": [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:gemini:A1:C",
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:gemini:A1:D"
+    ],
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 1.162675,
+          "finish_reason": "STOP",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "input_tokens": 6727,
+            "output_token_details": null,
+            "output_tokens": 290,
+            "total_tokens": 7017
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "system_prompt_sha256": "0935e2b7232715b623bb174f0a059387659f8d9bc7939804c8a372d8aa27ba71"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\n  \"schema_version\": \"rq2_candidate_rule_v0\",\n  \"status\": \"insufficient_evidence\",\n  \"hypothesized_fault_type\": null,\n  \"rule_name\": null,\n  \"scope\": null,\n  \"evidence_ids\": [\n    \"E001\",\n    \"E002\",\n    \"E003\",\n    \"E004\",\n    \"E005\",\n    \"E006\"\n  ],\n  \"required_signals\": [],\n  \"conditions\": [],\n  \"combination\": null,\n  \"abstain_when\": [\n    \"The evidence bundle refers to microservices (cartservice, checkoutservice, paymentservice, frontend) while the instruction references 'Cloudbed-1', which is entirely absent from the observed telemetry and CMDB mapping.\",\n    \"Traces show elevated duration spans, but no explicit error logs or root-cause failure mechanisms are present to substantiate a deterministic rule.\"\n  ],\n  \"counterexamples\": [],\n  \"limitations\": [\n    \"Mismatch between target entity in instruction ('Cloudbed-1') and available telemetry IDs.\",\n    \"Lack of verified units, metric definitions, and baseline thresholds in the observation bundle.\"\n  ],\n  \"pseudocode\": null\n}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 6727,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 290,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 0,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:gemini:A1:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "aefa20ffeb96fbb95cc23241a6915577f8b6f26b21708d612914b6c651affe93",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:gemini:A1:K",
+  "started_at_utc": "2026-11-16T11:15:42Z",
+  "status": "RECORDED_COMPLETE"
+}

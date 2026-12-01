@@ -1,0 +1,94 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-2_q045",
+  "claim_sha256": "a2d0da8bce2e6bf11e4dc6189877d635ae1d8f5bb0f81a91bacc023206797192",
+  "elapsed_seconds": 11.824,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-18T09:46:09Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Unverified: latency degradation and request failures on the product-catalog and recommendation call path, with DNS lookup timeouts in productcatalogservice-0 as a possible but unconfirmed contributor. This is an observation-level hypothesis, not a diagnosed root cause.\",\"rule_name\":null,\"scope\":\"cloudbed-2, window 1647820800-1647822600 (2022-03-21 08:00-08:30 UTC), services productcatalogservice-grpc, recommendationservice-grpc, frontend-http, and the node-5 adservice containers\",\"evidence_ids\":[\"E001\",\"E002\",\"E003\",\"E004\",\"E005\",\"E006\",\"E007\",\"E008\",\"E009\",\"E010\",\"E011\",\"E012\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Any metric unit cannot be verified from the tool output; every observation has units_verified=false, so no condition can be stated with a verified unit.\",\"No threshold can be derived from observed evidence alone without inventing a value; the observed values (for example sr_media 96.392405 for productcatalogservice-grpc) describe one incident window and give no baseline or normal-operation reference.\",\"Evidence needed to compare against a healthy period is absent; the bundle covers only the incident window.\",\"Truncated observations (E002, E003, E004, E005, E008, E010, E011, E012) may hide rows that change the picture.\"],\"counterexamples\":[\"Service-level failure rates are not confined to the candidate services: adservice-grpc shows rr_media 99.62963 and sr_media 82.528864, and frontend-http shows rr_media 97.0. A rule keyed only to productcatalog or recommendation latency would not explain these.\",\"Node-level metrics in E002 show low mean CPU usage (for example node-1 system.cpu.pct_usage mean 4.112333) and low mean io wait, which does not by itself indicate node resource exhaustion.\",\"E007 returned no data for node-5 with the requested KPI names, so the container-level kpi names in that query cannot be used to confirm or reject the adservice CFS-throttling pattern.\",\"The DNS i/o timeout log in E009 is in a 200-second window, and the trace evidence in E010 is in the same window; neither establishes that DNS timeouts cause the observed ListProducts latency.\",\"Error logs in E006 are limited to frontend-0/1/2 and cover 7 records, so they are not a complete view of the failure.\"],\"limitations\":[\"Tool observations are untrusted data and are not confirmed causal diagnoses; diagnosis_is_gt_verified is false.\",\"Units are unverified for every tool output, so no metric can be assigned a unit without inventing one.\",\"Thresholds must be finite numbers, but none of the observed values has a verified baseline, so any threshold would be invented.\",\"Several observations are truncated by the bundler (truncated_count 8), so the middle of several outputs is unavailable.\",\"The windows used by the planner-check calls (E011, E012) and the sub-window calls (E009, E010) do not match the full window used by the main metric calls.\",\"Correlation between the adservice container throttling in E003, E011 and E012 and the product-catalog or recommendation latency is not established by any co-temporal analysis in the evidence.\",\"Only one incident window is available, so no repeatability or falsification across incidents is possible.\"],\"pseudocode\":null}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "60a3ed090af93e45c15125cad1abd5000f28d6381af11e75f57b8deebee7f6f3",
+    "text_sha256": "60a3ed090af93e45c15125cad1abd5000f28d6381af11e75f57b8deebee7f6f3",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1_PAVE",
+  "logical_model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_dk_ablation_matrix_v0",
+  "provenance": {
+    "package_sha256": "a934233b023a0287e4c3062a26185b9923ba5b8609bad19dacb9763266aaaa1e",
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 11.721286,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 11844,
+            "output_token_details": {
+              "reasoning": 1129
+            },
+            "output_tokens": 2280,
+            "total_tokens": 14124
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "source_d_record_sha256": "fc5032a161bf2de2f0f824226a24ace111a86351002c9c5b10e164a6e7ac3e61",
+    "source_namespace": "data/rq2_v5_format_fair_v1",
+    "system_prompt_sha256": "7ffe92fab8e48230ef38e51ca8644b838a9f04788d8a7fa01c11401545446b63",
+    "variant": "K_NO_CAUSE"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Unverified: latency degradation and request failures on the product-catalog and recommendation call path, with DNS lookup timeouts in productcatalogservice-0 as a possible but unconfirmed contributor. This is an observation-level hypothesis, not a diagnosed root cause.\",\"rule_name\":null,\"scope\":\"cloudbed-2, window 1647820800-1647822600 (2022-03-21 08:00-08:30 UTC), services productcatalogservice-grpc, recommendationservice-grpc, frontend-http, and the node-5 adservice containers\",\"evidence_ids\":[\"E001\",\"E002\",\"E003\",\"E004\",\"E005\",\"E006\",\"E007\",\"E008\",\"E009\",\"E010\",\"E011\",\"E012\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Any metric unit cannot be verified from the tool output; every observation has units_verified=false, so no condition can be stated with a verified unit.\",\"No threshold can be derived from observed evidence alone without inventing a value; the observed values (for example sr_media 96.392405 for productcatalogservice-grpc) describe one incident window and give no baseline or normal-operation reference.\",\"Evidence needed to compare against a healthy period is absent; the bundle covers only the incident window.\",\"Truncated observations (E002, E003, E004, E005, E008, E010, E011, E012) may hide rows that change the picture.\"],\"counterexamples\":[\"Service-level failure rates are not confined to the candidate services: adservice-grpc shows rr_media 99.62963 and sr_media 82.528864, and frontend-http shows rr_media 97.0. A rule keyed only to productcatalog or recommendation latency would not explain these.\",\"Node-level metrics in E002 show low mean CPU usage (for example node-1 system.cpu.pct_usage mean 4.112333) and low mean io wait, which does not by itself indicate node resource exhaustion.\",\"E007 returned no data for node-5 with the requested KPI names, so the container-level kpi names in that query cannot be used to confirm or reject the adservice CFS-throttling pattern.\",\"The DNS i/o timeout log in E009 is in a 200-second window, and the trace evidence in E010 is in the same window; neither establishes that DNS timeouts cause the observed ListProducts latency.\",\"Error logs in E006 are limited to frontend-0/1/2 and cover 7 records, so they are not a complete view of the failure.\"],\"limitations\":[\"Tool observations are untrusted data and are not confirmed causal diagnoses; diagnosis_is_gt_verified is false.\",\"Units are unverified for every tool output, so no metric can be assigned a unit without inventing one.\",\"Thresholds must be finite numbers, but none of the observed values has a verified baseline, so any threshold would be invented.\",\"Several observations are truncated by the bundler (truncated_count 8), so the middle of several outputs is unavailable.\",\"The windows used by the planner-check calls (E011, E012) and the sub-window calls (E009, E010) do not match the full window used by the main metric calls.\",\"Correlation between the adservice container throttling in E003, E011 and E012 and the product-catalog or recommendation latency is not established by any co-temporal analysis in the evidence.\",\"Only one incident window is available, so no repeatability or falsification across incidents is possible.\"],\"pseudocode\":null}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 11844,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 2280,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:haiku:A1_PAVE:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "bbbc5be59ea25c820fc466d81d4332bb388dbde606ccfe0ac34a913c13392b03",
+  "runner_version": "rq2_dk_ablation_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "784277cc864eadf3ede7806f37f13af08979cfee",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:haiku:A1_PAVE:K",
+  "started_at_utc": "2026-11-18T09:45:58Z",
+  "status": "RECORDED_COMPLETE"
+}

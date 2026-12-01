@@ -1,0 +1,303 @@
+{
+  "case_id": "cloudbed-1_q006",
+  "cloudbed": "cloudbed-1",
+  "error": null,
+  "evaluation20_provenance": {
+    "git_commit": "e4845e7fe9a399e10dd2db6f320dfeaeeddf3379",
+    "model_key": "gemini",
+    "model_name": "gemini-3.5-flash-lite",
+    "plan_sha256": "d390d7acd3db6931c48a64bcd35757ebadf7a7dbdb12b718c1154b45e8757342",
+    "provider": "google",
+    "provider_max_retries": 0,
+    "provider_versions": {
+      "google-genai": "2.34.0",
+      "langchain-core": "1.7.1",
+      "langchain-google-genai": "4.4.2",
+      "langgraph": "1.2.18"
+    },
+    "run_id": "openrca_harness_evaluation20_cross_model_v1__gemini__cloudbed-1_q006__a1_pave__r01"
+  },
+  "evidence_sha256": "bfab2e613bcae2d1031eedd878ac8204b5a0eb799c7dcda15e30f6fbbc8909f1",
+  "exploration_round_limit": 4,
+  "historical_variant": "A1_VERIFY_ST",
+  "json_status": "valid_json",
+  "max_tool_rounds": 6,
+  "max_verification_checks": 2,
+  "metrics": {
+    "duration_seconds": 49.473,
+    "end_to_end_seconds": 64.968,
+    "exploration_tool_rounds": 4,
+    "input_tokens": 49471,
+    "llm_calls": 5,
+    "output_tokens": 382,
+    "preprocessing_seconds": 15.449,
+    "token_usage_complete": true,
+    "tool_calls": 6,
+    "tool_rounds": 6,
+    "total_tokens": 49853,
+    "verification_tool_calls": 2,
+    "verification_tool_results": 2,
+    "verification_tool_rounds": 2
+  },
+  "model": "gemini-3.5-flash-lite",
+  "model_provider": "google",
+  "output_contract_mode": "v2_enforce",
+  "output_contract_v2": {
+    "chronological_order": true,
+    "contract": "openrca_v2_task_aware_v1",
+    "diagnosed_faults": 2,
+    "error": null,
+    "expected_faults": 2,
+    "extra_fields": [
+      "root cause occurrence datetime"
+    ],
+    "required_fields": [
+      "root cause component",
+      "root cause reason"
+    ],
+    "task_index": "task_6",
+    "temporal_outliers": [],
+    "timestamp_in_window": true,
+    "valid": true
+  },
+  "prediction": "{\"1\": {\"root cause occurrence datetime\": \"2022-03-20 12:05:20\", \"root cause component\": \"node-6.recommendationservice\", \"root cause reason\": \"container CPU load saturation\"}, \"2\": {\"root cause occurrence datetime\": \"2022-03-20 12:05:20\", \"root cause component\": \"node-6\", \"root cause reason\": \"node CPU load saturation\"}}",
+  "query_index": 6,
+  "raw_response": "{\n  \"1\": {\n    \"root cause occurrence datetime\": \"2022-03-20 12:05:20\",\n    \"root cause component\": \"node-6.recommendationservice\",\n    \"root cause reason\": \"container CPU load saturation\"\n  },\n  \"2\": {\n    \"root cause occurrence datetime\": \"2022-03-20 12:05:20\",\n    \"root cause component\": \"node-6\",\n    \"root cause reason\": \"node CPU load saturation\"\n  }\n}",
+  "structural_temporal_context": {
+    "candidati_omessi_dal_report_regole": 0,
+    "causa_verificata": false,
+    "famiglie_potenzialmente_confrontabili": [
+      "cpu",
+      "memory",
+      "read_io"
+    ],
+    "nota": "Associazioni lessicali nodo-container e ordine dei segnali; non rappresentano una topologia di servizi verificata, un percorso di propagazione o una prova causale. L'assenza di una coppia non esclude un guasto.",
+    "propagazione_verificata": false,
+    "relazioni": [
+      {
+        "container": "node-6.recommendationservice-0",
+        "delta_secondi_container_meno_nodo": 0,
+        "famiglia": "cpu",
+        "host": "node-6",
+        "ordine_osservato": "segnali_quasi_contemporanei",
+        "provenienza": [
+          "regole_diagnostiche_v0.candidati_riportati[8]",
+          "regole_diagnostiche_v0.candidati_riportati[0]"
+        ],
+        "regola_container": "R01",
+        "regola_nodo": "R07"
+      },
+      {
+        "container": "node-6.recommendationservice-1",
+        "delta_secondi_container_meno_nodo": 0,
+        "famiglia": "cpu",
+        "host": "node-6",
+        "ordine_osservato": "segnali_quasi_contemporanei",
+        "provenienza": [
+          "regole_diagnostiche_v0.candidati_riportati[8]",
+          "regole_diagnostiche_v0.candidati_riportati[1]"
+        ],
+        "regola_container": "R01",
+        "regola_nodo": "R07"
+      },
+      {
+        "container": "node-6.recommendationservice-2",
+        "delta_secondi_container_meno_nodo": 0,
+        "famiglia": "cpu",
+        "host": "node-6",
+        "ordine_osservato": "segnali_quasi_contemporanei",
+        "provenienza": [
+          "regole_diagnostiche_v0.candidati_riportati[8]",
+          "regole_diagnostiche_v0.candidati_riportati[2]"
+        ],
+        "regola_container": "R01",
+        "regola_nodo": "R07"
+      },
+      {
+        "container": "node-6.recommendationservice2-0",
+        "delta_secondi_container_meno_nodo": 0,
+        "famiglia": "cpu",
+        "host": "node-6",
+        "ordine_osservato": "segnali_quasi_contemporanei",
+        "provenienza": [
+          "regole_diagnostiche_v0.candidati_riportati[8]",
+          "regole_diagnostiche_v0.candidati_riportati[3]"
+        ],
+        "regola_container": "R01",
+        "regola_nodo": "R07"
+      }
+    ],
+    "relazioni_omesse_per_budget": 0,
+    "stato": "relazioni_osservate",
+    "totale_relazioni": 4,
+    "versione": "structural_temporal_context_v1"
+  },
+  "structural_temporal_context_sha256": "68bfb7da77b1027cf1321bc50e42f4b749b9af5c7882cae0b63e4049c821a9c7",
+  "system_prompt_sha256": "bb678b8945c7a4e3741818b1f2de8d8742b70fd92a860a5cb3589354fe2ea876",
+  "task_index": "task_6",
+  "tool_trajectory": [
+    {
+      "nome": "tool_get_logs",
+      "origine": "llm",
+      "parametri": {
+        "end_unix": 1647750600,
+        "keyword": "recommendationservice",
+        "log_type": "service",
+        "max_rows": 50,
+        "start_unix": 1647748800
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "call_4011482565699230519"
+    },
+    {
+      "nome": "tool_get_logs",
+      "origine": "llm",
+      "risposta": "Nessun log 'service' per cmdb_id=None e keyword='recommendationservice'.",
+      "tipo": "tool_result",
+      "tool_call_id": "call_4011482565699230519"
+    },
+    {
+      "nome": "tool_get_logs",
+      "origine": "llm",
+      "parametri": {
+        "end_unix": 1647750600,
+        "log_type": "service",
+        "max_rows": 50,
+        "start_unix": 1647748800
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "call_14507974490685746991"
+    },
+    {
+      "nome": "tool_get_logs",
+      "origine": "llm",
+      "risposta": "Intervallo Unix: 1647748800 - 1647750600\nTipo Log: service\nComponente: Tutti\nFiltro: Nessuna\nRecord trovati: 170033\nRecord mostrati: 50\n\n              log_id  timestamp           cmdb_id                                log_name                                                                                                                                                                                                                                                                                       value\n0-h7pX8BDiVcQfZwZdif 1647748800     cartservice-2     log_cartservice-service_application                                                                                                                                                                                                                   [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[2]\n0-h7pX8BDiVcQfZwaNnW 1647748800     cartservice-2     log_cartservice-service_application                                                                                                                                                                                                                   [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[2]\n0-h7pX8BDiVcQfZwadqH 1647748800     cartservice-0     log_cartservice-service_application                                                                                                                                                                                                                              Executing endpoint 'gRPC - /hipstershop.CartService/EmptyCart'\n0Oh7pX8BDiVcQfZwZdif 1647748800     cartservice-2     log_cartservice-service_application                                                                                                                                                                                                                         etCartAsync called with userId=015332d6-56e2-4e4f-adf6-720e63d42415\n0Oh7pX8BDiVcQfZwaNnW 1647748800     cartservice-2     log_cartservice-service_application                                                                                                                                                                                                                         etCartAsync called with userId=047af6af-068d-4fe8-bb5d-fffbd5aee26b\n0Oh7pX8BDiVcQfZwadqH 1647748800     cartservice-0     log_cartservice-service_application                                                                                                                                                                                                                   [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[1]\n0eh7pX8BDiVcQfZwZdif 1647748800     cartservice-2     log_cartservice-service_application                                                                                                                                                                                                            [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]\n0eh7pX8BDiVcQfZwaNnW 1647748800     cartservice-2     log_cartservice-service_application                                                                                                                                                                                                            [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]\n0eh7pX8BDiVcQfZwadqH 1647748800     cartservice-0     log_cartservice-service_application                                                                                                                                                                                    Request starting HTTP/2 POST http://cartservice:7070/hipstershop.CartService/EmptyCart application/grpc \n0uh7pX8BDiVcQfZwZdif 1647748800     cartservice-2     log_cartservice-service_application                                                                                                                                                                                                                                 Executed endpoint 'gRPC - /hipstershop.CartService/GetCart'\n0uh7pX8BDiVcQfZwaNnW 1647748800     cartservice-2     log_cartservice-service_application                                                                                                                                                                                                                                 Executed endpoint 'gRPC - /hipstershop.CartService/GetCart'\n0uh7pX8BDiVcQfZwadqH 1647748800     cartservice-0     log_cartservice-service_application                                                                                                                                                                                                            [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]\n1-h7pX8BDiVcQfZwZdif 1647748800     cartservice-2     log_cartservice-service_application                                                                                                                                                                                                            [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]\n1-h7pX8BDiVcQfZwaNnW 1647748800        frontend-0        log_frontend-service_application                                                                                                                                                                                                                                                  severity: debug, message: request complete\n1-h7pX8BDiVcQfZwadqH 1647748800     cartservice-0     log_cartservice-service_application                                                                                                                                                                                                                   [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[2]\n1Oh7pX8BDiVcQfZwZdif 1647748800     cartservice-2     log_cartservice-service_application                                                                                                                                                                                                                                           Request finished in 0.8212ms 200 application/grpc\n1Oh7pX8BDiVcQfZwaNnW 1647748800     cartservice-2     log_cartservice-service_application                                                                                                                                                                                                                                           Request finished in 0.7465ms 200 application/grpc\n1Oh7pX8BDiVcQfZwadqH 1647748800     cartservice-0     log_cartservice-service_application                                                                                                                                                                                                                       mptyCartAsync called with userId=1a31861a-7c9d-41ee-954b-d456f46ddb78\n1eh7pX8BDiVcQfZwZdif 1647748800     cartservice-2     log_cartservice-service_application                                                                                                                                                                                                                   [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[1]\n1eh7pX8BDiVcQfZwaNnW 1647748800        frontend-0        log_frontend-service_application                                                                                                                                                                                                                                                   severity: debug, message: request started\n1eh7pX8BDiVcQfZwadqH 1647748800     cartservice-0     log_cartservice-service_application                                                                                                                                                                                                            [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]\n1uh7pX8BDiVcQfZwZdif 1647748800     cartservice-2     log_cartservice-service_application                                                                                                                                                                                      Request starting HTTP/2 POST http://cartservice:7070/hipstershop.CartService/GetCart application/grpc \n1uh7pX8BDiVcQfZwaNnW 1647748800        frontend-0        log_frontend-service_application                                                                                                                                                                                                                                              severity: debug, message: serving product page\n1uh7pX8BDiVcQfZwadqH 1647748800     cartservice-0     log_cartservice-service_application                                                                                                                                                                                                                               Executed endpoint 'gRPC - /hipstershop.CartService/EmptyCart'\n2-h7pX8BDiVcQfZwZdif 1647748800     cartservice-2     log_cartservice-service_application                                                                                                                                                                                                                                 Executed endpoint 'gRPC - /hipstershop.CartService/GetCart'\n2-h7pX8BDiVcQfZwaNnW 1647748800        frontend-2        log_frontend-service_application                                                                                                                                                                                                                                                   severity: debug, message: request started\n2Oh7pX8BDiVcQfZwZdif 1647748800     cartservice-2     log_cartservice-service_application                                                                                                                                                                                                                                Executing endpoint 'gRPC - /hipstershop.CartService/GetCart'\n2Oh7pX8BDiVcQfZwaNnW 1647748800        frontend-0        log_frontend-service_application                                                                                                                                                                                                                                                   severity: debug, message: request started\n2Oh7pX8BDiVcQfZwadqH 1647748800     cartservice-0     log_cartservice-service_application                                                                                                                                                                                                                                           Request finished in 0.7386ms 200 application/grpc\n2eh7pX8BDiVcQfZwZdif 1647748800     cartservice-2     log_cartservice-service_application                                                                                                                                                                                                                         etCartAsync called with userId=1a31861a-7c9d-41ee-954b-d456f46ddb78\n2eh7pX8BDiVcQfZwaNnW 1647748800        frontend-0        log_frontend-service_application                                                                                                                                                                                                                                              severity: debug, message: serving product page\n2uh7pX8BDiVcQfZwZdif 1647748800     cartservice-2     log_cartservice-service_application                                                                                                                                                                                                            [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]\n2uh7pX8BDiVcQfZwaNnW 1647748800        frontend-0        log_frontend-service_application                                                                                                                                                                                                                                                  severity: debug, message: request complete\n3-h7pX8BDiVcQfZwZdif 1647748800     cartservice-2     log_cartservice-service_application                                                                                                                                                                                      Request starting HTTP/2 POST http://cartservice:7070/hipstershop.CartService/GetCart application/grpc \n3-h7pX8BDiVcQfZwaNnW 1647748800        frontend-2        log_frontend-service_application                                                                                                                                                                                                                                                     severity: debug, message: placing order\n3Oh7pX8BDiVcQfZwZdif 1647748800     cartservice-2     log_cartservice-service_application                                                                                                                                                                                                                   [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[2]\n3Oh7pX8BDiVcQfZwaNnW 1647748800        frontend-2        log_frontend-service_application                                                                                                                                                                                                                                                    severity: debug, message: view user cart\n3eh7pX8BDiVcQfZwZdif 1647748800     cartservice-2     log_cartservice-service_application                                                                                                                                                                                                                                           Request finished in 0.8291ms 200 application/grpc\n3eh7pX8BDiVcQfZwaNnW 1647748800        frontend-2        log_frontend-service_application                                                                                                                                                                                                                                                  severity: debug, message: request complete\n3uh7pX8BDiVcQfZwZdif 1647748800     cartservice-2     log_cartservice-service_application                                                                                                                                                                                                                   [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[1]\n3uh7pX8BDiVcQfZwaNnW 1647748800        frontend-2        log_frontend-service_application                                                                                                                                                                                                                                                   severity: debug, message: request started\n4Oh7pX8BDiVcQfZwZdif 1647748800     cartservice-2     log_cartservice-service_application                                                                                                                                                                                                            [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]\n4Oh7pX8BDiVcQfZwdd8J 1647748800  paymentservice-2  log_paymentservice-service_application severity: info, message: PaymentService#Charge invoked with request {\"amount\":{\"currency_code\":\"CAD\",\"units\":\"164\",\"nanos\":474345863},\"credit_card\":{\"credit_card_number\":\"4432-8015-6152-0454\",\"credit_card_cvv\":672,\"credit_card_expiration_year\":2039,\"credit_card_expiration_month\":1}}\n4eh7pX8BDiVcQfZwdd8J 1647748800  paymentservice-2  log_paymentservice-service_application                                                                                                                                                                                               severity: info, message: Transaction processed: visa ending 0454     Amount: CAD164.474345863\n5-h7pX8BDiVcQfZwfeMu 1647748800 checkoutservice-2 log_checkoutservice-service_application                                                                                                                                                                                    severity: info, message: [PlaceOrder] user_id=\"1a31861a-7c9d-41ee-954b-d456f46ddb78\" user_currency=\"CAD\"\n6-h7pX8BDiVcQfZwadrH 1647748800     cartservice-1     log_cartservice-service_application                                                                                                                                                                                                                   [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[1]\n6Oh7pX8BDiVcQfZwfeMu 1647748800 checkoutservice-2 log_checkoutservice-service_application                                                                                                                                                                                        severity: info, message: payment went through (transaction_id: c7f03b99-d572-45e4-8541-2aac5412eafd)\n6eh7pX8BDiVcQfZwfeMu 1647748800 checkoutservice-2 log_checkoutservice-service_application                                                                                                                                                                                                             severity: info, message: order confirmation email sent to \"someone@example.com\"\n7-h7pX8BDiVcQfZwadrH 1647748800     cartservice-1     log_cartservice-service_application                                                                                                                                                                                                                         etCartAsync called with userId=9b74dd85-6841-4251-94f9-1770bd8954c2\n7Oh7pX8BDiVcQfZwadrH 1647748800     cartservice-1     log_cartservice-service_application                                                                                                                                                                                      Request starting HTTP/2 POST http://cartservice:7070/hipstershop.CartService/GetCart application/grpc ",
+      "tipo": "tool_result",
+      "tool_call_id": "call_14507974490685746991"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "origine": "llm",
+      "parametri": {
+        "end_unix": 1647750600,
+        "max_rows": 20,
+        "service_name": "frontend",
+        "start_unix": 1647748800
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "call_7621618980589620368"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "origine": "llm",
+      "risposta": "Nessuna metrica trovata per il servizio frontend.",
+      "tipo": "tool_result",
+      "tool_call_id": "call_7621618980589620368"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "origine": "llm",
+      "parametri": {
+        "cmdb_id": "node-6.recommendationservice-0",
+        "end_unix": 1647750600,
+        "max_rows": 20,
+        "start_unix": 1647748800
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "call_16198897134888296061"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "origine": "llm",
+      "risposta": "Intervallo Unix (secondi): 1647748800 - 1647750600\nFiltro componente: node-6.recommendationservice-0\nFiltro KPI: Nessuno\nRecord analizzati: 1920\nGruppi componente/KPI trovati: 64\nGruppi mostrati: 20\n\n                       cmdb_id                                        kpi_name  campioni         media        minimo  timestamp_minimo       massimo  timestamp_massimo  primo_valore  primo_timestamp  ultimo_valore  ultimo_timestamp\nnode-6.recommendationservice-0                       container_cpu_cfs_periods        30    263.883333    158.000000        1647750540    614.500000         1647749700    194.000000       1647748800     158.000000        1647750540\nnode-6.recommendationservice-0             container_cpu_cfs_throttled_periods        30    112.566667      0.000000        1647748800    614.500000         1647749700      0.000000       1647748800       0.000000        1647750540\nnode-6.recommendationservice-0             container_cpu_cfs_throttled_seconds        30    147.669061      0.000000        1647748800    880.446548         1647749700      0.000000       1647748800       0.000000        1647750540\nnode-6.recommendationservice-0                  container_cpu_load_average_10s        30      0.000000      0.000000        1647748800      0.000000         1647748800      0.000000       1647748800       0.000000        1647750540\nnode-6.recommendationservice-0                    container_cpu_system_seconds        30      0.073667      0.025000        1647749220      0.490000         1647749520      0.030000       1647748800       0.030000        1647750540\nnode-6.recommendationservice-0                     container_cpu_usage_seconds        30      4.689581      0.182642        1647750540     24.569464         1647749700      0.233314       1647748800       0.182642        1647750540\nnode-6.recommendationservice-0                      container_cpu_user_seconds        30      5.054333      0.150000        1647749940     27.245000         1647749700      0.185000       1647748800       0.150000        1647750540\nnode-6.recommendationservice-0                      container_file_descriptors        30     11.916667     10.000000        1647748800     20.000000         1647749460     10.000000       1647748800      10.000000        1647750540\nnode-6.recommendationservice-0                   container_fs_inodes./dev/vda1        30      0.033333      0.000000        1647748800      1.000000         1647749520      0.000000       1647748800       0.000000        1647750540\nnode-6.recommendationservice-0              container_fs_inodes_free./dev/vda1        30      0.000000      0.000000        1647748800      0.000000         1647748800      0.000000       1647748800       0.000000        1647750540\nnode-6.recommendationservice-0               container_fs_io_current./dev/vda1        30      0.000000      0.000000        1647748800      0.000000         1647748800      0.000000       1647748800       0.000000        1647750540\nnode-6.recommendationservice-0          container_fs_io_time_seconds./dev/vda1        30      0.000000      0.000000        1647748800      0.000000         1647748800      0.000000       1647748800       0.000000        1647750540\nnode-6.recommendationservice-0 container_fs_io_time_weighted_seconds./dev/vda1        30      0.000000      0.000000        1647748800      0.000000         1647748800      0.000000       1647748800       0.000000        1647750540\nnode-6.recommendationservice-0                 container_fs_limit_MB./dev/vda1        30 604630.738281 604630.738281        1647748800 604630.738281         1647748800 604630.738281       1647748800  604630.738281        1647750540\nnode-6.recommendationservice-0             container_fs_read_seconds./dev/vda1        30      0.000000      0.000000        1647748800      0.000000         1647748800      0.000000       1647748800       0.000000        1647750540\nnode-6.recommendationservice-0                     container_fs_reads./dev/vda        30     31.133333      0.000000        1647748800    931.000000         1647749460      0.000000       1647748800       0.000000        1647750540\nnode-6.recommendationservice-0                    container_fs_reads./dev/vda1        30      0.000000      0.000000        1647748800      0.000000         1647748800      0.000000       1647748800       0.000000        1647750540\nnode-6.recommendationservice-0                  container_fs_reads_MB./dev/vda        30      0.453776      0.000000        1647748800     13.597656         1647749460      0.000000       1647748800       0.000000        1647750540\nnode-6.recommendationservice-0             container_fs_reads_merged./dev/vda1        30      0.000000      0.000000        1647748800      0.000000         1647748800      0.000000       1647748800       0.000000        1647750540\nnode-6.recommendationservice-0             container_fs_sector_reads./dev/vda1        30      0.000000      0.000000        1647748800      0.000000         1647748800      0.000000       1647748800       0.000000        1647750540",
+      "tipo": "tool_result",
+      "tool_call_id": "call_16198897134888296061"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "origine": "planner",
+      "parametri": {
+        "cmdb_id": "node-6.recommendationservice-1",
+        "end_unix": 1647750600,
+        "start_unix": 1647748800
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "planner-check-0"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "origine": "planner",
+      "risposta": "Intervallo Unix (secondi): 1647748800 - 1647750600\nFiltro componente: node-6.recommendationservice-1\nFiltro KPI: Nessuno\nRecord analizzati: 1920\nGruppi componente/KPI trovati: 64\nGruppi mostrati: 64\n\n                       cmdb_id                                        kpi_name  campioni        media       minimo  timestamp_minimo      massimo  timestamp_massimo  primo_valore  primo_timestamp  ultimo_valore  ultimo_timestamp\nnode-6.recommendationservice-1                       container_cpu_cfs_periods        30 2.638000e+02 1.565000e+02        1647750000 6.285000e+02         1647749760  2.150000e+02       1647748800   1.935000e+02        1647750540\nnode-6.recommendationservice-1             container_cpu_cfs_throttled_periods        30 1.112667e+02 0.000000e+00        1647748800 6.050000e+02         1647749760  0.000000e+00       1647748800   0.000000e+00        1647750540\nnode-6.recommendationservice-1             container_cpu_cfs_throttled_seconds        30 1.441970e+02 0.000000e+00        1647748800 8.596458e+02         1647749760  0.000000e+00       1647748800   0.000000e+00        1647750540\nnode-6.recommendationservice-1                  container_cpu_load_average_10s        30 0.000000e+00 0.000000e+00        1647748800 0.000000e+00         1647748800  0.000000e+00       1647748800   0.000000e+00        1647750540\nnode-6.recommendationservice-1                    container_cpu_system_seconds        30 7.566700e-02 2.000000e-02        1647748920 4.800000e-01         1647749520  4.000000e-02       1647748800   3.000000e-02        1647750540\nnode-6.recommendationservice-1                     container_cpu_usage_seconds        30 4.639916e+00 1.957250e-01        1647748920 2.420399e+01         1647749760  2.613880e-01       1647748800   2.192820e-01        1647750540\nnode-6.recommendationservice-1                      container_cpu_user_seconds        30 4.996167e+00 1.500000e-01        1647749280 2.677000e+01         1647749760  2.100000e-01       1647748800   1.800000e-01        1647750540\nnode-6.recommendationservice-1                      container_file_descriptors        30 1.286667e+01 1.100000e+01        1647748800 2.100000e+01         1647749460  1.100000e+01       1647748800   1.100000e+01        1647750540\nnode-6.recommendationservice-1                   container_fs_inodes./dev/vda1        30 3.333300e-02 0.000000e+00        1647748800 5.000000e-01         1647749460  0.000000e+00       1647748800   0.000000e+00        1647750540\nnode-6.recommendationservice-1              container_fs_inodes_free./dev/vda1        30 0.000000e+00 0.000000e+00        1647748800 0.000000e+00         1647748800  0.000000e+00       1647748800   0.000000e+00        1647750540\nnode-6.recommendationservice-1               container_fs_io_current./dev/vda1        30 0.000000e+00 0.000000e+00        1647748800 0.000000e+00         1647748800  0.000000e+00       1647748800   0.000000e+00        1647750540\nnode-6.recommendationservice-1          container_fs_io_time_seconds./dev/vda1        30 0.000000e+00 0.000000e+00        1647748800 0.000000e+00         1647748800  0.000000e+00       1647748800   0.000000e+00        1647750540\nnode-6.recommendationservice-1 container_fs_io_time_weighted_seconds./dev/vda1        30 0.000000e+00 0.000000e+00        1647748800 0.000000e+00         1647748800  0.000000e+00       1647748800   0.000000e+00        1647750540\nnode-6.recommendationservice-1                 container_fs_limit_MB./dev/vda1        30 6.046307e+05 6.046307e+05        1647748800 6.046307e+05         1647748800  6.046307e+05       1647748800   6.046307e+05        1647750540\nnode-6.recommendationservice-1             container_fs_read_seconds./dev/vda1        30 0.000000e+00 0.000000e+00        1647748800 0.000000e+00         1647748800  0.000000e+00       1647748800   0.000000e+00        1647750540\nnode-6.recommendationservice-1                     container_fs_reads./dev/vda        30 1.956667e+01 0.000000e+00        1647748800 5.840000e+02         1647749460  0.000000e+00       1647748800   0.000000e+00        1647750540\nnode-6.recommendationservice-1                    container_fs_reads./dev/vda1        30 0.000000e+00 0.000000e+00        1647748800 0.000000e+00         1647748800  0.000000e+00       1647748800   0.000000e+00        1647750540\nnode-6.recommendationservice-1                  container_fs_reads_MB./dev/vda        30 5.912760e-01 0.000000e+00        1647748800 1.761328e+01         1647749460  0.000000e+00       1647748800   0.000000e+00        1647750540\nnode-6.recommendationservice-1             container_fs_reads_merged./dev/vda1        30 0.000000e+00 0.000000e+00        1647748800 0.000000e+00         1647748800  0.000000e+00       1647748800   0.000000e+00        1647750540\nnode-6.recommendationservice-1             container_fs_sector_reads./dev/vda1        30 0.000000e+00 0.000000e+00        1647748800 0.000000e+00         1647748800  0.000000e+00       1647748800   0.000000e+00        1647750540\nnode-6.recommendationservice-1            container_fs_sector_writes./dev/vda1        30 0.000000e+00 0.000000e+00        1647748800 0.000000e+00         1647748800  0.000000e+00       1647748800   0.000000e+00        1647750540\nnode-6.recommendationservice-1                 container_fs_usage_MB./dev/vda1        30 7.376178e+01 7.175195e+01        1647748800 7.512695e+01         1647750540  7.175195e+01       1647748800   7.512695e+01        1647750540\nnode-6.recommendationservice-1            container_fs_write_seconds./dev/vda1        30 0.000000e+00 0.000000e+00        1647748800 0.000000e+00         1647748800  0.000000e+00       1647748800   0.000000e+00        1647750540\nnode-6.recommendationservice-1                    container_fs_writes./dev/vda        30 3.666670e-01 0.000000e+00        1647748800 8.000000e+00         1647749460  0.000000e+00       1647748800   0.000000e+00        1647750540\nnode-6.recommendationservice-1                   container_fs_writes./dev/vda1        30 0.000000e+00 0.000000e+00        1647748800 0.000000e+00         1647748800  0.000000e+00       1647748800   0.000000e+00        1647750540\nnode-6.recommendationservice-1                 container_fs_writes_MB./dev/vda        30 3.776000e-03 0.000000e+00        1647748800 8.593800e-02         1647749460  0.000000e+00       1647748800   0.000000e+00        1647750540\nnode-6.recommendationservice-1            container_fs_writes_merged./dev/vda1        30 0.000000e+00 0.000000e+00        1647748800 0.000000e+00         1647748800  0.000000e+00       1647748800   0.000000e+00        1647750540\nnode-6.recommendationservice-1                             container_last_seen        30 1.647750e+09 1.647749e+09        1647748800 1.647751e+09         1647750540  1.647749e+09       1647748800   1.647751e+09        1647750540\nnode-6.recommendationservice-1                          container_memory_cache        30 3.416835e+07 2.104115e+07        1647748980 4.172186e+07         1647749700  2.172109e+07       1647748800   4.172186e+07        1647750540\nnode-6.recommendationservice-1                        container_memory_failcnt        30 0.000000e+00 0.000000e+00        1647748800 0.000000e+00         1647748800  0.000000e+00       1647748800   0.000000e+00        1647750540\nnode-6.recommendationservice-1     container_memory_failures.container.pgfault        30 9.042000e+02 0.000000e+00        1647748800 1.329900e+04         1647749460  0.000000e+00       1647748800   0.000000e+00        1647750540\nnode-6.recommendationservice-1  container_memory_failures.container.pgmajfault        30 0.000000e+00 0.000000e+00        1647748800 0.000000e+00         1647748800  0.000000e+00       1647748800   0.000000e+00        1647750540\nnode-6.recommendationservice-1     container_memory_failures.hierarchy.pgfault        30 9.042000e+02 0.000000e+00        1647748800 1.329900e+04         1647749460  0.000000e+00       1647748800   0.000000e+00        1647750540\nnode-6.recommendationservice-1  container_memory_failures.hierarchy.pgmajfault        30 0.000000e+00 0.000000e+00        1647748800 0.000000e+00         1647748800  0.000000e+00       1647748800   0.000000e+00        1647750540\nnode-6.recommendationservice-1                    container_memory_mapped_file        30 4.032512e+05 3.379200e+05        1647749760 4.055040e+05         1647748800  4.055040e+05       1647748800   4.055040e+05        1647750540\nnode-6.recommendationservice-1                   container_memory_max_usage_MB        30 9.000039e+02 9.000039e+02        1647748800 9.000039e+02         1647748800  9.000039e+02       1647748800   9.000039e+02        1647750540\nnode-6.recommendationservice-1                            container_memory_rss        30 4.259540e+07 3.905126e+07        1647748800 7.549952e+07         1647749760  3.905126e+07       1647748800   3.950592e+07        1647750540\nnode-6.recommendationservice-1                           container_memory_swap        30 0.000000e+00 0.000000e+00        1647748800 0.000000e+00         1647748800  0.000000e+00       1647748800   0.000000e+00        1647750540\nnode-6.recommendationservice-1                       container_memory_usage_MB        30 1.032114e+02 8.685938e+01        1647748980 1.423027e+02         1647749760  8.739453e+01       1647748800   1.075625e+02        1647750540\nnode-6.recommendationservice-1                 container_memory_working_set_MB        30 9.164714e+01 7.640234e+01        1647748980 1.320391e+02         1647749760  7.641016e+01       1647748800   9.968359e+01        1647750540\nnode-6.recommendationservice-1               container_network_receive_MB.eth0        30 1.989030e-01 1.432710e-01        1647749580 7.675890e-01         1647750300  1.903160e-01       1647748800   1.715950e-01        1647750540\nnode-6.recommendationservice-1           container_network_receive_errors.eth0        30 0.000000e+00 0.000000e+00        1647748800 0.000000e+00         1647748800  0.000000e+00       1647748800   0.000000e+00        1647750540\nnode-6.recommendationservice-1          container_network_receive_packets.eth0        30 6.256167e+02 4.990000e+02        1647749580 8.265000e+02         1647750300  6.345000e+02       1647748800   5.825000e+02        1647750540\nnode-6.recommendationservice-1  container_network_receive_packets_dropped.eth0        30 0.000000e+00 0.000000e+00        1647748800 0.000000e+00         1647748800  0.000000e+00       1647748800   0.000000e+00        1647750540\nnode-6.recommendationservice-1              container_network_transmit_MB.eth0        30 1.114222e+00 8.618990e-01        1647749580 1.397142e+00         1647749400  1.134460e+00       1647748800   8.775790e-01        1647750540\nnode-6.recommendationservice-1          container_network_transmit_errors.eth0        30 0.000000e+00 0.000000e+00        1647748800 0.000000e+00         1647748800  0.000000e+00       1647748800   0.000000e+00        1647750540\nnode-6.recommendationservice-1         container_network_transmit_packets.eth0        30 5.156333e+02 4.270000e+02        1647750360 6.895000e+02         1647750300  5.170000e+02       1647748800   4.800000e+02        1647750540\nnode-6.recommendationservice-1 container_network_transmit_packets_dropped.eth0        30 0.000000e+00 0.000000e+00        1647748800 0.000000e+00         1647748800  0.000000e+00       1647748800   0.000000e+00        1647750540\nnode-6.recommendationservice-1                               container_sockets        30 5.000000e+00 5.000000e+00        1647748800 5.000000e+00         1647748800  5.000000e+00       1647748800   5.000000e+00        1647750540\nnode-6.recommendationservice-1                       container_spec_cpu_period        30 1.000000e+05 1.000000e+05        1647748800 1.000000e+05         1647748800  1.000000e+05       1647748800   1.000000e+05        1647750540\nnode-6.recommendationservice-1                        container_spec_cpu_quota        30 4.000000e+04 4.000000e+04        1647748800 4.000000e+04         1647748800  4.000000e+04       1647748800   4.000000e+04        1647750540\nnode-6.recommendationservice-1                       container_spec_cpu_shares        30 2.040000e+02 2.040000e+02        1647748800 2.040000e+02         1647748800  2.040000e+02       1647748800   2.040000e+02        1647750540\nnode-6.recommendationservice-1                  container_spec_memory_limit_MB        30 9.000000e+02 9.000000e+02        1647748800 9.000000e+02         1647748800  9.000000e+02       1647748800   9.000000e+02        1647750540\nnode-6.recommendationservice-1      container_spec_memory_reservation_limit_MB        30 0.000000e+00 0.000000e+00        1647748800 0.000000e+00         1647748800  0.000000e+00       1647748800   0.000000e+00        1647750540\nnode-6.recommendationservice-1             container_spec_memory_swap_limit_MB        30 9.000000e+02 9.000000e+02        1647748800 9.000000e+02         1647748800  9.000000e+02       1647748800   9.000000e+02        1647750540\nnode-6.recommendationservice-1                    container_start_time_seconds        30 1.647144e+09 1.647144e+09        1647748800 1.647144e+09         1647748800  1.647144e+09       1647748800   1.647144e+09        1647750540\nnode-6.recommendationservice-1                 container_tasks_state.iowaiting        30 0.000000e+00 0.000000e+00        1647748800 0.000000e+00         1647748800  0.000000e+00       1647748800   0.000000e+00        1647750540\nnode-6.recommendationservice-1                   container_tasks_state.running        30 0.000000e+00 0.000000e+00        1647748800 0.000000e+00         1647748800  0.000000e+00       1647748800   0.000000e+00        1647750540\nnode-6.recommendationservice-1                  container_tasks_state.sleeping        30 0.000000e+00 0.000000e+00        1647748800 0.000000e+00         1647748800  0.000000e+00       1647748800   0.000000e+00        1647750540\nnode-6.recommendationservice-1                   container_tasks_state.stopped        30 0.000000e+00 0.000000e+00        1647748800 0.000000e+00         1647748800  0.000000e+00       1647748800   0.000000e+00        1647750540\nnode-6.recommendationservice-1           container_tasks_state.uninterruptible        30 0.000000e+00 0.000000e+00        1647748800 0.000000e+00         1647748800  0.000000e+00       1647748800   0.000000e+00        1647750540\nnode-6.recommendationservice-1                               container_threads        30 3.435000e+01 2.800000e+01        1647748800 5.700000e+01         1647749460  2.800000e+01       1647748800   3.000000e+01        1647750540\nnode-6.recommendationservice-1                           container_threads_max        30 0.000000e+00 0.000000e+00        1647748800 0.000000e+00         1647748800  0.000000e+00       1647748800   0.000000e+00        1647750540\nnode-6.recommendationservice-1           container_ulimits_soft.max_open_files        30 1.048576e+06 1.048576e+06        1647748800 1.048576e+06         1647748800  1.048576e+06       1647748800   1.048576e+06        1647750540",
+      "tipo": "tool_result",
+      "tool_call_id": "planner-check-0"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "origine": "planner",
+      "parametri": {
+        "cmdb_id": "node-6",
+        "end_unix": 1647750600,
+        "kpi_name": "system.cpu.pct_usage",
+        "start_unix": 1647748800
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "planner-check-1"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "origine": "planner",
+      "risposta": "Cloudbed: cloudbed-1\\nIntervallo Unix: 1647748800 - 1647750600\\nNodo: node-6\\nFiltro KPI: system.cpu.pct_usage\\nRecord analizzati: 30\\nGruppi trovati: 1\\nGruppi mostrati: 1\\n\\ncmdb_id             kpi_name  campioni     media  minimo  massimo  primo_timestamp  ultimo_timestamp\n node-6 system.cpu.pct_usage        30 12.326333     9.0    19.72       1647748800        1647750540",
+      "tipo": "tool_result",
+      "tool_call_id": "planner-check-1"
+    }
+  ],
+  "variant": "A1_PAVE",
+  "variant_scheme": "current",
+  "verification": {
+    "causa_verificata": false,
+    "nota": "Controlli deterministici pre-finalizzazione: nessuna verifica causale garantita.",
+    "piano": [
+      {
+        "arguments": {
+          "cmdb_id": "node-6.recommendationservice-1",
+          "end_unix": 1647750600,
+          "start_unix": 1647748800
+        },
+        "candidate_index": 1,
+        "category": "container CPU load",
+        "component": "node-6.recommendationservice-1",
+        "provenance": "regole_diagnostiche_v0.candidati_riportati[1]",
+        "rule_id": "R01",
+        "scope": "container",
+        "signal_interval_unix": [
+          1647749520,
+          1647749640
+        ],
+        "tool": "tool_get_container_metrics"
+      },
+      {
+        "arguments": {
+          "cmdb_id": "node-6",
+          "end_unix": 1647750600,
+          "kpi_name": "system.cpu.pct_usage",
+          "start_unix": 1647748800
+        },
+        "candidate_index": 8,
+        "category": "node CPU load",
+        "component": "node-6",
+        "provenance": "regole_diagnostiche_v0.candidati_riportati[8]",
+        "rule_id": "R07",
+        "scope": "node",
+        "signal_interval_unix": [
+          1647749520,
+          1647749640
+        ],
+        "tool": "tool_get_node_metrics"
+      }
+    ],
+    "risposte_tool_del_planner": 2,
+    "stato_piano": "proposte_non_eseguite",
+    "tool_chiamati_dal_planner": 2,
+    "versione": "pre_finalization_verification_v1"
+  }
+}

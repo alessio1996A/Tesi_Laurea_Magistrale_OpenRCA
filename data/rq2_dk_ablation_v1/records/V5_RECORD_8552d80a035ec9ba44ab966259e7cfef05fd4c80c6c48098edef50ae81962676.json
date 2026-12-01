@@ -1,0 +1,94 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-2_q026",
+  "claim_sha256": "d20bdbf9c2cdd5b3d77409aefa1c0b118516859154204ca0ce4e6343e2f7333f",
+  "elapsed_seconds": 8.263,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-18T09:43:23Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":null,\"rule_name\":null,\"scope\":\"cloudbed-2, window 1647784800-1647786600 (March 20, 2022, 22:00-22:30), aimed at pinpointing the root-cause datetime\",\"evidence_ids\":[\"E001\",\"E002\",\"E003\",\"E004\",\"E005\",\"E006\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"No per-timestamp series is available for the candidate signals, so the onset of the elevated I/O signals on node-5 and node-6 cannot be located within the 30-minute window. The observations are window-level aggregates (mean, min, max, first and last values) only.\",\"The bundle marks every observation as units_verified=false, and the metric units for system.io.await, system.cpu.iowait, system.disk.pct_usage, and system.disk.used are not confirmed, so no threshold can be grounded in units.\",\"The I/O signals on node-5 and node-6 are in tension with each other and with node-4 and node-3. node-5 has high io.await (max 79.74) with low disk.pct_usage (about 7.7), while node-6 has moderate io.await and cpu.iowait with disk.pct_usage about 45.7 and node-4 has disk.pct_usage about 52.9 with low io.await. No single mechanism is supported by the evidence.\",\"The service-level data (E002) shows success rates of 100 for all services and no error signal. Latency maxima for checkoutservice-grpc and frontend-http are high, but the evidence does not link them to node I/O.\",\"The log (E005) and container (E006) observations are truncated in their middle sections, so the candidate evidence needed for timing and cross-correlation is incomplete.\",\"The original instruction asks for a datetime, but the trajectory provides no timestamp at which a failure or anomaly first appears in any signal. A detector observation here would not be a proven root cause.\"],\"counterexamples\":[\"High io.await on node-5 (max 79.74) can occur without any failure; the maximum does not show when or whether the window contains a sustained fault.\",\"node-6 disk.pct_usage is about 45.7 with a min of 42.03 and max of 50.50, so its usage varies, but the evidence does not show that this variation is causal.\",\"node-4 disk.pct_usage is about 52.9 with near-zero io.await (mean 0.046), which shows high disk usage without elevated I/O wait and argues against a simple usage-to-I/O mechanism.\"],\"limitations\":[\"Only one cloudbed and one 30-minute window are observed. The bundle is untrusted captured tool output, and diagnosis_is_gt_verified is false.\",\"Observation texts are truncated in E005 and E006, and call_origin is unknown for all observations.\",\"No rule can be stated with grounded thresholds, units, or a verified onset time, so a deterministic candidate rule would require inventing values, which this task forbids.\",\"A next step would be to retrieve per-timestamp series for node-5 and node-6 I/O metrics (system.io.await, system.cpu.iowait, system.io.util, system.disk.used) and to confirm units. A candidate rule could then be drafted with thresholds derived from that data.\"],\"combination\":null,\"pseudocode\":null}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "973c27c07e29c68bbb32934f91ee72ac762ce807bb3c2ee3f4408be2115dc528",
+    "text_sha256": "973c27c07e29c68bbb32934f91ee72ac762ce807bb3c2ee3f4408be2115dc528",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1",
+  "logical_model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_dk_ablation_matrix_v0",
+  "provenance": {
+    "package_sha256": "0470908ace0b13f44ce3870d78c0558849dd33aadb9a719e9af5c06bfab6b0fb",
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 8.189201,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "INVALID_OUTPUT",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 6126,
+            "output_token_details": {
+              "reasoning": 607
+            },
+            "output_tokens": 1708,
+            "total_tokens": 7834
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "source_d_record_sha256": "b3009cee562082a52e926165f117b35e2fd9fea397d36bec1261ff6adcc38191",
+    "source_namespace": "data/rq2_v5_format_fair_v1",
+    "system_prompt_sha256": "7ffe92fab8e48230ef38e51ca8644b838a9f04788d8a7fa01c11401545446b63",
+    "variant": "K_NO_CAUSE"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":null,\"rule_name\":null,\"scope\":\"cloudbed-2, window 1647784800-1647786600 (March 20, 2022, 22:00-22:30), aimed at pinpointing the root-cause datetime\",\"evidence_ids\":[\"E001\",\"E002\",\"E003\",\"E004\",\"E005\",\"E006\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"No per-timestamp series is available for the candidate signals, so the onset of the elevated I/O signals on node-5 and node-6 cannot be located within the 30-minute window. The observations are window-level aggregates (mean, min, max, first and last values) only.\",\"The bundle marks every observation as units_verified=false, and the metric units for system.io.await, system.cpu.iowait, system.disk.pct_usage, and system.disk.used are not confirmed, so no threshold can be grounded in units.\",\"The I/O signals on node-5 and node-6 are in tension with each other and with node-4 and node-3. node-5 has high io.await (max 79.74) with low disk.pct_usage (about 7.7), while node-6 has moderate io.await and cpu.iowait with disk.pct_usage about 45.7 and node-4 has disk.pct_usage about 52.9 with low io.await. No single mechanism is supported by the evidence.\",\"The service-level data (E002) shows success rates of 100 for all services and no error signal. Latency maxima for checkoutservice-grpc and frontend-http are high, but the evidence does not link them to node I/O.\",\"The log (E005) and container (E006) observations are truncated in their middle sections, so the candidate evidence needed for timing and cross-correlation is incomplete.\",\"The original instruction asks for a datetime, but the trajectory provides no timestamp at which a failure or anomaly first appears in any signal. A detector observation here would not be a proven root cause.\"],\"counterexamples\":[\"High io.await on node-5 (max 79.74) can occur without any failure; the maximum does not show when or whether the window contains a sustained fault.\",\"node-6 disk.pct_usage is about 45.7 with a min of 42.03 and max of 50.50, so its usage varies, but the evidence does not show that this variation is causal.\",\"node-4 disk.pct_usage is about 52.9 with near-zero io.await (mean 0.046), which shows high disk usage without elevated I/O wait and argues against a simple usage-to-I/O mechanism.\"],\"limitations\":[\"Only one cloudbed and one 30-minute window are observed. The bundle is untrusted captured tool output, and diagnosis_is_gt_verified is false.\",\"Observation texts are truncated in E005 and E006, and call_origin is unknown for all observations.\",\"No rule can be stated with grounded thresholds, units, or a verified onset time, so a deterministic candidate rule would require inventing values, which this task forbids.\",\"A next step would be to retrieve per-timestamp series for node-5 and node-6 I/O metrics (system.io.await, system.cpu.iowait, system.io.util, system.disk.used) and to confirm units. A candidate rule could then be drafted with thresholds derived from that data.\"],\"combination\":null,\"pseudocode\":null}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 6126,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 1708,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:haiku:A1:K",
+    "status": "INVALID_OUTPUT",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "74e2929e6ff484a6a8ea4c753f897f6b8e260899566a8103bc6b6e49b4e0c680",
+  "runner_version": "rq2_dk_ablation_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "784277cc864eadf3ede7806f37f13af08979cfee",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:haiku:A1:K",
+  "started_at_utc": "2026-11-18T09:43:15Z",
+  "status": "INVALID_OUTPUT"
+}

@@ -1,0 +1,155 @@
+{
+  "case_id": "cloudbed-2_q069",
+  "cloudbed": "cloudbed-2",
+  "error": null,
+  "evaluation20_provenance": {
+    "git_commit": "e4845e7fe9a399e10dd2db6f320dfeaeeddf3379",
+    "model_key": "gemini",
+    "model_name": "gemini-3.5-flash-lite",
+    "plan_sha256": "d390d7acd3db6931c48a64bcd35757ebadf7a7dbdb12b718c1154b45e8757342",
+    "provider": "google",
+    "provider_max_retries": 0,
+    "provider_versions": {
+      "google-genai": "2.34.0",
+      "langchain-core": "1.7.1",
+      "langchain-google-genai": "4.4.2",
+      "langgraph": "1.2.18"
+    },
+    "run_id": "openrca_harness_evaluation20_cross_model_v1__gemini__cloudbed-2_q069__a0__r01"
+  },
+  "evidence_sha256": null,
+  "historical_variant": "A0",
+  "json_status": "valid_json",
+  "max_tool_rounds": 6,
+  "metrics": {
+    "duration_seconds": 42.403,
+    "end_to_end_seconds": 42.452,
+    "input_tokens": 27508,
+    "llm_calls": 7,
+    "output_tokens": 418,
+    "preprocessing_seconds": 0.0,
+    "token_usage_complete": true,
+    "tool_calls": 6,
+    "tool_rounds": 6,
+    "total_tokens": 27926
+  },
+  "model": "gemini-3.5-flash-lite",
+  "model_provider": "google",
+  "output_contract_mode": "v2_enforce",
+  "output_contract_v2": {
+    "chronological_order": null,
+    "contract": "openrca_v2_task_aware_v1",
+    "diagnosed_faults": 1,
+    "error": null,
+    "expected_faults": 1,
+    "extra_fields": [],
+    "required_fields": [
+      "root cause occurrence datetime",
+      "root cause component"
+    ],
+    "task_index": "task_5",
+    "temporal_outliers": [],
+    "timestamp_in_window": true,
+    "valid": true
+  },
+  "prediction": "{\"1\": {\"root cause occurrence datetime\": \"2022-03-21 21:00:01\", \"root cause component\": \"adservice\"}}",
+  "query_index": 69,
+  "raw_response": "{\n  \"1\": {\n    \"root cause occurrence datetime\": \"2022-03-21 21:00:01\",\n    \"root cause component\": \"adservice\"\n  }\n}",
+  "system_prompt_sha256": "79c7e6aafa6078f0051ab1f40eb63305fa2951ec63fee134831cc0b904f9eae8",
+  "task_index": "task_5",
+  "tool_trajectory": [
+    {
+      "nome": "tool_get_service_metrics",
+      "parametri": {
+        "end_unix": 1647869400,
+        "start_unix": 1647867600
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "risposta": "Intervallo Unix: 1647867600 - 1647869400\nServizi trovati: 11\nServizi mostrati: 11\n\n                   service  campioni  rr_media   sr_media  mrt_media   mrt_max\n            adservice-grpc        30     100.0  79.739574   2.361058  2.661111\n            adservice-http        30     100.0 100.000000   9.130486  9.756250\n          cartservice-grpc        30     100.0 100.000000   1.082628  1.243396\n      checkoutservice-grpc        30     100.0 100.000000  41.884994 53.000000\n      currencyservice-grpc        30     100.0 100.000000   0.192933  0.305106\n         emailservice-grpc        30     100.0 100.000000   1.043546  1.240909\n             frontend-http        30     100.0 100.000000  40.761597 42.475868\n       paymentservice-grpc        30     100.0 100.000000   0.380043  0.583333\nproductcatalogservice-grpc        30     100.0 100.000000   3.465557  3.731962\nrecommendationservice-grpc        30     100.0 100.000000   3.106726  3.225697\n      shippingservice-grpc        30     100.0 100.000000   0.019246  0.037500",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "parametri": {
+        "end_unix": 1647869400,
+        "max_rows": 20,
+        "start_unix": 1647867600
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "risposta": "Query troppo ampia. Specificare almeno cmdb_id oppure kpi_name.",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "parametri": {
+        "end_unix": 1647869400,
+        "service_name": "adservice-grpc",
+        "start_unix": 1647867600
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "risposta": "Intervallo Unix: 1647867600 - 1647869400\nServizio: adservice-grpc\nCampioni trovati: 30\nCampioni restituiti: 30\n\n       service  timestamp    rr        sr      mrt  count\nadservice-grpc 1647867600 100.0 80.444444 2.343556    225\nadservice-grpc 1647867660 100.0 80.444444 2.343556    225\nadservice-grpc 1647867720 100.0 81.463415 2.347805    205\nadservice-grpc 1647867780 100.0 80.630631 2.187613    222\nadservice-grpc 1647867840 100.0 83.333333 2.421354    192\nadservice-grpc 1647867900 100.0 80.402010 2.408040    199\nadservice-grpc 1647867960 100.0 80.882353 2.238971    204\nadservice-grpc 1647868020 100.0 80.769231 2.421394    208\nadservice-grpc 1647868080 100.0 80.568720 2.334360    211\nadservice-grpc 1647868140 100.0 79.894180 2.661111    189\nadservice-grpc 1647868200 100.0 79.057592 2.508115    191\nadservice-grpc 1647868260 100.0 80.213904 2.338235    187\nadservice-grpc 1647868320 100.0 80.710660 2.369289    197\nadservice-grpc 1647868380 100.0 80.446927 2.424860    179\nadservice-grpc 1647868440 100.0 78.217822 2.347277    202\nadservice-grpc 1647868500 100.0 80.263158 2.358882    152\nadservice-grpc 1647868560 100.0 80.000000 2.367561    205\nadservice-grpc 1647868620 100.0 78.125000 2.318750    160\nadservice-grpc 1647868680 100.0 80.861244 2.365789    209\nadservice-grpc 1647868740 100.0 79.746835 2.328165    158\nadservice-grpc 1647868800 100.0 79.444444 2.333611    180\nadservice-grpc 1647868860 100.0 78.145695 2.341060    151\nadservice-grpc 1647868920 100.0 80.110497 2.303867    181\nadservice-grpc 1647868980 100.0 77.564103 2.461538    156\nadservice-grpc 1647869040 100.0 78.378378 2.314595    185\nadservice-grpc 1647869100 100.0 78.523490 2.393624    149\nadservice-grpc 1647869160 100.0 78.651685 2.251124    178\nadservice-grpc 1647869220 100.0 78.571429 2.309416    154\nadservice-grpc 1647869280 100.0 77.300613 2.344172    163\nadservice-grpc 1647869340 100.0 79.020979 2.344056    143",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_logs",
+      "parametri": {
+        "cmdb_id": "adservice",
+        "end_unix": 1647869400,
+        "log_type": "service",
+        "max_rows": 20,
+        "start_unix": 1647867600
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_logs",
+      "risposta": "Intervallo Unix: 1647867600 - 1647869400\nTipo Log: service\nComponente: adservice\nFiltro: Nessuna\nRecord trovati: 22300\nRecord mostrati: 20\n\n              log_id  timestamp     cmdb_id                          log_name                                                                                                                                  value\nC2qQrH8B8vQa58bZLMRr 1647867601 adservice-0 log_adservice-service_application                                                                          at hipstershop.AdService.getAdsByCategory(AdService.java:186)\nCGqQrH8B8vQa58bZLMRr 1647867601 adservice-0 log_adservice-service_application                                                                        ar 21, 2022 1:00:01 PM io.grpc.internal.SerializingExecutor run\nCWqQrH8B8vQa58bZLMRr 1647867601 adservice-0 log_adservice-service_application EVERE: Exception while executing runnable io.grpc.internal.ServerImpl$JumpToApplicationThreadServerStreamListener$1HalfClosed@59c7fede\nCmqQrH8B8vQa58bZLMRr 1647867601 adservice-0 log_adservice-service_application                                                                                                          ava.lang.NullPointerException\nD2qQrH8B8vQa58bZLMRr 1647867601 adservice-0 log_adservice-service_application                           at io.grpc.stub.ServerCalls$UnaryServerCallHandler$UnaryServerCallListener.onHalfClose(ServerCalls.java:172)\nDGqQrH8B8vQa58bZLMRr 1647867601 adservice-0 log_adservice-service_application                                                                                 at hipstershop.AdService.access$400(AdService.java:64)\nDWqQrH8B8vQa58bZLMRr 1647867601 adservice-0 log_adservice-service_application                                                                      at hipstershop.AdService$AdServiceImpl.getAds(AdService.java:161)\nDmqQrH8B8vQa58bZLMRr 1647867601 adservice-0 log_adservice-service_application                                                             at hipstershop.AdServiceGrpc$MethodHandlers.invoke(AdServiceGrpc.java:217)\nE2qQrH8B8vQa58bZLMRr 1647867601 adservice-0 log_adservice-service_application                                                     at io.grpc.Contexts$ContextualizedServerCallListener.onHalfClose(Contexts.java:86)\nEGqQrH8B8vQa58bZLMRr 1647867601 adservice-0 log_adservice-service_application                                at io.grpc.PartialForwardingServerCallListener.onHalfClose(PartialForwardingServerCallListener.java:35)\nEWqQrH8B8vQa58bZLMRr 1647867601 adservice-0 log_adservice-service_application                                              at io.grpc.ForwardingServerCallListener.onHalfClose(ForwardingServerCallListener.java:23)\nEmqQrH8B8vQa58bZLMRr 1647867601 adservice-0 log_adservice-service_application           at io.grpc.ForwardingServerCallListener$SimpleForwardingServerCallListener.onHalfClose(ForwardingServerCallListener.java:40)\nF2qQrH8B8vQa58bZLMRr 1647867601 adservice-0 log_adservice-service_application                                                              at io.grpc.internal.SerializingExecutor.run(SerializingExecutor.java:123)\nFGqQrH8B8vQa58bZLMRr 1647867601 adservice-0 log_adservice-service_application                                        at io.grpc.internal.ServerCallImpl$ServerStreamListenerImpl.halfClosed(ServerCallImpl.java:331)\nFWqQrH8B8vQa58bZLMRr 1647867601 adservice-0 log_adservice-service_application               at io.grpc.internal.ServerImpl$JumpToApplicationThreadServerStreamListener$1HalfClosed.runInContext(ServerImpl.java:817)\nFmqQrH8B8vQa58bZLMRr 1647867601 adservice-0 log_adservice-service_application                                                                       at io.grpc.internal.ContextRunnable.run(ContextRunnable.java:37)\nG2qQrH8B8vQa58bZLMRr 1647867601 adservice-0 log_adservice-service_application                                                                                                                                    NaN\nGGqQrH8B8vQa58bZLMRr 1647867601 adservice-0 log_adservice-service_application                                                     at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149)\nGWqQrH8B8vQa58bZLMRr 1647867601 adservice-0 log_adservice-service_application                                                     at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)\nGmqQrH8B8vQa58bZLMRr 1647867601 adservice-0 log_adservice-service_application                                                                                               at java.lang.Thread.run(Thread.java:748)",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_logs",
+      "parametri": {
+        "cmdb_id": "adservice",
+        "end_unix": 1647867660,
+        "keyword": "NullPointerException",
+        "log_type": "service",
+        "max_rows": 5,
+        "start_unix": 1647867600
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_logs",
+      "risposta": "Intervallo Unix: 1647867600 - 1647867660\nTipo Log: service\nComponente: adservice\nFiltro: NullPointerException\nRecord trovati: 42\nRecord mostrati: 5\n\n              log_id  timestamp     cmdb_id                          log_name                         value\nCmqQrH8B8vQa58bZLMRr 1647867601 adservice-0 log_adservice-service_application ava.lang.NullPointerException\nTWqQrH8B8vQa58bZMMae 1647867603 adservice-0 log_adservice-service_application ava.lang.NullPointerException\nYWqQrH8B8vQa58bZMMae 1647867603 adservice-0 log_adservice-service_application ava.lang.NullPointerException\nnWqQrH8B8vQa58bZPcks 1647867604 adservice-0 log_adservice-service_application ava.lang.NullPointerException\nDmqQrH8B8vQa58bZQcsU 1647867606 adservice-0 log_adservice-service_application ava.lang.NullPointerException",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_logs",
+      "parametri": {
+        "cmdb_id": "adservice",
+        "end_unix": 1647867610,
+        "keyword": "AdService.java",
+        "log_type": "service",
+        "max_rows": 10,
+        "start_unix": 1647867600
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_logs",
+      "risposta": "Intervallo Unix: 1647867600 - 1647867610\nTipo Log: service\nComponente: adservice\nFiltro: AdService.java\nRecord trovati: 21\nRecord mostrati: 10\n\n              log_id  timestamp     cmdb_id                          log_name                                                             value\nC2qQrH8B8vQa58bZLMRr 1647867601 adservice-0 log_adservice-service_application     at hipstershop.AdService.getAdsByCategory(AdService.java:186)\nDGqQrH8B8vQa58bZLMRr 1647867601 adservice-0 log_adservice-service_application            at hipstershop.AdService.access$400(AdService.java:64)\nDWqQrH8B8vQa58bZLMRr 1647867601 adservice-0 log_adservice-service_application at hipstershop.AdService$AdServiceImpl.getAds(AdService.java:161)\nT2qQrH8B8vQa58bZMMae 1647867603 adservice-0 log_adservice-service_application            at hipstershop.AdService.access$400(AdService.java:64)\nTmqQrH8B8vQa58bZMMae 1647867603 adservice-0 log_adservice-service_application     at hipstershop.AdService.getAdsByCategory(AdService.java:186)\nUGqQrH8B8vQa58bZMMae 1647867603 adservice-0 log_adservice-service_application at hipstershop.AdService$AdServiceImpl.getAds(AdService.java:161)\nY2qQrH8B8vQa58bZMMae 1647867603 adservice-0 log_adservice-service_application            at hipstershop.AdService.access$500(AdService.java:64)\nYmqQrH8B8vQa58bZMMae 1647867603 adservice-0 log_adservice-service_application         at hipstershop.AdService.getRandomAds(AdService.java:193)\nZGqQrH8B8vQa58bZMMae 1647867603 adservice-0 log_adservice-service_application at hipstershop.AdService$AdServiceImpl.getAds(AdService.java:166)\nn2qQrH8B8vQa58bZPcks 1647867604 adservice-0 log_adservice-service_application            at hipstershop.AdService.access$400(AdService.java:64)",
+      "tipo": "tool_result"
+    }
+  ],
+  "variant": "A0",
+  "variant_scheme": "current"
+}

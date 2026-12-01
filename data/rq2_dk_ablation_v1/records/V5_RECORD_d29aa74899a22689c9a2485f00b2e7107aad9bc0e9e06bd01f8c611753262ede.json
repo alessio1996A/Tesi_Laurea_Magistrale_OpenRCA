@@ -1,0 +1,94 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-2_q045",
+  "claim_sha256": "37d38bd19a145b500b67839bd2ecda197faf6419a56f31a7cc09d322633d3717",
+  "elapsed_seconds": 18.933,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-18T09:44:22Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"candidate\",\"hypothesized_fault_type\":\"Possible DNS resolution timeout or connectivity problem between productcatalogservice and its TiDB backend (basic-tidb-external). This is a detector hypothesis, not a proven root cause.\",\"rule_name\":\"productcatalogservice DNS-lookup timeout logs with degraded gRPC success rate\",\"scope\":\"productcatalogservice instances (productcatalogservice-1, productcatalogservice-2) and the productcatalogservice-grpc service-level metric, cloudbed-2, exploratory window 1647820800-1647822600\",\"evidence_ids\":[\"E001\",\"E005\",\"E007\",\"E009\"],\"required_signals\":[{\"metric\":\"productcatalogservice-grpc sr_media\",\"unit\":\"unverified (reported by tool as sr_media)\",\"aggregation\":\"mean\",\"window_seconds\":1800},{\"metric\":\"count of productcatalogservice service-log records matching 'lookup basic-tidb-external.tidb-cluster ... i/o timeout' or 'unexpected EOF'\",\"unit\":\"records\",\"aggregation\":\"count\",\"window_seconds\":1800}],\"conditions\":[{\"metric\":\"productcatalogservice-grpc sr_media\",\"operator\":\"<\",\"threshold\":100,\"unit\":\"unverified (reported by tool as sr_media)\",\"aggregation\":\"mean\",\"window_seconds\":1800},{\"metric\":\"count of productcatalogservice service-log records matching 'lookup basic-tidb-external.tidb-cluster ... i/o timeout' or 'unexpected EOF'\",\"operator\":\">=\",\"threshold\":1,\"unit\":\"records\",\"aggregation\":\"count\",\"window_seconds\":1800}],\"combination\":\"all\",\"abstain_when\":[\"Units of sr_media are not verified (E001 units_verified=false), so abstain if the scale cannot be confirmed.\",\"Service-log records for productcatalogservice are unavailable or truncated for the window.\",\"Only one of the two signals is available.\"],\"counterexamples\":[\"productcatalogservice DNS-timeout or EOF log records exist but sr_media stays at 100 over the window.\",\"sr_media < 100 for a service with no matching DNS or TiDB log errors. In E001, adservice-grpc has sr_media of about 82.5 with no such evidence.\",\"Container and node network error/dropped counters were all 0 and node-5 UDP/retransmit KPIs looked unremarkable (E011, E012, E013). If the fault were network-level, these would be expected to move, so this weakens that hypothesis.\",\"A keyword log query over 1647821700-1647821920 returned no records (E014), but it had no cmdb_id filter and used a different log scope, so it does not cleanly confirm or contradict the log signal.\"],\"limitations\":[\"Based on one incident and a single time window, with truncated observations (8 of 14 truncated).\",\"Thresholds (<100, >=1) are only 'any deviation' bounds taken from the observed data, not calibrated values.\",\"Units are unverified and no baseline was observed.\",\"The 1800 s window is just the discovery interval and was not tuned.\",\"Log record count is a derived signal and no native metric exists for it.\",\"Only 12 productcatalogservice log records were seen, and the middle of the output was truncated.\",\"Correlation between slow traces, sr_media and DNS-timeout logs does not establish causality.\",\"Container metrics for productcatalogservice-1 showed no obvious anomaly (CPU, threads and fs were flat in E012).\"],\"pseudocode\":\"Over the last 1800 s: sr = mean(productcatalogservice-grpc sr_media); n = count(productcatalogservice service-log records matching 'lookup basic-tidb-external.tidb-cluster.*i/o timeout' or 'unexpected EOF'). If the log source is unavailable or the sr_media scale is unconfirmed, abstain. Otherwise, if sr < 100 AND n >= 1, flag a candidate DNS/backend-connectivity degradation for productcatalogservice. Otherwise, do not flag.\"}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "08dc2f46ddd4567d9fcc117d2ae118725b222f90be1aaaea78b46e9099904f89",
+    "text_sha256": "08dc2f46ddd4567d9fcc117d2ae118725b222f90be1aaaea78b46e9099904f89",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A0",
+  "logical_model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_dk_ablation_matrix_v0",
+  "provenance": {
+    "package_sha256": "36629d6d8c614416760a99cd3188679ce79734bdeff33d6076ff546ec4989a75",
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 18.783694,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 10384,
+            "output_token_details": {
+              "reasoning": 947
+            },
+            "output_tokens": 2303,
+            "total_tokens": 12687
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "source_d_record_sha256": "c263f711687c6859b274d60e5fc5fb326124ec12f666d940eaa888f0f7511a41",
+    "source_namespace": "data/rq2_v5_format_fair_v1",
+    "system_prompt_sha256": "7ffe92fab8e48230ef38e51ca8644b838a9f04788d8a7fa01c11401545446b63",
+    "variant": "K_NO_CAUSE"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"candidate\",\"hypothesized_fault_type\":\"Possible DNS resolution timeout or connectivity problem between productcatalogservice and its TiDB backend (basic-tidb-external). This is a detector hypothesis, not a proven root cause.\",\"rule_name\":\"productcatalogservice DNS-lookup timeout logs with degraded gRPC success rate\",\"scope\":\"productcatalogservice instances (productcatalogservice-1, productcatalogservice-2) and the productcatalogservice-grpc service-level metric, cloudbed-2, exploratory window 1647820800-1647822600\",\"evidence_ids\":[\"E001\",\"E005\",\"E007\",\"E009\"],\"required_signals\":[{\"metric\":\"productcatalogservice-grpc sr_media\",\"unit\":\"unverified (reported by tool as sr_media)\",\"aggregation\":\"mean\",\"window_seconds\":1800},{\"metric\":\"count of productcatalogservice service-log records matching 'lookup basic-tidb-external.tidb-cluster ... i/o timeout' or 'unexpected EOF'\",\"unit\":\"records\",\"aggregation\":\"count\",\"window_seconds\":1800}],\"conditions\":[{\"metric\":\"productcatalogservice-grpc sr_media\",\"operator\":\"<\",\"threshold\":100,\"unit\":\"unverified (reported by tool as sr_media)\",\"aggregation\":\"mean\",\"window_seconds\":1800},{\"metric\":\"count of productcatalogservice service-log records matching 'lookup basic-tidb-external.tidb-cluster ... i/o timeout' or 'unexpected EOF'\",\"operator\":\">=\",\"threshold\":1,\"unit\":\"records\",\"aggregation\":\"count\",\"window_seconds\":1800}],\"combination\":\"all\",\"abstain_when\":[\"Units of sr_media are not verified (E001 units_verified=false), so abstain if the scale cannot be confirmed.\",\"Service-log records for productcatalogservice are unavailable or truncated for the window.\",\"Only one of the two signals is available.\"],\"counterexamples\":[\"productcatalogservice DNS-timeout or EOF log records exist but sr_media stays at 100 over the window.\",\"sr_media < 100 for a service with no matching DNS or TiDB log errors. In E001, adservice-grpc has sr_media of about 82.5 with no such evidence.\",\"Container and node network error/dropped counters were all 0 and node-5 UDP/retransmit KPIs looked unremarkable (E011, E012, E013). If the fault were network-level, these would be expected to move, so this weakens that hypothesis.\",\"A keyword log query over 1647821700-1647821920 returned no records (E014), but it had no cmdb_id filter and used a different log scope, so it does not cleanly confirm or contradict the log signal.\"],\"limitations\":[\"Based on one incident and a single time window, with truncated observations (8 of 14 truncated).\",\"Thresholds (<100, >=1) are only 'any deviation' bounds taken from the observed data, not calibrated values.\",\"Units are unverified and no baseline was observed.\",\"The 1800 s window is just the discovery interval and was not tuned.\",\"Log record count is a derived signal and no native metric exists for it.\",\"Only 12 productcatalogservice log records were seen, and the middle of the output was truncated.\",\"Correlation between slow traces, sr_media and DNS-timeout logs does not establish causality.\",\"Container metrics for productcatalogservice-1 showed no obvious anomaly (CPU, threads and fs were flat in E012).\"],\"pseudocode\":\"Over the last 1800 s: sr = mean(productcatalogservice-grpc sr_media); n = count(productcatalogservice service-log records matching 'lookup basic-tidb-external.tidb-cluster.*i/o timeout' or 'unexpected EOF'). If the log source is unavailable or the sr_media scale is unconfirmed, abstain. Otherwise, if sr < 100 AND n >= 1, flag a candidate DNS/backend-connectivity degradation for productcatalogservice. Otherwise, do not flag.\"}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 10384,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 2303,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:sonnet:A0:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "c9d1a4cdb248147eeb28a3641301695f49badd774e71aac0d34187e04d8d4867",
+  "runner_version": "rq2_dk_ablation_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "784277cc864eadf3ede7806f37f13af08979cfee",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:sonnet:A0:K",
+  "started_at_utc": "2026-11-18T09:44:03Z",
+  "status": "RECORDED_COMPLETE"
+}

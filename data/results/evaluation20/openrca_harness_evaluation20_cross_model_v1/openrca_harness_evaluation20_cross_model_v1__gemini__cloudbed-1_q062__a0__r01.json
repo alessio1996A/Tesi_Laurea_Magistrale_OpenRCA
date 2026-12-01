@@ -1,0 +1,154 @@
+{
+  "case_id": "cloudbed-1_q062",
+  "cloudbed": "cloudbed-1",
+  "error": null,
+  "evaluation20_provenance": {
+    "git_commit": "e4845e7fe9a399e10dd2db6f320dfeaeeddf3379",
+    "model_key": "gemini",
+    "model_name": "gemini-3.5-flash-lite",
+    "plan_sha256": "d390d7acd3db6931c48a64bcd35757ebadf7a7dbdb12b718c1154b45e8757342",
+    "provider": "google",
+    "provider_max_retries": 0,
+    "provider_versions": {
+      "google-genai": "2.34.0",
+      "langchain-core": "1.7.1",
+      "langchain-google-genai": "4.4.2",
+      "langgraph": "1.2.18"
+    },
+    "run_id": "openrca_harness_evaluation20_cross_model_v1__gemini__cloudbed-1_q062__a0__r01"
+  },
+  "evidence_sha256": null,
+  "historical_variant": "A0",
+  "json_status": "valid_json",
+  "max_tool_rounds": 6,
+  "metrics": {
+    "duration_seconds": 103.341,
+    "end_to_end_seconds": 103.387,
+    "input_tokens": 41714,
+    "llm_calls": 7,
+    "output_tokens": 424,
+    "preprocessing_seconds": 0.0,
+    "token_usage_complete": true,
+    "tool_calls": 6,
+    "tool_rounds": 6,
+    "total_tokens": 42138
+  },
+  "model": "gemini-3.5-flash-lite",
+  "model_provider": "google",
+  "output_contract_mode": "v2_enforce",
+  "output_contract_v2": {
+    "chronological_order": null,
+    "contract": "openrca_v2_task_aware_v1",
+    "diagnosed_faults": 1,
+    "error": null,
+    "expected_faults": 1,
+    "extra_fields": [
+      "root cause component",
+      "root cause operation",
+      "root cause reason"
+    ],
+    "required_fields": [
+      "root cause occurrence datetime"
+    ],
+    "task_index": "task_1",
+    "temporal_outliers": [],
+    "timestamp_in_window": true,
+    "valid": true
+  },
+  "prediction": "{\"1\": {\"root cause occurrence datetime\": \"2022-03-21 20:00:20\", \"root cause component\": \"checkoutservice-0\", \"root cause operation\": \"hipstershop.CheckoutService/PlaceOrder\", \"root cause reason\": \"downstream failure causing high latency and timeout in placeorder transactions\"}}",
+  "query_index": 62,
+  "raw_response": "{\n  \"1\": {\n    \"root cause occurrence datetime\": \"2022-03-21 20:00:20\",\n    \"root cause component\": \"checkoutservice-0\",\n    \"root cause operation\": \"hipstershop.CheckoutService/PlaceOrder\",\n    \"root cause reason\": \"downstream failure causing high latency and timeout in placeorder transactions\"\n  }\n}",
+  "system_prompt_sha256": "a4881d163ec88c3d34dd5cae39383987d3a13884dabeb9d6e3c0177c0255dc6b",
+  "task_index": "task_1",
+  "tool_trajectory": [
+    {
+      "nome": "tool_get_service_metrics",
+      "parametri": {
+        "end_unix": 1647865800,
+        "start_unix": 1647864000
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "risposta": "Intervallo Unix: 1647864000 - 1647865800\nServizi trovati: 11\nServizi mostrati: 11\n\n                   service  campioni  rr_media   sr_media  mrt_media     mrt_max\n            adservice-grpc        30     100.0 100.000000   2.764189    3.182319\n            adservice-http        30     100.0 100.000000   9.631042   13.383333\n          cartservice-grpc        30     100.0 100.000000   1.154430    1.631325\n      checkoutservice-grpc        30     100.0  99.824561 454.965372 5416.131579\n      currencyservice-grpc        30     100.0 100.000000   0.580000    0.782221\n         emailservice-grpc        30     100.0 100.000000   1.156964    3.068750\n             frontend-http        30     100.0 100.000000 193.683063 1793.537600\n       paymentservice-grpc        30     100.0 100.000000   1.449788    4.686111\nproductcatalogservice-grpc        30     100.0 100.000000   4.503780    4.918978\nrecommendationservice-grpc        30     100.0 100.000000   3.527905    3.717219\n      shippingservice-grpc        30     100.0  98.899159   0.031892    0.108276",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_traces",
+      "parametri": {
+        "end_unix": 1647865800,
+        "min_duration_ms": 1000,
+        "start_unix": 1647864000
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_traces",
+      "risposta": "Intervallo: 1647864000 - 1647865800\nComponente: Tutti\nTrace ID: Tutti\nDurata Minima (ms): 1000\nSpan trovati: 24\nSpan mostrati: 24\n\n    timestamp           cmdb_id          span_id                         trace_id  duration                         operation_name      parent_span status_code\n1647864020330        frontend-1 6ea2fc9a35777e71 02b6c889ea77ac537503c444b298080e 60000.303             hipstershop.Frontend/Recv.              NaN          13\n1647864028461        frontend-0 aa6b4eac7d652518 ef6cae1138e8c3734194d7b7dce517f5 60000.107             hipstershop.Frontend/Recv.              NaN          13\n1647864016830        frontend-2 5960526be22030f2 4220a682b9c6cdfe892d12959df30101 59999.850             hipstershop.Frontend/Recv.              NaN          13\n1647864016831        frontend-2 3e3c5edb9e99f2c0 4220a682b9c6cdfe892d12959df30101 59999.437 hipstershop.CheckoutService/PlaceOrder 5960526be22030f2           1\n1647864016832 checkoutservice-0 a98eef7dbe199e76 4220a682b9c6cdfe892d12959df30101 59999.308 hipstershop.CheckoutService/PlaceOrder 3e3c5edb9e99f2c0          13\n1647864024979        frontend-2 e5f52f70cb0597b5 e992e2534cfbfed21c54c89741865bb4 59988.182             hipstershop.Frontend/Recv.              NaN          13\n1647864016857 checkoutservice-0 5f083b6b5cdee023 4220a682b9c6cdfe892d12959df30101 59974.153   hipstershop.ShippingService/GetQuote a98eef7dbe199e76           1\n1647864028506        frontend-0 e6ea5b19af452917 ef6cae1138e8c3734194d7b7dce517f5 59955.389   hipstershop.ShippingService/GetQuote aa6b4eac7d652518           1\n1647864020377        frontend-1 ec0d4cc75b2882ac 02b6c889ea77ac537503c444b298080e 59953.671   hipstershop.ShippingService/GetQuote 6ea2fc9a35777e71           1\n1647864025027        frontend-2 c17ec51a95ca0625 e992e2534cfbfed21c54c89741865bb4 59940.685   hipstershop.ShippingService/GetQuote e5f52f70cb0597b5           1\n1647864069134        frontend-1 c2d6a997333d82d6 a22011b34a009e251397beee69948490 42527.463             hipstershop.Frontend/Recv.              NaN           0\n1647864069134        frontend-1 781c0f0cc23b320e a22011b34a009e251397beee69948490 42487.305 hipstershop.CheckoutService/PlaceOrder c2d6a997333d82d6           0\n1647864069135 checkoutservice-0 1f8937a094c37c5c a22011b34a009e251397beee69948490 42484.594 hipstershop.CheckoutService/PlaceOrder 781c0f0cc23b320e           0\n1647864069163 checkoutservice-0 3200f7e14936fcb4 a22011b34a009e251397beee69948490 42380.520   hipstershop.ShippingService/GetQuote 1f8937a094c37c5c           0\n1647864060813        frontend-1 f6190dce09939690 5cd542e7c8462d6ddbbbec0309f432ad 34374.728             hipstershop.Frontend/Recv.              NaN           0\n1647864060861        frontend-1 3dc2af9048c96dac 5cd542e7c8462d6ddbbbec0309f432ad 34304.266   hipstershop.ShippingService/GetQuote f6190dce09939690           0\n1647864073011        frontend-1 58f02b68e8ac0333 3bf035ce6db0a116fb15f230b30af98e 22168.151             hipstershop.Frontend/Recv.              NaN           0\n1647864073056        frontend-1 b7a8df28212ef036 3bf035ce6db0a116fb15f230b30af98e 22109.320   hipstershop.ShippingService/GetQuote 58f02b68e8ac0333           0\n1647864037900        frontend-2 1076437dcf3fe14e 8811d00eba6226815964abd1b03c717b 18959.433             hipstershop.Frontend/Recv.              NaN           0\n1647864037946        frontend-2 2f7309475e6f08f0 8811d00eba6226815964abd1b03c717b 18892.671   hipstershop.ShippingService/GetQuote 1076437dcf3fe14e           0\n1647864011383        frontend-0 1d26e327054b114d 977e7284e9acf08778ba86331fb8cd07 12708.984             hipstershop.Frontend/Recv.              NaN           0\n1647864011427        frontend-0 13d7f89db0b007dd 977e7284e9acf08778ba86331fb8cd07 12643.302   hipstershop.ShippingService/GetQuote 1d26e327054b114d           0\n1647864039114        frontend-1 2fcc0b3b568b16e1 ee1497e11b8f3438f2e56c06df409372  9545.246             hipstershop.Frontend/Recv.              NaN           0\n1647864039160        frontend-1 f409bd349fcf0585 ee1497e11b8f3438f2e56c06df409372  9486.545   hipstershop.ShippingService/GetQuote 2fcc0b3b568b16e1           0",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_logs",
+      "parametri": {
+        "end_unix": 1647865800,
+        "log_type": "service",
+        "max_rows": 50,
+        "start_unix": 1647864000
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_logs",
+      "risposta": "Intervallo Unix: 1647864000 - 1647865800\nTipo Log: service\nComponente: Tutti\nFiltro: Nessuna\nRecord trovati: 83242\nRecord mostrati: 50\n\n              log_id  timestamp                 cmdb_id                                      log_name                                                                                                                                  value\n74JZrH8B4OJPLTSqNdNG 1647864000              frontend-1              log_frontend-service_application                                                                                             severity: debug, message: request complete\n7oJZrH8B4OJPLTSqNdNG 1647864000              frontend-1              log_frontend-service_application                                                                                                severity: error, message: request error\n-4JZrH8B4OJPLTSqQtMX 1647864002       currencyservice-1       log_currencyservice-service_application                                                                                   severity: info, message: received conversion request\n-IJZrH8B4OJPLTSqQtMX 1647864002       currencyservice-1       log_currencyservice-service_application                                                                                 severity: info, message: conversion request successful\n-YJZrH8B4OJPLTSqQtMX 1647864002       currencyservice-1       log_currencyservice-service_application                                                                                   severity: info, message: received conversion request\n-oJZrH8B4OJPLTSqQtMX 1647864002       currencyservice-1       log_currencyservice-service_application                                                                                 severity: info, message: conversion request successful\n94JZrH8B4OJPLTSqQtMX 1647864002       currencyservice-1       log_currencyservice-service_application                                                                                   severity: info, message: received conversion request\nA4JZrH8B4OJPLTSqQtQX 1647864002       currencyservice-2       log_currencyservice-service_application                                                                                 severity: info, message: conversion request successful\nAIJZrH8B4OJPLTSqQtQX 1647864002       currencyservice-2       log_currencyservice-service_application                                                                                   severity: info, message: received conversion request\nAYJZrH8B4OJPLTSqQtQX 1647864002       currencyservice-2       log_currencyservice-service_application                                                                                 severity: info, message: conversion request successful\nAoJZrH8B4OJPLTSqQtQX 1647864002       currencyservice-2       log_currencyservice-service_application                                                                                   severity: info, message: received conversion request\nB4JZrH8B4OJPLTSqQtQX 1647864002       currencyservice-0       log_currencyservice-service_application                                                                                 severity: info, message: conversion request successful\nBIJZrH8B4OJPLTSqQtQX 1647864002       currencyservice-0       log_currencyservice-service_application                                                                                   severity: info, message: received conversion request\nBYJZrH8B4OJPLTSqQtQX 1647864002       currencyservice-0       log_currencyservice-service_application                                                                                 severity: info, message: conversion request successful\nBoJZrH8B4OJPLTSqQtQX 1647864002       currencyservice-0       log_currencyservice-service_application                                                                                   severity: info, message: received conversion request\nC4JZrH8B4OJPLTSqQtQX 1647864002              frontend-1              log_frontend-service_application                                                                                             severity: debug, message: setting currency\nCIJZrH8B4OJPLTSqQtQX 1647864002       currencyservice-0       log_currencyservice-service_application                                                                                   severity: info, message: received conversion request\nCYJZrH8B4OJPLTSqQtQX 1647864002       currencyservice-0       log_currencyservice-service_application                                                                                 severity: info, message: conversion request successful\nCoJZrH8B4OJPLTSqQtQX 1647864002              frontend-1              log_frontend-service_application                                                                                              severity: debug, message: request started\nD4JZrH8B4OJPLTSqQtQX 1647864002              frontend-1              log_frontend-service_application                                                                                             severity: debug, message: request complete\nDIJZrH8B4OJPLTSqQtQX 1647864002              frontend-1              log_frontend-service_application                                                                                             severity: debug, message: request complete\nDYJZrH8B4OJPLTSqQtQX 1647864002              frontend-1              log_frontend-service_application                                                                                              severity: debug, message: request started\nDoJZrH8B4OJPLTSqQtQX 1647864002              frontend-1              log_frontend-service_application                                                                                                          severity: info, message: home\nE4JZrH8B4OJPLTSqStTU 1647864002           cartservice-1           log_cartservice-service_application                                                                           Executing endpoint 'gRPC - /hipstershop.CartService/GetCart'\nEIJZrH8B4OJPLTSqStTU 1647864002           cartservice-1           log_cartservice-service_application                                                              [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[1]\nEYJZrH8B4OJPLTSqStTU 1647864002           cartservice-1           log_cartservice-service_application                                 Request starting HTTP/2 POST http://cartservice:7070/hipstershop.CartService/GetCart application/grpc \nEoJZrH8B4OJPLTSqStTU 1647864002           cartservice-1           log_cartservice-service_application                                                       [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]\nF4JZrH8B4OJPLTSqStTU 1647864002           cartservice-1           log_cartservice-service_application                                                              [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[2]\nFIJZrH8B4OJPLTSqStTU 1647864002           cartservice-1           log_cartservice-service_application                                                                    etCartAsync called with userId=d7ce0212-ebca-46cb-87a2-102d4a3f6d7a\nFYJZrH8B4OJPLTSqStTU 1647864002           cartservice-1           log_cartservice-service_application                                                       [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]\nFoJZrH8B4OJPLTSqStTU 1647864002           cartservice-1           log_cartservice-service_application                                                                            Executed endpoint 'gRPC - /hipstershop.CartService/GetCart'\nGIJZrH8B4OJPLTSqStTU 1647864002           cartservice-1           log_cartservice-service_application                                                                                      Request finished in 0.8024ms 200 application/grpc\n_4JZrH8B4OJPLTSqQtMX 1647864002       currencyservice-2       log_currencyservice-service_application                                                                                 severity: info, message: conversion request successful\n_IJZrH8B4OJPLTSqQtMX 1647864002       currencyservice-1       log_currencyservice-service_application                                                                                 severity: info, message: conversion request successful\n_YJZrH8B4OJPLTSqQtMX 1647864002       currencyservice-2       log_currencyservice-service_application                                                                               severity: info, message: Getting supported currencies...\n_oJZrH8B4OJPLTSqQtMX 1647864002       currencyservice-2       log_currencyservice-service_application                                                                                   severity: info, message: received conversion request\nG4JZrH8B4OJPLTSqT9QT 1647864003       shippingservice-2       log_shippingservice-service_application                                                                                   severity: info, message: [GetQuote] received request\nGYJZrH8B4OJPLTSqT9QT 1647864003       shippingservice-2       log_shippingservice-service_application                                                                                   severity: info, message: [GetQuote] received request\nGoJZrH8B4OJPLTSqT9QT 1647864003       shippingservice-2       log_shippingservice-service_application                                                                                  severity: info, message: [GetQuote] completed request\nHIJZrH8B4OJPLTSqT9QT 1647864003       shippingservice-2       log_shippingservice-service_application                                                                                  severity: info, message: [GetQuote] completed request\nHYJZrH8B4OJPLTSqT9QT 1647864003       shippingservice-2       log_shippingservice-service_application                                                                                   severity: info, message: [GetQuote] received request\nHoJZrH8B4OJPLTSqT9QT 1647864003       shippingservice-2       log_shippingservice-service_application                                                                                  severity: info, message: [GetQuote] completed request\nK4JZrH8B4OJPLTSqU9TS 1647864005       shippingservice-1       log_shippingservice-service_application                                                                                 severity: info, message: [ShipOrder] completed request\nKoJZrH8B4OJPLTSqU9TS 1647864005       shippingservice-1       log_shippingservice-service_application                                                                                  severity: info, message: [ShipOrder] received request\nH4JZrH8B4OJPLTSqT9QT 1647864006              frontend-1              log_frontend-service_application                                                                                                severity: error, message: request error\nI4JZrH8B4OJPLTSqU9TS 1647864006              frontend-1              log_frontend-service_application                                                                                              severity: debug, message: request started\nIIJZrH8B4OJPLTSqT9QT 1647864006              frontend-1              log_frontend-service_application                                                                                             severity: debug, message: request complete\nIYJZrH8B4OJPLTSqT9QT 1647864006 recommendationservice-2 log_recommendationservice-service_application severity: INFO, message: [Recv ListRecommendations] product_ids=['0PUK6V6EV0', '9SIQT8TOJO', '6E92ZMYYFZ', 'L9ECAV7KIM', 'LS4PSXUNUM']\nIoJZrH8B4OJPLTSqT9QT 1647864006       currencyservice-0       log_currencyservice-service_application                                                                               severity: info, message: Getting supported currencies...\nJIJZrH8B4OJPLTSqU9TS 1647864006              frontend-1              log_frontend-service_application                                                                                         severity: debug, message: serving product page",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_logs",
+      "parametri": {
+        "end_unix": 1647865800,
+        "keyword": "error",
+        "log_type": "service",
+        "max_rows": 50,
+        "start_unix": 1647864000
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_logs",
+      "risposta": "Intervallo Unix: 1647864000 - 1647865800\nTipo Log: service\nComponente: Tutti\nFiltro: error\nRecord trovati: 13\nRecord mostrati: 13\n\n              log_id  timestamp    cmdb_id                         log_name                                   value\n7oJZrH8B4OJPLTSqNdNG 1647864000 frontend-1 log_frontend-service_application severity: error, message: request error\nH4JZrH8B4OJPLTSqT9QT 1647864006 frontend-1 log_frontend-service_application severity: error, message: request error\noYJZrH8B4OJPLTSqcNQR 1647864009 frontend-0 log_frontend-service_application severity: error, message: request error\npYJZrH8B4OJPLTSqcNQR 1647864012 frontend-0 log_frontend-service_application severity: error, message: request error\n14JZrH8B4OJPLTSqg9T3 1647864019 frontend-2 log_frontend-service_application severity: error, message: request error\n24JZrH8B4OJPLTSqiNS3 1647864020 frontend-2 log_frontend-service_application severity: error, message: request error\nQIJZrH8B4OJPLTSqn9VR 1647864026 frontend-1 log_frontend-service_application severity: error, message: request error\n94JZrH8B4OJPLTSqq9WU 1647864029 frontend-1 log_frontend-service_application severity: error, message: request error\ndoJarH8B4OJPLTSqGtlF 1647864057 frontend-0 log_frontend-service_application severity: error, message: request error\nM4JarH8B4OJPLTSqYdtm 1647864076 frontend-2 log_frontend-service_application severity: error, message: request error\nUoJarH8B4OJPLTSqetyI 1647864080 frontend-1 log_frontend-service_application severity: error, message: request error\nx4JarH8B4OJPLTSqhtxN 1647864084 frontend-2 log_frontend-service_application severity: error, message: request error\nJYJarH8B4OJPLTSqjt0C 1647864088 frontend-0 log_frontend-service_application severity: error, message: request error",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "parametri": {
+        "end_unix": 1647865800,
+        "max_rows": 20,
+        "start_unix": 1647864000
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "risposta": "Query troppo ampia. Specificare almeno cmdb_id oppure kpi_name.",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "parametri": {
+        "cmdb_id": "checkoutservice-0",
+        "end_unix": 1647865800,
+        "max_rows": 20,
+        "start_unix": 1647864000
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "risposta": "Intervallo Unix (secondi): 1647864000 - 1647865800\nFiltro componente: checkoutservice-0\nFiltro KPI: Nessuno\nRecord analizzati: 1872\nGruppi componente/KPI trovati: 64\nGruppi mostrati: 20\n\n                 cmdb_id                                        kpi_name  campioni         media        minimo  timestamp_minimo       massimo  timestamp_massimo  primo_valore  primo_timestamp  ultimo_valore  ultimo_timestamp\nnode-6.checkoutservice-0                       container_cpu_cfs_periods        29     10.396552      5.000000        1647864900     18.666667         1647865740     10.000000       1647864000      18.666667        1647865740\nnode-6.checkoutservice-0             container_cpu_cfs_throttled_periods        29      1.620690      0.500000        1647864720      3.333333         1647865740      1.000000       1647864000       3.333333        1647865740\nnode-6.checkoutservice-0             container_cpu_cfs_throttled_seconds        29      0.106576      0.003402        1647865140      0.244155         1647864180      0.009523       1647864000       0.228330        1647865740\nnode-6.checkoutservice-0                  container_cpu_load_average_10s        29      0.000000      0.000000        1647864000      0.000000         1647864000      0.000000       1647864000       0.000000        1647865740\nnode-6.checkoutservice-0                    container_cpu_system_seconds        29      0.023276      0.006667        1647865620      0.043333         1647865740      0.020000       1647864000       0.043333        1647865740\nnode-6.checkoutservice-0                     container_cpu_usage_seconds        29      0.062704      0.023560        1647865620      0.104720         1647864480      0.045370       1647864000       0.102935        1647865740\nnode-6.checkoutservice-0                      container_cpu_user_seconds        29      0.028103      0.010000        1647865380      0.050000         1647865740      0.020000       1647864000       0.050000        1647865740\nnode-6.checkoutservice-0                      container_file_descriptors        29     10.051724     10.000000        1647864120     11.000000         1647864000     11.000000       1647864000      10.000000        1647865740\nnode-6.checkoutservice-0                   container_fs_inodes./dev/vda1        29      0.000000      0.000000        1647864000      0.000000         1647864000      0.000000       1647864000       0.000000        1647865740\nnode-6.checkoutservice-0              container_fs_inodes_free./dev/vda1        29      0.000000      0.000000        1647864000      0.000000         1647864000      0.000000       1647864000       0.000000        1647865740\nnode-6.checkoutservice-0               container_fs_io_current./dev/vda1        29      0.000000      0.000000        1647864000      0.000000         1647864000      0.000000       1647864000       0.000000        1647865740\nnode-6.checkoutservice-0          container_fs_io_time_seconds./dev/vda1        29      0.000000      0.000000        1647864000      0.000000         1647864000      0.000000       1647864000       0.000000        1647865740\nnode-6.checkoutservice-0 container_fs_io_time_weighted_seconds./dev/vda1        29      0.000000      0.000000        1647864000      0.000000         1647864000      0.000000       1647864000       0.000000        1647865740\nnode-6.checkoutservice-0                 container_fs_limit_MB./dev/vda1        29 604630.738281 604630.738281        1647864000 604630.738281         1647864000 604630.738281       1647864000  604630.738281        1647865740\nnode-6.checkoutservice-0             container_fs_read_seconds./dev/vda1        29      0.000000      0.000000        1647864000      0.000000         1647864000      0.000000       1647864000       0.000000        1647865740\nnode-6.checkoutservice-0                     container_fs_reads./dev/vda        29      0.000000      0.000000        1647864000      0.000000         1647864000      0.000000       1647864000       0.000000        1647865740\nnode-6.checkoutservice-0                    container_fs_reads./dev/vda1        29      0.000000      0.000000        1647864000      0.000000         1647864000      0.000000       1647864000       0.000000        1647865740\nnode-6.checkoutservice-0                  container_fs_reads_MB./dev/vda        29      0.000000      0.000000        1647864000      0.000000         1647864000      0.000000       1647864000       0.000000        1647865740\nnode-6.checkoutservice-0             container_fs_reads_merged./dev/vda1        29      0.000000      0.000000        1647864000      0.000000         1647864000      0.000000       1647864000       0.000000        1647865740\nnode-6.checkoutservice-0             container_fs_sector_reads./dev/vda1        29      0.000000      0.000000        1647864000      0.000000         1647864000      0.000000       1647864000       0.000000        1647865740",
+      "tipo": "tool_result"
+    }
+  ],
+  "variant": "A0",
+  "variant_scheme": "current"
+}

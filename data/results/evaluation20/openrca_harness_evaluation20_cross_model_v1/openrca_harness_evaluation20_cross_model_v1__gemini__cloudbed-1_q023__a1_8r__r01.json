@@ -1,0 +1,155 @@
+{
+  "case_id": "cloudbed-1_q023",
+  "cloudbed": "cloudbed-1",
+  "error": null,
+  "evaluation20_provenance": {
+    "git_commit": "e4845e7fe9a399e10dd2db6f320dfeaeeddf3379",
+    "model_key": "gemini",
+    "model_name": "gemini-3.5-flash-lite",
+    "plan_sha256": "d390d7acd3db6931c48a64bcd35757ebadf7a7dbdb12b718c1154b45e8757342",
+    "provider": "google",
+    "provider_max_retries": 0,
+    "provider_versions": {
+      "google-genai": "2.34.0",
+      "langchain-core": "1.7.1",
+      "langchain-google-genai": "4.4.2",
+      "langgraph": "1.2.18"
+    },
+    "run_id": "openrca_harness_evaluation20_cross_model_v1__gemini__cloudbed-1_q023__a1_8r__r01"
+  },
+  "evidence_sha256": "cd7239ac6dd36455402e64fbf7d36c3a1b7d5b29ac9703ad9c98a5c5b50427af",
+  "historical_variant": "A1",
+  "json_status": "valid_json",
+  "max_tool_rounds": 6,
+  "metrics": {
+    "duration_seconds": 112.259,
+    "end_to_end_seconds": 127.474,
+    "input_tokens": 48166,
+    "llm_calls": 7,
+    "output_tokens": 451,
+    "preprocessing_seconds": 15.174,
+    "token_usage_complete": true,
+    "tool_calls": 6,
+    "tool_rounds": 6,
+    "total_tokens": 48617
+  },
+  "model": "gemini-3.5-flash-lite",
+  "model_provider": "google",
+  "output_contract_mode": "v2_enforce",
+  "output_contract_v2": {
+    "chronological_order": true,
+    "contract": "openrca_v2_task_aware_v1",
+    "diagnosed_faults": 2,
+    "error": null,
+    "expected_faults": 2,
+    "extra_fields": [],
+    "required_fields": [
+      "root cause occurrence datetime",
+      "root cause component"
+    ],
+    "task_index": "task_5",
+    "temporal_outliers": [],
+    "timestamp_in_window": true,
+    "valid": true
+  },
+  "prediction": "{\"1\": {\"root cause occurrence datetime\": \"2022-03-20 21:30:00\", \"root cause component\": \"node-3\"}, \"2\": {\"root cause occurrence datetime\": \"2022-03-20 21:30:00\", \"root cause component\": \"node-4\"}}",
+  "query_index": 23,
+  "raw_response": "{\n  \"1\": {\n    \"root cause occurrence datetime\": \"2022-03-20 21:30:00\",\n    \"root cause component\": \"node-3\"\n  },\n  \"2\": {\n    \"root cause occurrence datetime\": \"2022-03-20 21:30:00\",\n    \"root cause component\": \"node-4\"\n  }\n}",
+  "system_prompt_sha256": "5a35531fa1d7bcfbca5c1fc14677edfb0c311363f89266015109437e808a73a5",
+  "task_index": "task_5",
+  "tool_trajectory": [
+    {
+      "nome": "tool_get_service_metrics",
+      "parametri": {
+        "end_unix": 1647784800,
+        "start_unix": 1647783000
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "risposta": "Intervallo Unix: 1647783000 - 1647784800\nServizi trovati: 11\nServizi mostrati: 11\n\n                   service  campioni  rr_media  sr_media  mrt_media    mrt_max\n            adservice-grpc        30     100.0     100.0   2.729692   3.811667\n            adservice-http        30     100.0     100.0   8.928125   9.162500\n          cartservice-grpc        30     100.0     100.0   1.114041   1.396642\n      checkoutservice-grpc        30     100.0     100.0  62.168564 208.346154\n      currencyservice-grpc        30     100.0     100.0   0.738882   0.814304\n         emailservice-grpc        30     100.0     100.0   1.030585   1.312500\n             frontend-http        30     100.0     100.0  50.391093  54.449611\n       paymentservice-grpc        30     100.0     100.0   1.048833   1.312500\nproductcatalogservice-grpc        30     100.0     100.0   4.342245   4.489142\nrecommendationservice-grpc        30     100.0     100.0   3.535433   3.776684\n      shippingservice-grpc        30     100.0     100.0   0.045490   0.131250",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_traces",
+      "parametri": {
+        "end_unix": 1647784800,
+        "max_rows": 20,
+        "min_duration_ms": 50,
+        "start_unix": 1647783000
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_traces",
+      "risposta": "Intervallo: 1647783000 - 1647784800\nComponente: Tutti\nTrace ID: Tutti\nDurata Minima (ms): 50\nSpan trovati: 4183\nSpan mostrati: 20\n\n    timestamp           cmdb_id          span_id                         trace_id  duration                                 operation_name      parent_span status_code\n1647783045771        frontend-2 e83546ae19bed148 0d6a7e1c29def56a7e8b50bc9a3bd5da  1961.429                     hipstershop.Frontend/Recv.              NaN           0\n1647783045771        frontend-2 090948b0a0638656 0d6a7e1c29def56a7e8b50bc9a3bd5da  1918.869         hipstershop.CheckoutService/PlaceOrder e83546ae19bed148           0\n1647783045772 checkoutservice-2 931974963e9b856f 0d6a7e1c29def56a7e8b50bc9a3bd5da  1916.720         hipstershop.CheckoutService/PlaceOrder 090948b0a0638656           0\n1647783045815 checkoutservice-2 ec2b1a203a45333d 0d6a7e1c29def56a7e8b50bc9a3bd5da  1873.596 hipstershop.EmailService/SendOrderConfirmation 931974963e9b856f           0\n1647784227388        frontend-0 623cab5fcd7c43ae d7115b68990d30c23292aa5fbb4e7b37   759.901                     hipstershop.Frontend/Recv.              NaN           0\n1647784227388        frontend-0 d65201f6c2cec9a6 d7115b68990d30c23292aa5fbb4e7b37   718.052         hipstershop.CheckoutService/PlaceOrder 623cab5fcd7c43ae           0\n1647784227389 checkoutservice-2 3848a148902f7cbc d7115b68990d30c23292aa5fbb4e7b37   715.636         hipstershop.CheckoutService/PlaceOrder d65201f6c2cec9a6           0\n1647784227431 checkoutservice-2 c349147d1937b5a7 d7115b68990d30c23292aa5fbb4e7b37   673.670 hipstershop.EmailService/SendOrderConfirmation 3848a148902f7cbc           0\n1647784777035        frontend-0 85efd489f727b8c4 3415b2d36f3c0d19c10c2e4f4386bb80   498.766                     hipstershop.Frontend/Recv.              NaN           0\n1647784777035        frontend-0 d95222e054bc99b3 3415b2d36f3c0d19c10c2e4f4386bb80   455.433         hipstershop.CheckoutService/PlaceOrder 85efd489f727b8c4           0\n1647784777036 checkoutservice-2 99fa76262100665e 3415b2d36f3c0d19c10c2e4f4386bb80   452.936         hipstershop.CheckoutService/PlaceOrder d95222e054bc99b3           0\n1647784777081 checkoutservice-2 ac99d44a422ca7ab 3415b2d36f3c0d19c10c2e4f4386bb80   408.542 hipstershop.EmailService/SendOrderConfirmation 99fa76262100665e           0\n1647784223025        frontend-2 70cea2ac5ec9703d c10e1bca61da6e3f5a7f6be99ce51ba1   153.143                     hipstershop.Frontend/Recv.              NaN           0\n1647783138813       frontend2-0 599d1668f54be638 fda3d675978617d150f7519f40a21001   152.129                     hipstershop.Frontend/Recv.              NaN           0\n1647783040518       frontend2-0 d3d729746b56ef22 05a26a23255f8663380ce12424f02836   151.546                     hipstershop.Frontend/Recv.              NaN           0\n1647784422542        frontend-2 f8c21135b7c8697c 7a378e067d979c20dcb64de4622e5ec9   150.253                     hipstershop.Frontend/Recv.              NaN           0\n1647784015017        frontend-2 3773bd3b25774473 86c4a108ad290bfa6628a798aa61fa80   147.797                     hipstershop.Frontend/Recv.              NaN           0\n1647783149118        frontend-0 90af4f80b891b403 f262c59f9c8879565f78ed17130fafc2   147.699                     hipstershop.Frontend/Recv.              NaN           0\n1647783832518        frontend-0 812b4ad4bef27fec dd7f3a44c604837bac69b9ff1777e39a   147.452                     hipstershop.Frontend/Recv.              NaN           0\n1647783505430       frontend2-0 e1b4649628a1efbd 85cac4238e164988a14d5d0557ffb2bb   147.316                     hipstershop.Frontend/Recv.              NaN           0",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_logs",
+      "parametri": {
+        "end_unix": 1647783300,
+        "log_type": "service",
+        "max_rows": 20,
+        "start_unix": 1647783000
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_logs",
+      "risposta": "Intervallo Unix: 1647783000 - 1647783300\nTipo Log: service\nComponente: Tutti\nFiltro: Nessuna\nRecord trovati: 16154\nRecord mostrati: 20\n\n              log_id  timestamp           cmdb_id                                log_name                                                                                                       value\n02eFp38BDiVcQfZwRHkY 1647783000 currencyservice-0 log_currencyservice-service_application                                                    severity: info, message: Getting supported currencies...\n0WeFp38BDiVcQfZwP3js 1647783000 shippingservice-1 log_shippingservice-service_application                                                       severity: info, message: [GetQuote] completed request\n0WeFp38BDiVcQfZwRHkY 1647783000 currencyservice-1 log_currencyservice-service_application                                                    severity: info, message: Getting supported currencies...\n0meFp38BDiVcQfZwRHkY 1647783000 currencyservice-1 log_currencyservice-service_application                                                        severity: info, message: received conversion request\n12eFp38BDiVcQfZwP3js 1647783000     cartservice-2     log_cartservice-service_application                                   [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[1]\n12eFp38BDiVcQfZwRHkY 1647783000 currencyservice-1 log_currencyservice-service_application                                                        severity: info, message: received conversion request\n1GeFp38BDiVcQfZwRHkY 1647783000 currencyservice-0 log_currencyservice-service_application                                                        severity: info, message: received conversion request\n1WeFp38BDiVcQfZwRHkY 1647783000 currencyservice-1 log_currencyservice-service_application                                                      severity: info, message: conversion request successful\n1meFp38BDiVcQfZwRHkY 1647783000 currencyservice-0 log_currencyservice-service_application                                                      severity: info, message: conversion request successful\n22eFp38BDiVcQfZwP3js 1647783000     cartservice-2     log_cartservice-service_application                            [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]\n22eFp38BDiVcQfZwRHkY 1647783000        frontend-0        log_frontend-service_application                                                                   severity: debug, message: request started\n2GeFp38BDiVcQfZwRHkY 1647783000 currencyservice-1 log_currencyservice-service_application                                                      severity: info, message: conversion request successful\n2WeFp38BDiVcQfZwP3js 1647783000     cartservice-2     log_cartservice-service_application      Request starting HTTP/2 POST http://cartservice:7070/hipstershop.CartService/GetCart application/grpc \n2WeFp38BDiVcQfZwRHkY 1647783000 shippingservice-0 log_shippingservice-service_application                                                        severity: info, message: [GetQuote] received request\n2meFp38BDiVcQfZwRHkY 1647783000 shippingservice-0 log_shippingservice-service_application                                                       severity: info, message: [GetQuote] completed request\n32eFp38BDiVcQfZwRHkY 1647783000        frontend-0        log_frontend-service_application                                                                    severity: debug, message: view user cart\n3GeFp38BDiVcQfZwP3js 1647783000     cartservice-2     log_cartservice-service_application                                                Executing endpoint 'gRPC - /hipstershop.CartService/GetCart'\n3GeFp38BDiVcQfZwRHkY 1647783000        frontend-0        log_frontend-service_application                                                                    severity: debug, message: adding to cart\n3WeFp38BDiVcQfZwRHkY 1647783000        frontend-0        log_frontend-service_application                                                                  severity: debug, message: request complete\n3meFp38BDiVcQfZwP3js 1647783000     cartservice-2     log_cartservice-service_application                                         etCartAsync called with userId=4b307491-8abc-46a0-aee2-aa535a26e308",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_logs",
+      "parametri": {
+        "end_unix": 1647783300,
+        "keyword": "error",
+        "log_type": "service",
+        "max_rows": 50,
+        "start_unix": 1647783000
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_logs",
+      "risposta": "Nessun log 'service' per cmdb_id=None e keyword='error'.",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_logs",
+      "parametri": {
+        "end_unix": 1647783300,
+        "keyword": "exception",
+        "log_type": "service",
+        "max_rows": 50,
+        "start_unix": 1647783000
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_logs",
+      "risposta": "Nessun log 'service' per cmdb_id=None e keyword='exception'.",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_logs",
+      "parametri": {
+        "end_unix": 1647783300,
+        "keyword": "warn",
+        "log_type": "service",
+        "max_rows": 50,
+        "start_unix": 1647783000
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_logs",
+      "risposta": "Nessun log 'service' per cmdb_id=None e keyword='warn'.",
+      "tipo": "tool_result"
+    }
+  ],
+  "variant": "A1_8R",
+  "variant_scheme": "current"
+}

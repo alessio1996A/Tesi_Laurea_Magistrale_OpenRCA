@@ -1,0 +1,95 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-1_q032",
+  "claim_sha256": "cf81d47edd499157b94f687f141b3c403091344aa2624b5f51fea880a00ffc02",
+  "elapsed_seconds": 9.322,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T11:29:55Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Possible container CPU throttling/contention on cartservice-0 (unverified, low-confidence probe hypothesis only)\",\"rule_name\":null,\"scope\":\"cartservice-0 (node-6) during 1647759600-1647761400; no generalizable scope can be supported\",\"evidence_ids\":[\"E002\",\"E003\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"No baseline or normal-period data exists for cartservice-0 CPU, CFS throttling or service response times, so any threshold would be invented.\",\"Metric units are unverified (units_verified=false for all evidence), so numeric thresholds cannot be tied to physical units.\",\"The key observations (E001, E002, E004, E005) are truncated in the middle, so unseen KPIs could contradict or explain the visible anomaly.\",\"The cartservice-0 CPU peak, the throttling and the latency spike cannot be ordered causally from window summaries alone.\"],\"counterexamples\":[\"Throttled periods max 5 against roughly 175-270 CFS periods per sample (E002) is a small fraction. A rule firing on this would trigger on negligible throttling.\",\"Cartservice success rate is about 99.99% and the visible logs show only normal requests with no errors (E003, E004), so the latency spike may be a transient load effect and not a fault.\",\"Checkoutservice mrt_max (about 2714) and frontend mrt_max (about 778) are larger than the cartservice spike (E003). Their latency could originate elsewhere, so cartservice-0 is not shown to be the source.\",\"Node-6 CPU, disk and swap look normal in E001, and E005 shows no clear anomaly in its visible rows. This gives no corroborating resource signal.\"],\"limitations\":[\"The evidence consists of 30-minute aggregate summaries (mean/min/max with a single timestamp for each extreme), not full time series, so onset, duration and ordering cannot be established.\",\"There is a single incident window and no healthy comparison, so a discriminating threshold cannot be derived without inventing numbers.\",\"The model's cause probe has low confidence and is not ground truth. The CPU peak at 1647760080 coinciding with throttling could be a symptom of load.\",\"The rule cannot be made actionable with observable signals, thresholds and falsifying counterexamples from this bundle alone.\"],\"pseudocode\":null}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "96e8d58444062728cf291d0d3e093d132c0ed2d8a2d43a6b15b1033376e8338e",
+    "text_sha256": "96e8d58444062728cf291d0d3e093d132c0ed2d8a2d43a6b15b1033376e8338e",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1_PAVE",
+  "logical_model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "package_sha256": "fcd6cfee4b537f892f12b3d28c6f76e94516c3b9bc1ef7e1f8422405ebe0dcc6",
+    "parents": [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:sonnet:A1_PAVE:C",
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:sonnet:A1_PAVE:D"
+    ],
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 9.225899,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 7250,
+            "output_token_details": {
+              "reasoning": 387
+            },
+            "output_tokens": 1212,
+            "total_tokens": 8462
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "system_prompt_sha256": "0935e2b7232715b623bb174f0a059387659f8d9bc7939804c8a372d8aa27ba71"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Possible container CPU throttling/contention on cartservice-0 (unverified, low-confidence probe hypothesis only)\",\"rule_name\":null,\"scope\":\"cartservice-0 (node-6) during 1647759600-1647761400; no generalizable scope can be supported\",\"evidence_ids\":[\"E002\",\"E003\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"No baseline or normal-period data exists for cartservice-0 CPU, CFS throttling or service response times, so any threshold would be invented.\",\"Metric units are unverified (units_verified=false for all evidence), so numeric thresholds cannot be tied to physical units.\",\"The key observations (E001, E002, E004, E005) are truncated in the middle, so unseen KPIs could contradict or explain the visible anomaly.\",\"The cartservice-0 CPU peak, the throttling and the latency spike cannot be ordered causally from window summaries alone.\"],\"counterexamples\":[\"Throttled periods max 5 against roughly 175-270 CFS periods per sample (E002) is a small fraction. A rule firing on this would trigger on negligible throttling.\",\"Cartservice success rate is about 99.99% and the visible logs show only normal requests with no errors (E003, E004), so the latency spike may be a transient load effect and not a fault.\",\"Checkoutservice mrt_max (about 2714) and frontend mrt_max (about 778) are larger than the cartservice spike (E003). Their latency could originate elsewhere, so cartservice-0 is not shown to be the source.\",\"Node-6 CPU, disk and swap look normal in E001, and E005 shows no clear anomaly in its visible rows. This gives no corroborating resource signal.\"],\"limitations\":[\"The evidence consists of 30-minute aggregate summaries (mean/min/max with a single timestamp for each extreme), not full time series, so onset, duration and ordering cannot be established.\",\"There is a single incident window and no healthy comparison, so a discriminating threshold cannot be derived without inventing numbers.\",\"The model's cause probe has low confidence and is not ground truth. The CPU peak at 1647760080 coinciding with throttling could be a symptom of load.\",\"The rule cannot be made actionable with observable signals, thresholds and falsifying counterexamples from this bundle alone.\"],\"pseudocode\":null}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 7250,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 1212,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:sonnet:A1_PAVE:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "90aaeb0fd5cdf912d812bd66fed63144150abaf59907cc91ad71e19d1eb4baf6",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:sonnet:A1_PAVE:K",
+  "started_at_utc": "2026-11-16T11:29:46Z",
+  "status": "RECORDED_COMPLETE"
+}

@@ -1,0 +1,154 @@
+{
+  "case_id": "cloudbed-1_q026",
+  "cloudbed": "cloudbed-1",
+  "error": null,
+  "evaluation20_provenance": {
+    "git_commit": "e4845e7fe9a399e10dd2db6f320dfeaeeddf3379",
+    "model_key": "gemini",
+    "model_name": "gemini-3.5-flash-lite",
+    "plan_sha256": "d390d7acd3db6931c48a64bcd35757ebadf7a7dbdb12b718c1154b45e8757342",
+    "provider": "google",
+    "provider_max_retries": 0,
+    "provider_versions": {
+      "google-genai": "2.34.0",
+      "langchain-core": "1.7.1",
+      "langchain-google-genai": "4.4.2",
+      "langgraph": "1.2.18"
+    },
+    "run_id": "openrca_harness_evaluation20_cross_model_v1__gemini__cloudbed-1_q026__a1_8r__r01"
+  },
+  "evidence_sha256": "b44924f9fe03e074295a827c538e8039a6ddd728058b3b63bf5a2e64993243c6",
+  "historical_variant": "A1",
+  "json_status": "valid_json",
+  "max_tool_rounds": 6,
+  "metrics": {
+    "duration_seconds": 58.855,
+    "end_to_end_seconds": 75.014,
+    "input_tokens": 52396,
+    "llm_calls": 7,
+    "output_tokens": 434,
+    "preprocessing_seconds": 16.083,
+    "token_usage_complete": true,
+    "tool_calls": 6,
+    "tool_rounds": 6,
+    "total_tokens": 52830
+  },
+  "model": "gemini-3.5-flash-lite",
+  "model_provider": "google",
+  "output_contract_mode": "v2_enforce",
+  "output_contract_v2": {
+    "chronological_order": null,
+    "contract": "openrca_v2_task_aware_v1",
+    "diagnosed_faults": 1,
+    "error": null,
+    "expected_faults": 1,
+    "extra_fields": [],
+    "required_fields": [
+      "root cause occurrence datetime",
+      "root cause component",
+      "root cause reason"
+    ],
+    "task_index": "task_7",
+    "temporal_outliers": [],
+    "timestamp_in_window": true,
+    "valid": true
+  },
+  "prediction": "{\"1\": {\"root cause occurrence datetime\": \"2022-03-20 23:30:00\", \"root cause component\": \"node-6\", \"root cause reason\": \"node resource contention and disk write I/O saturation leading to service response delays\"}}",
+  "query_index": 26,
+  "raw_response": "{\n  \"1\": {\n    \"root cause occurrence datetime\": \"2022-03-20 23:30:00\",\n    \"root cause component\": \"node-6\",\n    \"root cause reason\": \"node resource contention and disk write I/O saturation leading to service response delays\"\n  }\n}",
+  "system_prompt_sha256": "8262174d570649dd418e53387f31669b64c2aa498618306751ac7b3be6499321",
+  "task_index": "task_7",
+  "tool_trajectory": [
+    {
+      "nome": "tool_get_logs",
+      "parametri": {
+        "cmdb_id": "productcatalogservice-0",
+        "end_unix": 1647792000,
+        "log_type": "service",
+        "max_rows": 50,
+        "start_unix": 1647790200
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_logs",
+      "risposta": "Nessun log 'service' per cmdb_id=productcatalogservice-0 e keyword='None'.",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_logs",
+      "parametri": {
+        "cmdb_id": "productcatalogservice",
+        "end_unix": 1647792000,
+        "log_type": "service",
+        "max_rows": 50,
+        "start_unix": 1647790200
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_logs",
+      "risposta": "Nessun log 'service' per cmdb_id=productcatalogservice e keyword='None'.",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_logs",
+      "parametri": {
+        "end_unix": 1647792000,
+        "log_type": "service",
+        "max_rows": 50,
+        "start_unix": 1647790200
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_logs",
+      "risposta": "Intervallo Unix: 1647790200 - 1647792000\nTipo Log: service\nComponente: Tutti\nFiltro: Nessuna\nRecord trovati: 44961\nRecord mostrati: 50\n\n              log_id  timestamp                 cmdb_id                                      log_name                                                                                                                                  value\n33Lzp38BDiVcQfZwIrPA 1647790200 recommendationservice-1 log_recommendationservice-service_application severity: INFO, message: [Recv ListRecommendations] product_ids=['LS4PSXUNUM', '1YMWWN1N4O', '0PUK6V6EV0', '6E92ZMYYFZ', 'L9ECAV7KIM']\nS3Lzp38BDiVcQfZwJrTl 1647790200           cartservice-0           log_cartservice-service_application                                 Request starting HTTP/2 POST http://cartservice:7070/hipstershop.CartService/GetCart application/grpc \nSnLzp38BDiVcQfZwJrTl 1647790200           cartservice-0           log_cartservice-service_application                                                              [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[1]\nT3Lzp38BDiVcQfZwJrTl 1647790200           cartservice-0           log_cartservice-service_application                                                       [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]\nTHLzp38BDiVcQfZwJrTl 1647790200           cartservice-0           log_cartservice-service_application                                                       [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]\nTXLzp38BDiVcQfZwJrTl 1647790200           cartservice-0           log_cartservice-service_application                                                                           Executing endpoint 'gRPC - /hipstershop.CartService/GetCart'\nTnLzp38BDiVcQfZwJrTl 1647790200           cartservice-0           log_cartservice-service_application                                                                    etCartAsync called with userId=b4672758-b641-462a-b580-bfab18d89c14\nUHLzp38BDiVcQfZwJrTl 1647790200           cartservice-0           log_cartservice-service_application                                                                            Executed endpoint 'gRPC - /hipstershop.CartService/GetCart'\nUXLzp38BDiVcQfZwJrTl 1647790200           cartservice-0           log_cartservice-service_application                                                              [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[2]\nUnLzp38BDiVcQfZwJrTl 1647790200           cartservice-0           log_cartservice-service_application                                                                                      Request finished in 0.8091ms 200 application/grpc\nb3Lzp38BDiVcQfZwHrPT 1647790200           cartservice-1           log_cartservice-service_application                                                                           Executing endpoint 'gRPC - /hipstershop.CartService/GetCart'\nbHLzp38BDiVcQfZwHrPT 1647790200           cartservice-1           log_cartservice-service_application                                                              [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[1]\nbXLzp38BDiVcQfZwHrPT 1647790200           cartservice-1           log_cartservice-service_application                                 Request starting HTTP/2 POST http://cartservice:7070/hipstershop.CartService/GetCart application/grpc \nbnLzp38BDiVcQfZwHrPT 1647790200           cartservice-1           log_cartservice-service_application                                                       [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]\nc3Lzp38BDiVcQfZwHrPT 1647790200           cartservice-1           log_cartservice-service_application                                                              [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[2]\ncHLzp38BDiVcQfZwHrPT 1647790200           cartservice-1           log_cartservice-service_application                                                                    etCartAsync called with userId=7f05fe00-ef28-4927-8c67-688023c7bfeb\ncXLzp38BDiVcQfZwHrPT 1647790200           cartservice-1           log_cartservice-service_application                                                       [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]\ncnLzp38BDiVcQfZwHrPT 1647790200           cartservice-1           log_cartservice-service_application                                                                            Executed endpoint 'gRPC - /hipstershop.CartService/GetCart'\nd3Lzp38BDiVcQfZwHrPT 1647790200       currencyservice-0       log_currencyservice-service_application                                                                                   severity: info, message: received conversion request\ndHLzp38BDiVcQfZwHrPT 1647790200           cartservice-1           log_cartservice-service_application                                                                                       Request finished in 0.804ms 200 application/grpc\ndXLzp38BDiVcQfZwHrPT 1647790200       currencyservice-2       log_currencyservice-service_application                                                                               severity: info, message: Getting supported currencies...\ndnLzp38BDiVcQfZwHrPT 1647790200       currencyservice-0       log_currencyservice-service_application                                                                               severity: info, message: Getting supported currencies...\ne3Lzp38BDiVcQfZwHrPT 1647790200              frontend-2              log_frontend-service_application                                                                                              severity: debug, message: request started\neHLzp38BDiVcQfZwHrPT 1647790200       currencyservice-0       log_currencyservice-service_application                                                                                 severity: info, message: conversion request successful\neXLzp38BDiVcQfZwHrPT 1647790200       currencyservice-1       log_currencyservice-service_application                                                                                   severity: info, message: received conversion request\nenLzp38BDiVcQfZwHrPT 1647790200       currencyservice-1       log_currencyservice-service_application                                                                                 severity: info, message: conversion request successful\nf3Lzp38BDiVcQfZwHrPT 1647790200              frontend-2              log_frontend-service_application                                                                                         severity: debug, message: serving product page\nfHLzp38BDiVcQfZwHrPT 1647790200              frontend-2              log_frontend-service_application                                                                                         severity: debug, message: serving product page\nfXLzp38BDiVcQfZwHrPT 1647790200              frontend-2              log_frontend-service_application                                                                                             severity: debug, message: request complete\nfnLzp38BDiVcQfZwHrPT 1647790200              frontend-2              log_frontend-service_application                                                                                              severity: debug, message: request started\ngHLzp38BDiVcQfZwHrPT 1647790200              frontend-2              log_frontend-service_application                                                                                             severity: debug, message: request complete\np3Lzp38BDiVcQfZwLrR8 1647790200 recommendationservice-0 log_recommendationservice-service_application severity: INFO, message: [Recv ListRecommendations] product_ids=['L9ECAV7KIM', 'LS4PSXUNUM', '6E92ZMYYFZ', '0PUK6V6EV0', '66VCHSJNUP']\n03Lzp38BDiVcQfZwIrPA 1647790201       currencyservice-1       log_currencyservice-service_application                                                                                 severity: info, message: conversion request successful\n0HLzp38BDiVcQfZwIrPA 1647790201       currencyservice-0       log_currencyservice-service_application                                                                                 severity: info, message: conversion request successful\n0XLzp38BDiVcQfZwIrPA 1647790201       currencyservice-1       log_currencyservice-service_application                                                                                   severity: info, message: received conversion request\n0nLzp38BDiVcQfZwIrPA 1647790201       currencyservice-2       log_currencyservice-service_application                                                                                   severity: info, message: received conversion request\n13Lzp38BDiVcQfZwIrPA 1647790201       currencyservice-1       log_currencyservice-service_application                                                                                 severity: info, message: conversion request successful\n1HLzp38BDiVcQfZwIrPA 1647790201       currencyservice-1       log_currencyservice-service_application                                                                                   severity: info, message: received conversion request\n1XLzp38BDiVcQfZwIrPA 1647790201       currencyservice-0       log_currencyservice-service_application                                                                                   severity: info, message: received conversion request\n1nLzp38BDiVcQfZwIrPA 1647790201       currencyservice-2       log_currencyservice-service_application                                                                                 severity: info, message: conversion request successful\n23Lzp38BDiVcQfZwIrPA 1647790201       currencyservice-1       log_currencyservice-service_application                                                                                 severity: info, message: conversion request successful\n2HLzp38BDiVcQfZwIrPA 1647790201       currencyservice-0       log_currencyservice-service_application                                                                                 severity: info, message: conversion request successful\n2XLzp38BDiVcQfZwIrPA 1647790201       currencyservice-1       log_currencyservice-service_application                                                                                   severity: info, message: received conversion request\n2nLzp38BDiVcQfZwIrPA 1647790201       currencyservice-0       log_currencyservice-service_application                                                                                   severity: info, message: received conversion request\n3HLzp38BDiVcQfZwIrPA 1647790201       currencyservice-0       log_currencyservice-service_application                                                                                 severity: info, message: conversion request successful\n3XLzp38BDiVcQfZwIrPA 1647790201       currencyservice-2       log_currencyservice-service_application                                                                                   severity: info, message: received conversion request\n3nLzp38BDiVcQfZwIrPA 1647790201       currencyservice-2       log_currencyservice-service_application                                                                                 severity: info, message: conversion request successful\nU3Lzp38BDiVcQfZwJrTl 1647790201           cartservice-0           log_cartservice-service_application                                                              [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[1]\nV3Lzp38BDiVcQfZwJrTl 1647790201           cartservice-0           log_cartservice-service_application                                                                    etCartAsync called with userId=86cfa181-27f9-4534-a674-cc6d35e968c1\nVHLzp38BDiVcQfZwJrTl 1647790201           cartservice-0           log_cartservice-service_application                                 Request starting HTTP/2 POST http://cartservice:7070/hipstershop.CartService/GetCart application/grpc ",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "parametri": {
+        "end_unix": 1647792000,
+        "service_name": "productcatalogservice",
+        "start_unix": 1647790200
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "risposta": "Nessuna metrica trovata per il servizio productcatalogservice.",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "parametri": {
+        "end_unix": 1647792000,
+        "start_unix": 1647790200
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "risposta": "Intervallo Unix: 1647790200 - 1647792000\nServizi trovati: 11\nServizi mostrati: 11\n\n                   service  campioni  rr_media  sr_media  mrt_media     mrt_max\n            adservice-grpc        30     100.0     100.0   2.681359    3.214130\n            adservice-http        30     100.0     100.0   8.909306    9.264583\n          cartservice-grpc        30     100.0     100.0   1.146985    1.667204\n      checkoutservice-grpc        30     100.0     100.0 435.245198 3100.000000\n      currencyservice-grpc        30     100.0     100.0   0.759504    1.313489\n         emailservice-grpc        30     100.0     100.0   1.102506    1.621429\n             frontend-http        30     100.0     100.0 810.139730 3365.213333\n       paymentservice-grpc        30     100.0     100.0   1.060500    1.575000\nproductcatalogservice-grpc        30     100.0     100.0 143.660014  614.816430\nrecommendationservice-grpc        30     100.0     100.0  36.704464  146.263636\n      shippingservice-grpc        30     100.0     100.0   0.119281    0.442857",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "parametri": {
+        "cmdb_id": "productcatalogservice-0",
+        "end_unix": 1647792000,
+        "max_rows": 20,
+        "start_unix": 1647790200
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "risposta": "Intervallo Unix (secondi): 1647790200 - 1647792000\nFiltro componente: productcatalogservice-0\nFiltro KPI: Nessuno\nRecord analizzati: 1920\nGruppi componente/KPI trovati: 64\nGruppi mostrati: 20\n\n                       cmdb_id                                        kpi_name  campioni         media        minimo  timestamp_minimo       massimo  timestamp_massimo  primo_valore  primo_timestamp  ultimo_valore  ultimo_timestamp\nnode-6.productcatalogservice-0                       container_cpu_cfs_periods        30    290.966667    125.000000        1647791700    701.500000         1647790440    301.500000       1647790200     179.000000        1647791940\nnode-6.productcatalogservice-0             container_cpu_cfs_throttled_periods        30    172.166667      0.000000        1647790860    701.500000         1647790440    161.000000       1647790200       0.000000        1647791940\nnode-6.productcatalogservice-0             container_cpu_cfs_throttled_seconds        30    228.978297      0.000000        1647790860    956.507138         1647790440    173.865170       1647790200       0.000000        1647791940\nnode-6.productcatalogservice-0                  container_cpu_load_average_10s        30      0.000000      0.000000        1647790200      0.000000         1647790200      0.000000       1647790200       0.000000        1647791940\nnode-6.productcatalogservice-0                    container_cpu_system_seconds        30      0.194167      0.110000        1647790860      0.630000         1647790260      0.395000       1647790200       0.170000        1647791940\nnode-6.productcatalogservice-0                     container_cpu_usage_seconds        30      7.138047      0.289692        1647790860     28.054213         1647790440      7.024817       1647790200       0.374095        1647791940\nnode-6.productcatalogservice-0                      container_cpu_user_seconds        30      7.647667      0.125000        1647791460     31.080000         1647790440      7.065000       1647790200       0.180000        1647791940\nnode-6.productcatalogservice-0                      container_file_descriptors        30     12.950000     10.000000        1647790740     21.500000         1647790620     20.000000       1647790200      10.000000        1647791940\nnode-6.productcatalogservice-0                   container_fs_inodes./dev/vda1        30      0.033333      0.000000        1647790200      1.000000         1647790260      0.000000       1647790200       0.000000        1647791940\nnode-6.productcatalogservice-0              container_fs_inodes_free./dev/vda1        30      0.000000      0.000000        1647790200      0.000000         1647790200      0.000000       1647790200       0.000000        1647791940\nnode-6.productcatalogservice-0               container_fs_io_current./dev/vda1        30      0.000000      0.000000        1647790200      0.000000         1647790200      0.000000       1647790200       0.000000        1647791940\nnode-6.productcatalogservice-0          container_fs_io_time_seconds./dev/vda1        30      0.000000      0.000000        1647790200      0.000000         1647790200      0.000000       1647790200       0.000000        1647791940\nnode-6.productcatalogservice-0 container_fs_io_time_weighted_seconds./dev/vda1        30      0.000000      0.000000        1647790200      0.000000         1647790200      0.000000       1647790200       0.000000        1647791940\nnode-6.productcatalogservice-0                 container_fs_limit_MB./dev/vda1        30 604630.738281 604630.738281        1647790200 604630.738281         1647790200 604630.738281       1647790200  604630.738281        1647791940\nnode-6.productcatalogservice-0             container_fs_read_seconds./dev/vda1        30      0.000000      0.000000        1647790200      0.000000         1647790200      0.000000       1647790200       0.000000        1647791940\nnode-6.productcatalogservice-0                     container_fs_reads./dev/vda        30     23.466667      0.000000        1647790260    633.000000         1647790200    633.000000       1647790200       0.000000        1647791940\nnode-6.productcatalogservice-0                    container_fs_reads./dev/vda1        30      0.000000      0.000000        1647790200      0.000000         1647790200      0.000000       1647790200       0.000000        1647791940\nnode-6.productcatalogservice-0                  container_fs_reads_MB./dev/vda        30      0.432682      0.000000        1647790260     12.273438         1647790200     12.273438       1647790200       0.000000        1647791940\nnode-6.productcatalogservice-0             container_fs_reads_merged./dev/vda1        30      0.000000      0.000000        1647790200      0.000000         1647790200      0.000000       1647790200       0.000000        1647791940\nnode-6.productcatalogservice-0             container_fs_sector_reads./dev/vda1        30      0.000000      0.000000        1647790200      0.000000         1647790200      0.000000       1647790200       0.000000        1647791940",
+      "tipo": "tool_result"
+    }
+  ],
+  "variant": "A1_8R",
+  "variant_scheme": "current"
+}

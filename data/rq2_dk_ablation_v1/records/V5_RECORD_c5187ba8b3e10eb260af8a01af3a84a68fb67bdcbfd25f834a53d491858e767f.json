@@ -1,0 +1,94 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-2_q026",
+  "claim_sha256": "2a79432dfa0e4747f723397a4b3727587fe7cb9db4b6eed116d0cee61376c4c7",
+  "elapsed_seconds": 14.221,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-18T09:42:43Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"candidate\",\"hypothesized_fault_type\":\"Exploratory: node-level disk I/O / disk-space pressure on node-5 (burst of write activity with disk.used growth). This is a detector observation, not a verified root cause.\",\"rule_name\":\"node5_io_util_spike_with_disk_used_jump\",\"scope\":\"Node-level KPIs of node-5 (cloudbed-2), 60 s sampling as seen in the evidence. Intended to locate the onset time of a disk-I/O anomaly within the incident window.\",\"evidence_ids\":[\"E001\",\"E005\",\"E007\",\"E008\",\"E009\",\"E010\"],\"required_signals\":[{\"metric\":\"system.io.util\",\"unit\":\"unverified (raw tool value)\",\"aggregation\":\"max\",\"window_seconds\":120},{\"metric\":\"system.disk.used\",\"unit\":\"unverified (raw tool value)\",\"aggregation\":\"delta\",\"window_seconds\":120}],\"conditions\":[{\"metric\":\"system.io.util\",\"operator\":\">=\",\"threshold\":44.1,\"unit\":\"unverified (raw tool value)\",\"aggregation\":\"max\",\"window_seconds\":120},{\"metric\":\"system.disk.used\",\"operator\":\">=\",\"threshold\":4000000,\"unit\":\"unverified (raw tool value)\",\"aggregation\":\"delta\",\"window_seconds\":120}],\"combination\":\"all\",\"abstain_when\":[\"node-5 system.io.util or system.disk.used samples are missing or fewer than 2 samples are available in the 120 s window\",\"Units or scaling of system.io.util / system.disk.used cannot be confirmed\",\"The incident window does not include node-5 data\"],\"counterexamples\":[\"system.io.util reaches >= 44.1 without a disk.used rise of >= 4000000 (e.g. read-only I/O), so the rule should not fire\",\"A disk.used increase >= 4000000 occurs in a healthy period with no I/O saturation (normal data growth or log rotation)\",\"The same io.util/disk.used pattern appears on node-5 in a baseline period with no service degradation\",\"Other nodes show the same pattern, which would suggest a cluster-wide or workload-driven effect rather than a node-5 fault\"],\"limitations\":[\"Thresholds are copied from single observed values (max io.util 44.1 at 1647786000; disk.used rising from 44483840 at 1647785880 to 48591020 at 1647786000) and are not calibrated against a baseline\",\"Units are not verified for any KPI\",\"Only one burst is seen in the 30-minute window, so there is no statistical validation\",\"Service-level metrics (E002, E003) show no clear change, with adservice success rate about 70% throughout, so the impact on services is not shown\",\"Container metrics and logs were truncated, so a container-level origin cannot be excluded\",\"The detector shows an anomaly on node-5 but does not prove causation\",\"No pre-window baseline was inspected\"],\"pseudocode\":\"every 60s for node-5: w=last 120s; if max(system.io.util over w) >= 44.1 AND delta(system.disk.used over w) >= 4000000 then flag candidate onset at the earliest sample in w where io.util is elevated (observed near unix 1647786000, between 1647785880 and 1647786000); else abstain per abstain_when.\"}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "0a079d18ffac2b467369d26f81a9e61604bdaa10466f3f4df47d721c56812265",
+    "text_sha256": "0a079d18ffac2b467369d26f81a9e61604bdaa10466f3f4df47d721c56812265",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1",
+  "logical_model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_dk_ablation_matrix_v0",
+  "provenance": {
+    "package_sha256": "8ede82da1fe2b10084f8c43584b2d21a878eec89cd5c6878913c62024e782a32",
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 14.111633,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 8422,
+            "output_token_details": {
+              "reasoning": 715
+            },
+            "output_tokens": 1797,
+            "total_tokens": 10219
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "source_d_record_sha256": "39c95f8a1ab5cd534ac5fc9629fb6025f5e3efd40cb9a30b38ce218ac3b933b3",
+    "source_namespace": "data/rq2_v5_format_fair_v1",
+    "system_prompt_sha256": "7ffe92fab8e48230ef38e51ca8644b838a9f04788d8a7fa01c11401545446b63",
+    "variant": "K_NO_CAUSE"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"candidate\",\"hypothesized_fault_type\":\"Exploratory: node-level disk I/O / disk-space pressure on node-5 (burst of write activity with disk.used growth). This is a detector observation, not a verified root cause.\",\"rule_name\":\"node5_io_util_spike_with_disk_used_jump\",\"scope\":\"Node-level KPIs of node-5 (cloudbed-2), 60 s sampling as seen in the evidence. Intended to locate the onset time of a disk-I/O anomaly within the incident window.\",\"evidence_ids\":[\"E001\",\"E005\",\"E007\",\"E008\",\"E009\",\"E010\"],\"required_signals\":[{\"metric\":\"system.io.util\",\"unit\":\"unverified (raw tool value)\",\"aggregation\":\"max\",\"window_seconds\":120},{\"metric\":\"system.disk.used\",\"unit\":\"unverified (raw tool value)\",\"aggregation\":\"delta\",\"window_seconds\":120}],\"conditions\":[{\"metric\":\"system.io.util\",\"operator\":\">=\",\"threshold\":44.1,\"unit\":\"unverified (raw tool value)\",\"aggregation\":\"max\",\"window_seconds\":120},{\"metric\":\"system.disk.used\",\"operator\":\">=\",\"threshold\":4000000,\"unit\":\"unverified (raw tool value)\",\"aggregation\":\"delta\",\"window_seconds\":120}],\"combination\":\"all\",\"abstain_when\":[\"node-5 system.io.util or system.disk.used samples are missing or fewer than 2 samples are available in the 120 s window\",\"Units or scaling of system.io.util / system.disk.used cannot be confirmed\",\"The incident window does not include node-5 data\"],\"counterexamples\":[\"system.io.util reaches >= 44.1 without a disk.used rise of >= 4000000 (e.g. read-only I/O), so the rule should not fire\",\"A disk.used increase >= 4000000 occurs in a healthy period with no I/O saturation (normal data growth or log rotation)\",\"The same io.util/disk.used pattern appears on node-5 in a baseline period with no service degradation\",\"Other nodes show the same pattern, which would suggest a cluster-wide or workload-driven effect rather than a node-5 fault\"],\"limitations\":[\"Thresholds are copied from single observed values (max io.util 44.1 at 1647786000; disk.used rising from 44483840 at 1647785880 to 48591020 at 1647786000) and are not calibrated against a baseline\",\"Units are not verified for any KPI\",\"Only one burst is seen in the 30-minute window, so there is no statistical validation\",\"Service-level metrics (E002, E003) show no clear change, with adservice success rate about 70% throughout, so the impact on services is not shown\",\"Container metrics and logs were truncated, so a container-level origin cannot be excluded\",\"The detector shows an anomaly on node-5 but does not prove causation\",\"No pre-window baseline was inspected\"],\"pseudocode\":\"every 60s for node-5: w=last 120s; if max(system.io.util over w) >= 44.1 AND delta(system.disk.used over w) >= 4000000 then flag candidate onset at the earliest sample in w where io.util is elevated (observed near unix 1647786000, between 1647785880 and 1647786000); else abstain per abstain_when.\"}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 8422,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 1797,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:sonnet:A1:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "2341d73deaa23b9542d5f79e5b9ccd90cbdcc6f6ed099606695ede0c3d1c305c",
+  "runner_version": "rq2_dk_ablation_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "784277cc864eadf3ede7806f37f13af08979cfee",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:sonnet:A1:K",
+  "started_at_utc": "2026-11-18T09:42:28Z",
+  "status": "RECORDED_COMPLETE"
+}

@@ -13,8 +13,9 @@ __pycache__/
 data/raw/*
 data/processed/*
 
-# Output generati dagli esperimenti
-results/
+# Output generati da nuove esecuzioni (solo nella radice del progetto).
+# I risultati finali della tesi sono invece versionati in data/ (vedi data/README.md).
+/results/
 .ipynb_checkpoints/
 
 # File temporanei

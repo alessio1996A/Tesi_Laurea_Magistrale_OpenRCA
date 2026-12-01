@@ -1,0 +1,94 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-2_q026",
+  "claim_sha256": "4679362f1aa87c8c1ba40aa5656f5cf6496bcc6276c4a7778fd06b46cbbcddaa",
+  "elapsed_seconds": 9.453,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-18T09:43:02Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":null,\"rule_name\":null,\"scope\":\"recommendationservice-0 on node-5 in cloudbed-2, window 1647785400-1647786600 (observed only)\",\"evidence_ids\":[\"E003\",\"E004\",\"E005\",\"E006\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Metric units and semantics (cumulative counter vs per-interval value) are unverified, so no threshold can be justified.\",\"Only a single incident window is available, with no baseline or healthy-period comparison for the same component.\",\"The service-level and cpu-specific queries (E001, E002) returned no data, so there is no service-level symptom such as latency or errors to anchor a rule.\",\"The observed container metrics are summary statistics only (mean, min, max, first, last), with no time series to establish onset ordering.\"],\"counterexamples\":[\"Node-5 CPU usage peaked at about 19% and I/O wait at about 10%, which are not clearly abnormal. A rule that relies on node-level saturation would be contradicted by this data.\",\"Container CFS throttled_seconds has a max of about 13.03 at 1647786480 but a last value of 0, so it is not monotonic. Treating it as a cumulative counter would be wrong, and its semantics are unclear.\",\"The 1200-second window shows a throttled_periods mean of about 50.5, versus about 33.6 in the wider 1800-second window. This could reflect normal workload variation rather than a fault; there is no healthy baseline to rule that out.\"],\"limitations\":[\"The container CFS throttling and CPU usage metrics peak late (around 1647786300-1647786480), which is a weak hint of CPU throttling in recommendationservice-0. It is an observation, not a proven cause, and it cannot be turned into a deterministic rule without inventing thresholds.\",\"Middle portions of the container metric listings (E003, E005) were truncated, so many KPIs (memory, network, disk) were not visible.\",\"Evidence covers only recommendationservice-0 and node-5. Other services and nodes in cloudbed-2 were not examined, and the root-cause time is not pinpointed.\",\"No physical units were verified for any metric, and no ground-truth diagnosis is available.\"],\"pseudocode\":null}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "a8d03a5598dc946a753d81ed14039a38b36a738fd3a219547b8b75d5872164a2",
+    "text_sha256": "a8d03a5598dc946a753d81ed14039a38b36a738fd3a219547b8b75d5872164a2",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1_8R_Planning",
+  "logical_model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_dk_ablation_matrix_v0",
+  "provenance": {
+    "package_sha256": "1ca1b83573cdc201ad8201b3280771b493db17ef7bb233fd148d925cf30a543c",
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 9.382037,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 4952,
+            "output_token_details": {
+              "reasoning": 342
+            },
+            "output_tokens": 1123,
+            "total_tokens": 6075
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "source_d_record_sha256": "7e9a2e1cf8f29a74413f146cc11a6200d7fbe4068b8122a92be5d6d88c637344",
+    "source_namespace": "data/rq2_v5_format_fair_v1",
+    "system_prompt_sha256": "7ffe92fab8e48230ef38e51ca8644b838a9f04788d8a7fa01c11401545446b63",
+    "variant": "K_NO_CAUSE"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":null,\"rule_name\":null,\"scope\":\"recommendationservice-0 on node-5 in cloudbed-2, window 1647785400-1647786600 (observed only)\",\"evidence_ids\":[\"E003\",\"E004\",\"E005\",\"E006\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Metric units and semantics (cumulative counter vs per-interval value) are unverified, so no threshold can be justified.\",\"Only a single incident window is available, with no baseline or healthy-period comparison for the same component.\",\"The service-level and cpu-specific queries (E001, E002) returned no data, so there is no service-level symptom such as latency or errors to anchor a rule.\",\"The observed container metrics are summary statistics only (mean, min, max, first, last), with no time series to establish onset ordering.\"],\"counterexamples\":[\"Node-5 CPU usage peaked at about 19% and I/O wait at about 10%, which are not clearly abnormal. A rule that relies on node-level saturation would be contradicted by this data.\",\"Container CFS throttled_seconds has a max of about 13.03 at 1647786480 but a last value of 0, so it is not monotonic. Treating it as a cumulative counter would be wrong, and its semantics are unclear.\",\"The 1200-second window shows a throttled_periods mean of about 50.5, versus about 33.6 in the wider 1800-second window. This could reflect normal workload variation rather than a fault; there is no healthy baseline to rule that out.\"],\"limitations\":[\"The container CFS throttling and CPU usage metrics peak late (around 1647786300-1647786480), which is a weak hint of CPU throttling in recommendationservice-0. It is an observation, not a proven cause, and it cannot be turned into a deterministic rule without inventing thresholds.\",\"Middle portions of the container metric listings (E003, E005) were truncated, so many KPIs (memory, network, disk) were not visible.\",\"Evidence covers only recommendationservice-0 and node-5. Other services and nodes in cloudbed-2 were not examined, and the root-cause time is not pinpointed.\",\"No physical units were verified for any metric, and no ground-truth diagnosis is available.\"],\"pseudocode\":null}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 4952,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 1123,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:sonnet:A1_8R_Planning:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "bec161b81e1e72b6137bdaffe2112b0ca6234f2297de260057d498617642a6fc",
+  "runner_version": "rq2_dk_ablation_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "784277cc864eadf3ede7806f37f13af08979cfee",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:sonnet:A1_8R_Planning:K",
+  "started_at_utc": "2026-11-18T09:42:52Z",
+  "status": "RECORDED_COMPLETE"
+}

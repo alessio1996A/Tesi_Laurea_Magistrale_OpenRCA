@@ -1,0 +1,95 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-1_q050",
+  "claim_sha256": "00c2f493323580bcc7b59e67357c2bc7cdb3e5c32a159ee034d00a26e85f468b",
+  "elapsed_seconds": 9.31,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T11:52:41Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Possible node-level CPU stress on node-6 (user-space). This is an unverified observation, and a disk.used release on node-6 is an unexplained competing signal.\",\"rule_name\":null,\"scope\":\"node-6 only (cloudbed-1). The evidence does not support generalising to other nodes or to services.\",\"evidence_ids\":[\"E001\",\"E005\",\"E006\",\"E007\",\"E009\",\"E010\",\"E003\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"No healthy-period baseline for node-6 CPU is available. The data cover only the incident window, so any threshold would be copied from the incident itself.\",\"Units for all metrics are unverified (units_verified=false), so no threshold can be justified.\",\"The exact time of the CPU peak is not known. E007 covers only 900-1140 s, and E008 returned a single sample of 11.61.\",\"The only peer comparison is node-1 (mean 12.7, max 33.4). The other nodes' CPU was not retrieved, so the node-6 CPU max of 76.18 cannot be judged against normal variability.\",\"There is no service-level impact. E003 shows RR/SR at 100% and moderate latency, so the CPU rise cannot be tied to a failure symptom.\",\"The disk.used drop on node-6 (about 6.26e9 to about 3.67e9 in the first minutes, E005/E006) is unexplained and may indicate a different fault type, so the cause is ambiguous.\",\"Container metrics (E004) were truncated, so no per-pod or per-container attribution is possible.\"],\"counterexamples\":[\"A short CPU spike on node-6 with no service degradation would be a benign load or load-generator burst, not a fault.\",\"If other nodes show similar CPU maxima in the same window, the node-6 rise is not node-specific.\",\"If the disk.used release explains the incident, for example the tail of a disk-fill fault, a CPU-based rule would misattribute the cause.\"],\"limitations\":[\"Evidence comes from aggregated statistics (mean/min/max over 30 samples) rather than time series, so no onset, duration or ordering can be established.\",\"The node-6 CPU max of 76.18 is one observation with no baseline, so a threshold would be invented.\",\"The model's own cause probe is low-confidence and not ground-truth verified.\",\"IO metrics are near zero, and no logs or traces were provided.\",\"A rule cannot be specified with falsifiable, observable thresholds from this evidence alone.\"],\"pseudocode\":null}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "2dbdbb7f2a28023e8c40ae98adf18e46a9bf6af703a15ed99090ec22199a8f07",
+    "text_sha256": "2dbdbb7f2a28023e8c40ae98adf18e46a9bf6af703a15ed99090ec22199a8f07",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1_PAVE",
+  "logical_model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "package_sha256": "8bedb784f5908a6e73735fbb6ab6bae7321bfc2ad0d07e5b6c2263580f816c46",
+    "parents": [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:sonnet:A1_PAVE:C",
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:sonnet:A1_PAVE:D"
+    ],
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 9.237148,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 8624,
+            "output_token_details": {
+              "reasoning": 365
+            },
+            "output_tokens": 1226,
+            "total_tokens": 9850
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "system_prompt_sha256": "0935e2b7232715b623bb174f0a059387659f8d9bc7939804c8a372d8aa27ba71"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Possible node-level CPU stress on node-6 (user-space). This is an unverified observation, and a disk.used release on node-6 is an unexplained competing signal.\",\"rule_name\":null,\"scope\":\"node-6 only (cloudbed-1). The evidence does not support generalising to other nodes or to services.\",\"evidence_ids\":[\"E001\",\"E005\",\"E006\",\"E007\",\"E009\",\"E010\",\"E003\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"No healthy-period baseline for node-6 CPU is available. The data cover only the incident window, so any threshold would be copied from the incident itself.\",\"Units for all metrics are unverified (units_verified=false), so no threshold can be justified.\",\"The exact time of the CPU peak is not known. E007 covers only 900-1140 s, and E008 returned a single sample of 11.61.\",\"The only peer comparison is node-1 (mean 12.7, max 33.4). The other nodes' CPU was not retrieved, so the node-6 CPU max of 76.18 cannot be judged against normal variability.\",\"There is no service-level impact. E003 shows RR/SR at 100% and moderate latency, so the CPU rise cannot be tied to a failure symptom.\",\"The disk.used drop on node-6 (about 6.26e9 to about 3.67e9 in the first minutes, E005/E006) is unexplained and may indicate a different fault type, so the cause is ambiguous.\",\"Container metrics (E004) were truncated, so no per-pod or per-container attribution is possible.\"],\"counterexamples\":[\"A short CPU spike on node-6 with no service degradation would be a benign load or load-generator burst, not a fault.\",\"If other nodes show similar CPU maxima in the same window, the node-6 rise is not node-specific.\",\"If the disk.used release explains the incident, for example the tail of a disk-fill fault, a CPU-based rule would misattribute the cause.\"],\"limitations\":[\"Evidence comes from aggregated statistics (mean/min/max over 30 samples) rather than time series, so no onset, duration or ordering can be established.\",\"The node-6 CPU max of 76.18 is one observation with no baseline, so a threshold would be invented.\",\"The model's own cause probe is low-confidence and not ground-truth verified.\",\"IO metrics are near zero, and no logs or traces were provided.\",\"A rule cannot be specified with falsifiable, observable thresholds from this evidence alone.\"],\"pseudocode\":null}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 8624,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 1226,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:sonnet:A1_PAVE:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "d5c7de52e78cebd25c5ea3c43859f6991ebb2ba27118c609ea6f270c555156a9",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:sonnet:A1_PAVE:K",
+  "started_at_utc": "2026-11-16T11:52:32Z",
+  "status": "RECORDED_COMPLETE"
+}

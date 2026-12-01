@@ -1,0 +1,94 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-2_q045",
+  "claim_sha256": "fd1a6bbd84d5aae1c3174719651cd34f829996147de294cfb763ec925bfe456d",
+  "elapsed_seconds": 9.18,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-18T09:45:26Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Unverified hypothesis: intermittent database-connectivity or DNS-resolution failure affecting productcatalogservice instances, which may propagate to frontend latency and errors. Not confirmed as root cause.\",\"rule_name\":null,\"scope\":\"cloudbed-2, 2022-03-21 08:00-08:30 window (Unix 1647820800-1647822600); productcatalogservice-0/1/2 and the frontend-http and productcatalogservice-grpc service KPIs.\",\"evidence_ids\":[\"E001\",\"E005\",\"E006\",\"E007\",\"E009\",\"E010\",\"E011\",\"E012\",\"E013\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Any metric used for a rule has no verified unit; units_verified is false for every observation in this bundle.\",\"Service-level metric names or units (rr_media, sr_media, mrt_media, mrt_max) cannot be mapped to a verified unit or definition from the bundle.\",\"Log-keyword matches (mysql unexpected EOF, bad connection, i/o timeout) are not checked against a baseline window outside the incident.\",\"Traces are truncated (E004) and the middle of the result set is missing, so trace-level error and duration rates cannot be computed reliably.\",\"Container CPU, throttling and memory signals for productcatalogservice-1/-2 do not show a clear anomaly in the returned samples, so resource-saturation explanations cannot be excluded or confirmed from this bundle.\"],\"counterexamples\":[\"productcatalogservice-0 also emits tidb DNS i/o timeout logs (E012), but its service-level KPIs are not separately reported in E001, so the log pattern alone does not isolate the failing instances.\",\"Node-5 system metrics (E014) show low CPU, disk and swap usage, which argues against a host-level resource fault on that node, but it does not rule out a database or network fault elsewhere.\",\"The frontend-http and productcatalogservice-grpc latency maxima (E001) could arise from upstream slowness unrelated to the database errors seen in logs (E010, E011).\",\"Log timestamps cluster near 1647821906-1647821995, and the trace sample shows error status codes (E004). Without a verified time alignment against the KPI windows, temporal correlation cannot be confirmed.\"],\"limitations\":[\"Every observation has units_verified=false, so no metric can be assigned a unit that is trustworthy for a threshold.\",\"The service KPI table (E001) has no unit annotations, and the mrt values have no stated scale.\",\"The bundle has 30 samples per series over 1800 seconds, and the incident window contains no baseline comparison.\",\"Several tool calls returned errors or overly broad query messages (E002, E003), so node-level and container-level coverage is incomplete.\",\"Trace output is truncated (E004), and the container and node metric outputs are also truncated (E005, E006, E008, E014).\",\"The detector observations are not proven root causes. The evidence supports a correlation between DB/DNS error logs and productcatalogservice instances, not a causal chain.\",\"Thresholds would have to be invented to write a rule, which this drafting process does not allow.\"],\"pseudocode\":null}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "15f24a1e684ead9ac1135d6c2f5de2d10c85a5a00677c5918367e5da66d9717a",
+    "text_sha256": "15f24a1e684ead9ac1135d6c2f5de2d10c85a5a00677c5918367e5da66d9717a",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A0",
+  "logical_model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_dk_ablation_matrix_v0",
+  "provenance": {
+    "package_sha256": "6d251ceee05429836edde655c1ab586b93b59a08c5cf5bed1a6f4aa1cdc19811",
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 9.068175,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 11819,
+            "output_token_details": {
+              "reasoning": 724
+            },
+            "output_tokens": 1812,
+            "total_tokens": 13631
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "source_d_record_sha256": "cca83bb85b63ff6c9852ff09c1c23dd7a17ad62292e43b9b15cbb18eb18efe13",
+    "source_namespace": "data/rq2_v5_format_fair_v1",
+    "system_prompt_sha256": "7ffe92fab8e48230ef38e51ca8644b838a9f04788d8a7fa01c11401545446b63",
+    "variant": "K_NO_CAUSE"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Unverified hypothesis: intermittent database-connectivity or DNS-resolution failure affecting productcatalogservice instances, which may propagate to frontend latency and errors. Not confirmed as root cause.\",\"rule_name\":null,\"scope\":\"cloudbed-2, 2022-03-21 08:00-08:30 window (Unix 1647820800-1647822600); productcatalogservice-0/1/2 and the frontend-http and productcatalogservice-grpc service KPIs.\",\"evidence_ids\":[\"E001\",\"E005\",\"E006\",\"E007\",\"E009\",\"E010\",\"E011\",\"E012\",\"E013\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Any metric used for a rule has no verified unit; units_verified is false for every observation in this bundle.\",\"Service-level metric names or units (rr_media, sr_media, mrt_media, mrt_max) cannot be mapped to a verified unit or definition from the bundle.\",\"Log-keyword matches (mysql unexpected EOF, bad connection, i/o timeout) are not checked against a baseline window outside the incident.\",\"Traces are truncated (E004) and the middle of the result set is missing, so trace-level error and duration rates cannot be computed reliably.\",\"Container CPU, throttling and memory signals for productcatalogservice-1/-2 do not show a clear anomaly in the returned samples, so resource-saturation explanations cannot be excluded or confirmed from this bundle.\"],\"counterexamples\":[\"productcatalogservice-0 also emits tidb DNS i/o timeout logs (E012), but its service-level KPIs are not separately reported in E001, so the log pattern alone does not isolate the failing instances.\",\"Node-5 system metrics (E014) show low CPU, disk and swap usage, which argues against a host-level resource fault on that node, but it does not rule out a database or network fault elsewhere.\",\"The frontend-http and productcatalogservice-grpc latency maxima (E001) could arise from upstream slowness unrelated to the database errors seen in logs (E010, E011).\",\"Log timestamps cluster near 1647821906-1647821995, and the trace sample shows error status codes (E004). Without a verified time alignment against the KPI windows, temporal correlation cannot be confirmed.\"],\"limitations\":[\"Every observation has units_verified=false, so no metric can be assigned a unit that is trustworthy for a threshold.\",\"The service KPI table (E001) has no unit annotations, and the mrt values have no stated scale.\",\"The bundle has 30 samples per series over 1800 seconds, and the incident window contains no baseline comparison.\",\"Several tool calls returned errors or overly broad query messages (E002, E003), so node-level and container-level coverage is incomplete.\",\"Trace output is truncated (E004), and the container and node metric outputs are also truncated (E005, E006, E008, E014).\",\"The detector observations are not proven root causes. The evidence supports a correlation between DB/DNS error logs and productcatalogservice instances, not a causal chain.\",\"Thresholds would have to be invented to write a rule, which this drafting process does not allow.\"],\"pseudocode\":null}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 11819,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 1812,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:haiku:A0:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "f6beaa8b29a2aa7f548fb9173f471f8df785abe95a94e51aedce823baaa3c7d3",
+  "runner_version": "rq2_dk_ablation_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "784277cc864eadf3ede7806f37f13af08979cfee",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:haiku:A0:K",
+  "started_at_utc": "2026-11-18T09:45:17Z",
+  "status": "RECORDED_COMPLETE"
+}

@@ -1,0 +1,193 @@
+{
+  "case_id": "cloudbed-1_q023",
+  "cloudbed": "cloudbed-1",
+  "error": null,
+  "evaluation20_provenance": {
+    "git_commit": "e4845e7fe9a399e10dd2db6f320dfeaeeddf3379",
+    "model_key": "gemini",
+    "model_name": "gemini-3.5-flash-lite",
+    "plan_sha256": "d390d7acd3db6931c48a64bcd35757ebadf7a7dbdb12b718c1154b45e8757342",
+    "provider": "google",
+    "provider_max_retries": 0,
+    "provider_versions": {
+      "google-genai": "2.34.0",
+      "langchain-core": "1.7.1",
+      "langchain-google-genai": "4.4.2",
+      "langgraph": "1.2.18"
+    },
+    "run_id": "openrca_harness_evaluation20_cross_model_v1__gemini__cloudbed-1_q023__a1_8r_planning__r01"
+  },
+  "evidence_sha256": "cd7239ac6dd36455402e64fbf7d36c3a1b7d5b29ac9703ad9c98a5c5b50427af",
+  "exploration_round_limit": 4,
+  "historical_variant": "A1_VERIFY",
+  "json_status": "valid_json",
+  "max_tool_rounds": 6,
+  "max_verification_checks": 2,
+  "metrics": {
+    "duration_seconds": 53.749,
+    "end_to_end_seconds": 71.557,
+    "exploration_tool_rounds": 4,
+    "input_tokens": 28612,
+    "llm_calls": 5,
+    "output_tokens": 341,
+    "preprocessing_seconds": 17.755,
+    "token_usage_complete": true,
+    "tool_calls": 5,
+    "tool_rounds": 5,
+    "total_tokens": 28953,
+    "verification_tool_calls": 1,
+    "verification_tool_results": 1,
+    "verification_tool_rounds": 1
+  },
+  "model": "gemini-3.5-flash-lite",
+  "model_provider": "google",
+  "output_contract_mode": "v2_enforce",
+  "output_contract_v2": {
+    "chronological_order": true,
+    "contract": "openrca_v2_task_aware_v1",
+    "diagnosed_faults": 2,
+    "error": null,
+    "expected_faults": 2,
+    "extra_fields": [],
+    "required_fields": [
+      "root cause occurrence datetime",
+      "root cause component"
+    ],
+    "task_index": "task_5",
+    "temporal_outliers": [],
+    "timestamp_in_window": true,
+    "valid": true
+  },
+  "prediction": "{\"1\": {\"root cause occurrence datetime\": \"2022-03-20 21:30:00\", \"root cause component\": \"node-1\"}, \"2\": {\"root cause occurrence datetime\": \"2022-03-20 21:36:20\", \"root cause component\": \"node-6\"}}",
+  "query_index": 23,
+  "raw_response": "{\n  \"1\": {\n    \"root cause occurrence datetime\": \"2022-03-20 21:30:00\",\n    \"root cause component\": \"node-1\"\n  },\n  \"2\": {\n    \"root cause occurrence datetime\": \"2022-03-20 21:36:20\",\n    \"root cause component\": \"node-6\"\n  }\n}",
+  "system_prompt_sha256": "5a35531fa1d7bcfbca5c1fc14677edfb0c311363f89266015109437e808a73a5",
+  "task_index": "task_5",
+  "tool_trajectory": [
+    {
+      "nome": "tool_get_node_metrics",
+      "origine": "llm",
+      "parametri": {
+        "end_unix": 1647784800,
+        "kpi_name": "system.io.w_s",
+        "max_rows": 50,
+        "start_unix": 1647783000
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "call_4585563532924162718"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "origine": "llm",
+      "risposta": "Cloudbed: cloudbed-1\\nIntervallo Unix: 1647783000 - 1647784800\\nNodo: Tutti\\nFiltro KPI: system.io.w_s\\nRecord analizzati: 180\\nGruppi trovati: 6\\nGruppi mostrati: 6\\n\\ncmdb_id      kpi_name  campioni     media  minimo  massimo  primo_timestamp  ultimo_timestamp\n node-1 system.io.w_s        30 56.954667     3.0    359.0       1647783000        1647784740\n node-2 system.io.w_s        30 18.833333     0.0     78.5       1647783000        1647784740\n node-3 system.io.w_s        30 18.766667     0.0     55.0       1647783000        1647784740\n node-4 system.io.w_s        30  0.883333     0.0     14.0       1647783000        1647784740\n node-5 system.io.w_s        30  6.416667     0.0    119.0       1647783000        1647784740\n node-6 system.io.w_s        30 10.100000     0.0     75.0       1647783000        1647784740",
+      "tipo": "tool_result",
+      "tool_call_id": "call_4585563532924162718"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "origine": "llm",
+      "parametri": {
+        "end_unix": 1647784800,
+        "max_rows": 50,
+        "start_unix": 1647783000
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "call_7129057557652935755"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "origine": "llm",
+      "risposta": "Intervallo Unix: 1647783000 - 1647784800\nServizi trovati: 11\nServizi mostrati: 11\n\n                   service  campioni  rr_media  sr_media  mrt_media    mrt_max\n            adservice-grpc        30     100.0     100.0   2.729692   3.811667\n            adservice-http        30     100.0     100.0   8.928125   9.162500\n          cartservice-grpc        30     100.0     100.0   1.114041   1.396642\n      checkoutservice-grpc        30     100.0     100.0  62.168564 208.346154\n      currencyservice-grpc        30     100.0     100.0   0.738882   0.814304\n         emailservice-grpc        30     100.0     100.0   1.030585   1.312500\n             frontend-http        30     100.0     100.0  50.391093  54.449611\n       paymentservice-grpc        30     100.0     100.0   1.048833   1.312500\nproductcatalogservice-grpc        30     100.0     100.0   4.342245   4.489142\nrecommendationservice-grpc        30     100.0     100.0   3.535433   3.776684\n      shippingservice-grpc        30     100.0     100.0   0.045490   0.131250",
+      "tipo": "tool_result",
+      "tool_call_id": "call_7129057557652935755"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "origine": "llm",
+      "parametri": {
+        "end_unix": 1647784800,
+        "max_rows": 50,
+        "service_name": "checkoutservice-grpc",
+        "start_unix": 1647783000
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "call_16421267773479808753"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "origine": "llm",
+      "risposta": "Intervallo Unix: 1647783000 - 1647784800\nServizio: checkoutservice-grpc\nCampioni trovati: 30\nCampioni restituiti: 30\n\n             service  timestamp    rr    sr        mrt  count\ncheckoutservice-grpc 1647783000 100.0 100.0  55.166667      6\ncheckoutservice-grpc 1647783060 100.0 100.0 208.346154     13\ncheckoutservice-grpc 1647783120 100.0 100.0  38.583333      6\ncheckoutservice-grpc 1647783180 100.0 100.0  67.076923     13\ncheckoutservice-grpc 1647783240 100.0 100.0  43.166667      6\ncheckoutservice-grpc 1647783300 100.0 100.0  48.833333     12\ncheckoutservice-grpc 1647783360 100.0 100.0  39.857143      7\ncheckoutservice-grpc 1647783420 100.0 100.0  64.041667     12\ncheckoutservice-grpc 1647783480 100.0 100.0  46.500000      5\ncheckoutservice-grpc 1647783540 100.0 100.0  53.884615     13\ncheckoutservice-grpc 1647783600 100.0 100.0  64.250000      6\ncheckoutservice-grpc 1647783660 100.0 100.0  44.777778      9\ncheckoutservice-grpc 1647783720 100.0 100.0  59.428571      7\ncheckoutservice-grpc 1647783780 100.0 100.0  44.200000     10\ncheckoutservice-grpc 1647783840 100.0 100.0  63.166667      6\ncheckoutservice-grpc 1647783900 100.0 100.0  70.062500      8\ncheckoutservice-grpc 1647783960 100.0 100.0  45.000000      4\ncheckoutservice-grpc 1647784020 100.0 100.0  50.590909     11\ncheckoutservice-grpc 1647784080 100.0 100.0  54.300000      5\ncheckoutservice-grpc 1647784140 100.0 100.0  56.050000     10\ncheckoutservice-grpc 1647784200 100.0 100.0  70.000000      2\ncheckoutservice-grpc 1647784260 100.0 100.0 142.722222      9\ncheckoutservice-grpc 1647784320 100.0 100.0  51.900000      5\ncheckoutservice-grpc 1647784380 100.0 100.0  37.312500      8\ncheckoutservice-grpc 1647784440 100.0 100.0  72.625000      4\ncheckoutservice-grpc 1647784500 100.0 100.0  64.428571      7\ncheckoutservice-grpc 1647784560 100.0 100.0  50.500000      3\ncheckoutservice-grpc 1647784620 100.0 100.0  48.785714      7\ncheckoutservice-grpc 1647784680 100.0 100.0  57.500000      4\ncheckoutservice-grpc 1647784740 100.0 100.0  52.000000      8",
+      "tipo": "tool_result",
+      "tool_call_id": "call_16421267773479808753"
+    },
+    {
+      "nome": "tool_get_traces",
+      "origine": "llm",
+      "parametri": {
+        "end_unix": 1647783120,
+        "max_rows": 20,
+        "min_duration_ms": 100,
+        "start_unix": 1647783000
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "call_15639331476797792798"
+    },
+    {
+      "nome": "tool_get_traces",
+      "origine": "llm",
+      "risposta": "Intervallo: 1647783000 - 1647783120\nComponente: Tutti\nTrace ID: Tutti\nDurata Minima (ms): 100\nSpan trovati: 11\nSpan mostrati: 11\n\n    timestamp            cmdb_id          span_id                         trace_id  duration                                 operation_name      parent_span status_code\n1647783045771         frontend-2 e83546ae19bed148 0d6a7e1c29def56a7e8b50bc9a3bd5da  1961.429                     hipstershop.Frontend/Recv.              NaN           0\n1647783045771         frontend-2 090948b0a0638656 0d6a7e1c29def56a7e8b50bc9a3bd5da  1918.869         hipstershop.CheckoutService/PlaceOrder e83546ae19bed148           0\n1647783045772  checkoutservice-2 931974963e9b856f 0d6a7e1c29def56a7e8b50bc9a3bd5da  1916.720         hipstershop.CheckoutService/PlaceOrder 090948b0a0638656           0\n1647783045815  checkoutservice-2 ec2b1a203a45333d 0d6a7e1c29def56a7e8b50bc9a3bd5da  1873.596 hipstershop.EmailService/SendOrderConfirmation 931974963e9b856f           0\n1647783040518        frontend2-0 d3d729746b56ef22 05a26a23255f8663380ce12424f02836   151.546                     hipstershop.Frontend/Recv.              NaN           0\n1647783040626        frontend2-0 2c2eac82589f7a95 eada4fbe5eaae1e15584dac45cc15c1b   144.132                     hipstershop.Frontend/Recv.              NaN           0\n1647783002726        frontend2-0 7a5a581549349fdd 3fbdb304e0ee724854006ebbeaa881d4   138.546                     hipstershop.Frontend/Recv.              NaN           0\n1647783040518        frontend2-0 bde95a1865929007 05a26a23255f8663380ce12424f02836   111.566         hipstershop.CheckoutService/PlaceOrder d3d729746b56ef22           0\n1647783040520 checkoutservice2-0 9daa7fe1f653d643 05a26a23255f8663380ce12424f02836   109.465         hipstershop.CheckoutService/PlaceOrder bde95a1865929007           0\n1647783040626        frontend2-0 6a0bacd03c03a654 eada4fbe5eaae1e15584dac45cc15c1b   103.007         hipstershop.CheckoutService/PlaceOrder 2c2eac82589f7a95           0\n1647783040627 checkoutservice2-0 557915744e2cd761 eada4fbe5eaae1e15584dac45cc15c1b   100.610         hipstershop.CheckoutService/PlaceOrder 6a0bacd03c03a654           0",
+      "tipo": "tool_result",
+      "tool_call_id": "call_15639331476797792798"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "origine": "planner",
+      "parametri": {
+        "cmdb_id": "node-6",
+        "end_unix": 1647784800,
+        "kpi_name": "system.io.w_s",
+        "start_unix": 1647783000
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "planner-check-0"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "origine": "planner",
+      "risposta": "Cloudbed: cloudbed-1\\nIntervallo Unix: 1647783000 - 1647784800\\nNodo: node-6\\nFiltro KPI: system.io.w_s\\nRecord analizzati: 30\\nGruppi trovati: 1\\nGruppi mostrati: 1\\n\\ncmdb_id      kpi_name  campioni  media  minimo  massimo  primo_timestamp  ultimo_timestamp\n node-6 system.io.w_s        30   10.1     0.0     75.0       1647783000        1647784740",
+      "tipo": "tool_result",
+      "tool_call_id": "planner-check-0"
+    }
+  ],
+  "variant": "A1_8R_Planning",
+  "variant_scheme": "current",
+  "verification": {
+    "causa_verificata": false,
+    "nota": "Controlli deterministici pre-finalizzazione: nessuna verifica causale garantita.",
+    "piano": [
+      {
+        "arguments": {
+          "cmdb_id": "node-6",
+          "end_unix": 1647784800,
+          "kpi_name": "system.io.w_s",
+          "start_unix": 1647783000
+        },
+        "candidate_index": 0,
+        "category": "node disk write I/O consumption",
+        "component": "node-6",
+        "provenance": "regole_diagnostiche_v0.candidati_riportati[0]",
+        "rule_id": "R10",
+        "scope": "node",
+        "signal_interval_unix": [
+          1647783780,
+          1647783900
+        ],
+        "tool": "tool_get_node_metrics"
+      }
+    ],
+    "risposte_tool_del_planner": 1,
+    "stato_piano": "proposte_non_eseguite",
+    "tool_chiamati_dal_planner": 1,
+    "versione": "pre_finalization_verification_v1"
+  }
+}

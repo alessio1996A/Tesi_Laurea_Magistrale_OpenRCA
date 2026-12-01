@@ -1,0 +1,1304 @@
+{
+  "c_fault_type": {
+    "paired_A1_8R_vs_A1": {
+      "gemini": {
+        "counts": {
+          "loss_A1_8R": 0,
+          "tie": 4,
+          "win_A1_8R": 0
+        },
+        "note": "Descriptive paired counts only. Correlated windows must be clustered if uncertainty intervals are later calculated.",
+        "paired_cases": 4,
+        "policy_version": "rq2_fault_type_eval_policy_v1_candidate",
+        "provider_calls": 0,
+        "reference_labels_exported": false
+      },
+      "haiku": {
+        "counts": {
+          "loss_A1_8R": 0,
+          "tie": 4,
+          "win_A1_8R": 0
+        },
+        "note": "Descriptive paired counts only. Correlated windows must be clustered if uncertainty intervals are later calculated.",
+        "paired_cases": 4,
+        "policy_version": "rq2_fault_type_eval_policy_v1_candidate",
+        "provider_calls": 0,
+        "reference_labels_exported": false
+      },
+      "sonnet": {
+        "counts": {
+          "loss_A1_8R": 0,
+          "tie": 4,
+          "win_A1_8R": 0
+        },
+        "note": "Descriptive paired counts only. Correlated windows must be clustered if uncertainty intervals are later calculated.",
+        "paired_cases": 4,
+        "policy_version": "rq2_fault_type_eval_policy_v1_candidate",
+        "provider_calls": 0,
+        "reference_labels_exported": false
+      }
+    },
+    "per_arm": {
+      "gemini|A0": {
+        "accuracy_among_diagnoses": 0.0,
+        "accuracy_among_valid_contracts": 0.0,
+        "accuracy_planned": 0.0,
+        "case_label_mapping_exported": false,
+        "caveat": "Small cohort; stages, cases and independent fault injections are not equivalent. Missing/error/abstain stay in planned denominator.",
+        "counts": {
+          "abstain": 1,
+          "blocked_dependency": 0,
+          "correct": 0,
+          "invalid_output": 0,
+          "missing": 0,
+          "provider_error": 0,
+          "unmatched_diagnosis": 3,
+          "wrong_known_class": 0
+        },
+        "diagnostic_coverage_planned": 0.75,
+        "evaluation_only": true,
+        "policy_version": "rq2_fault_type_eval_policy_v1_candidate",
+        "provider_calls": 0,
+        "reads_files": false,
+        "reference_labels_exported": false,
+        "total_planned": 4,
+        "valid_contract_coverage_planned": 1.0
+      },
+      "gemini|A1": {
+        "accuracy_among_diagnoses": 0.0,
+        "accuracy_among_valid_contracts": 0.0,
+        "accuracy_planned": 0.0,
+        "case_label_mapping_exported": false,
+        "caveat": "Small cohort; stages, cases and independent fault injections are not equivalent. Missing/error/abstain stay in planned denominator.",
+        "counts": {
+          "abstain": 3,
+          "blocked_dependency": 0,
+          "correct": 0,
+          "invalid_output": 0,
+          "missing": 0,
+          "provider_error": 0,
+          "unmatched_diagnosis": 1,
+          "wrong_known_class": 0
+        },
+        "diagnostic_coverage_planned": 0.25,
+        "evaluation_only": true,
+        "policy_version": "rq2_fault_type_eval_policy_v1_candidate",
+        "provider_calls": 0,
+        "reads_files": false,
+        "reference_labels_exported": false,
+        "total_planned": 4,
+        "valid_contract_coverage_planned": 1.0
+      },
+      "gemini|A1_8R": {
+        "accuracy_among_diagnoses": 0.0,
+        "accuracy_among_valid_contracts": 0.0,
+        "accuracy_planned": 0.0,
+        "case_label_mapping_exported": false,
+        "caveat": "Small cohort; stages, cases and independent fault injections are not equivalent. Missing/error/abstain stay in planned denominator.",
+        "counts": {
+          "abstain": 1,
+          "blocked_dependency": 0,
+          "correct": 0,
+          "invalid_output": 0,
+          "missing": 0,
+          "provider_error": 0,
+          "unmatched_diagnosis": 3,
+          "wrong_known_class": 0
+        },
+        "diagnostic_coverage_planned": 0.75,
+        "evaluation_only": true,
+        "policy_version": "rq2_fault_type_eval_policy_v1_candidate",
+        "provider_calls": 0,
+        "reads_files": false,
+        "reference_labels_exported": false,
+        "total_planned": 4,
+        "valid_contract_coverage_planned": 1.0
+      },
+      "gemini|A1_8R_Planning": {
+        "accuracy_among_diagnoses": 0.0,
+        "accuracy_among_valid_contracts": 0.0,
+        "accuracy_planned": 0.0,
+        "case_label_mapping_exported": false,
+        "caveat": "Small cohort; stages, cases and independent fault injections are not equivalent. Missing/error/abstain stay in planned denominator.",
+        "counts": {
+          "abstain": 3,
+          "blocked_dependency": 0,
+          "correct": 0,
+          "invalid_output": 0,
+          "missing": 0,
+          "provider_error": 0,
+          "unmatched_diagnosis": 1,
+          "wrong_known_class": 0
+        },
+        "diagnostic_coverage_planned": 0.25,
+        "evaluation_only": true,
+        "policy_version": "rq2_fault_type_eval_policy_v1_candidate",
+        "provider_calls": 0,
+        "reads_files": false,
+        "reference_labels_exported": false,
+        "total_planned": 4,
+        "valid_contract_coverage_planned": 1.0
+      },
+      "gemini|A1_PAVE": {
+        "accuracy_among_diagnoses": 0.0,
+        "accuracy_among_valid_contracts": 0.0,
+        "accuracy_planned": 0.0,
+        "case_label_mapping_exported": false,
+        "caveat": "Small cohort; stages, cases and independent fault injections are not equivalent. Missing/error/abstain stay in planned denominator.",
+        "counts": {
+          "abstain": 2,
+          "blocked_dependency": 0,
+          "correct": 0,
+          "invalid_output": 0,
+          "missing": 0,
+          "provider_error": 0,
+          "unmatched_diagnosis": 2,
+          "wrong_known_class": 0
+        },
+        "diagnostic_coverage_planned": 0.5,
+        "evaluation_only": true,
+        "policy_version": "rq2_fault_type_eval_policy_v1_candidate",
+        "provider_calls": 0,
+        "reads_files": false,
+        "reference_labels_exported": false,
+        "total_planned": 4,
+        "valid_contract_coverage_planned": 1.0
+      },
+      "haiku|A0": {
+        "accuracy_among_diagnoses": 0.0,
+        "accuracy_among_valid_contracts": 0.0,
+        "accuracy_planned": 0.0,
+        "case_label_mapping_exported": false,
+        "caveat": "Small cohort; stages, cases and independent fault injections are not equivalent. Missing/error/abstain stay in planned denominator.",
+        "counts": {
+          "abstain": 0,
+          "blocked_dependency": 0,
+          "correct": 0,
+          "invalid_output": 0,
+          "missing": 0,
+          "provider_error": 0,
+          "unmatched_diagnosis": 4,
+          "wrong_known_class": 0
+        },
+        "diagnostic_coverage_planned": 1.0,
+        "evaluation_only": true,
+        "policy_version": "rq2_fault_type_eval_policy_v1_candidate",
+        "provider_calls": 0,
+        "reads_files": false,
+        "reference_labels_exported": false,
+        "total_planned": 4,
+        "valid_contract_coverage_planned": 1.0
+      },
+      "haiku|A1": {
+        "accuracy_among_diagnoses": 0.0,
+        "accuracy_among_valid_contracts": 0.0,
+        "accuracy_planned": 0.0,
+        "case_label_mapping_exported": false,
+        "caveat": "Small cohort; stages, cases and independent fault injections are not equivalent. Missing/error/abstain stay in planned denominator.",
+        "counts": {
+          "abstain": 1,
+          "blocked_dependency": 0,
+          "correct": 0,
+          "invalid_output": 0,
+          "missing": 0,
+          "provider_error": 0,
+          "unmatched_diagnosis": 3,
+          "wrong_known_class": 0
+        },
+        "diagnostic_coverage_planned": 0.75,
+        "evaluation_only": true,
+        "policy_version": "rq2_fault_type_eval_policy_v1_candidate",
+        "provider_calls": 0,
+        "reads_files": false,
+        "reference_labels_exported": false,
+        "total_planned": 4,
+        "valid_contract_coverage_planned": 1.0
+      },
+      "haiku|A1_8R": {
+        "accuracy_among_diagnoses": 0.0,
+        "accuracy_among_valid_contracts": 0.0,
+        "accuracy_planned": 0.0,
+        "case_label_mapping_exported": false,
+        "caveat": "Small cohort; stages, cases and independent fault injections are not equivalent. Missing/error/abstain stay in planned denominator.",
+        "counts": {
+          "abstain": 2,
+          "blocked_dependency": 0,
+          "correct": 0,
+          "invalid_output": 0,
+          "missing": 0,
+          "provider_error": 0,
+          "unmatched_diagnosis": 2,
+          "wrong_known_class": 0
+        },
+        "diagnostic_coverage_planned": 0.5,
+        "evaluation_only": true,
+        "policy_version": "rq2_fault_type_eval_policy_v1_candidate",
+        "provider_calls": 0,
+        "reads_files": false,
+        "reference_labels_exported": false,
+        "total_planned": 4,
+        "valid_contract_coverage_planned": 1.0
+      },
+      "haiku|A1_8R_Planning": {
+        "accuracy_among_diagnoses": 0.0,
+        "accuracy_among_valid_contracts": 0.0,
+        "accuracy_planned": 0.0,
+        "case_label_mapping_exported": false,
+        "caveat": "Small cohort; stages, cases and independent fault injections are not equivalent. Missing/error/abstain stay in planned denominator.",
+        "counts": {
+          "abstain": 0,
+          "blocked_dependency": 0,
+          "correct": 0,
+          "invalid_output": 0,
+          "missing": 0,
+          "provider_error": 0,
+          "unmatched_diagnosis": 4,
+          "wrong_known_class": 0
+        },
+        "diagnostic_coverage_planned": 1.0,
+        "evaluation_only": true,
+        "policy_version": "rq2_fault_type_eval_policy_v1_candidate",
+        "provider_calls": 0,
+        "reads_files": false,
+        "reference_labels_exported": false,
+        "total_planned": 4,
+        "valid_contract_coverage_planned": 1.0
+      },
+      "haiku|A1_PAVE": {
+        "accuracy_among_diagnoses": 0.0,
+        "accuracy_among_valid_contracts": 0.0,
+        "accuracy_planned": 0.0,
+        "case_label_mapping_exported": false,
+        "caveat": "Small cohort; stages, cases and independent fault injections are not equivalent. Missing/error/abstain stay in planned denominator.",
+        "counts": {
+          "abstain": 0,
+          "blocked_dependency": 0,
+          "correct": 0,
+          "invalid_output": 0,
+          "missing": 0,
+          "provider_error": 0,
+          "unmatched_diagnosis": 4,
+          "wrong_known_class": 0
+        },
+        "diagnostic_coverage_planned": 1.0,
+        "evaluation_only": true,
+        "policy_version": "rq2_fault_type_eval_policy_v1_candidate",
+        "provider_calls": 0,
+        "reads_files": false,
+        "reference_labels_exported": false,
+        "total_planned": 4,
+        "valid_contract_coverage_planned": 1.0
+      },
+      "sonnet|A0": {
+        "accuracy_among_diagnoses": 0.0,
+        "accuracy_among_valid_contracts": 0.0,
+        "accuracy_planned": 0.0,
+        "case_label_mapping_exported": false,
+        "caveat": "Small cohort; stages, cases and independent fault injections are not equivalent. Missing/error/abstain stay in planned denominator.",
+        "counts": {
+          "abstain": 0,
+          "blocked_dependency": 0,
+          "correct": 0,
+          "invalid_output": 0,
+          "missing": 0,
+          "provider_error": 0,
+          "unmatched_diagnosis": 4,
+          "wrong_known_class": 0
+        },
+        "diagnostic_coverage_planned": 1.0,
+        "evaluation_only": true,
+        "policy_version": "rq2_fault_type_eval_policy_v1_candidate",
+        "provider_calls": 0,
+        "reads_files": false,
+        "reference_labels_exported": false,
+        "total_planned": 4,
+        "valid_contract_coverage_planned": 1.0
+      },
+      "sonnet|A1": {
+        "accuracy_among_diagnoses": 0.0,
+        "accuracy_among_valid_contracts": 0.0,
+        "accuracy_planned": 0.0,
+        "case_label_mapping_exported": false,
+        "caveat": "Small cohort; stages, cases and independent fault injections are not equivalent. Missing/error/abstain stay in planned denominator.",
+        "counts": {
+          "abstain": 0,
+          "blocked_dependency": 0,
+          "correct": 0,
+          "invalid_output": 0,
+          "missing": 0,
+          "provider_error": 0,
+          "unmatched_diagnosis": 4,
+          "wrong_known_class": 0
+        },
+        "diagnostic_coverage_planned": 1.0,
+        "evaluation_only": true,
+        "policy_version": "rq2_fault_type_eval_policy_v1_candidate",
+        "provider_calls": 0,
+        "reads_files": false,
+        "reference_labels_exported": false,
+        "total_planned": 4,
+        "valid_contract_coverage_planned": 1.0
+      },
+      "sonnet|A1_8R": {
+        "accuracy_among_diagnoses": 0.0,
+        "accuracy_among_valid_contracts": 0.0,
+        "accuracy_planned": 0.0,
+        "case_label_mapping_exported": false,
+        "caveat": "Small cohort; stages, cases and independent fault injections are not equivalent. Missing/error/abstain stay in planned denominator.",
+        "counts": {
+          "abstain": 0,
+          "blocked_dependency": 0,
+          "correct": 0,
+          "invalid_output": 0,
+          "missing": 0,
+          "provider_error": 0,
+          "unmatched_diagnosis": 4,
+          "wrong_known_class": 0
+        },
+        "diagnostic_coverage_planned": 1.0,
+        "evaluation_only": true,
+        "policy_version": "rq2_fault_type_eval_policy_v1_candidate",
+        "provider_calls": 0,
+        "reads_files": false,
+        "reference_labels_exported": false,
+        "total_planned": 4,
+        "valid_contract_coverage_planned": 1.0
+      },
+      "sonnet|A1_8R_Planning": {
+        "accuracy_among_diagnoses": 0.0,
+        "accuracy_among_valid_contracts": 0.0,
+        "accuracy_planned": 0.0,
+        "case_label_mapping_exported": false,
+        "caveat": "Small cohort; stages, cases and independent fault injections are not equivalent. Missing/error/abstain stay in planned denominator.",
+        "counts": {
+          "abstain": 0,
+          "blocked_dependency": 0,
+          "correct": 0,
+          "invalid_output": 0,
+          "missing": 0,
+          "provider_error": 0,
+          "unmatched_diagnosis": 4,
+          "wrong_known_class": 0
+        },
+        "diagnostic_coverage_planned": 1.0,
+        "evaluation_only": true,
+        "policy_version": "rq2_fault_type_eval_policy_v1_candidate",
+        "provider_calls": 0,
+        "reads_files": false,
+        "reference_labels_exported": false,
+        "total_planned": 4,
+        "valid_contract_coverage_planned": 1.0
+      },
+      "sonnet|A1_PAVE": {
+        "accuracy_among_diagnoses": 0.0,
+        "accuracy_among_valid_contracts": 0.0,
+        "accuracy_planned": 0.0,
+        "case_label_mapping_exported": false,
+        "caveat": "Small cohort; stages, cases and independent fault injections are not equivalent. Missing/error/abstain stay in planned denominator.",
+        "counts": {
+          "abstain": 0,
+          "blocked_dependency": 0,
+          "correct": 0,
+          "invalid_output": 0,
+          "missing": 0,
+          "provider_error": 0,
+          "unmatched_diagnosis": 4,
+          "wrong_known_class": 0
+        },
+        "diagnostic_coverage_planned": 1.0,
+        "evaluation_only": true,
+        "policy_version": "rq2_fault_type_eval_policy_v1_candidate",
+        "provider_calls": 0,
+        "reads_files": false,
+        "reference_labels_exported": false,
+        "total_planned": 4,
+        "valid_contract_coverage_planned": 1.0
+      }
+    },
+    "reference_classes_by_case": {
+      "cloudbed-1_q032": "container process termination",
+      "cloudbed-1_q050": "node CPU spike",
+      "cloudbed-2_q026": "container write I/O load",
+      "cloudbed-2_q045": "container packet loss"
+    }
+  },
+  "d_official": {
+    "rows": [
+      {
+        "case_id": "cloudbed-1_q032",
+        "failed": [
+          "container process termination"
+        ],
+        "harness": "A0",
+        "model": "gemini",
+        "passed": [],
+        "score": 0.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_2"
+      },
+      {
+        "case_id": "cloudbed-1_q032",
+        "failed": [
+          "container process termination"
+        ],
+        "harness": "A1",
+        "model": "gemini",
+        "passed": [],
+        "score": 0.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_2"
+      },
+      {
+        "case_id": "cloudbed-1_q032",
+        "failed": [
+          "container process termination"
+        ],
+        "harness": "A1_8R",
+        "model": "gemini",
+        "passed": [],
+        "score": 0.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_2"
+      },
+      {
+        "case_id": "cloudbed-1_q032",
+        "failed": [
+          "container process termination"
+        ],
+        "harness": "A1_8R_Planning",
+        "model": "gemini",
+        "passed": [],
+        "score": 0.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_2"
+      },
+      {
+        "case_id": "cloudbed-1_q032",
+        "failed": [
+          "container process termination"
+        ],
+        "harness": "A1_PAVE",
+        "model": "gemini",
+        "passed": [],
+        "score": 0.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_2"
+      },
+      {
+        "case_id": "cloudbed-1_q032",
+        "failed": [
+          "container process termination"
+        ],
+        "harness": "A0",
+        "model": "sonnet",
+        "passed": [],
+        "score": 0.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_2"
+      },
+      {
+        "case_id": "cloudbed-1_q032",
+        "failed": [
+          "container process termination"
+        ],
+        "harness": "A1",
+        "model": "sonnet",
+        "passed": [],
+        "score": 0.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_2"
+      },
+      {
+        "case_id": "cloudbed-1_q032",
+        "failed": [
+          "container process termination"
+        ],
+        "harness": "A1_8R",
+        "model": "sonnet",
+        "passed": [],
+        "score": 0.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_2"
+      },
+      {
+        "case_id": "cloudbed-1_q032",
+        "failed": [
+          "container process termination"
+        ],
+        "harness": "A1_8R_Planning",
+        "model": "sonnet",
+        "passed": [],
+        "score": 0.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_2"
+      },
+      {
+        "case_id": "cloudbed-1_q032",
+        "failed": [
+          "container process termination"
+        ],
+        "harness": "A1_PAVE",
+        "model": "sonnet",
+        "passed": [],
+        "score": 0.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_2"
+      },
+      {
+        "case_id": "cloudbed-1_q032",
+        "failed": [
+          "container process termination"
+        ],
+        "harness": "A0",
+        "model": "haiku",
+        "passed": [],
+        "score": 0.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_2"
+      },
+      {
+        "case_id": "cloudbed-1_q032",
+        "failed": [
+          "container process termination"
+        ],
+        "harness": "A1",
+        "model": "haiku",
+        "passed": [],
+        "score": 0.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_2"
+      },
+      {
+        "case_id": "cloudbed-1_q032",
+        "failed": [
+          "container process termination"
+        ],
+        "harness": "A1_8R",
+        "model": "haiku",
+        "passed": [],
+        "score": 0.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_2"
+      },
+      {
+        "case_id": "cloudbed-1_q032",
+        "failed": [
+          "container process termination"
+        ],
+        "harness": "A1_8R_Planning",
+        "model": "haiku",
+        "passed": [],
+        "score": 0.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_2"
+      },
+      {
+        "case_id": "cloudbed-1_q032",
+        "failed": [
+          "container process termination"
+        ],
+        "harness": "A1_PAVE",
+        "model": "haiku",
+        "passed": [],
+        "score": 0.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_2"
+      },
+      {
+        "case_id": "cloudbed-1_q050",
+        "failed": [
+          "node CPU spike"
+        ],
+        "harness": "A0",
+        "model": "gemini",
+        "passed": [],
+        "score": 0.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_2"
+      },
+      {
+        "case_id": "cloudbed-1_q050",
+        "failed": [
+          "node CPU spike"
+        ],
+        "harness": "A1",
+        "model": "gemini",
+        "passed": [],
+        "score": 0.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_2"
+      },
+      {
+        "case_id": "cloudbed-1_q050",
+        "failed": [
+          "node CPU spike"
+        ],
+        "harness": "A1_8R",
+        "model": "gemini",
+        "passed": [],
+        "score": 0.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_2"
+      },
+      {
+        "case_id": "cloudbed-1_q050",
+        "failed": [
+          "node CPU spike"
+        ],
+        "harness": "A1_8R_Planning",
+        "model": "gemini",
+        "passed": [],
+        "score": 0.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_2"
+      },
+      {
+        "case_id": "cloudbed-1_q050",
+        "failed": [
+          "node CPU spike"
+        ],
+        "harness": "A1_PAVE",
+        "model": "gemini",
+        "passed": [],
+        "score": 0.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_2"
+      },
+      {
+        "case_id": "cloudbed-1_q050",
+        "failed": [
+          "node CPU spike"
+        ],
+        "harness": "A0",
+        "model": "sonnet",
+        "passed": [],
+        "score": 0.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_2"
+      },
+      {
+        "case_id": "cloudbed-1_q050",
+        "failed": [
+          "node CPU spike"
+        ],
+        "harness": "A1",
+        "model": "sonnet",
+        "passed": [],
+        "score": 0.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_2"
+      },
+      {
+        "case_id": "cloudbed-1_q050",
+        "failed": [
+          "node CPU spike"
+        ],
+        "harness": "A1_8R",
+        "model": "sonnet",
+        "passed": [],
+        "score": 0.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_2"
+      },
+      {
+        "case_id": "cloudbed-1_q050",
+        "failed": [
+          "node CPU spike"
+        ],
+        "harness": "A1_8R_Planning",
+        "model": "sonnet",
+        "passed": [],
+        "score": 0.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_2"
+      },
+      {
+        "case_id": "cloudbed-1_q050",
+        "failed": [
+          "node CPU spike"
+        ],
+        "harness": "A1_PAVE",
+        "model": "sonnet",
+        "passed": [],
+        "score": 0.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_2"
+      },
+      {
+        "case_id": "cloudbed-1_q050",
+        "failed": [
+          "node CPU spike"
+        ],
+        "harness": "A0",
+        "model": "haiku",
+        "passed": [],
+        "score": 0.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_2"
+      },
+      {
+        "case_id": "cloudbed-1_q050",
+        "failed": [
+          "node CPU spike"
+        ],
+        "harness": "A1",
+        "model": "haiku",
+        "passed": [],
+        "score": 0.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_2"
+      },
+      {
+        "case_id": "cloudbed-1_q050",
+        "failed": [
+          "node CPU spike"
+        ],
+        "harness": "A1_8R",
+        "model": "haiku",
+        "passed": [],
+        "score": 0.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_2"
+      },
+      {
+        "case_id": "cloudbed-1_q050",
+        "failed": [
+          "node CPU spike"
+        ],
+        "harness": "A1_8R_Planning",
+        "model": "haiku",
+        "passed": [],
+        "score": 0.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_2"
+      },
+      {
+        "case_id": "cloudbed-1_q050",
+        "failed": [
+          "node CPU spike"
+        ],
+        "harness": "A1_PAVE",
+        "model": "haiku",
+        "passed": [],
+        "score": 0.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_2"
+      },
+      {
+        "case_id": "cloudbed-2_q026",
+        "failed": [
+          "2022-03-20 22:19:51"
+        ],
+        "harness": "A0",
+        "model": "gemini",
+        "passed": [],
+        "score": 0.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_1"
+      },
+      {
+        "case_id": "cloudbed-2_q026",
+        "failed": [
+          "2022-03-20 22:19:51"
+        ],
+        "harness": "A1",
+        "model": "gemini",
+        "passed": [],
+        "score": 0.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_1"
+      },
+      {
+        "case_id": "cloudbed-2_q026",
+        "failed": [
+          "2022-03-20 22:19:51"
+        ],
+        "harness": "A1_8R",
+        "model": "gemini",
+        "passed": [],
+        "score": 0.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_1"
+      },
+      {
+        "case_id": "cloudbed-2_q026",
+        "failed": [
+          "2022-03-20 22:19:51"
+        ],
+        "harness": "A1_8R_Planning",
+        "model": "gemini",
+        "passed": [],
+        "score": 0.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_1"
+      },
+      {
+        "case_id": "cloudbed-2_q026",
+        "failed": [
+          "2022-03-20 22:19:51"
+        ],
+        "harness": "A1_PAVE",
+        "model": "gemini",
+        "passed": [],
+        "score": 0.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_1"
+      },
+      {
+        "case_id": "cloudbed-2_q026",
+        "failed": [
+          "2022-03-20 22:19:51"
+        ],
+        "harness": "A0",
+        "model": "sonnet",
+        "passed": [],
+        "score": 0.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_1"
+      },
+      {
+        "case_id": "cloudbed-2_q026",
+        "failed": [],
+        "harness": "A1",
+        "model": "sonnet",
+        "passed": [
+          "2022-03-20 22:19:51"
+        ],
+        "score": 1.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_1"
+      },
+      {
+        "case_id": "cloudbed-2_q026",
+        "failed": [],
+        "harness": "A1_8R",
+        "model": "sonnet",
+        "passed": [
+          "2022-03-20 22:19:51"
+        ],
+        "score": 1.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_1"
+      },
+      {
+        "case_id": "cloudbed-2_q026",
+        "failed": [],
+        "harness": "A1_8R_Planning",
+        "model": "sonnet",
+        "passed": [
+          "2022-03-20 22:19:51"
+        ],
+        "score": 1.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_1"
+      },
+      {
+        "case_id": "cloudbed-2_q026",
+        "failed": [],
+        "harness": "A1_PAVE",
+        "model": "sonnet",
+        "passed": [
+          "2022-03-20 22:19:51"
+        ],
+        "score": 1.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_1"
+      },
+      {
+        "case_id": "cloudbed-2_q026",
+        "failed": [
+          "2022-03-20 22:19:51"
+        ],
+        "harness": "A0",
+        "model": "haiku",
+        "passed": [],
+        "score": 0.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_1"
+      },
+      {
+        "case_id": "cloudbed-2_q026",
+        "failed": [],
+        "harness": "A1",
+        "model": "haiku",
+        "passed": [
+          "2022-03-20 22:19:51"
+        ],
+        "score": 1.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_1"
+      },
+      {
+        "case_id": "cloudbed-2_q026",
+        "failed": [],
+        "harness": "A1_8R",
+        "model": "haiku",
+        "passed": [
+          "2022-03-20 22:19:51"
+        ],
+        "score": 1.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_1"
+      },
+      {
+        "case_id": "cloudbed-2_q026",
+        "failed": [],
+        "harness": "A1_8R_Planning",
+        "model": "haiku",
+        "passed": [
+          "2022-03-20 22:19:51"
+        ],
+        "score": 1.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_1"
+      },
+      {
+        "case_id": "cloudbed-2_q026",
+        "failed": [],
+        "harness": "A1_PAVE",
+        "model": "haiku",
+        "passed": [
+          "2022-03-20 22:19:51"
+        ],
+        "score": 1.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_1"
+      },
+      {
+        "case_id": "cloudbed-2_q045",
+        "failed": [
+          "container packet loss"
+        ],
+        "harness": "A0",
+        "model": "gemini",
+        "passed": [],
+        "score": 0.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_2"
+      },
+      {
+        "case_id": "cloudbed-2_q045",
+        "failed": [
+          "container packet loss"
+        ],
+        "harness": "A1",
+        "model": "gemini",
+        "passed": [],
+        "score": 0.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_2"
+      },
+      {
+        "case_id": "cloudbed-2_q045",
+        "failed": [
+          "container packet loss"
+        ],
+        "harness": "A1_8R",
+        "model": "gemini",
+        "passed": [],
+        "score": 0.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_2"
+      },
+      {
+        "case_id": "cloudbed-2_q045",
+        "failed": [
+          "container packet loss"
+        ],
+        "harness": "A1_8R_Planning",
+        "model": "gemini",
+        "passed": [],
+        "score": 0.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_2"
+      },
+      {
+        "case_id": "cloudbed-2_q045",
+        "failed": [
+          "container packet loss"
+        ],
+        "harness": "A1_PAVE",
+        "model": "gemini",
+        "passed": [],
+        "score": 0.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_2"
+      },
+      {
+        "case_id": "cloudbed-2_q045",
+        "failed": [
+          "container packet loss"
+        ],
+        "harness": "A0",
+        "model": "sonnet",
+        "passed": [],
+        "score": 0.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_2"
+      },
+      {
+        "case_id": "cloudbed-2_q045",
+        "failed": [
+          "container packet loss"
+        ],
+        "harness": "A1",
+        "model": "sonnet",
+        "passed": [],
+        "score": 0.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_2"
+      },
+      {
+        "case_id": "cloudbed-2_q045",
+        "failed": [
+          "container packet loss"
+        ],
+        "harness": "A1_8R",
+        "model": "sonnet",
+        "passed": [],
+        "score": 0.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_2"
+      },
+      {
+        "case_id": "cloudbed-2_q045",
+        "failed": [
+          "container packet loss"
+        ],
+        "harness": "A1_8R_Planning",
+        "model": "sonnet",
+        "passed": [],
+        "score": 0.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_2"
+      },
+      {
+        "case_id": "cloudbed-2_q045",
+        "failed": [
+          "container packet loss"
+        ],
+        "harness": "A1_PAVE",
+        "model": "sonnet",
+        "passed": [],
+        "score": 0.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_2"
+      },
+      {
+        "case_id": "cloudbed-2_q045",
+        "failed": [
+          "container packet loss"
+        ],
+        "harness": "A0",
+        "model": "haiku",
+        "passed": [],
+        "score": 0.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_2"
+      },
+      {
+        "case_id": "cloudbed-2_q045",
+        "failed": [
+          "container packet loss"
+        ],
+        "harness": "A1",
+        "model": "haiku",
+        "passed": [],
+        "score": 0.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_2"
+      },
+      {
+        "case_id": "cloudbed-2_q045",
+        "failed": [
+          "container packet loss"
+        ],
+        "harness": "A1_8R",
+        "model": "haiku",
+        "passed": [],
+        "score": 0.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_2"
+      },
+      {
+        "case_id": "cloudbed-2_q045",
+        "failed": [
+          "container packet loss"
+        ],
+        "harness": "A1_8R_Planning",
+        "model": "haiku",
+        "passed": [],
+        "score": 0.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_2"
+      },
+      {
+        "case_id": "cloudbed-2_q045",
+        "failed": [
+          "container packet loss"
+        ],
+        "harness": "A1_PAVE",
+        "model": "haiku",
+        "passed": [],
+        "score": 0.0,
+        "status": "RECORDED_COMPLETE",
+        "task_index": "task_2"
+      }
+    ],
+    "summary": {
+      "arms": {
+        "gemini|A0": {
+          "mean_planned": 0.0,
+          "mean_scored": 0.0,
+          "not_scored": {},
+          "planned": 4,
+          "scored": 4,
+          "strict": 0
+        },
+        "gemini|A1": {
+          "mean_planned": 0.0,
+          "mean_scored": 0.0,
+          "not_scored": {},
+          "planned": 4,
+          "scored": 4,
+          "strict": 0
+        },
+        "gemini|A1_8R": {
+          "mean_planned": 0.0,
+          "mean_scored": 0.0,
+          "not_scored": {},
+          "planned": 4,
+          "scored": 4,
+          "strict": 0
+        },
+        "gemini|A1_8R_Planning": {
+          "mean_planned": 0.0,
+          "mean_scored": 0.0,
+          "not_scored": {},
+          "planned": 4,
+          "scored": 4,
+          "strict": 0
+        },
+        "gemini|A1_PAVE": {
+          "mean_planned": 0.0,
+          "mean_scored": 0.0,
+          "not_scored": {},
+          "planned": 4,
+          "scored": 4,
+          "strict": 0
+        },
+        "haiku|A0": {
+          "mean_planned": 0.0,
+          "mean_scored": 0.0,
+          "not_scored": {},
+          "planned": 4,
+          "scored": 4,
+          "strict": 0
+        },
+        "haiku|A1": {
+          "mean_planned": 0.25,
+          "mean_scored": 0.25,
+          "not_scored": {},
+          "planned": 4,
+          "scored": 4,
+          "strict": 1
+        },
+        "haiku|A1_8R": {
+          "mean_planned": 0.25,
+          "mean_scored": 0.25,
+          "not_scored": {},
+          "planned": 4,
+          "scored": 4,
+          "strict": 1
+        },
+        "haiku|A1_8R_Planning": {
+          "mean_planned": 0.25,
+          "mean_scored": 0.25,
+          "not_scored": {},
+          "planned": 4,
+          "scored": 4,
+          "strict": 1
+        },
+        "haiku|A1_PAVE": {
+          "mean_planned": 0.25,
+          "mean_scored": 0.25,
+          "not_scored": {},
+          "planned": 4,
+          "scored": 4,
+          "strict": 1
+        },
+        "sonnet|A0": {
+          "mean_planned": 0.0,
+          "mean_scored": 0.0,
+          "not_scored": {},
+          "planned": 4,
+          "scored": 4,
+          "strict": 0
+        },
+        "sonnet|A1": {
+          "mean_planned": 0.25,
+          "mean_scored": 0.25,
+          "not_scored": {},
+          "planned": 4,
+          "scored": 4,
+          "strict": 1
+        },
+        "sonnet|A1_8R": {
+          "mean_planned": 0.25,
+          "mean_scored": 0.25,
+          "not_scored": {},
+          "planned": 4,
+          "scored": 4,
+          "strict": 1
+        },
+        "sonnet|A1_8R_Planning": {
+          "mean_planned": 0.25,
+          "mean_scored": 0.25,
+          "not_scored": {},
+          "planned": 4,
+          "scored": 4,
+          "strict": 1
+        },
+        "sonnet|A1_PAVE": {
+          "mean_planned": 0.25,
+          "mean_scored": 0.25,
+          "not_scored": {},
+          "planned": 4,
+          "scored": 4,
+          "strict": 1
+        }
+      },
+      "note": "Descrittivo: 4 incidenti, una esecuzione per cella, nessun intervallo.",
+      "paired_A1_8R_vs_A1": {
+        "gemini": {
+          "loss_A1_8R": 0,
+          "mean_difference_A1_8R_minus_A1": 0.0,
+          "pairs": 4,
+          "tie": 4,
+          "win_A1_8R": 0
+        },
+        "haiku": {
+          "loss_A1_8R": 0,
+          "mean_difference_A1_8R_minus_A1": 0.0,
+          "pairs": 4,
+          "tie": 4,
+          "win_A1_8R": 0
+        },
+        "sonnet": {
+          "loss_A1_8R": 0,
+          "mean_difference_A1_8R_minus_A1": 0.0,
+          "pairs": 4,
+          "tie": 4,
+          "win_A1_8R": 0
+        }
+      }
+    }
+  },
+  "official_evaluate_sha256": "9a1c235139266c32b0e95c7e9938591b8fe014aad4cde95580f73f13a54d53f1",
+  "official_scorer_commit": "2a481ae63cb045c3eadbeca9eddaa10ec1151979",
+  "provider_calls": 0,
+  "records_read": 120,
+  "records_sha256_digest": "c7ce184b5acbc296b87310e56ebae3a4b996c4333973336a71681a0dd3a5263f",
+  "scope": "4 incidenti di discovery, una esecuzione per cella; descrittivo.",
+  "version": "rq2_a_offline_scoring_v1"
+}

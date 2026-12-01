@@ -1,0 +1,246 @@
+{
+  "candidates": [
+    {
+      "case_id": "cloudbed-1_q032",
+      "caveats": [],
+      "classes": [],
+      "eligibility": null,
+      "executable": false,
+      "harness": "A0",
+      "l1_outcome": "NON_FORMALIZZABILE_NODE_CONTAINER",
+      "model": "gemini",
+      "reason": "kpi_fuori_dal_catalogo_node_container: mrt_max",
+      "required_history_seconds": 1800,
+      "rule_name": "checkoutservice_high_response_latency",
+      "rule_sha256": "0a56df42eacab0c92c09fa913cab85a3a63a1905e2a795b201a8c6a0ce8d52b9",
+      "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:gemini:A0:K"
+    },
+    {
+      "case_id": "cloudbed-2_q045",
+      "caveats": [],
+      "classes": [],
+      "eligibility": null,
+      "executable": false,
+      "harness": "A0",
+      "l1_outcome": "NON_FORMALIZZABILE_NODE_CONTAINER",
+      "model": "gemini",
+      "reason": "kpi_fuori_dal_catalogo_node_container: mrt_max",
+      "required_history_seconds": 60,
+      "rule_name": "productcatalogservice_database_errors_and_latency",
+      "rule_sha256": "a78b2544059122f50842b34ba4b248777bde493d8ae6f7d24c05c1257e10c676",
+      "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:gemini:A0:K"
+    },
+    {
+      "case_id": "cloudbed-2_q026",
+      "caveats": [],
+      "classes": [],
+      "eligibility": {
+        "classes": [],
+        "classification": "NON_CLASSIFICABILE",
+        "conditions_ok": true,
+        "eligible_for_l2": false,
+        "history_ok": true,
+        "notes": [],
+        "unit_ok": true
+      },
+      "executable": true,
+      "harness": "A1_8R",
+      "l1_outcome": "NON_CLASSIFICABILE",
+      "model": "gemini",
+      "reason": "nessuna_firma_diretta_delle_quattro_classi: system.cpu.iowait",
+      "required_history_seconds": 60,
+      "rule_name": "high_node_cpu_iowait_detection",
+      "rule_sha256": "95d65f5e22fc37e85dbba31213162534d8cf7c81803168c5b019b8a0b36279f4",
+      "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:gemini:A1_8R:K"
+    },
+    {
+      "case_id": "cloudbed-2_q045",
+      "caveats": [],
+      "classes": [],
+      "eligibility": null,
+      "executable": false,
+      "harness": "A1_8R_Planning",
+      "l1_outcome": "NON_FORMALIZZABILE_NODE_CONTAINER",
+      "model": "gemini",
+      "reason": "kpi_fuori_dal_catalogo_node_container: log_adservice-service_application_errors",
+      "required_history_seconds": 60,
+      "rule_name": "adservice_null_pointer_exception_monitor",
+      "rule_sha256": "b9847389b48f1c6c89c479e0fde9f7cba1907c5994820869d139e864ea64fec3",
+      "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:gemini:A1_8R_Planning:K"
+    },
+    {
+      "case_id": "cloudbed-1_q032",
+      "caveats": [],
+      "classes": [],
+      "eligibility": null,
+      "executable": false,
+      "harness": "A0",
+      "l1_outcome": "NON_FORMALIZZABILE_NODE_CONTAINER",
+      "model": "haiku",
+      "reason": "kpi_fuori_dal_catalogo_node_container: cartservice-0 trace span duration",
+      "required_history_seconds": 1800,
+      "rule_name": "cartservice-0 slow-span detector (symptom-level, exploratory)",
+      "rule_sha256": "a16b403745fea2abfbab3ebe1307950d6c798e124188a39ea7f739eb9e2eb1f6",
+      "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:haiku:A0:K"
+    },
+    {
+      "case_id": "cloudbed-1_q050",
+      "caveats": [],
+      "classes": [],
+      "eligibility": {
+        "classes": [],
+        "classification": "NON_CLASSIFICABILE",
+        "conditions_ok": true,
+        "eligible_for_l2": false,
+        "history_ok": true,
+        "notes": [],
+        "unit_ok": true
+      },
+      "executable": true,
+      "harness": "A0",
+      "l1_outcome": "NON_CLASSIFICABILE",
+      "model": "sonnet",
+      "reason": "nessuna_firma_diretta_delle_quattro_classi: container_cpu_cfs_throttled_periods, container_cpu_cfs_throttled_seconds",
+      "required_history_seconds": 1800,
+      "rule_name": "container_cfs_throttling_burst_vs_zero_baseline",
+      "rule_sha256": "f59cb0acc8d6b6f4c13e8e051f9d03650d054f1986b7a4ed442e258acd077405",
+      "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:sonnet:A0:K"
+    },
+    {
+      "case_id": "cloudbed-2_q045",
+      "caveats": [],
+      "classes": [],
+      "eligibility": null,
+      "executable": false,
+      "harness": "A1",
+      "l1_outcome": "NON_FORMALIZZABILE_NODE_CONTAINER",
+      "model": "sonnet",
+      "reason": "kpi_fuori_dal_catalogo_node_container: service application log lines per pod matching 'packets.go:37: unexpected EOF' or 'driver: bad connection'",
+      "required_history_seconds": 60,
+      "rule_name": "productcatalogservice replica MySQL driver connection-error burst",
+      "rule_sha256": "d19555dd2c642ead379666155e1262be34287a3d3c16fe69864877f24f87ec57",
+      "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:sonnet:A1:K"
+    },
+    {
+      "case_id": "cloudbed-1_q032",
+      "caveats": [
+        "Rileva un RIAVVIO OSSERVABILE del container; non dimostra di per se' la causa della terminazione del processo."
+      ],
+      "classes": [
+        "container process termination"
+      ],
+      "eligibility": {
+        "classes": [
+          "container process termination"
+        ],
+        "classification": "FORMALIZZABILE",
+        "conditions_ok": true,
+        "eligible_for_l2": true,
+        "history_ok": true,
+        "notes": [],
+        "unit_ok": true
+      },
+      "executable": true,
+      "harness": "A1_8R_Planning",
+      "l1_outcome": "FORMALIZZABILE",
+      "model": "sonnet",
+      "reason": "classe: container process termination",
+      "required_history_seconds": 600,
+      "rule_name": "container_start_time_advance_restart_detector",
+      "rule_sha256": "0900114090720e58891885ef3e811d17e12036190862d3c7fba64233886fa822",
+      "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:sonnet:A1_8R_Planning:K"
+    }
+  ],
+  "catalog_sha256": "d357a8371e276822c398d8296ee27ed67e26079643bf0eb3ec428840e6c480a6",
+  "code_commit": "88e46580c38dd89cbfae8076ba0752776c1c12b5",
+  "created_utc": "2026-11-16T14:38:51Z",
+  "executable": [
+    [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:sonnet:A1_8R_Planning:K",
+      "0900114090720e58891885ef3e811d17e12036190862d3c7fba64233886fa822"
+    ],
+    [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:sonnet:A0:K",
+      "f59cb0acc8d6b6f4c13e8e051f9d03650d054f1986b7a4ed442e258acd077405"
+    ],
+    [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:gemini:A1_8R:K",
+      "95d65f5e22fc37e85dbba31213162534d8cf7c81803168c5b019b8a0b36279f4"
+    ]
+  ],
+  "executable_sha256": "ec2e0ffa732049419fcbc726fa550e0445e6d84e1ba4b6f0febfea0a1e06b005",
+  "l2_eligible": [
+    [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:sonnet:A1_8R_Planning:K",
+      "0900114090720e58891885ef3e811d17e12036190862d3c7fba64233886fa822",
+      "container process termination"
+    ]
+  ],
+  "l2_eligible_sha256": "11de8d8d23fd55d31a0c52ec214366808b553f85da60655a5e56d041201cf7e3",
+  "parameters": {
+    "grid_seconds": 60,
+    "group_decision": "positive se almeno una cella e' vera; negative solo se nessuna cella e' vera e nessuna e' sconosciuta nella popolazione; abstain altrimenti",
+    "h_note": "convenzione operativa uguale per tutte le regole, pari a 1 e 5 passi di campionamento (60 s); NON e' una tolleranza certificata dallo scorer Microsoft",
+    "h_pre_seconds": 60,
+    "h_seconds": 300,
+    "l1": {
+      "cases": [
+        "cloudbed-1_q032",
+        "cloudbed-1_q050",
+        "cloudbed-2_q026",
+        "cloudbed-2_q045"
+      ],
+      "pass_criteria": {
+        "components_total_matches_catalog": true,
+        "executes_without_error": true,
+        "history_files_present": true,
+        "min_evaluable_fraction": 0.95,
+        "population_nonempty_in_every_case": true
+      },
+      "uses_ground_truth": false
+    },
+    "l2": {
+      "claim": "caso di studio di verifica operativa preliminare su una sola candidata; nessuna affermazione di generalizzazione",
+      "interval": "Clopper-Pearson 95% (esatto)",
+      "negative_coverage_min_exploratory": 0.6666666666666666,
+      "negatives_scope": "un TN vale solo per i componenti osservabili, non per l'intero livello",
+      "reference_component_not_observable": "il positivo e' NON_VALUTABILE: fuori dai denominatori di TP/FN, contato e nominato a parte",
+      "reported_with": "numero di regole provate (rules_tested) = tutte le candidate",
+      "target_class": "quella della tabella semantica congelata; nessuna regola senza classe",
+      "unit": "temporal_window_group",
+      "verdict_gate": "VERIFICATA_OPERATIVAMENTE solo con 0 FN, 0 FP, ogni positivo valutabile rilevato E localizzato (componente di riferimento tra quelli che scattano, primo scatto in [t_gt - H_pre, t_gt + H]) e copertura dei negativi ammissibili >= soglia esplorativa; altrimenti NON_VERIFICATA (prova contraria) o NON_VALUTABILE (lacuna)"
+    },
+    "l3": "non rivendicato",
+    "population": "componenti del livello con almeno un campione finito per OGNI KPI della regola nella finestra di gruppo; gli esclusi sono tutti contati e nominati; la copertura e' popolazione/totale; un negativo vale solo per la popolazione",
+    "unknown_logic": "Kleene a tre valori: una lacuna non e' mai trasformata in falso",
+    "windows": "finestre causali (t - w, t], estremo sinistro escluso; storia caricata da start - max(window_seconds) della regola"
+  },
+  "parameters_sha256": "7875e28f6075eb6e6b1ff3b29f963a06b38dbbc933bfe453fb54041f656a5ce0",
+  "protocol_version": "rq2_k_l1_protocol_v1",
+  "rules_tested": 8,
+  "run": {
+    "frozen_discovery_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+    "integrity_ok": true,
+    "plan_preview_sha256": "ddba5cd92795e92e196d69cd5cc13df85eec91e9c18913561356f268127deec7",
+    "records_fingerprint_sha256": "94e07d606b983aa06120238605eaeedf90eeb4be7abfc4ae3a5850edde2c7b4a",
+    "stages": 180
+  },
+  "schema": "rq2_k_l1_l2_freeze_v1",
+  "semantic_table_sha256": "642b9d2c5f3bfd1b6bb70fe93d4410e142b0addf99c301ce34055ee87289c981",
+  "sha256_of_body_without_this_field": "38d23b4c8b4369fafd4e145107e21260403b9ba4601e361031cd533b2fd8ea78",
+  "sources_sha256": {
+    "rq2_k_l1_preflight.py": "673ab046419f8866665c83b383c22f41a072efdbb1d89a7a92b6ea3d07953e46",
+    "rq2_k_l1_protocol.py": "8de0ab363bad887512e6cd2811045210f709b569ad8e714092114306f7991065",
+    "rq2_k_records.py": "3a0a1641dfd6cef7660ab75794b0518462f8391e969e4326f024ed3eb3451982",
+    "rq2_k_rule_evaluation.py": "43b1dd98379ff49a50ccabada609b2e05ae4193a57bad03f4a5828fd2acda5de",
+    "rq2_k_rule_executor.py": "ed105d707dabb91f700409565fb55f075fa474fb0b712129a3d5798c1c3df1d8",
+    "rq2_rule_group_scorer.py": "c66c921d6b7e9d7274a2cedd2f7092976818b44cd3b08755c344b044648a6020"
+  },
+  "statement": "Congelato PRIMA di aprire gli 11 incidenti sigillati e prima di leggere qualunque ground truth. I criteri di ammissione sono stati scritti dopo aver visto il preflight sui 4 casi di discovery (non ciechi) ma non usano etichette.",
+  "versions": {
+    "evaluation": "rq2_k_rule_evaluation_v2",
+    "executor": "rq2_k_rule_executor_v2",
+    "preflight": "rq2_k_l1_preflight_v1",
+    "semantic_table": "rq2_k_semantic_table_v1"
+  }
+}

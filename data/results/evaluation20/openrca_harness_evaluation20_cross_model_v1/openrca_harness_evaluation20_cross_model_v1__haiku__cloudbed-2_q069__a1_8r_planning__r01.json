@@ -1,0 +1,249 @@
+{
+  "case_id": "cloudbed-2_q069",
+  "cloudbed": "cloudbed-2",
+  "error": null,
+  "evaluation20_provenance": {
+    "git_commit": "e4845e7fe9a399e10dd2db6f320dfeaeeddf3379",
+    "model_key": "haiku",
+    "model_name": "claude-haiku-5-5",
+    "plan_sha256": "d390d7acd3db6931c48a64bcd35757ebadf7a7dbdb12b718c1154b45e8757342",
+    "provider": "anthropic",
+    "provider_max_retries": 0,
+    "provider_versions": {
+      "anthropic": "2.6.0",
+      "langchain-anthropic": "1.7.7",
+      "langchain-core": "1.7.1",
+      "langgraph": "1.2.18"
+    },
+    "run_id": "openrca_harness_evaluation20_cross_model_v1__haiku__cloudbed-2_q069__a1_8r_planning__r01"
+  },
+  "evidence_sha256": "ca672aeba02ba3e304b34a687c981b12a697269abb3ae5037905fae5f1a126dd",
+  "exploration_round_limit": 4,
+  "historical_variant": "A1_VERIFY",
+  "json_status": "valid_json",
+  "max_tool_rounds": 6,
+  "max_verification_checks": 2,
+  "metrics": {
+    "duration_seconds": 92.869,
+    "end_to_end_seconds": 105.49,
+    "exploration_tool_rounds": 4,
+    "input_tokens": 72958,
+    "llm_calls": 5,
+    "output_tokens": 2918,
+    "preprocessing_seconds": 12.569,
+    "token_usage_complete": true,
+    "tool_calls": 9,
+    "tool_rounds": 4,
+    "total_tokens": 75876,
+    "verification_tool_calls": 0,
+    "verification_tool_results": 0,
+    "verification_tool_rounds": 0
+  },
+  "model": "claude-haiku-5-5",
+  "model_provider": "anthropic",
+  "output_contract_mode": "v2_enforce",
+  "output_contract_v2": {
+    "chronological_order": null,
+    "contract": "openrca_v2_task_aware_v1",
+    "diagnosed_faults": 1,
+    "error": null,
+    "expected_faults": 1,
+    "extra_fields": [],
+    "required_fields": [
+      "root cause occurrence datetime",
+      "root cause component"
+    ],
+    "task_index": "task_5",
+    "temporal_outliers": [],
+    "timestamp_in_window": true,
+    "valid": true
+  },
+  "prediction": "{\"1\": {\"root cause occurrence datetime\": \"2022-03-21 21:09:00\", \"root cause component\": \"node-6\"}}",
+  "query_index": 69,
+  "raw_response": "{\"1\": {\"root cause occurrence datetime\": \"2022-03-21 21:09:00\", \"root cause component\": \"node-6\"}}",
+  "system_prompt_sha256": "79c7e6aafa6078f0051ab1f40eb63305fa2951ec63fee134831cc0b904f9eae8",
+  "task_index": "task_5",
+  "tool_trajectory": [
+    {
+      "nome": "tool_get_node_metrics",
+      "origine": "llm",
+      "parametri": {
+        "cmdb_id": "node-6",
+        "end_unix": 1647869400,
+        "max_rows": 60,
+        "start_unix": 1647867600
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "toolu_01LynX1gj6UM8TDvGNdmHMyN"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "origine": "llm",
+      "parametri": {
+        "end_unix": 1647869400,
+        "max_rows": 60,
+        "start_unix": 1647867600
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "toolu_011cB5VhT5Gj7wFGmXrcFjQ5"
+    },
+    {
+      "nome": "tool_get_logs",
+      "origine": "llm",
+      "parametri": {
+        "end_unix": 1647869400,
+        "max_rows": 40,
+        "start_unix": 1647867600
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "toolu_01B4B2Ry2t9zb45rd51rvBzA"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "origine": "llm",
+      "risposta": "Cloudbed: cloudbed-2\\nIntervallo Unix: 1647867600 - 1647869400\\nNodo: node-6\\nFiltro KPI: Nessuno\\nRecord analizzati: 1692\\nGruppi trovati: 58\\nGruppi mostrati: 58\\n\\ncmdb_id                      kpi_name  campioni        media       minimo      massimo  primo_timestamp  ultimo_timestamp\n node-6             system.cpu.iowait        30 1.715667e+00 8.000000e-02 1.305000e+01       1647867600        1647869340\n node-6          system.cpu.pct_usage        30 1.015633e+01 6.570000e+00 2.235000e+01       1647867600        1647869340\n node-6             system.cpu.system        30 3.006000e+00 2.230000e+00 5.450000e+00       1647867600        1647869340\n node-6               system.cpu.user        30 5.431667e+00 4.040000e+00 1.088000e+01       1647867600        1647869340\n node-6              system.disk.free        30 1.195327e+09 1.085600e+09 1.322630e+09       1647867600        1647869340\n node-6         system.disk.pct_usage        30 4.545467e+01 4.366000e+01 5.051000e+01       1647867600        1647869340\n node-6          system.disk.readonly        30 0.000000e+00 0.000000e+00 0.000000e+00       1647867600        1647869340\n node-6             system.disk.total        30 4.623072e+09 4.117721e+09 5.283914e+09       1647867600        1647869340\n node-6              system.disk.used        30 3.412057e+09 3.005203e+09 3.948049e+09       1647867600        1647869340\n node-6         system.fs.inodes.free        30 3.706528e+09 3.241751e+09 4.314078e+09       1647867600        1647869340\n node-6       system.fs.inodes.in_use        30 7.726670e-01 7.000000e-01 8.300000e-01       1647867600        1647869340\n node-6        system.fs.inodes.total        30 3.708240e+09 3.243308e+09 4.315993e+09       1647867600        1647869340\n node-6         system.fs.inodes.used        30 1.712044e+06 1.556869e+06 1.915086e+06       1647867600        1647869340\n node-6            system.io.avg_q_sz        30 8.444667e+00 0.000000e+00 6.329000e+01       1647867600        1647869340\n node-6               system.io.await        30 1.393467e+01 1.900000e-01 1.207800e+02       1647867600        1647869340\n node-6             system.io.r_await        30 1.233330e-01 0.000000e+00 6.700000e-01       1647867600        1647869340\n node-6                 system.io.r_s        30 3.831667e+01 0.000000e+00 1.126000e+03       1647867600        1647869340\n node-6               system.io.rkb_s        30 1.576667e+02 0.000000e+00 4.606000e+03       1647867600        1647869340\n node-6               system.io.svctm        30 2.446670e-01 6.000000e-02 9.400000e-01       1647867600        1647869340\n node-6                system.io.util        30 7.808333e+00 2.000000e-01 5.000000e+01       1647867600        1647869340\n node-6             system.io.w_await        30 1.404533e+01 1.900000e-01 1.221400e+02       1647867600        1647869340\n node-6                 system.io.w_s        30 6.746667e+01 5.000000e+00 6.000000e+02       1647867600        1647869340\n node-6                 system.load.1        30 3.381667e+00 4.100000e-01 1.512000e+01       1647867600        1647869340\n node-6                system.load.15        30 2.702667e+00 9.300000e-01 4.920000e+00       1647867600        1647869340\n node-6                 system.load.5        30 3.294333e+00 7.000000e-01 9.800000e+00       1647867600        1647869340\n node-6               system.mem.free        30 1.110290e+04 2.160000e+02 1.825400e+04       1647867600        1647869340\n node-6          system.mem.pct_usage        30 3.232367e+01 3.200000e+01 3.693000e+01       1647867600        1647869340\n node-6    system.mem.real.pct_useage        30 2.935967e+01 2.903000e+01 3.394000e+01       1647867600        1647869340\n node-6          system.mem.real.used         6 9.314833e+03 9.301000e+03 9.327000e+03       1647867780        1647869280\n node-6              system.mem.total        30 3.201100e+04 3.201100e+04 3.201100e+04       1647867600        1647869340\n node-6             system.mem.usable         6 2.174817e+04 2.172700e+04 2.176400e+04       1647867780        1647869280\n node-6               system.mem.used        30 1.034700e+04 1.024400e+04 1.182300e+04       1647867600        1647869340\n node-6         system.net.bytes_rcvd        30 2.018814e+05 1.925418e+05 2.174838e+05       1647867600        1647869340\n node-6         system.net.bytes_sent        30 1.819763e+05 1.360777e+05 5.891770e+05       1647867600        1647869340\n node-6   system.net.packets_in.count        30 1.778237e+02 1.601400e+02 2.057500e+02       1647867600        1647869340\n node-6   system.net.packets_in.error        30 0.000000e+00 0.000000e+00 0.000000e+00       1647867600        1647869340\n node-6  system.net.packets_out.count        30 1.400907e+02 1.225700e+02 1.653400e+02       1647867600        1647869340\n node-6  system.net.packets_out.error        30 0.000000e+00 0.000000e+00 0.000000e+00       1647867600        1647869340\n node-6        system.net.tcp.in_segs        30 2.394393e+02 1.305900e+02 4.998200e+02       1647867600        1647869340\n node-6       system.net.tcp.out_segs        30 9.698457e+02 2.095700e+02 8.093070e+03       1647867600        1647869340\n node-6   system.net.tcp.retrans_segs        30 2.333300e-02 0.000000e+00 2.800000e-01       1647867600        1647869340\n node-6   system.net.udp.in_datagrams        30 4.261933e+01 3.062000e+01 6.270000e+01       1647867600        1647869340\n node-6      system.net.udp.in_errors        30 0.000000e+00 0.000000e+00 0.000000e+00       1647867600        1647869340\n node-6  system.net.udp.out_datagrams        30 4.261933e+01 3.062000e+01 6.270000e+01       1647867600        1647869340\n node-6 system.net.udp.rcv_buf_errors        30 0.000000e+00 0.000000e+00 0.000000e+00       1647867600        1647869340\n node-6 system.net.udp.snd_buf_errors        30 0.000000e+00 0.000000e+00 0.000000e+00       1647867600        1647869340\n node-6      system.os.nofile.current        30 8.363733e+03 8.288000e+03 8.544000e+03       1647867600        1647869340\n node-6          system.os.nofile.max        30 6.553600e+06 6.553600e+06 6.553600e+06       1647867600        1647869340\n node-6     system.os.nofile.used_pct        30 1.274000e-01 1.260000e-01 1.300000e-01       1647867600        1647869340\n node-6     system.process.zombie.num        30 0.000000e+00 0.000000e+00 0.000000e+00       1647867600        1647869340\n node-6              system.swap.free        30 0.000000e+00 0.000000e+00 0.000000e+00       1647867600        1647869340\n node-6                system.swap.si        30 0.000000e+00 0.000000e+00 0.000000e+00       1647867600        1647869340\n node-6                system.swap.so        30 0.000000e+00 0.000000e+00 0.000000e+00       1647867600        1647869340\n node-6             system.swap.total        30 0.000000e+00 0.000000e+00 0.000000e+00       1647867600        1647869340\n node-6              system.swap.used        30 0.000000e+00 0.000000e+00 0.000000e+00       1647867600        1647869340\n node-6          system.swap.used_pct        30 0.000000e+00 0.000000e+00 0.000000e+00       1647867600        1647869340\n node-6        system.tcp.retrans_pct        30 0.000000e+00 0.000000e+00 0.000000e+00       1647867600        1647869340\n node-6        system.udp.connect.num        30 1.016667e+01 1.000000e+01 1.200000e+01       1647867600        1647869340",
+      "tipo": "tool_result",
+      "tool_call_id": "toolu_01LynX1gj6UM8TDvGNdmHMyN"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "origine": "llm",
+      "risposta": "Intervallo Unix: 1647867600 - 1647869400\nServizi trovati: 11\nServizi mostrati: 11\n\n                   service  campioni  rr_media   sr_media  mrt_media   mrt_max\n            adservice-grpc        30     100.0  79.739574   2.361058  2.661111\n            adservice-http        30     100.0 100.000000   9.130486  9.756250\n          cartservice-grpc        30     100.0 100.000000   1.082628  1.243396\n      checkoutservice-grpc        30     100.0 100.000000  41.884994 53.000000\n      currencyservice-grpc        30     100.0 100.000000   0.192933  0.305106\n         emailservice-grpc        30     100.0 100.000000   1.043546  1.240909\n             frontend-http        30     100.0 100.000000  40.761597 42.475868\n       paymentservice-grpc        30     100.0 100.000000   0.380043  0.583333\nproductcatalogservice-grpc        30     100.0 100.000000   3.465557  3.731962\nrecommendationservice-grpc        30     100.0 100.000000   3.106726  3.225697\n      shippingservice-grpc        30     100.0 100.000000   0.019246  0.037500",
+      "tipo": "tool_result",
+      "tool_call_id": "toolu_011cB5VhT5Gj7wFGmXrcFjQ5"
+    },
+    {
+      "nome": "tool_get_logs",
+      "origine": "llm",
+      "risposta": "Intervallo Unix: 1647867600 - 1647869400\nTipo Log: service\nComponente: Tutti\nFiltro: Nessuna\nRecord trovati: 126250\nRecord mostrati: 40\n\n              log_id  timestamp                 cmdb_id                                      log_name                                                                                                                                  value\n52qQrH8B8vQa58bZHb8g 1647867600              frontend-2              log_frontend-service_application                                                                                              severity: debug, message: request started\n6GqQrH8B8vQa58bZHb8g 1647867600              frontend-2              log_frontend-service_application                                                                                               severity: debug, message: view user cart\nB2qQrH8B8vQa58bZPco8 1647867600       shippingservice-1       log_shippingservice-service_application                                                                                   severity: info, message: [GetQuote] received request\nCGqQrH8B8vQa58bZPco8 1647867600       shippingservice-1       log_shippingservice-service_application                                                                                  severity: info, message: [GetQuote] completed request\nG2qQrH8B8vQa58bZKMOC 1647867600       currencyservice-0       log_currencyservice-service_application                                                                                 severity: info, message: conversion request successful\nGmqQrH8B8vQa58bZKMOC 1647867600       currencyservice-0       log_currencyservice-service_application                                                                                   severity: info, message: received conversion request\nHGqQrH8B8vQa58bZKMOC 1647867600 recommendationservice-1 log_recommendationservice-service_application severity: INFO, message: [Recv ListRecommendations] product_ids=['66VCHSJNUP', '1YMWWN1N4O', '6E92ZMYYFZ', 'LS4PSXUNUM', '9SIQT8TOJO']\nN2qQrH8B8vQa58bZKMOC 1647867600           cartservice-1           log_cartservice-service_application                                                                           Executing endpoint 'gRPC - /hipstershop.CartService/GetCart'\nNGqQrH8B8vQa58bZKMOC 1647867600           cartservice-1           log_cartservice-service_application                                                              [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[1]\nNWqQrH8B8vQa58bZKMOC 1647867600           cartservice-1           log_cartservice-service_application                                 Request starting HTTP/2 POST http://cartservice:7070/hipstershop.CartService/GetCart application/grpc \nNmqQrH8B8vQa58bZKMOC 1647867600           cartservice-1           log_cartservice-service_application                                                       [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]\nO2qQrH8B8vQa58bZKMOC 1647867600           cartservice-1           log_cartservice-service_application                                                              [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[2]\nOGqQrH8B8vQa58bZKMOC 1647867600           cartservice-1           log_cartservice-service_application                                                                    etCartAsync called with userId=738725cd-b9e7-439e-b875-03b8306c0718\nOWqQrH8B8vQa58bZKMOC 1647867600           cartservice-1           log_cartservice-service_application                                                       [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]\nOmqQrH8B8vQa58bZKMOC 1647867600           cartservice-1           log_cartservice-service_application                                                                            Executed endpoint 'gRPC - /hipstershop.CartService/GetCart'\nPGqQrH8B8vQa58bZKMOC 1647867600           cartservice-1           log_cartservice-service_application                                                                                      Request finished in 0.6019ms 200 application/grpc\nmGqQrH8B8vQa58bZJMCZ 1647867600       currencyservice-0       log_currencyservice-service_application                                                                               severity: info, message: Getting supported currencies...\nmWqQrH8B8vQa58bZJMCZ 1647867600 recommendationservice-0 log_recommendationservice-service_application severity: INFO, message: [Recv ListRecommendations] product_ids=['2ZYFJ3GM2N', 'LS4PSXUNUM', '66VCHSJNUP', 'L9ECAV7KIM', '6E92ZMYYFZ']\no2qQrH8B8vQa58bZJMCZ 1647867600       currencyservice-2       log_currencyservice-service_application                                                                               severity: info, message: Getting supported currencies...\noWqQrH8B8vQa58bZJMCZ 1647867600       currencyservice-2       log_currencyservice-service_application                                                                                   severity: info, message: received conversion request\nomqQrH8B8vQa58bZJMCZ 1647867600       currencyservice-2       log_currencyservice-service_application                                                                                 severity: info, message: conversion request successful\np2qQrH8B8vQa58bZJMCZ 1647867600       currencyservice-1       log_currencyservice-service_application                                                                                   severity: info, message: received conversion request\npGqQrH8B8vQa58bZJMCZ 1647867600              frontend-0              log_frontend-service_application                                                                                              severity: debug, message: request started\npWqQrH8B8vQa58bZJMCZ 1647867600              frontend-0              log_frontend-service_application                                                                                         severity: debug, message: serving product page\npmqQrH8B8vQa58bZJMCZ 1647867600              frontend-0              log_frontend-service_application                                                                                             severity: debug, message: request complete\nq2qQrH8B8vQa58bZJMCZ 1647867600           cartservice-2           log_cartservice-service_application                                                       [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]\nqGqQrH8B8vQa58bZJMCZ 1647867600       currencyservice-1       log_currencyservice-service_application                                                                                 severity: info, message: conversion request successful\nqWqQrH8B8vQa58bZJMCZ 1647867600           cartservice-2           log_cartservice-service_application                                                              [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[1]\nqmqQrH8B8vQa58bZJMCZ 1647867600           cartservice-2           log_cartservice-service_application                                 Request starting HTTP/2 POST http://cartservice:7070/hipstershop.CartService/GetCart application/grpc \nr2qQrH8B8vQa58bZJMCZ 1647867600           cartservice-2           log_cartservice-service_application                                                                            Executed endpoint 'gRPC - /hipstershop.CartService/GetCart'\nrGqQrH8B8vQa58bZJMCZ 1647867600           cartservice-2           log_cartservice-service_application                                                                           Executing endpoint 'gRPC - /hipstershop.CartService/GetCart'\nrWqQrH8B8vQa58bZJMCZ 1647867600           cartservice-2           log_cartservice-service_application                                                                    etCartAsync called with userId=f3952d76-f0df-4f62-a522-646b1c61b664\nrmqQrH8B8vQa58bZJMCZ 1647867600           cartservice-2           log_cartservice-service_application                                                       [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]\nsGqQrH8B8vQa58bZJMCZ 1647867600           cartservice-2           log_cartservice-service_application                                                              [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[2]\nsWqQrH8B8vQa58bZJMCZ 1647867600           cartservice-2           log_cartservice-service_application                                                                                      Request finished in 0.6987ms 200 application/grpc\nsmqQrH8B8vQa58bZJMCZ 1647867600              frontend-2              log_frontend-service_application                                                                                             severity: debug, message: request complete\nB2qQrH8B8vQa58bZLMRr 1647867601 recommendationservice-1 log_recommendationservice-service_application severity: INFO, message: [Recv ListRecommendations] product_ids=['66VCHSJNUP', 'LS4PSXUNUM', '0PUK6V6EV0', '9SIQT8TOJO', 'L9ECAV7KIM']\nBmqQrH8B8vQa58bZLMRr 1647867601 recommendationservice-2 log_recommendationservice-service_application severity: INFO, message: [Recv ListRecommendations] product_ids=['2ZYFJ3GM2N', 'OLJCESPC7Z', '66VCHSJNUP', '9SIQT8TOJO', '6E92ZMYYFZ']\nC2qQrH8B8vQa58bZLMRr 1647867601             adservice-0             log_adservice-service_application                                                                          at hipstershop.AdService.getAdsByCategory(AdService.java:186)\nCGqQrH8B8vQa58bZLMRr 1647867601             adservice-0             log_adservice-service_application                                                                        ar 21, 2022 1:00:01 PM io.grpc.internal.SerializingExecutor run",
+      "tipo": "tool_result",
+      "tool_call_id": "toolu_01B4B2Ry2t9zb45rd51rvBzA"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "origine": "llm",
+      "parametri": {
+        "cmdb_id": "node-6",
+        "end_unix": 1647869400,
+        "kpi_name": "system\\.(io|disk|cpu\\.iowait).*",
+        "max_rows": 100,
+        "start_unix": 1647867600
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "toolu_01MNzmb2je73nF7FnxaF7Qno"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "origine": "llm",
+      "parametri": {
+        "cmdb_id": "node-6",
+        "end_unix": 1647869400,
+        "max_rows": 60,
+        "start_unix": 1647867600
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "toolu_011bwtYXqJRKc2f8b1PXhU7D"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "origine": "llm",
+      "risposta": "Cloudbed: cloudbed-2\\nIntervallo Unix: 1647867600 - 1647869400\\nNodo: node-6\\nFiltro KPI: system\\.(io|disk|cpu\\.iowait).*\\nRecord analizzati: 450\\nGruppi trovati: 15\\nGruppi mostrati: 15\\n\\ncmdb_id              kpi_name  campioni        media       minimo      massimo  primo_timestamp  ultimo_timestamp\n node-6     system.cpu.iowait        30 1.715667e+00 8.000000e-02 1.305000e+01       1647867600        1647869340\n node-6      system.disk.free        30 1.195327e+09 1.085600e+09 1.322630e+09       1647867600        1647869340\n node-6 system.disk.pct_usage        30 4.545467e+01 4.366000e+01 5.051000e+01       1647867600        1647869340\n node-6  system.disk.readonly        30 0.000000e+00 0.000000e+00 0.000000e+00       1647867600        1647869340\n node-6     system.disk.total        30 4.623072e+09 4.117721e+09 5.283914e+09       1647867600        1647869340\n node-6      system.disk.used        30 3.412057e+09 3.005203e+09 3.948049e+09       1647867600        1647869340\n node-6    system.io.avg_q_sz        30 8.444667e+00 0.000000e+00 6.329000e+01       1647867600        1647869340\n node-6       system.io.await        30 1.393467e+01 1.900000e-01 1.207800e+02       1647867600        1647869340\n node-6     system.io.r_await        30 1.233330e-01 0.000000e+00 6.700000e-01       1647867600        1647869340\n node-6         system.io.r_s        30 3.831667e+01 0.000000e+00 1.126000e+03       1647867600        1647869340\n node-6       system.io.rkb_s        30 1.576667e+02 0.000000e+00 4.606000e+03       1647867600        1647869340\n node-6       system.io.svctm        30 2.446670e-01 6.000000e-02 9.400000e-01       1647867600        1647869340\n node-6        system.io.util        30 7.808333e+00 2.000000e-01 5.000000e+01       1647867600        1647869340\n node-6     system.io.w_await        30 1.404533e+01 1.900000e-01 1.221400e+02       1647867600        1647869340\n node-6         system.io.w_s        30 6.746667e+01 5.000000e+00 6.000000e+02       1647867600        1647869340",
+      "tipo": "tool_result",
+      "tool_call_id": "toolu_01MNzmb2je73nF7FnxaF7Qno"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "origine": "llm",
+      "risposta": "Nessun dato per cmdb_id=node-6 e kpi_name=None.",
+      "tipo": "tool_result",
+      "tool_call_id": "toolu_011bwtYXqJRKc2f8b1PXhU7D"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "origine": "llm",
+      "parametri": {
+        "cmdb_id": "node-6.adservice2-0",
+        "end_unix": 1647869400,
+        "max_rows": 40,
+        "start_unix": 1647867600
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "toolu_01MKqh2tdWmr1eLPsuKEYZqW"
+    },
+    {
+      "nome": "tool_get_logs",
+      "origine": "llm",
+      "parametri": {
+        "end_unix": 1647869400,
+        "keyword": "error",
+        "max_rows": 40,
+        "start_unix": 1647867600
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "toolu_01NRt6jqVHE8njbkW7SAh6WY"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "origine": "llm",
+      "risposta": "Intervallo Unix (secondi): 1647867600 - 1647869400\nFiltro componente: node-6.adservice2-0\nFiltro KPI: Nessuno\nRecord analizzati: 1920\nGruppi componente/KPI trovati: 64\nGruppi mostrati: 40\n\n            cmdb_id                                        kpi_name  campioni        media       minimo  timestamp_minimo      massimo  timestamp_massimo  primo_valore  primo_timestamp  ultimo_valore  ultimo_timestamp\nnode-6.adservice2-0                       container_cpu_cfs_periods        30 1.578000e+02 1.170000e+02        1647868740 1.941667e+02         1647868560  1.820000e+02       1647867600   1.415000e+02        1647869340\nnode-6.adservice2-0             container_cpu_cfs_throttled_periods        30 0.000000e+00 0.000000e+00        1647867600 0.000000e+00         1647867600  0.000000e+00       1647867600   0.000000e+00        1647869340\nnode-6.adservice2-0             container_cpu_cfs_throttled_seconds        30 0.000000e+00 0.000000e+00        1647867600 0.000000e+00         1647867600  0.000000e+00       1647867600   0.000000e+00        1647869340\nnode-6.adservice2-0                  container_cpu_load_average_10s        30 0.000000e+00 0.000000e+00        1647867600 0.000000e+00         1647867600  0.000000e+00       1647867600   0.000000e+00        1647869340\nnode-6.adservice2-0                    container_cpu_system_seconds        30 3.250000e-02 1.500000e-02        1647868980 5.333300e-02         1647868320  3.000000e-02       1647867600   3.666700e-02        1647869340\nnode-6.adservice2-0                     container_cpu_usage_seconds        30 2.159540e-01 1.573550e-01        1647868740 2.679970e-01         1647868560  2.405570e-01       1647867600   2.131700e-01        1647869340\nnode-6.adservice2-0                      container_cpu_user_seconds        30 1.801670e-01 1.200000e-01        1647868740 2.266670e-01         1647869100  2.000000e-01       1647867600   1.733330e-01        1647869340\nnode-6.adservice2-0                      container_file_descriptors        30 9.688333e+01 9.600000e+01        1647868860 9.700000e+01         1647867600  9.700000e+01       1647867600   9.700000e+01        1647869340\nnode-6.adservice2-0                   container_fs_inodes./dev/vda1        30 0.000000e+00 0.000000e+00        1647867600 0.000000e+00         1647867600  0.000000e+00       1647867600   0.000000e+00        1647869340\nnode-6.adservice2-0              container_fs_inodes_free./dev/vda1        30 0.000000e+00 0.000000e+00        1647867600 0.000000e+00         1647867600  0.000000e+00       1647867600   0.000000e+00        1647869340\nnode-6.adservice2-0               container_fs_io_current./dev/vda1        30 0.000000e+00 0.000000e+00        1647867600 0.000000e+00         1647867600  0.000000e+00       1647867600   0.000000e+00        1647869340\nnode-6.adservice2-0          container_fs_io_time_seconds./dev/vda1        30 0.000000e+00 0.000000e+00        1647867600 0.000000e+00         1647867600  0.000000e+00       1647867600   0.000000e+00        1647869340\nnode-6.adservice2-0 container_fs_io_time_weighted_seconds./dev/vda1        30 0.000000e+00 0.000000e+00        1647867600 0.000000e+00         1647867600  0.000000e+00       1647867600   0.000000e+00        1647869340\nnode-6.adservice2-0                 container_fs_limit_MB./dev/vda1        30 6.046307e+05 6.046307e+05        1647867600 6.046307e+05         1647867600  6.046307e+05       1647867600   6.046307e+05        1647869340\nnode-6.adservice2-0             container_fs_read_seconds./dev/vda1        30 0.000000e+00 0.000000e+00        1647867600 0.000000e+00         1647867600  0.000000e+00       1647867600   0.000000e+00        1647869340\nnode-6.adservice2-0                     container_fs_reads./dev/vda        30 0.000000e+00 0.000000e+00        1647867600 0.000000e+00         1647867600  0.000000e+00       1647867600   0.000000e+00        1647869340\nnode-6.adservice2-0                    container_fs_reads./dev/vda1        30 0.000000e+00 0.000000e+00        1647867600 0.000000e+00         1647867600  0.000000e+00       1647867600   0.000000e+00        1647869340\nnode-6.adservice2-0                  container_fs_reads_MB./dev/vda        30 0.000000e+00 0.000000e+00        1647867600 0.000000e+00         1647867600  0.000000e+00       1647867600   0.000000e+00        1647869340\nnode-6.adservice2-0             container_fs_reads_merged./dev/vda1        30 0.000000e+00 0.000000e+00        1647867600 0.000000e+00         1647867600  0.000000e+00       1647867600   0.000000e+00        1647869340\nnode-6.adservice2-0             container_fs_sector_reads./dev/vda1        30 0.000000e+00 0.000000e+00        1647867600 0.000000e+00         1647867600  0.000000e+00       1647867600   0.000000e+00        1647869340\nnode-6.adservice2-0            container_fs_sector_writes./dev/vda1        30 0.000000e+00 0.000000e+00        1647867600 0.000000e+00         1647867600  0.000000e+00       1647867600   0.000000e+00        1647869340\nnode-6.adservice2-0                 container_fs_usage_MB./dev/vda1        30 2.531641e+01 2.531641e+01        1647867600 2.531641e+01         1647867600  2.531641e+01       1647867600   2.531641e+01        1647869340\nnode-6.adservice2-0            container_fs_write_seconds./dev/vda1        30 0.000000e+00 0.000000e+00        1647867600 0.000000e+00         1647867600  0.000000e+00       1647867600   0.000000e+00        1647869340\nnode-6.adservice2-0                    container_fs_writes./dev/vda        30 0.000000e+00 0.000000e+00        1647867600 0.000000e+00         1647867600  0.000000e+00       1647867600   0.000000e+00        1647869340\nnode-6.adservice2-0                   container_fs_writes./dev/vda1        30 0.000000e+00 0.000000e+00        1647867600 0.000000e+00         1647867600  0.000000e+00       1647867600   0.000000e+00        1647869340\nnode-6.adservice2-0                 container_fs_writes_MB./dev/vda        30 0.000000e+00 0.000000e+00        1647867600 0.000000e+00         1647867600  0.000000e+00       1647867600   0.000000e+00        1647869340\nnode-6.adservice2-0            container_fs_writes_merged./dev/vda1        30 0.000000e+00 0.000000e+00        1647867600 0.000000e+00         1647867600  0.000000e+00       1647867600   0.000000e+00        1647869340\nnode-6.adservice2-0                             container_last_seen        30 1.647868e+09 1.647868e+09        1647867600 1.647869e+09         1647869340  1.647868e+09       1647867600   1.647869e+09        1647869340\nnode-6.adservice2-0                          container_memory_cache        30 1.651129e+07 1.384448e+07        1647868440 2.312192e+07         1647867600  2.312192e+07       1647867600   1.384448e+07        1647869340\nnode-6.adservice2-0                        container_memory_failcnt        30 6.001000e+04 6.001000e+04        1647867600 6.001000e+04         1647867600  6.001000e+04       1647867600   6.001000e+04        1647869340\nnode-6.adservice2-0     container_memory_failures.container.pgfault        30 6.345000e+01 2.500000e+01        1647867840 1.935000e+02         1647868140  4.950000e+01       1647867600   4.133333e+01        1647869340\nnode-6.adservice2-0  container_memory_failures.container.pgmajfault        30 0.000000e+00 0.000000e+00        1647867600 0.000000e+00         1647867600  0.000000e+00       1647867600   0.000000e+00        1647869340\nnode-6.adservice2-0     container_memory_failures.hierarchy.pgfault        30 6.345000e+01 2.500000e+01        1647867840 1.935000e+02         1647868140  4.950000e+01       1647867600   4.133333e+01        1647869340\nnode-6.adservice2-0  container_memory_failures.hierarchy.pgmajfault        30 0.000000e+00 0.000000e+00        1647867600 0.000000e+00         1647867600  0.000000e+00       1647867600   0.000000e+00        1647869340\nnode-6.adservice2-0                    container_memory_mapped_file        30 7.294362e+06 7.254016e+06        1647868260 7.397376e+06         1647867600  7.397376e+06       1647867600   7.254016e+06        1647869340\nnode-6.adservice2-0                   container_memory_max_usage_MB        30 3.000000e+02 3.000000e+02        1647867600 3.000000e+02         1647867600  3.000000e+02       1647867600   3.000000e+02        1647869340\nnode-6.adservice2-0                            container_memory_rss        30 1.883029e+08 1.880187e+08        1647867780 1.886372e+08         1647869280  1.880556e+08       1647867600   1.886372e+08        1647869340\nnode-6.adservice2-0                           container_memory_swap        30 0.000000e+00 0.000000e+00        1647867600 0.000000e+00         1647867600  0.000000e+00       1647867600   0.000000e+00        1647869340\nnode-6.adservice2-0                       container_memory_usage_MB        30 2.088140e+02 2.061621e+02        1647868380 2.149961e+02         1647867600  2.149961e+02       1647867600   2.065508e+02        1647869340\nnode-6.adservice2-0                 container_memory_working_set_MB        30 2.010485e+02 1.998125e+02        1647868380 2.038828e+02         1647867600  2.038828e+02       1647867600   2.002344e+02        1647869340",
+      "tipo": "tool_result",
+      "tool_call_id": "toolu_01MKqh2tdWmr1eLPsuKEYZqW"
+    },
+    {
+      "nome": "tool_get_logs",
+      "origine": "llm",
+      "risposta": "Nessun log 'service' per cmdb_id=None e keyword='error'.",
+      "tipo": "tool_result",
+      "tool_call_id": "toolu_01NRt6jqVHE8njbkW7SAh6WY"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "origine": "llm",
+      "parametri": {
+        "end_unix": 1647869400,
+        "kpi_name": "system\\.io\\.await",
+        "max_rows": 20,
+        "start_unix": 1647867600
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "toolu_01KQJyh37PzEak4Ugcjg6iJJ"
+    },
+    {
+      "nome": "tool_get_traces",
+      "origine": "llm",
+      "parametri": {
+        "end_unix": 1647869400,
+        "max_rows": 30,
+        "min_duration_ms": 1000,
+        "start_unix": 1647867600
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "toolu_01PVyVoLkiLLru7hNRdLxBpm"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "origine": "llm",
+      "risposta": "Cloudbed: cloudbed-2\\nIntervallo Unix: 1647867600 - 1647869400\\nNodo: Tutti\\nFiltro KPI: system\\.io\\.await\\nRecord analizzati: 180\\nGruppi trovati: 6\\nGruppi mostrati: 6\\n\\ncmdb_id        kpi_name  campioni     media  minimo  massimo  primo_timestamp  ultimo_timestamp\n node-1 system.io.await        30  0.365000    0.00     2.05       1647867600        1647869340\n node-2 system.io.await        30  0.464000    0.00     2.35       1647867600        1647869340\n node-3 system.io.await        30  0.385000    0.00     2.05       1647867600        1647869340\n node-4 system.io.await        30  0.115667    0.00     2.80       1647867600        1647869340\n node-5 system.io.await        30  0.571667    0.00     2.67       1647867600        1647869340\n node-6 system.io.await        30 13.934667    0.19   120.78       1647867600        1647869340",
+      "tipo": "tool_result",
+      "tool_call_id": "toolu_01KQJyh37PzEak4Ugcjg6iJJ"
+    },
+    {
+      "nome": "tool_get_traces",
+      "origine": "llm",
+      "risposta": "Nessuna traccia per cmdb_id=None e trace_id=None.",
+      "tipo": "tool_result",
+      "tool_call_id": "toolu_01PVyVoLkiLLru7hNRdLxBpm"
+    }
+  ],
+  "variant": "A1_8R_Planning",
+  "variant_scheme": "current",
+  "verification": {
+    "causa_verificata": false,
+    "nota": "Controlli deterministici pre-finalizzazione: nessuna verifica causale garantita.",
+    "piano": [],
+    "risposte_tool_del_planner": 0,
+    "stato_piano": "proposte_non_eseguite",
+    "tool_chiamati_dal_planner": 0,
+    "versione": "pre_finalization_verification_v1"
+  }
+}

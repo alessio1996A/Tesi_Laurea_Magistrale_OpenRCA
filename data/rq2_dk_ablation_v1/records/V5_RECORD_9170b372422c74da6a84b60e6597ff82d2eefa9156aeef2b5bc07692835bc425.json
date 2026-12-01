@@ -1,0 +1,94 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-1_q050",
+  "claim_sha256": "3b975fe0b5fb36960aa595ceeecd0b34c63f8634bb09c95ebb82dd52c083f972",
+  "elapsed_seconds": 10.742,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-18T09:41:40Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":null,\"rule_name\":null,\"scope\":\"cloudbed-1, window 1647828000-1647829800 (Unix seconds), node-6 and node-6.currencyservice-0, with node-1 as a secondary reference only\",\"evidence_ids\":[\"E001\",\"E002\",\"E003\",\"E004\",\"E005\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"No candidate rule is proposed because the observations do not establish a specific fault mechanism or an observable signal that reliably separates a fault from normal behavior in this window.\",\"The units of every metric are unverified (units_verified=false for all five observations), so no metric can be given a verified unit, and no threshold can be justified in verified units.\",\"E002 shows request-success (rr_media, sr_media) at 100.0 for all 11 services, so the observed service-side signal is latency only (mrt_media, mrt_max). Whether any latency value reflects a failure is not established. Elevated latency alone is not a failure indicator.\",\"E001 and E003 were truncated in the middle (truncated=true), so some node-6 and currencyservice-0 metrics were not observed and cannot be used.\",\"E004 returned no service logs for node-6 (keyword='None'), so no log corroboration exists for any hypothesis.\"],\"counterexamples\":[\"node-6 system.cpu.pct_usage reached a maximum of 76.18 with a 30-sample mean of 18.37 (E001), but that spike alone does not show a failure, and its co-occurrence with service latency is not established by the evidence.\",\"checkoutservice-grpc (mrt_max 71.83) and frontend-http (mrt_max 74.61) show high maximum latency (E002), while currencyservice-grpc (mrt_max 0.90) is low; a node-level CPU rule would not explain why only some services are slow.\",\"node-1 CPU metrics (E005) show a maximum pct_usage of 33.36, lower than node-6's peak, so node-6 is not clearly the only node with CPU variation, and node-1 provides no baseline for comparison.\",\"container_cpu_cfs_throttled_periods for node-6.currencyservice-0 has a maximum of 1.0 and a mean of 0.067 (E003), a very small throttling signal that does not clearly indicate a fault.\"],\"limitations\":[\"Five observations from a single captured trajectory over one 1800-second window; no baseline window before or after the incident was observed, so 'abnormal' cannot be defined from these data.\",\"All observations have call_origin='unknown' and units_verified=false; the bundle explicitly states that no units, KPI names or fault classes were inferred.\",\"The diagnosis_is_gt_verified=false flag means no ground-truth root cause is available to validate any candidate rule.\",\"The original instruction states the failure occurred but not its symptom; the observed request-success rates are all 100.0, so the failure symptom is not identified in the evidence.\",\"Node-level and container-level observations for node-6 are partially truncated, so a complete per-KPI picture is unavailable.\",\"The cause of the elevated latency (checkoutservice-grpc, frontend-http, and others) remains unresolved; the observed signals are correlational at most and no causal link is established.\",\"A rule with thresholds would require choosing values not derivable from verified units or a baseline, which would constitute inventing thresholds.\"],\"pseudocode\":null}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "d85d3ab7672126b1e17519eb00efb5a337476af76f8a7e35a73baa8811a1f2f7",
+    "text_sha256": "d85d3ab7672126b1e17519eb00efb5a337476af76f8a7e35a73baa8811a1f2f7",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1_8R",
+  "logical_model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_dk_ablation_matrix_v0",
+  "provenance": {
+    "package_sha256": "bca1ebcd94f3011dc2fde134e02b4a37e3439dc5ddf6f1bfd272f27309869674",
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 10.675451,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 5019,
+            "output_token_details": {
+              "reasoning": 908
+            },
+            "output_tokens": 2061,
+            "total_tokens": 7080
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "source_d_record_sha256": "396c8e01821d1f5755f567c32649ba672ee0e2ea519a454830e7ffde0b716e9f",
+    "source_namespace": "data/rq2_v5_format_fair_v1",
+    "system_prompt_sha256": "7ffe92fab8e48230ef38e51ca8644b838a9f04788d8a7fa01c11401545446b63",
+    "variant": "K_NO_CAUSE"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":null,\"rule_name\":null,\"scope\":\"cloudbed-1, window 1647828000-1647829800 (Unix seconds), node-6 and node-6.currencyservice-0, with node-1 as a secondary reference only\",\"evidence_ids\":[\"E001\",\"E002\",\"E003\",\"E004\",\"E005\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"No candidate rule is proposed because the observations do not establish a specific fault mechanism or an observable signal that reliably separates a fault from normal behavior in this window.\",\"The units of every metric are unverified (units_verified=false for all five observations), so no metric can be given a verified unit, and no threshold can be justified in verified units.\",\"E002 shows request-success (rr_media, sr_media) at 100.0 for all 11 services, so the observed service-side signal is latency only (mrt_media, mrt_max). Whether any latency value reflects a failure is not established. Elevated latency alone is not a failure indicator.\",\"E001 and E003 were truncated in the middle (truncated=true), so some node-6 and currencyservice-0 metrics were not observed and cannot be used.\",\"E004 returned no service logs for node-6 (keyword='None'), so no log corroboration exists for any hypothesis.\"],\"counterexamples\":[\"node-6 system.cpu.pct_usage reached a maximum of 76.18 with a 30-sample mean of 18.37 (E001), but that spike alone does not show a failure, and its co-occurrence with service latency is not established by the evidence.\",\"checkoutservice-grpc (mrt_max 71.83) and frontend-http (mrt_max 74.61) show high maximum latency (E002), while currencyservice-grpc (mrt_max 0.90) is low; a node-level CPU rule would not explain why only some services are slow.\",\"node-1 CPU metrics (E005) show a maximum pct_usage of 33.36, lower than node-6's peak, so node-6 is not clearly the only node with CPU variation, and node-1 provides no baseline for comparison.\",\"container_cpu_cfs_throttled_periods for node-6.currencyservice-0 has a maximum of 1.0 and a mean of 0.067 (E003), a very small throttling signal that does not clearly indicate a fault.\"],\"limitations\":[\"Five observations from a single captured trajectory over one 1800-second window; no baseline window before or after the incident was observed, so 'abnormal' cannot be defined from these data.\",\"All observations have call_origin='unknown' and units_verified=false; the bundle explicitly states that no units, KPI names or fault classes were inferred.\",\"The diagnosis_is_gt_verified=false flag means no ground-truth root cause is available to validate any candidate rule.\",\"The original instruction states the failure occurred but not its symptom; the observed request-success rates are all 100.0, so the failure symptom is not identified in the evidence.\",\"Node-level and container-level observations for node-6 are partially truncated, so a complete per-KPI picture is unavailable.\",\"The cause of the elevated latency (checkoutservice-grpc, frontend-http, and others) remains unresolved; the observed signals are correlational at most and no causal link is established.\",\"A rule with thresholds would require choosing values not derivable from verified units or a baseline, which would constitute inventing thresholds.\"],\"pseudocode\":null}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 5019,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 2061,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:haiku:A1_8R:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "ac7b983bb19d520fd87c009184b866c5eae35d0a7c1b96a20c7f9c9ae332486f",
+  "runner_version": "rq2_dk_ablation_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "784277cc864eadf3ede7806f37f13af08979cfee",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:haiku:A1_8R:K",
+  "started_at_utc": "2026-11-18T09:41:29Z",
+  "status": "RECORDED_COMPLETE"
+}

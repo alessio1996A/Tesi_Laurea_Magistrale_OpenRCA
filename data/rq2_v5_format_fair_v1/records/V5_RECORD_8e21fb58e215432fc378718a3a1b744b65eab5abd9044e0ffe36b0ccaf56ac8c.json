@@ -1,0 +1,94 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-2_q026",
+  "claim_sha256": "ee95f82ca23ca98eca7819cc930112e916af59e9ff4dea705b4ba08c68b9da97",
+  "elapsed_seconds": 4.647,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T12:14:33Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_cause_probe_v0\",\"decision\":\"diagnosis\",\"predicted_fault_type\":\"Container CPU throttling / CPU resource saturation (CPU limit contention)\",\"predicted_component\":\"recommendationservice-0 (container on node-5)\",\"confidence\":\"low\",\"evidence_ids\":[\"E003\",\"E005\",\"E004\"],\"alternatives\":[\"Node-level disk I/O or iowait pressure on node-5 (iowait max 10.17, io.w_s max 301.5)\",\"Normal load variation with no real fault, since the node CPU is low (max 19.06)\",\"Fault in another service or component not examined, with recommendationservice-0 only a symptom\"],\"limitations\":[\"Observations for E003 and E005 are truncated in the middle, so memory, network and other KPIs were not visible\",\"Units are unverified and no baseline or fault-free comparison is available\",\"Throttling stats show a spike (throttled_periods max 126, throttled_seconds max about 13) but exact timing of onset relative to the 22:00-22:30 window is not established\",\"Unix timestamps were not converted or checked against the incident window; the precise root-cause datetime is not determined\",\"Service-level and cpu KPI queries returned no data, and no traces or logs were examined\",\"Node CPU is low, so the throttling may reflect a tight container limit rather than the injected fault\"]}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "95f835bf2ecd6ac3dfd35531e80cd8f089c6a6544e7568be1ed93af4a05e0105",
+    "text_sha256": "95f835bf2ecd6ac3dfd35531e80cd8f089c6a6544e7568be1ed93af4a05e0105",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1_8R_Planning",
+  "logical_model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "package_sha256": "5b05219a5b2bedba9aec942d8dfef7d6b2e05e3a3f6d4767fc5373b51166e9e9",
+    "parents": [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:sonnet:A1_8R_Planning:D"
+    ],
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 4.570755,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 4734,
+            "output_token_details": {
+              "reasoning": 0
+            },
+            "output_tokens": 447,
+            "total_tokens": 5181
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "system_prompt_sha256": "81a5800500b3fafc23af4b7643e79a3d206c3ca6c80f6924514001ec85dc2a42"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_cause_probe_v0\",\"decision\":\"diagnosis\",\"predicted_fault_type\":\"Container CPU throttling / CPU resource saturation (CPU limit contention)\",\"predicted_component\":\"recommendationservice-0 (container on node-5)\",\"confidence\":\"low\",\"evidence_ids\":[\"E003\",\"E005\",\"E004\"],\"alternatives\":[\"Node-level disk I/O or iowait pressure on node-5 (iowait max 10.17, io.w_s max 301.5)\",\"Normal load variation with no real fault, since the node CPU is low (max 19.06)\",\"Fault in another service or component not examined, with recommendationservice-0 only a symptom\"],\"limitations\":[\"Observations for E003 and E005 are truncated in the middle, so memory, network and other KPIs were not visible\",\"Units are unverified and no baseline or fault-free comparison is available\",\"Throttling stats show a spike (throttled_periods max 126, throttled_seconds max about 13) but exact timing of onset relative to the 22:00-22:30 window is not established\",\"Unix timestamps were not converted or checked against the incident window; the precise root-cause datetime is not determined\",\"Service-level and cpu KPI queries returned no data, and no traces or logs were examined\",\"Node CPU is low, so the throttling may reflect a tight container limit rather than the injected fault\"]}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 4734,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 447,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "str",
+        "nontext_blocks": 0,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:sonnet:A1_8R_Planning:C",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "223d28b4fda423dceb779dddb04bb0343c90f94d7e2fecb57902bdfd08512814",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "C",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:sonnet:A1_8R_Planning:C",
+  "started_at_utc": "2026-11-16T12:14:29Z",
+  "status": "RECORDED_COMPLETE"
+}

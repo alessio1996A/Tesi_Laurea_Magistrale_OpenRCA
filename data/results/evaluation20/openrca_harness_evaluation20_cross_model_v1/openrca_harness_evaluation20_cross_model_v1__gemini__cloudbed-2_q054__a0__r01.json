@@ -1,0 +1,147 @@
+{
+  "case_id": "cloudbed-2_q054",
+  "cloudbed": "cloudbed-2",
+  "error": null,
+  "evaluation20_provenance": {
+    "git_commit": "e4845e7fe9a399e10dd2db6f320dfeaeeddf3379",
+    "model_key": "gemini",
+    "model_name": "gemini-3.5-flash-lite",
+    "plan_sha256": "d390d7acd3db6931c48a64bcd35757ebadf7a7dbdb12b718c1154b45e8757342",
+    "provider": "google",
+    "provider_max_retries": 0,
+    "provider_versions": {
+      "google-genai": "2.34.0",
+      "langchain-core": "1.7.1",
+      "langchain-google-genai": "4.4.2",
+      "langgraph": "1.2.18"
+    },
+    "run_id": "openrca_harness_evaluation20_cross_model_v1__gemini__cloudbed-2_q054__a0__r01"
+  },
+  "evidence_sha256": null,
+  "historical_variant": "A0",
+  "json_status": "valid_json",
+  "max_tool_rounds": 6,
+  "metrics": {
+    "duration_seconds": 124.579,
+    "end_to_end_seconds": 124.628,
+    "input_tokens": 32099,
+    "llm_calls": 7,
+    "output_tokens": 361,
+    "preprocessing_seconds": 0.0,
+    "token_usage_complete": true,
+    "tool_calls": 6,
+    "tool_rounds": 6,
+    "total_tokens": 32460
+  },
+  "model": "gemini-3.5-flash-lite",
+  "model_provider": "google",
+  "output_contract_mode": "v2_enforce",
+  "output_contract_v2": {
+    "chronological_order": null,
+    "contract": "openrca_v2_task_aware_v1",
+    "diagnosed_faults": 1,
+    "error": null,
+    "expected_faults": 1,
+    "extra_fields": [],
+    "required_fields": [
+      "root cause occurrence datetime",
+      "root cause component"
+    ],
+    "task_index": "task_5",
+    "temporal_outliers": [],
+    "timestamp_in_window": true,
+    "valid": true
+  },
+  "prediction": "{\"1\": {\"root cause occurrence datetime\": \"2022-03-21 12:46:26\", \"root cause component\": \"checkoutservice\"}}",
+  "query_index": 54,
+  "raw_response": "{\n  \"1\": {\n    \"root cause occurrence datetime\": \"2022-03-21 12:46:26\",\n    \"root cause component\": \"checkoutservice\"\n  }\n}",
+  "system_prompt_sha256": "79c7e6aafa6078f0051ab1f40eb63305fa2951ec63fee134831cc0b904f9eae8",
+  "task_index": "task_5",
+  "tool_trajectory": [
+    {
+      "nome": "tool_get_service_metrics",
+      "parametri": {
+        "end_unix": 1647838800,
+        "start_unix": 1647837000
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "risposta": "Intervallo Unix: 1647837000 - 1647838800\nServizi trovati: 11\nServizi mostrati: 11\n\n                   service  campioni  rr_media   sr_media   mrt_media      mrt_max\n            adservice-grpc        30     100.0  78.976228    2.389507     2.495516\n            adservice-http        30     100.0 100.000000    9.346181    13.281250\n          cartservice-grpc        30     100.0 100.000000    1.074851     1.243994\n      checkoutservice-grpc        30     100.0  97.360195 1942.383108 17327.900000\n      currencyservice-grpc        30     100.0 100.000000    0.172981     0.387628\n         emailservice-grpc        30     100.0 100.000000    1.044796     1.211538\n             frontend-http        30     100.0 100.000000  314.159458  2527.660664\n       paymentservice-grpc        30     100.0 100.000000    0.383669     0.763636\nproductcatalogservice-grpc        30     100.0 100.000000    3.411594     3.534004\nrecommendationservice-grpc        30     100.0 100.000000    3.080449     3.250000\n      shippingservice-grpc        30     100.0  99.474436    0.017032     0.071053",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_traces",
+      "parametri": {
+        "end_unix": 1647838800,
+        "min_duration_ms": 1000,
+        "start_unix": 1647837000
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_traces",
+      "risposta": "Intervallo: 1647837000 - 1647838800\nComponente: Tutti\nTrace ID: Tutti\nDurata Minima (ms): 1000\nSpan trovati: 135\nSpan mostrati: 30\n\n    timestamp           cmdb_id          span_id                         trace_id  duration                         operation_name      parent_span status_code\n1647838018788 checkoutservice-1 6f380ea86e773bcb dffc47fbf015c0ff38e0e76aec8dd064 60017.607 hipstershop.CheckoutService/PlaceOrder 72f949883e292514          13\n1647837986703 checkoutservice-1 56ba796db13fdd0c b69fe8b90176b6f5a2221a18fc707796 60014.110 hipstershop.CheckoutService/PlaceOrder 0ef802c89832e6f0          14\n1647838128841        frontend-1 303c59ddbff6bc6d 33a2809739abcd68215635aa24c45abc 60000.507             hipstershop.Frontend/Recv.              NaN          13\n1647838003880        frontend-0 cba08e6a9673dd8b 9684d6c001d1db46e20a1b162db6eb58 60000.401             hipstershop.Frontend/Recv.              NaN          13\n1647838002497        frontend-0 9f96720c926a94ee c20094e7fce859ef014a679716dd0c95 60000.398             hipstershop.Frontend/Recv.              NaN          13\n1647838072150        frontend-1 3058abec35b69d48 8f8afb46b60c9752a190e6708c86f7e5 60000.390             hipstershop.Frontend/Recv.              NaN          13\n1647838208267        frontend-2 1c627e442848ad11 ff9d80aadccd70447b1ecf90cc6df755 60000.378             hipstershop.Frontend/Recv.              NaN          13\n1647838122613        frontend-2 c5e2b7272456bbc7 afd3eabb8b9c89e2d4f67634fa55e55e 60000.358             hipstershop.Frontend/Recv.              NaN          13\n1647838018787        frontend-2 02a1715005443ee0 dffc47fbf015c0ff38e0e76aec8dd064 60000.343             hipstershop.Frontend/Recv.              NaN          13\n1647838244299        frontend-1 bdd8a88efb724193 123bfa76dbb2b65533e8dd4b85ab4d5c 60000.342             hipstershop.Frontend/Recv.              NaN          13\n1647838179605        frontend-2 e6d59f8c0d09ab4d ea4ad738eb248d186c8cb02e41b35411 60000.333             hipstershop.Frontend/Recv.              NaN          13\n1647838072642        frontend-2 ca7ffff9f103401c 896e53504319affb39e473cf29d7626e 60000.332             hipstershop.Frontend/Recv.              NaN          13\n1647838020037        frontend-2 825470f9c8ddeb9e 81a55cc5a4a8d5b99663245287488e00 60000.331             hipstershop.Frontend/Recv.              NaN          13\n1647838111832        frontend-2 aa0e1519e9c0448a 3a0c65ac173ad1433b5eb28e888d7eb0 60000.313             hipstershop.Frontend/Recv.              NaN          13\n1647838018607        frontend-0 b8f0cfe5b1372869 85c192c9679a89b03fce1abea88dd51c 60000.311             hipstershop.Frontend/Recv.              NaN          13\n1647838118687        frontend-2 187810bae933167a eae8edf62af69b15c9012513b3b52a43 60000.310             hipstershop.Frontend/Recv.              NaN          13\n1647838066405        frontend-1 6422be3cefa3e2a3 5d7374c48841327b996645d5a7f705bf 60000.279             hipstershop.Frontend/Recv.              NaN          13\n1647838170634        frontend-2 7bd4d351f5c6e5ca 1a7b591fef4a12803608df55f0071846 60000.275             hipstershop.Frontend/Recv.              NaN          13\n1647837986702        frontend-1 d33752d7a4e2c669 b69fe8b90176b6f5a2221a18fc707796 60000.266             hipstershop.Frontend/Recv.              NaN          13\n1647838123412        frontend-0 5b8a83490ac93a18 75ff0738b435d58a751db17bafe97402 60000.261             hipstershop.Frontend/Recv.              NaN          13\n1647838109633        frontend-0 b3b2dbb1b4291d04 ca59419f03026b60ce9d129e4c83c4b7 60000.259             hipstershop.Frontend/Recv.              NaN          13\n1647838244300 checkoutservice-2 918e8ffe9284589b 123bfa76dbb2b65533e8dd4b85ab4d5c 60000.238 hipstershop.CheckoutService/PlaceOrder 03ad35216eb62102          13\n1647838036693        frontend-0 c1e308d6a2c2de49 b8c5269d989044bd6c3c879758476fa5 60000.229             hipstershop.Frontend/Recv.              NaN          13\n1647838252660        frontend-0 927b7b4da1ea5d98 df9d8a3b2aba6f2c5938559114ffaa71 60000.223             hipstershop.Frontend/Recv.              NaN          13\n1647838002497        frontend-0 03d82cf5fd29d25d c20094e7fce859ef014a679716dd0c95 60000.034 hipstershop.CheckoutService/PlaceOrder 9f96720c926a94ee           1\n1647838002498 checkoutservice-0 09392eb4ef70c80d c20094e7fce859ef014a679716dd0c95 59999.991 hipstershop.CheckoutService/PlaceOrder 03d82cf5fd29d25d          14\n1647838122613        frontend-2 6d02773de310d527 afd3eabb8b9c89e2d4f67634fa55e55e 59999.976 hipstershop.CheckoutService/PlaceOrder c5e2b7272456bbc7           1\n1647838018787        frontend-2 72f949883e292514 dffc47fbf015c0ff38e0e76aec8dd064 59999.971 hipstershop.CheckoutService/PlaceOrder 02a1715005443ee0           1\n1647838072150        frontend-1 dc28b50d1dc1d9b2 8f8afb46b60c9752a190e6708c86f7e5 59999.954 hipstershop.CheckoutService/PlaceOrder 3058abec35b69d48           1\n1647838244299        frontend-1 03ad35216eb62102 123bfa76dbb2b65533e8dd4b85ab4d5c 59999.950 hipstershop.CheckoutService/PlaceOrder bdd8a88efb724193           1",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_traces",
+      "parametri": {
+        "end_unix": 1647837600,
+        "min_duration_ms": 1000,
+        "start_unix": 1647837000
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_traces",
+      "risposta": "Nessuna traccia per cmdb_id=None e trace_id=None.",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_traces",
+      "parametri": {
+        "end_unix": 1647837900,
+        "min_duration_ms": 1000,
+        "start_unix": 1647837600
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_traces",
+      "risposta": "Nessuna traccia per cmdb_id=None e trace_id=None.",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_traces",
+      "parametri": {
+        "end_unix": 1647838000,
+        "min_duration_ms": 1000,
+        "start_unix": 1647837800
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_traces",
+      "risposta": "Intervallo: 1647837800 - 1647838000\nComponente: Tutti\nTrace ID: Tutti\nDurata Minima (ms): 1000\nSpan trovati: 8\nSpan mostrati: 8\n\n    timestamp           cmdb_id          span_id                         trace_id  duration                         operation_name      parent_span status_code\n1647837986703 checkoutservice-1 56ba796db13fdd0c b69fe8b90176b6f5a2221a18fc707796 60014.110 hipstershop.CheckoutService/PlaceOrder 0ef802c89832e6f0          14\n1647837986702        frontend-1 d33752d7a4e2c669 b69fe8b90176b6f5a2221a18fc707796 60000.266             hipstershop.Frontend/Recv.              NaN          13\n1647837986702        frontend-1 0ef802c89832e6f0 b69fe8b90176b6f5a2221a18fc707796 59999.925 hipstershop.CheckoutService/PlaceOrder d33752d7a4e2c669           1\n1647837986732 checkoutservice-1 933cb63e79034129 b69fe8b90176b6f5a2221a18fc707796 59984.822  hipstershop.ShippingService/ShipOrder 56ba796db13fdd0c           1\n1647837992378        frontend-1 a19c13717757211d 1582b70c9f788ae8b0cb0529bfb694bc  2076.334             hipstershop.Frontend/Recv.              NaN           0\n1647837992378        frontend-1 f8ad6dffdc3ff4a5 1582b70c9f788ae8b0cb0529bfb694bc  2042.297 hipstershop.CheckoutService/PlaceOrder a19c13717757211d           0\n1647837992379 checkoutservice-2 c63f3fd5be3bb22f 1582b70c9f788ae8b0cb0529bfb694bc  2040.567 hipstershop.CheckoutService/PlaceOrder f8ad6dffdc3ff4a5           0\n1647837992399 checkoutservice-2 79fb109bf0e4dd20 1582b70c9f788ae8b0cb0529bfb694bc  2007.581   hipstershop.ShippingService/GetQuote c63f3fd5be3bb22f           0",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_traces",
+      "parametri": {
+        "end_unix": 1647837990,
+        "min_duration_ms": 1000,
+        "start_unix": 1647837800
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_traces",
+      "risposta": "Intervallo: 1647837800 - 1647837990\nComponente: Tutti\nTrace ID: Tutti\nDurata Minima (ms): 1000\nSpan trovati: 4\nSpan mostrati: 4\n\n    timestamp           cmdb_id          span_id                         trace_id  duration                         operation_name      parent_span status_code\n1647837986703 checkoutservice-1 56ba796db13fdd0c b69fe8b90176b6f5a2221a18fc707796 60014.110 hipstershop.CheckoutService/PlaceOrder 0ef802c89832e6f0          14\n1647837986702        frontend-1 d33752d7a4e2c669 b69fe8b90176b6f5a2221a18fc707796 60000.266             hipstershop.Frontend/Recv.              NaN          13\n1647837986702        frontend-1 0ef802c89832e6f0 b69fe8b90176b6f5a2221a18fc707796 59999.925 hipstershop.CheckoutService/PlaceOrder d33752d7a4e2c669           1\n1647837986732 checkoutservice-1 933cb63e79034129 b69fe8b90176b6f5a2221a18fc707796 59984.822  hipstershop.ShippingService/ShipOrder 56ba796db13fdd0c           1",
+      "tipo": "tool_result"
+    }
+  ],
+  "variant": "A0",
+  "variant_scheme": "current"
+}

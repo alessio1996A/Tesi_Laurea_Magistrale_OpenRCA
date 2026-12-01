@@ -1,0 +1,94 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-2_q045",
+  "claim_sha256": "9781df9eaeca60c09feacd0255b416de887e398e8dc48baf24fd5e54ff09c8b7",
+  "elapsed_seconds": 10.019,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-18T09:45:46Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":null,\"rule_name\":null,\"scope\":\"cloudbed-2, Unix window 1647820800-1647822600 (2022-03-21 08:00-08:30); the candidate scope was not established, so this is descriptive only\",\"evidence_ids\":[\"E002\",\"E003\",\"E004\",\"E005\",\"E006\",\"E007\",\"E011\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Any unit for a candidate signal cannot be verified. Every tool observation has units_verified=false, so no metric can be assigned a unit.\",\"A threshold cannot be derived from observed data. The bundle contains no baseline, healthy-period reference or justified cutoff, so any numeric threshold would be invented.\",\"Aggregation and window are not grounded in the evidence. Service-level rows (E003) are summaries with unknown definitions for columns such as rr_media, sr_media, mrt_media and mrt_max, and the window semantics are unstated.\",\"Cross-tier attribution is not supported. The service-level degradation (E003: frontend-http, productcatalogservice-grpc, recommendationservice-grpc) is not linked to a specific container or node by any verified observation.\",\"Log or trace evidence is missing or truncated. E004 and E006 are truncated, and E008, E009, E010 and E013 returned no matching data. No trace evidence exists for the window.\",\"The diagnosis is not ground truth. The bundle sets diagnosis_is_gt_verified=false, and the original instruction states that the root cause is unknown.\"],\"counterexamples\":[\"node-5 container metrics for the window were absent (E002: 'Nessun dato per cmdb_id=node-5'), so the apparent node-5 CPU activity in E006, E011 and E012 cannot be assumed to be the same component as the frontend or productcatalog degradation in E003.\",\"Frontend error logs (E005) cluster in a few seconds around 1647821922-1647821998, but the service-level summary (E003) reports frontend-http success-rate and latency aggregates over the full 30-sample window. The two are not shown to be the same event.\",\"productcatalogservice-grpc has sr_media 96.392405 and mrt_max 42277.777778 in E003, while productcatalogservice-0 container CPU samples (E006) show cfs-throttling counters at zero. A CPU-saturation explanation therefore conflicts with the observed throttling counters for that pod.\",\"Some high container CPU rows in E011 and E012 (for example node-5.adservice-0 maxima) occur at timestamps not shared with the service-level degradation, so temporal co-location is not established.\"],\"limitations\":[\"All 13 observations have units_verified=false; no KPI names, units or fault classes are confirmed by the bundler.\",\"Tool arguments were inconsistent across calls: some used cmdb_id=node-5 or productcatalogservice-0 while others used keyword or kpi_name filters, and some queries used different time windows (for example 1647822000-1647822600 or 1647822100-1647822560). Those observations cannot be combined directly.\",\"Several observations are truncated mid-stream (E004, E006, E007, E011, E012), so some rows and possibly relevant metrics were not visible.\",\"Only the errors in E005 (7 records) and the log sample in E004 are available as log evidence; E004 reports 43520 matching records but only 50 were shown.\",\"E001 returned only a usage prompt, so the parameter requirement was not satisfied for that call.\",\"No causal chain was verified. Detector-style observations (high or low values in summaries) are not proven root causes, and no proposed rule can be validated against labelled outcomes from this bundle.\"],\"pseudocode\":null}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "5043c8d3257f6e870c0d48e391915e48d19382b759e7e04df5df065849bda5f0",
+    "text_sha256": "5043c8d3257f6e870c0d48e391915e48d19382b759e7e04df5df065849bda5f0",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1_8R",
+  "logical_model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_dk_ablation_matrix_v0",
+  "provenance": {
+    "package_sha256": "cd5a4c31f5a4686a8c0d747a295b8542d2733e26a631e9129be9223d2cdd67e2",
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 9.835697,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 8756,
+            "output_token_details": {
+              "reasoning": 756
+            },
+            "output_tokens": 2012,
+            "total_tokens": 10768
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "source_d_record_sha256": "2e7077229d1fd6c19d6e7cdd056d057000a7a6cd7a844ba6dfd38ac5a26182d3",
+    "source_namespace": "data/rq2_v5_format_fair_v1",
+    "system_prompt_sha256": "7ffe92fab8e48230ef38e51ca8644b838a9f04788d8a7fa01c11401545446b63",
+    "variant": "K_NO_CAUSE"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":null,\"rule_name\":null,\"scope\":\"cloudbed-2, Unix window 1647820800-1647822600 (2022-03-21 08:00-08:30); the candidate scope was not established, so this is descriptive only\",\"evidence_ids\":[\"E002\",\"E003\",\"E004\",\"E005\",\"E006\",\"E007\",\"E011\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Any unit for a candidate signal cannot be verified. Every tool observation has units_verified=false, so no metric can be assigned a unit.\",\"A threshold cannot be derived from observed data. The bundle contains no baseline, healthy-period reference or justified cutoff, so any numeric threshold would be invented.\",\"Aggregation and window are not grounded in the evidence. Service-level rows (E003) are summaries with unknown definitions for columns such as rr_media, sr_media, mrt_media and mrt_max, and the window semantics are unstated.\",\"Cross-tier attribution is not supported. The service-level degradation (E003: frontend-http, productcatalogservice-grpc, recommendationservice-grpc) is not linked to a specific container or node by any verified observation.\",\"Log or trace evidence is missing or truncated. E004 and E006 are truncated, and E008, E009, E010 and E013 returned no matching data. No trace evidence exists for the window.\",\"The diagnosis is not ground truth. The bundle sets diagnosis_is_gt_verified=false, and the original instruction states that the root cause is unknown.\"],\"counterexamples\":[\"node-5 container metrics for the window were absent (E002: 'Nessun dato per cmdb_id=node-5'), so the apparent node-5 CPU activity in E006, E011 and E012 cannot be assumed to be the same component as the frontend or productcatalog degradation in E003.\",\"Frontend error logs (E005) cluster in a few seconds around 1647821922-1647821998, but the service-level summary (E003) reports frontend-http success-rate and latency aggregates over the full 30-sample window. The two are not shown to be the same event.\",\"productcatalogservice-grpc has sr_media 96.392405 and mrt_max 42277.777778 in E003, while productcatalogservice-0 container CPU samples (E006) show cfs-throttling counters at zero. A CPU-saturation explanation therefore conflicts with the observed throttling counters for that pod.\",\"Some high container CPU rows in E011 and E012 (for example node-5.adservice-0 maxima) occur at timestamps not shared with the service-level degradation, so temporal co-location is not established.\"],\"limitations\":[\"All 13 observations have units_verified=false; no KPI names, units or fault classes are confirmed by the bundler.\",\"Tool arguments were inconsistent across calls: some used cmdb_id=node-5 or productcatalogservice-0 while others used keyword or kpi_name filters, and some queries used different time windows (for example 1647822000-1647822600 or 1647822100-1647822560). Those observations cannot be combined directly.\",\"Several observations are truncated mid-stream (E004, E006, E007, E011, E012), so some rows and possibly relevant metrics were not visible.\",\"Only the errors in E005 (7 records) and the log sample in E004 are available as log evidence; E004 reports 43520 matching records but only 50 were shown.\",\"E001 returned only a usage prompt, so the parameter requirement was not satisfied for that call.\",\"No causal chain was verified. Detector-style observations (high or low values in summaries) are not proven root causes, and no proposed rule can be validated against labelled outcomes from this bundle.\"],\"pseudocode\":null}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 8756,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 2012,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:haiku:A1_8R:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "3f1d3505b0f3fe9c86da086e58a423b28a9693332113382e5e99fb2cdd76492f",
+  "runner_version": "rq2_dk_ablation_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "784277cc864eadf3ede7806f37f13af08979cfee",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:haiku:A1_8R:K",
+  "started_at_utc": "2026-11-18T09:45:36Z",
+  "status": "RECORDED_COMPLETE"
+}

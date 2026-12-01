@@ -1,0 +1,723 @@
+{
+  "case_strata": {
+    "cloudbed-1_q000": {
+      "labels": [
+        "container read I/O load"
+      ],
+      "stratum": "coperta"
+    },
+    "cloudbed-1_q003": {
+      "labels": [
+        "node memory consumption"
+      ],
+      "stratum": "coperta"
+    },
+    "cloudbed-1_q006": {
+      "labels": [
+        "container CPU load",
+        "node disk read I/O consumption"
+      ],
+      "stratum": "coperta"
+    },
+    "cloudbed-1_q012": {
+      "labels": [],
+      "stratum": "non_coperta"
+    },
+    "cloudbed-1_q015": {
+      "labels": [
+        "node disk write I/O consumption"
+      ],
+      "stratum": "coperta"
+    },
+    "cloudbed-1_q019": {
+      "labels": [
+        "node disk read I/O consumption"
+      ],
+      "stratum": "coperta"
+    },
+    "cloudbed-1_q023": {
+      "labels": [
+        "node disk space consumption"
+      ],
+      "stratum": "coperta"
+    },
+    "cloudbed-1_q026": {
+      "labels": [
+        "container CPU load"
+      ],
+      "stratum": "coperta"
+    },
+    "cloudbed-1_q058": {
+      "labels": [],
+      "stratum": "non_coperta"
+    },
+    "cloudbed-1_q062": {
+      "labels": [
+        "node disk space consumption"
+      ],
+      "stratum": "coperta"
+    },
+    "cloudbed-2_q028": {
+      "labels": [
+        "node disk write I/O consumption"
+      ],
+      "stratum": "coperta"
+    },
+    "cloudbed-2_q031": {
+      "labels": [],
+      "stratum": "non_coperta"
+    },
+    "cloudbed-2_q036": {
+      "labels": [
+        "node disk space consumption"
+      ],
+      "stratum": "coperta"
+    },
+    "cloudbed-2_q039": {
+      "labels": [
+        "container read I/O load"
+      ],
+      "stratum": "coperta"
+    },
+    "cloudbed-2_q044": {
+      "labels": [
+        "node CPU load"
+      ],
+      "stratum": "coperta"
+    },
+    "cloudbed-2_q047": {
+      "labels": [
+        "container memory load"
+      ],
+      "stratum": "coperta"
+    },
+    "cloudbed-2_q054": {
+      "labels": [],
+      "stratum": "non_coperta"
+    },
+    "cloudbed-2_q064": {
+      "labels": [
+        "node memory consumption"
+      ],
+      "stratum": "coperta"
+    },
+    "cloudbed-2_q069": {
+      "labels": [
+        "node disk space consumption"
+      ],
+      "stratum": "coperta"
+    },
+    "cloudbed-2_q074": {
+      "labels": [],
+      "stratum": "non_coperta"
+    }
+  },
+  "cases_per_stratum": {
+    "coperta": 15,
+    "non_coperta": 5
+  },
+  "cases_with_unknown_row_class": 5,
+  "covered_classes": [
+    "container CPU load",
+    "container memory load",
+    "container read I/O load",
+    "node CPU load",
+    "node memory consumption",
+    "node disk read I/O consumption",
+    "node disk write I/O consumption",
+    "node disk space consumption"
+  ],
+  "held_out_classes": [
+    "node CPU spike",
+    "container write I/O load",
+    "container process termination",
+    "container packet loss"
+  ],
+  "held_out_classes_found_in_evaluation_cases": 0,
+  "limits": [
+    "Post hoc: strati decisi dopo aver visto i risultati complessivi.",
+    "Strati piccoli, una esecuzione per cella: nessun intervallo.",
+    "Un guasto aggiuntivo di classe sconosciuta, in un incidente multiguasto senza motivo nei punti di punteggio, non e' visibile."
+  ],
+  "means": {
+    "gemini|coperta|A0": {
+      "mean": 0.03571428571428571,
+      "n": 14
+    },
+    "gemini|coperta|A1": {
+      "mean": 0.2053846153846154,
+      "n": 13
+    },
+    "gemini|coperta|A1_8R": {
+      "mean": 0.13166666666666668,
+      "n": 12
+    },
+    "gemini|coperta|A1_8R_Planning": {
+      "mean": 0.294,
+      "n": 15
+    },
+    "gemini|coperta|A1_PAVE": {
+      "mean": 0.31384615384615383,
+      "n": 13
+    },
+    "gemini|mista|A0": {
+      "mean": null,
+      "n": 0
+    },
+    "gemini|mista|A1": {
+      "mean": null,
+      "n": 0
+    },
+    "gemini|mista|A1_8R": {
+      "mean": null,
+      "n": 0
+    },
+    "gemini|mista|A1_8R_Planning": {
+      "mean": null,
+      "n": 0
+    },
+    "gemini|mista|A1_PAVE": {
+      "mean": null,
+      "n": 0
+    },
+    "gemini|non_coperta|A0": {
+      "mean": 0.2,
+      "n": 5
+    },
+    "gemini|non_coperta|A1": {
+      "mean": 0.1,
+      "n": 5
+    },
+    "gemini|non_coperta|A1_8R": {
+      "mean": 0.1,
+      "n": 5
+    },
+    "gemini|non_coperta|A1_8R_Planning": {
+      "mean": 0.0,
+      "n": 5
+    },
+    "gemini|non_coperta|A1_PAVE": {
+      "mean": 0.0,
+      "n": 4
+    },
+    "gemini|tutti|A0": {
+      "mean": 0.07894736842105263,
+      "n": 19
+    },
+    "gemini|tutti|A1": {
+      "mean": 0.1761111111111111,
+      "n": 18
+    },
+    "gemini|tutti|A1_8R": {
+      "mean": 0.1223529411764706,
+      "n": 17
+    },
+    "gemini|tutti|A1_8R_Planning": {
+      "mean": 0.2205,
+      "n": 20
+    },
+    "gemini|tutti|A1_PAVE": {
+      "mean": 0.24,
+      "n": 17
+    },
+    "haiku|coperta|A0": {
+      "mean": 0.16625,
+      "n": 8
+    },
+    "haiku|coperta|A1": {
+      "mean": 0.1975,
+      "n": 8
+    },
+    "haiku|coperta|A1_8R": {
+      "mean": 0.27666666666666667,
+      "n": 3
+    },
+    "haiku|coperta|A1_8R_Planning": {
+      "mean": 0.333,
+      "n": 10
+    },
+    "haiku|coperta|A1_PAVE": {
+      "mean": 0.5,
+      "n": 5
+    },
+    "haiku|mista|A0": {
+      "mean": null,
+      "n": 0
+    },
+    "haiku|mista|A1": {
+      "mean": null,
+      "n": 0
+    },
+    "haiku|mista|A1_8R": {
+      "mean": null,
+      "n": 0
+    },
+    "haiku|mista|A1_8R_Planning": {
+      "mean": null,
+      "n": 0
+    },
+    "haiku|mista|A1_PAVE": {
+      "mean": null,
+      "n": 0
+    },
+    "haiku|non_coperta|A0": {
+      "mean": 0.5,
+      "n": 3
+    },
+    "haiku|non_coperta|A1": {
+      "mean": null,
+      "n": 0
+    },
+    "haiku|non_coperta|A1_8R": {
+      "mean": 0.0,
+      "n": 3
+    },
+    "haiku|non_coperta|A1_8R_Planning": {
+      "mean": 0.0,
+      "n": 4
+    },
+    "haiku|non_coperta|A1_PAVE": {
+      "mean": 0.0,
+      "n": 2
+    },
+    "haiku|tutti|A0": {
+      "mean": 0.25727272727272726,
+      "n": 11
+    },
+    "haiku|tutti|A1": {
+      "mean": 0.1975,
+      "n": 8
+    },
+    "haiku|tutti|A1_8R": {
+      "mean": 0.13833333333333334,
+      "n": 6
+    },
+    "haiku|tutti|A1_8R_Planning": {
+      "mean": 0.23785714285714285,
+      "n": 14
+    },
+    "haiku|tutti|A1_PAVE": {
+      "mean": 0.35714285714285715,
+      "n": 7
+    },
+    "sonnet|coperta|A0": {
+      "mean": 0.16666666666666666,
+      "n": 6
+    },
+    "sonnet|coperta|A1": {
+      "mean": 0.4169230769230769,
+      "n": 13
+    },
+    "sonnet|coperta|A1_8R": {
+      "mean": 0.4938461538461538,
+      "n": 13
+    },
+    "sonnet|coperta|A1_8R_Planning": {
+      "mean": 0.4521428571428571,
+      "n": 14
+    },
+    "sonnet|coperta|A1_PAVE": {
+      "mean": 0.5275,
+      "n": 12
+    },
+    "sonnet|mista|A0": {
+      "mean": null,
+      "n": 0
+    },
+    "sonnet|mista|A1": {
+      "mean": null,
+      "n": 0
+    },
+    "sonnet|mista|A1_8R": {
+      "mean": null,
+      "n": 0
+    },
+    "sonnet|mista|A1_8R_Planning": {
+      "mean": null,
+      "n": 0
+    },
+    "sonnet|mista|A1_PAVE": {
+      "mean": null,
+      "n": 0
+    },
+    "sonnet|non_coperta|A0": {
+      "mean": 0.16666666666666666,
+      "n": 3
+    },
+    "sonnet|non_coperta|A1": {
+      "mean": 0.25,
+      "n": 4
+    },
+    "sonnet|non_coperta|A1_8R": {
+      "mean": 0.2,
+      "n": 5
+    },
+    "sonnet|non_coperta|A1_8R_Planning": {
+      "mean": 0.125,
+      "n": 4
+    },
+    "sonnet|non_coperta|A1_PAVE": {
+      "mean": 0.375,
+      "n": 4
+    },
+    "sonnet|tutti|A0": {
+      "mean": 0.16666666666666666,
+      "n": 9
+    },
+    "sonnet|tutti|A1": {
+      "mean": 0.3776470588235294,
+      "n": 17
+    },
+    "sonnet|tutti|A1_8R": {
+      "mean": 0.4122222222222222,
+      "n": 18
+    },
+    "sonnet|tutti|A1_8R_Planning": {
+      "mean": 0.3794444444444445,
+      "n": 18
+    },
+    "sonnet|tutti|A1_PAVE": {
+      "mean": 0.489375,
+      "n": 16
+    }
+  },
+  "multi_fault_cases": 3,
+  "official_evaluate_sha256": "9a1c235139266c32b0e95c7e9938591b8fe014aad4cde95580f73f13a54d53f1",
+  "official_scorer_commit": "2a481ae63cb045c3eadbeca9eddaa10ec1151979",
+  "paired_A1_8R_minus_A1": {
+    "gemini|coperta": {
+      "loss": 3,
+      "mean_difference": -0.0990909090909091,
+      "pairs": 11,
+      "tie": 8,
+      "win": 0
+    },
+    "gemini|mista": {
+      "loss": 0,
+      "mean_difference": null,
+      "pairs": 0,
+      "tie": 0,
+      "win": 0
+    },
+    "gemini|non_coperta": {
+      "loss": 0,
+      "mean_difference": 0.0,
+      "pairs": 5,
+      "tie": 5,
+      "win": 0
+    },
+    "gemini|tutti": {
+      "loss": 3,
+      "mean_difference": -0.068125,
+      "pairs": 16,
+      "tie": 13,
+      "win": 0
+    },
+    "haiku|coperta": {
+      "loss": 1,
+      "mean_difference": -0.08333333333333333,
+      "pairs": 3,
+      "tie": 2,
+      "win": 0
+    },
+    "haiku|mista": {
+      "loss": 0,
+      "mean_difference": null,
+      "pairs": 0,
+      "tie": 0,
+      "win": 0
+    },
+    "haiku|non_coperta": {
+      "loss": 0,
+      "mean_difference": null,
+      "pairs": 0,
+      "tie": 0,
+      "win": 0
+    },
+    "haiku|tutti": {
+      "loss": 1,
+      "mean_difference": -0.08333333333333333,
+      "pairs": 3,
+      "tie": 2,
+      "win": 0
+    },
+    "nota": "Il totale su piu' modelli conta lo stesso incidente tre volte: descrittivo, non indipendente.",
+    "sonnet|coperta": {
+      "loss": 2,
+      "mean_difference": -0.06818181818181818,
+      "pairs": 11,
+      "tie": 8,
+      "win": 1
+    },
+    "sonnet|mista": {
+      "loss": 0,
+      "mean_difference": null,
+      "pairs": 0,
+      "tie": 0,
+      "win": 0
+    },
+    "sonnet|non_coperta": {
+      "loss": 0,
+      "mean_difference": 0.0,
+      "pairs": 4,
+      "tie": 4,
+      "win": 0
+    },
+    "sonnet|tutti": {
+      "loss": 2,
+      "mean_difference": -0.05,
+      "pairs": 15,
+      "tie": 12,
+      "win": 1
+    },
+    "tutti_i_modelli": {
+      "coperta": {
+        "loss": 6,
+        "tie": 18,
+        "win": 1
+      },
+      "mista": {
+        "loss": 0,
+        "tie": 0,
+        "win": 0
+      },
+      "non_coperta": {
+        "loss": 0,
+        "tie": 9,
+        "win": 0
+      },
+      "tutti": {
+        "loss": 6,
+        "tie": 27,
+        "win": 1
+      }
+    }
+  },
+  "paired_A1_minus_A0": {
+    "gemini|coperta": {
+      "loss": 0,
+      "mean_difference": 0.18083333333333332,
+      "pairs": 12,
+      "tie": 8,
+      "win": 4
+    },
+    "gemini|mista": {
+      "loss": 0,
+      "mean_difference": null,
+      "pairs": 0,
+      "tie": 0,
+      "win": 0
+    },
+    "gemini|non_coperta": {
+      "loss": 1,
+      "mean_difference": -0.1,
+      "pairs": 5,
+      "tie": 4,
+      "win": 0
+    },
+    "gemini|tutti": {
+      "loss": 1,
+      "mean_difference": 0.09823529411764706,
+      "pairs": 17,
+      "tie": 12,
+      "win": 4
+    },
+    "haiku|coperta": {
+      "loss": 1,
+      "mean_difference": -0.041666666666666664,
+      "pairs": 6,
+      "tie": 4,
+      "win": 1
+    },
+    "haiku|mista": {
+      "loss": 0,
+      "mean_difference": null,
+      "pairs": 0,
+      "tie": 0,
+      "win": 0
+    },
+    "haiku|non_coperta": {
+      "loss": 0,
+      "mean_difference": null,
+      "pairs": 0,
+      "tie": 0,
+      "win": 0
+    },
+    "haiku|tutti": {
+      "loss": 1,
+      "mean_difference": -0.041666666666666664,
+      "pairs": 6,
+      "tie": 4,
+      "win": 1
+    },
+    "nota": "Il totale su piu' modelli conta lo stesso incidente tre volte: descrittivo, non indipendente.",
+    "sonnet|coperta": {
+      "loss": 1,
+      "mean_difference": 0.20833333333333334,
+      "pairs": 6,
+      "tie": 2,
+      "win": 3
+    },
+    "sonnet|mista": {
+      "loss": 0,
+      "mean_difference": null,
+      "pairs": 0,
+      "tie": 0,
+      "win": 0
+    },
+    "sonnet|non_coperta": {
+      "loss": 0,
+      "mean_difference": 0.16666666666666666,
+      "pairs": 3,
+      "tie": 2,
+      "win": 1
+    },
+    "sonnet|tutti": {
+      "loss": 1,
+      "mean_difference": 0.19444444444444445,
+      "pairs": 9,
+      "tie": 4,
+      "win": 4
+    },
+    "tutti_i_modelli": {
+      "coperta": {
+        "loss": 2,
+        "tie": 14,
+        "win": 8
+      },
+      "mista": {
+        "loss": 0,
+        "tie": 0,
+        "win": 0
+      },
+      "non_coperta": {
+        "loss": 1,
+        "tie": 6,
+        "win": 1
+      },
+      "tutti": {
+        "loss": 3,
+        "tie": 20,
+        "win": 9
+      }
+    }
+  },
+  "plan_sha256": "d390d7acd3db6931c48a64bcd35757ebadf7a7dbdb12b718c1154b45e8757342",
+  "provider_calls": 0,
+  "reproduction_check": {
+    "all_match": false,
+    "cells": {
+      "gemini|A0": {
+        "match": true,
+        "mean": 0.07894736842105263,
+        "mean_reported": 0.0789,
+        "n": 19,
+        "n_reported": 19
+      },
+      "gemini|A1": {
+        "match": false,
+        "mean": 0.1761111111111111,
+        "mean_reported": 0.1668,
+        "n": 18,
+        "n_reported": 19
+      },
+      "gemini|A1_8R": {
+        "match": false,
+        "mean": 0.1223529411764706,
+        "mean_reported": 0.1156,
+        "n": 17,
+        "n_reported": 18
+      },
+      "gemini|A1_8R_Planning": {
+        "match": true,
+        "mean": 0.2205,
+        "mean_reported": 0.2205,
+        "n": 20,
+        "n_reported": 20
+      },
+      "gemini|A1_PAVE": {
+        "match": false,
+        "mean": 0.24,
+        "mean_reported": 0.2147,
+        "n": 17,
+        "n_reported": 19
+      },
+      "haiku|A0": {
+        "match": false,
+        "mean": 0.25727272727272726,
+        "mean_reported": 0.1415,
+        "n": 11,
+        "n_reported": 20
+      },
+      "haiku|A1": {
+        "match": false,
+        "mean": 0.1975,
+        "mean_reported": 0.229,
+        "n": 8,
+        "n_reported": 20
+      },
+      "haiku|A1_8R": {
+        "match": false,
+        "mean": 0.13833333333333334,
+        "mean_reported": 0.275,
+        "n": 6,
+        "n_reported": 20
+      },
+      "haiku|A1_8R_Planning": {
+        "match": false,
+        "mean": 0.23785714285714285,
+        "mean_reported": 0.2415,
+        "n": 14,
+        "n_reported": 20
+      },
+      "haiku|A1_PAVE": {
+        "match": false,
+        "mean": 0.35714285714285715,
+        "mean_reported": 0.321,
+        "n": 7,
+        "n_reported": 20
+      },
+      "sonnet|A0": {
+        "match": false,
+        "mean": 0.16666666666666666,
+        "mean_reported": 0.1165,
+        "n": 9,
+        "n_reported": 20
+      },
+      "sonnet|A1": {
+        "match": false,
+        "mean": 0.3776470588235294,
+        "mean_reported": 0.396,
+        "n": 17,
+        "n_reported": 20
+      },
+      "sonnet|A1_8R": {
+        "match": false,
+        "mean": 0.4122222222222222,
+        "mean_reported": 0.4335,
+        "n": 18,
+        "n_reported": 20
+      },
+      "sonnet|A1_8R_Planning": {
+        "match": false,
+        "mean": 0.3794444444444445,
+        "mean_reported": 0.3665,
+        "n": 18,
+        "n_reported": 20
+      },
+      "sonnet|A1_PAVE": {
+        "match": false,
+        "mean": 0.489375,
+        "mean_reported": 0.504,
+        "n": 16,
+        "n_reported": 20
+      }
+    },
+    "note": "Se non coincide, i numeri per strato NON sono confrontabili con la tabella gia' riportata."
+  },
+  "runs_not_scored": {
+    "no_prediction": 85
+  },
+  "scope": "EVALUATION20, analisi post hoc esplorativa dei dati congelati.",
+  "version": "rq1_coverage_stratification_v1"
+}

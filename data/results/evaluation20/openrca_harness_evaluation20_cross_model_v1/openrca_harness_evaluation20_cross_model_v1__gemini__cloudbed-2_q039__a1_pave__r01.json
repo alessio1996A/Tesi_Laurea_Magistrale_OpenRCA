@@ -1,0 +1,246 @@
+{
+  "case_id": "cloudbed-2_q039",
+  "cloudbed": "cloudbed-2",
+  "error": null,
+  "evaluation20_provenance": {
+    "git_commit": "e4845e7fe9a399e10dd2db6f320dfeaeeddf3379",
+    "model_key": "gemini",
+    "model_name": "gemini-3.5-flash-lite",
+    "plan_sha256": "d390d7acd3db6931c48a64bcd35757ebadf7a7dbdb12b718c1154b45e8757342",
+    "provider": "google",
+    "provider_max_retries": 0,
+    "provider_versions": {
+      "google-genai": "2.34.0",
+      "langchain-core": "1.7.1",
+      "langchain-google-genai": "4.4.2",
+      "langgraph": "1.2.18"
+    },
+    "run_id": "openrca_harness_evaluation20_cross_model_v1__gemini__cloudbed-2_q039__a1_pave__r01"
+  },
+  "evidence_sha256": "e81e44d328a6db81b339aeece98482077dd00bce0f01fd92f331d6baaca7386f",
+  "exploration_round_limit": 4,
+  "historical_variant": "A1_VERIFY_ST",
+  "json_status": "invalid_v2_task_output: OutputContractError: JSON non analizzabile",
+  "max_tool_rounds": 6,
+  "max_verification_checks": 2,
+  "metrics": {
+    "duration_seconds": 87.172,
+    "end_to_end_seconds": 94.985,
+    "exploration_tool_rounds": 4,
+    "input_tokens": 47432,
+    "llm_calls": 5,
+    "output_tokens": 325,
+    "preprocessing_seconds": 7.763,
+    "token_usage_complete": true,
+    "tool_calls": 6,
+    "tool_rounds": 6,
+    "total_tokens": 47757,
+    "verification_tool_calls": 2,
+    "verification_tool_results": 2,
+    "verification_tool_rounds": 2
+  },
+  "model": "gemini-3.5-flash-lite",
+  "model_provider": "google",
+  "output_contract_mode": "v2_enforce",
+  "output_contract_v2": {
+    "chronological_order": null,
+    "contract": "openrca_v2_task_aware_v1",
+    "diagnosed_faults": null,
+    "error": "OutputContractError: JSON non analizzabile",
+    "expected_faults": 1,
+    "extra_fields": [],
+    "required_fields": [
+      "root cause reason"
+    ],
+    "task_index": "task_2",
+    "temporal_outliers": [],
+    "timestamp_in_window": null,
+    "valid": false
+  },
+  "prediction": null,
+  "query_index": 39,
+  "raw_response": "{\n  \"1\": {\n    \"root cause occurrence datetime\": \"2022-03-21\n 04:13:00\",\n    \"root cause component\": \"node-5.emailservice-2\",\n    \"root cause reason\": \"container memory load\"\n  }\n}",
+  "structural_temporal_context": {
+    "candidati_omessi_dal_report_regole": 0,
+    "causa_verificata": false,
+    "famiglie_potenzialmente_confrontabili": [
+      "cpu",
+      "memory",
+      "read_io"
+    ],
+    "nota": "Associazioni lessicali nodo-container e ordine dei segnali; non rappresentano una topologia di servizi verificata, un percorso di propagazione o una prova causale. L'assenza di una coppia non esclude un guasto.",
+    "propagazione_verificata": false,
+    "relazioni": [],
+    "relazioni_omesse_per_budget": 0,
+    "stato": "nessuna_relazione_osservata",
+    "totale_relazioni": 0,
+    "versione": "structural_temporal_context_v1"
+  },
+  "structural_temporal_context_sha256": "9d0f283f7729746810dffa6f261f3e22e8dbacb246c27186683522a550116fb9",
+  "system_prompt_sha256": "309f9b80b5073b5d476eea45f3fe065db0e2ca8ff0aec31958f4e2f6edb6f6fd",
+  "task_index": "task_2",
+  "tool_trajectory": [
+    {
+      "nome": "tool_get_logs",
+      "origine": "llm",
+      "parametri": {
+        "cmdb_id": "emailservice",
+        "end_unix": 1647808200,
+        "log_type": "service",
+        "start_unix": 1647806400
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "call_8531584566850469746"
+    },
+    {
+      "nome": "tool_get_logs",
+      "origine": "llm",
+      "risposta": "Intervallo Unix: 1647806400 - 1647808200\nTipo Log: service\nComponente: emailservice\nFiltro: Nessuna\nRecord trovati: 107\nRecord mostrati: 30\n\n              log_id  timestamp        cmdb_id                             log_name                                                                                                         value\nXbTqqH8B8vQa58bZwpK9 1647806428 emailservice-0 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\ngLTqqH8B8vQa58bZ3ZQM 1647806435 emailservice-0 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nFrTrqH8B8vQa58bZLpuo 1647806455 emailservice-2 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nRbTrqH8B8vQa58bZkKJ8 1647806476 emailservice-2 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nRrTrqH8B8vQa58bZkKJ8 1647806482 emailservice-2 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nirTrqH8B8vQa58bZ5KlB 1647806504 emailservice-1 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nVLTsqH8B8vQa58bZRLHn 1647806528 emailservice-1 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nW7TsqH8B8vQa58bZYrNt 1647806533 emailservice-1 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\ndbTsqH8B8vQa58bZxbun 1647806552 emailservice-0 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nd7TsqH8B8vQa58bZxbun 1647806561 emailservice-0 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nnLTtqH8B8vQa58bZTscL 1647806596 emailservice-0 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nG7TtqH8B8vQa58bZeMuc 1647806602 emailservice-2 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nZrTtqH8B8vQa58bZ29Mx 1647806626 emailservice-2 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\naLTtqH8B8vQa58bZ39Q3 1647806633 emailservice-2 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nirTuqH8B8vQa58bZStvB 1647806658 emailservice-1 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nHLTuqH8B8vQa58bZc-CL 1647806670 emailservice-0 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nI7TuqH8B8vQa58bZ-OoX 1647806702 emailservice-1 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\ncLTuqH8B8vQa58bZ_Orv 1647806705 emailservice-0 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nH7TvqH8B8vQa58bZLu4e 1647806718 emailservice-2 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\np7TvqH8B8vQa58bZrPcO 1647806746 emailservice-0 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nErTvqH8B8vQa58bZ2vu9 1647806764 emailservice-2 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nabTwqH8B8vQa58bZFf-a 1647806775 emailservice-2 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\ncbXwqH8B8vQa58bZkgoI 1647806802 emailservice-1 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nfLXwqH8B8vQa58bZrAwy 1647806816 emailservice-0 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nibXxqH8B8vQa58bZHhY- 1647806838 emailservice-1 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nirXxqH8B8vQa58bZHhY- 1647806839 emailservice-1 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nhLXxqH8B8vQa58bZMhkw 1647806848 emailservice-0 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nd7XxqH8B8vQa58bZiCBT 1647806873 emailservice-2 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nQ7XxqH8B8vQa58bZuyQa 1647806886 emailservice-0 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nx7XxqH8B8vQa58bZ8SiN 1647806897 emailservice-1 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.",
+      "tipo": "tool_result",
+      "tool_call_id": "call_8531584566850469746"
+    },
+    {
+      "nome": "tool_get_logs",
+      "origine": "llm",
+      "parametri": {
+        "cmdb_id": "emailservice",
+        "end_unix": 1647808200,
+        "keyword": "ERROR",
+        "log_type": "service",
+        "start_unix": 1647806400
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "call_6667897075455150872"
+    },
+    {
+      "nome": "tool_get_logs",
+      "origine": "llm",
+      "risposta": "Nessun log 'service' per cmdb_id=emailservice e keyword='ERROR'.",
+      "tipo": "tool_result",
+      "tool_call_id": "call_6667897075455150872"
+    },
+    {
+      "nome": "tool_get_logs",
+      "origine": "llm",
+      "parametri": {
+        "cmdb_id": "emailservice",
+        "end_unix": 1647808200,
+        "keyword": "Exception",
+        "log_type": "service",
+        "start_unix": 1647806400
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "call_10925499110339532402"
+    },
+    {
+      "nome": "tool_get_logs",
+      "origine": "llm",
+      "risposta": "Nessun log 'service' per cmdb_id=emailservice e keyword='Exception'.",
+      "tipo": "tool_result",
+      "tool_call_id": "call_10925499110339532402"
+    },
+    {
+      "nome": "tool_get_traces",
+      "origine": "llm",
+      "parametri": {
+        "cmdb_id": "emailservice",
+        "end_unix": 1647808200,
+        "min_duration_ms": 1000,
+        "start_unix": 1647806400
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "call_13179163283549483619"
+    },
+    {
+      "nome": "tool_get_traces",
+      "origine": "llm",
+      "risposta": "Nessuna traccia per cmdb_id=emailservice e trace_id=None.",
+      "tipo": "tool_result",
+      "tool_call_id": "call_13179163283549483619"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "origine": "planner",
+      "parametri": {
+        "cmdb_id": "node-5.emailservice-0",
+        "end_unix": 1647808200,
+        "start_unix": 1647806400
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "planner-check-0"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "origine": "planner",
+      "risposta": "Intervallo Unix (secondi): 1647806400 - 1647808200\nFiltro componente: node-5.emailservice-0\nFiltro KPI: Nessuno\nRecord analizzati: 1920\nGruppi componente/KPI trovati: 64\nGruppi mostrati: 64\n\n              cmdb_id                                        kpi_name  campioni        media       minimo  timestamp_minimo      massimo  timestamp_massimo  primo_valore  primo_timestamp  ultimo_valore  ultimo_timestamp\nnode-5.emailservice-0                       container_cpu_cfs_periods        30 6.933333e+01 3.000000e+01        1647808080 3.525000e+02         1647807300  4.300000e+01       1647806400   5.100000e+01        1647808140\nnode-5.emailservice-0             container_cpu_cfs_throttled_periods        30 2.266667e+00 0.000000e+00        1647806400 4.300000e+01         1647807360  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-0             container_cpu_cfs_throttled_seconds        30 4.117780e-01 0.000000e+00        1647806400 9.491209e+00         1647807360  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-0                  container_cpu_load_average_10s        30 0.000000e+00 0.000000e+00        1647806400 0.000000e+00         1647806400  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-0                    container_cpu_system_seconds        30 7.033300e-02 0.000000e+00        1647806400 1.230000e+00         1647807240  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-0                     container_cpu_usage_seconds        30 1.806310e-01 1.582000e-02        1647808080 1.978616e+00         1647807360  2.508800e-02       1647806400   2.762200e-02        1647808140\nnode-5.emailservice-0                      container_cpu_user_seconds        30 8.933300e-02 0.000000e+00        1647806820 1.600000e+00         1647807360  1.000000e-02       1647806400   1.000000e-02        1647808140\nnode-5.emailservice-0                      container_file_descriptors        30 1.100000e+01 9.500000e+00        1647806460 2.700000e+01         1647807240  1.000000e+01       1647806400   1.000000e+01        1647808140\nnode-5.emailservice-0                   container_fs_inodes./dev/vda1        30 6.666670e-01 0.000000e+00        1647806400 2.000000e+01         1647807240  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-0              container_fs_inodes_free./dev/vda1        30 0.000000e+00 0.000000e+00        1647806400 0.000000e+00         1647806400  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-0               container_fs_io_current./dev/vda1        30 0.000000e+00 0.000000e+00        1647806400 0.000000e+00         1647806400  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-0          container_fs_io_time_seconds./dev/vda1        30 0.000000e+00 0.000000e+00        1647806400 0.000000e+00         1647806400  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-0 container_fs_io_time_weighted_seconds./dev/vda1        30 0.000000e+00 0.000000e+00        1647806400 0.000000e+00         1647806400  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-0                 container_fs_limit_MB./dev/vda1        30 6.046307e+05 6.046307e+05        1647806400 6.046307e+05         1647806400  6.046307e+05       1647806400   6.046307e+05        1647808140\nnode-5.emailservice-0             container_fs_read_seconds./dev/vda1        30 0.000000e+00 0.000000e+00        1647806400 0.000000e+00         1647806400  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-0                     container_fs_reads./dev/vda        30 5.006000e+02 0.000000e+00        1647806400 7.627500e+03         1647807300  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-0                    container_fs_reads./dev/vda1        30 0.000000e+00 0.000000e+00        1647806400 0.000000e+00         1647806400  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-0                  container_fs_reads_MB./dev/vda        30 2.256759e+02 0.000000e+00        1647806400 3.450010e+03         1647807300  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-0             container_fs_reads_merged./dev/vda1        30 0.000000e+00 0.000000e+00        1647806400 0.000000e+00         1647806400  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-0             container_fs_sector_reads./dev/vda1        30 0.000000e+00 0.000000e+00        1647806400 0.000000e+00         1647806400  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-0            container_fs_sector_writes./dev/vda1        30 0.000000e+00 0.000000e+00        1647806400 0.000000e+00         1647806400  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-0                 container_fs_usage_MB./dev/vda1        30 5.642591e+01 4.449219e+00        1647806400 6.274180e+02         1647807300  4.449219e+00       1647806400   2.683203e+01        1647808140\nnode-5.emailservice-0            container_fs_write_seconds./dev/vda1        30 0.000000e+00 0.000000e+00        1647806400 0.000000e+00         1647806400  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-0                    container_fs_writes./dev/vda        30 4.550000e+01 0.000000e+00        1647806400 1.135000e+03         1647807240  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-0                   container_fs_writes./dev/vda1        30 0.000000e+00 0.000000e+00        1647806400 0.000000e+00         1647806400  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-0                 container_fs_writes_MB./dev/vda        30 1.969557e+01 0.000000e+00        1647806400 4.973691e+02         1647807240  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-0            container_fs_writes_merged./dev/vda1        30 0.000000e+00 0.000000e+00        1647806400 0.000000e+00         1647806400  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-0                             container_last_seen        30 1.647807e+09 1.647806e+09        1647806400 1.647808e+09         1647808140  1.647806e+09       1647806400   1.647808e+09        1647808140\nnode-5.emailservice-0                          container_memory_cache        30 6.295108e+07 1.511834e+07        1647806400 6.679224e+08         1647807240  1.511834e+07       1647806400   3.879322e+07        1647808140\nnode-5.emailservice-0                        container_memory_failcnt        30 0.000000e+00 0.000000e+00        1647806400 0.000000e+00         1647806400  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-0     container_memory_failures.container.pgfault        30 6.350800e+03 0.000000e+00        1647806400 9.265300e+04         1647807360  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-0  container_memory_failures.container.pgmajfault        30 6.666700e-02 0.000000e+00        1647806400 5.000000e-01         1647807180  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-0     container_memory_failures.hierarchy.pgfault        30 6.350800e+03 0.000000e+00        1647806400 9.265300e+04         1647807360  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-0  container_memory_failures.hierarchy.pgmajfault        30 6.666700e-02 0.000000e+00        1647806400 5.000000e-01         1647807180  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-0                    container_memory_mapped_file        30 3.739648e+06 3.739648e+06        1647806400 3.739648e+06         1647806400  3.739648e+06       1647806400   3.739648e+06        1647808140\nnode-5.emailservice-0                   container_memory_max_usage_MB        30 4.560619e+02 6.323438e+01        1647806400 7.997070e+02         1647807360  6.323438e+01       1647806400   7.997070e+02        1647808140\nnode-5.emailservice-0                            container_memory_rss        30 3.911817e+07 3.793715e+07        1647806400 5.676237e+07         1647807240  3.793715e+07       1647806400   3.793715e+07        1647808140\nnode-5.emailservice-0                           container_memory_swap        30 0.000000e+00 0.000000e+00        1647806400 0.000000e+00         1647806400  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-0                       container_memory_usage_MB        30 1.111300e+02 6.107812e+01        1647806400 7.217578e+02         1647807240  6.107812e+01       1647806400   8.811719e+01        1647808140\nnode-5.emailservice-0                 container_memory_working_set_MB        30 7.083079e+01 5.402344e+01        1647806400 1.146289e+02         1647807240  5.402344e+01       1647806400   8.098047e+01        1647808140\nnode-5.emailservice-0               container_network_receive_MB.eth0        30 3.960100e-02 1.853200e-02        1647806640 2.894690e-01         1647806820  2.198500e-02       1647806400   2.017700e-02        1647808140\nnode-5.emailservice-0           container_network_receive_errors.eth0        30 0.000000e+00 0.000000e+00        1647806400 0.000000e+00         1647806400  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-0          container_network_receive_packets.eth0        30 2.529833e+02 2.155000e+02        1647806640 3.295000e+02         1647806820  2.435000e+02       1647806400   2.265000e+02        1647808140\nnode-5.emailservice-0  container_network_receive_packets_dropped.eth0        30 0.000000e+00 0.000000e+00        1647806400 0.000000e+00         1647806400  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-0              container_network_transmit_MB.eth0        30 3.102470e-01 2.281570e-01        1647806760 3.982530e-01         1647806820  3.442840e-01       1647806400   2.998250e-01        1647808140\nnode-5.emailservice-0          container_network_transmit_errors.eth0        30 0.000000e+00 0.000000e+00        1647806400 0.000000e+00         1647806400  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-0         container_network_transmit_packets.eth0        30 1.766167e+02 1.460000e+02        1647806640 2.360000e+02         1647806820  1.975000e+02       1647806400   1.545000e+02        1647808140\nnode-5.emailservice-0 container_network_transmit_packets_dropped.eth0        30 0.000000e+00 0.000000e+00        1647806400 0.000000e+00         1647806400  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-0                               container_sockets        30 3.866667e+00 3.500000e+00        1647806460 4.000000e+00         1647806400  4.000000e+00       1647806400   4.000000e+00        1647808140\nnode-5.emailservice-0                       container_spec_cpu_period        30 1.000000e+05 1.000000e+05        1647806400 1.000000e+05         1647806400  1.000000e+05       1647806400   1.000000e+05        1647808140\nnode-5.emailservice-0                        container_spec_cpu_quota        30 4.000000e+04 4.000000e+04        1647806400 4.000000e+04         1647806400  4.000000e+04       1647806400   4.000000e+04        1647808140\nnode-5.emailservice-0                       container_spec_cpu_shares        30 2.040000e+02 2.040000e+02        1647806400 2.040000e+02         1647806400  2.040000e+02       1647806400   2.040000e+02        1647808140\nnode-5.emailservice-0                  container_spec_memory_limit_MB        30 1.025000e+03 1.025000e+03        1647806400 1.025000e+03         1647806400  1.025000e+03       1647806400   1.025000e+03        1647808140\nnode-5.emailservice-0      container_spec_memory_reservation_limit_MB        30 0.000000e+00 0.000000e+00        1647806400 0.000000e+00         1647806400  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-0             container_spec_memory_swap_limit_MB        30 1.025000e+03 1.025000e+03        1647806400 1.025000e+03         1647806400  1.025000e+03       1647806400   1.025000e+03        1647808140\nnode-5.emailservice-0                    container_start_time_seconds        30 1.647523e+09 1.647523e+09        1647806400 1.647523e+09         1647806400  1.647523e+09       1647806400   1.647523e+09        1647808140\nnode-5.emailservice-0                 container_tasks_state.iowaiting        30 0.000000e+00 0.000000e+00        1647806400 0.000000e+00         1647806400  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-0                   container_tasks_state.running        30 0.000000e+00 0.000000e+00        1647806400 0.000000e+00         1647806400  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-0                  container_tasks_state.sleeping        30 0.000000e+00 0.000000e+00        1647806400 0.000000e+00         1647806400  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-0                   container_tasks_state.stopped        30 0.000000e+00 0.000000e+00        1647806400 0.000000e+00         1647806400  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-0           container_tasks_state.uninterruptible        30 0.000000e+00 0.000000e+00        1647806400 0.000000e+00         1647806400  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-0                               container_threads        30 1.796667e+01 1.700000e+01        1647806400 3.200000e+01         1647807240  1.700000e+01       1647806400   1.700000e+01        1647808140\nnode-5.emailservice-0                           container_threads_max        30 0.000000e+00 0.000000e+00        1647806400 0.000000e+00         1647806400  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-0           container_ulimits_soft.max_open_files        30 6.553600e+04 6.553600e+04        1647806400 6.553600e+04         1647806400  6.553600e+04       1647806400   6.553600e+04        1647808140",
+      "tipo": "tool_result",
+      "tool_call_id": "planner-check-0"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "origine": "planner",
+      "parametri": {
+        "cmdb_id": "node-5.emailservice-1",
+        "end_unix": 1647808200,
+        "start_unix": 1647806400
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "planner-check-1"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "origine": "planner",
+      "risposta": "Intervallo Unix (secondi): 1647806400 - 1647808200\nFiltro componente: node-5.emailservice-1\nFiltro KPI: Nessuno\nRecord analizzati: 1920\nGruppi componente/KPI trovati: 64\nGruppi mostrati: 64\n\n              cmdb_id                                        kpi_name  campioni        media       minimo  timestamp_minimo      massimo  timestamp_massimo  primo_valore  primo_timestamp  ultimo_valore  ultimo_timestamp\nnode-5.emailservice-1                       container_cpu_cfs_periods        30 6.765000e+01 3.100000e+01        1647806760 3.470000e+02         1647807300  4.400000e+01       1647806400   3.400000e+01        1647808140\nnode-5.emailservice-1             container_cpu_cfs_throttled_periods        30 2.266667e+00 0.000000e+00        1647806400 3.200000e+01         1647807360  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-1             container_cpu_cfs_throttled_seconds        30 3.269990e-01 0.000000e+00        1647806400 5.446691e+00         1647807360  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-1                  container_cpu_load_average_10s        30 0.000000e+00 0.000000e+00        1647806400 0.000000e+00         1647806400  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-1                    container_cpu_system_seconds        30 6.500000e-02 0.000000e+00        1647806400 8.300000e-01         1647807240  0.000000e+00       1647806400   5.000000e-03        1647808140\nnode-5.emailservice-1                     container_cpu_usage_seconds        30 1.740670e-01 1.726500e-02        1647807120 1.443072e+00         1647807360  2.265300e-02       1647806400   2.042700e-02        1647808140\nnode-5.emailservice-1                      container_cpu_user_seconds        30 8.983300e-02 0.000000e+00        1647806640 1.185000e+00         1647807360  5.000000e-03       1647806400   5.000000e-03        1647808140\nnode-5.emailservice-1                      container_file_descriptors        30 1.188333e+01 9.500000e+00        1647806460 2.800000e+01         1647807240  1.000000e+01       1647806400   1.100000e+01        1647808140\nnode-5.emailservice-1                   container_fs_inodes./dev/vda1        30 3.333300e-02 0.000000e+00        1647806400 5.000000e-01         1647807180  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-1              container_fs_inodes_free./dev/vda1        30 0.000000e+00 0.000000e+00        1647806400 0.000000e+00         1647806400  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-1               container_fs_io_current./dev/vda1        30 0.000000e+00 0.000000e+00        1647806400 0.000000e+00         1647806400  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-1          container_fs_io_time_seconds./dev/vda1        30 0.000000e+00 0.000000e+00        1647806400 0.000000e+00         1647806400  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-1 container_fs_io_time_weighted_seconds./dev/vda1        30 0.000000e+00 0.000000e+00        1647806400 0.000000e+00         1647806400  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-1                 container_fs_limit_MB./dev/vda1        30 6.046307e+05 6.046307e+05        1647806400 6.046307e+05         1647806400  6.046307e+05       1647806400   6.046307e+05        1647808140\nnode-5.emailservice-1             container_fs_read_seconds./dev/vda1        30 0.000000e+00 0.000000e+00        1647806400 0.000000e+00         1647806400  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-1                     container_fs_reads./dev/vda        30 5.388333e+02 0.000000e+00        1647806400 7.365500e+03         1647807300  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-1                    container_fs_reads./dev/vda1        30 0.000000e+00 0.000000e+00        1647806400 0.000000e+00         1647806400  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-1                  container_fs_reads_MB./dev/vda        30 2.349445e+02 0.000000e+00        1647806400 3.335059e+03         1647807300  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-1             container_fs_reads_merged./dev/vda1        30 0.000000e+00 0.000000e+00        1647806400 0.000000e+00         1647806400  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-1             container_fs_sector_reads./dev/vda1        30 0.000000e+00 0.000000e+00        1647806400 0.000000e+00         1647806400  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-1            container_fs_sector_writes./dev/vda1        30 0.000000e+00 0.000000e+00        1647806400 0.000000e+00         1647806400  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-1                 container_fs_usage_MB./dev/vda1        30 5.905853e+01 2.682031e+01        1647806400 5.103047e+02         1647807240  2.682031e+01       1647806400   2.683203e+01        1647808140\nnode-5.emailservice-1            container_fs_write_seconds./dev/vda1        30 0.000000e+00 0.000000e+00        1647806400 0.000000e+00         1647806400  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-1                    container_fs_writes./dev/vda        30 4.476667e+01 0.000000e+00        1647806400 7.470000e+02         1647807240  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-1                   container_fs_writes./dev/vda1        30 0.000000e+00 0.000000e+00        1647806400 0.000000e+00         1647806400  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-1                 container_fs_writes_MB./dev/vda        30 1.965651e+01 0.000000e+00        1647806400 3.288340e+02         1647807240  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-1            container_fs_writes_merged./dev/vda1        30 0.000000e+00 0.000000e+00        1647806400 0.000000e+00         1647806400  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-1                             container_last_seen        30 1.647807e+09 1.647806e+09        1647806400 1.647808e+09         1647808140  1.647806e+09       1647806400   1.647808e+09        1647808140\nnode-5.emailservice-1                          container_memory_cache        30 8.749322e+07 3.599974e+07        1647806400 6.846956e+08         1647807240  3.599974e+07       1647806400   5.566874e+07        1647808140\nnode-5.emailservice-1                        container_memory_failcnt        30 1.332858e+06 1.332858e+06        1647806400 1.332858e+06         1647806400  1.332858e+06       1647806400   1.332858e+06        1647808140\nnode-5.emailservice-1     container_memory_failures.container.pgfault        30 6.059667e+03 0.000000e+00        1647806400 6.540250e+04         1647807360  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-1  container_memory_failures.container.pgmajfault        30 1.266667e+00 0.000000e+00        1647806400 1.850000e+01         1647807180  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-1     container_memory_failures.hierarchy.pgfault        30 6.059667e+03 0.000000e+00        1647806400 6.540250e+04         1647807360  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-1  container_memory_failures.hierarchy.pgmajfault        30 1.266667e+00 0.000000e+00        1647806400 1.850000e+01         1647807180  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-1                    container_memory_mapped_file        30 5.324800e+03 0.000000e+00        1647806460 6.963200e+04         1647807240  2.048000e+04       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-1                   container_memory_max_usage_MB        30 1.025000e+03 1.025000e+03        1647806400 1.025000e+03         1647806400  1.025000e+03       1647806400   1.025000e+03        1647808140\nnode-5.emailservice-1                            container_memory_rss        30 4.011343e+07 3.791258e+07        1647806400 7.825818e+07         1647807300  3.791258e+07       1647806400   3.791258e+07        1647808140\nnode-5.emailservice-1                           container_memory_swap        30 0.000000e+00 0.000000e+00        1647806400 0.000000e+00         1647806400  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-1                       container_memory_usage_MB        30 1.507987e+02 9.911328e+01        1647806400 7.396934e+02         1647807240  9.911328e+01       1647806400   1.183242e+02        1647808140\nnode-5.emailservice-1                 container_memory_working_set_MB        30 9.732292e+01 8.387891e+01        1647806400 1.387129e+02         1647807300  8.387891e+01       1647806400   1.059688e+02        1647808140\nnode-5.emailservice-1               container_network_receive_MB.eth0        30 4.052800e-02 1.977600e-02        1647807180 5.546960e-01         1647806700  2.395100e-02       1647806400   2.465200e-02        1647808140\nnode-5.emailservice-1           container_network_receive_errors.eth0        30 0.000000e+00 0.000000e+00        1647806400 0.000000e+00         1647806400  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-1          container_network_receive_packets.eth0        30 2.672333e+02 2.280000e+02        1647807180 3.900000e+02         1647806700  2.815000e+02       1647806400   2.845000e+02        1647808140\nnode-5.emailservice-1  container_network_receive_packets_dropped.eth0        30 0.000000e+00 0.000000e+00        1647806400 0.000000e+00         1647806400  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-1              container_network_transmit_MB.eth0        30 3.074660e-01 2.983190e-01        1647808020 3.531680e-01         1647806700  3.189930e-01       1647806400   3.041850e-01        1647808140\nnode-5.emailservice-1          container_network_transmit_errors.eth0        30 0.000000e+00 0.000000e+00        1647806400 0.000000e+00         1647806400  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-1         container_network_transmit_packets.eth0        30 1.802167e+02 1.515000e+02        1647807180 2.965000e+02         1647806700  1.990000e+02       1647806400   1.905000e+02        1647808140\nnode-5.emailservice-1 container_network_transmit_packets_dropped.eth0        30 0.000000e+00 0.000000e+00        1647806400 0.000000e+00         1647806400  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-1                               container_sockets        30 4.666667e+00 3.500000e+00        1647806460 5.000000e+00         1647806520  4.000000e+00       1647806400   5.000000e+00        1647808140\nnode-5.emailservice-1                       container_spec_cpu_period        30 1.000000e+05 1.000000e+05        1647806400 1.000000e+05         1647806400  1.000000e+05       1647806400   1.000000e+05        1647808140\nnode-5.emailservice-1                        container_spec_cpu_quota        30 4.000000e+04 4.000000e+04        1647806400 4.000000e+04         1647806400  4.000000e+04       1647806400   4.000000e+04        1647808140\nnode-5.emailservice-1                       container_spec_cpu_shares        30 2.040000e+02 2.040000e+02        1647806400 2.040000e+02         1647806400  2.040000e+02       1647806400   2.040000e+02        1647808140\nnode-5.emailservice-1                  container_spec_memory_limit_MB        30 1.025000e+03 1.025000e+03        1647806400 1.025000e+03         1647806400  1.025000e+03       1647806400   1.025000e+03        1647808140\nnode-5.emailservice-1      container_spec_memory_reservation_limit_MB        30 0.000000e+00 0.000000e+00        1647806400 0.000000e+00         1647806400  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-1             container_spec_memory_swap_limit_MB        30 1.025000e+03 1.025000e+03        1647806400 1.025000e+03         1647806400  1.025000e+03       1647806400   1.025000e+03        1647808140\nnode-5.emailservice-1                    container_start_time_seconds        30 1.647523e+09 1.647523e+09        1647806400 1.647523e+09         1647806400  1.647523e+09       1647806400   1.647523e+09        1647808140\nnode-5.emailservice-1                 container_tasks_state.iowaiting        30 0.000000e+00 0.000000e+00        1647806400 0.000000e+00         1647806400  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-1                   container_tasks_state.running        30 0.000000e+00 0.000000e+00        1647806400 0.000000e+00         1647806400  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-1                  container_tasks_state.sleeping        30 0.000000e+00 0.000000e+00        1647806400 0.000000e+00         1647806400  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-1                   container_tasks_state.stopped        30 0.000000e+00 0.000000e+00        1647806400 0.000000e+00         1647806400  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-1           container_tasks_state.uninterruptible        30 0.000000e+00 0.000000e+00        1647806400 0.000000e+00         1647806400  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-1                               container_threads        30 1.820000e+01 1.700000e+01        1647806400 3.350000e+01         1647807300  1.700000e+01       1647806400   1.700000e+01        1647808140\nnode-5.emailservice-1                           container_threads_max        30 0.000000e+00 0.000000e+00        1647806400 0.000000e+00         1647806400  0.000000e+00       1647806400   0.000000e+00        1647808140\nnode-5.emailservice-1           container_ulimits_soft.max_open_files        30 6.553600e+04 6.553600e+04        1647806400 6.553600e+04         1647806400  6.553600e+04       1647806400   6.553600e+04        1647808140",
+      "tipo": "tool_result",
+      "tool_call_id": "planner-check-1"
+    }
+  ],
+  "variant": "A1_PAVE",
+  "variant_scheme": "current",
+  "verification": {
+    "causa_verificata": false,
+    "nota": "Controlli deterministici pre-finalizzazione: nessuna verifica causale garantita.",
+    "piano": [
+      {
+        "arguments": {
+          "cmdb_id": "node-5.emailservice-0",
+          "end_unix": 1647808200,
+          "start_unix": 1647806400
+        },
+        "candidate_index": 0,
+        "category": "container CPU load",
+        "component": "node-5.emailservice-0",
+        "provenance": "regole_diagnostiche_v0.candidati_riportati[0]",
+        "rule_id": "R01",
+        "scope": "container",
+        "signal_interval_unix": [
+          1647807180,
+          1647807300
+        ],
+        "tool": "tool_get_container_metrics"
+      },
+      {
+        "arguments": {
+          "cmdb_id": "node-5.emailservice-1",
+          "end_unix": 1647808200,
+          "start_unix": 1647806400
+        },
+        "candidate_index": 1,
+        "category": "container CPU load",
+        "component": "node-5.emailservice-1",
+        "provenance": "regole_diagnostiche_v0.candidati_riportati[1]",
+        "rule_id": "R01",
+        "scope": "container",
+        "signal_interval_unix": [
+          1647807180,
+          1647807300
+        ],
+        "tool": "tool_get_container_metrics"
+      }
+    ],
+    "risposte_tool_del_planner": 2,
+    "stato_piano": "proposte_non_eseguite",
+    "tool_chiamati_dal_planner": 2,
+    "versione": "pre_finalization_verification_v1"
+  }
+}

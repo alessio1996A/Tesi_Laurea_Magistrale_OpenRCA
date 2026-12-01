@@ -1,0 +1,90 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-2_q045",
+  "claim_sha256": "a48a55f2fe2bddfbdca3f0e9ffc064a159b73e11e332487975ceeb772e17d1e9",
+  "elapsed_seconds": 1.585,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T12:30:45Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\n  \"schema_version\": \"rq2_candidate_rule_v0\",\n  \"status\": \"insufficient_evidence\",\n  \"hypothesized_fault_type\": null,\n  \"rule_name\": null,\n  \"scope\": null,\n  \"evidence_ids\": [\n    \"E001\",\n    \"E002\",\n    \"E003\",\n    \"E004\"\n  ],\n  \"required_signals\": [],\n  \"conditions\": [],\n  \"combination\": null,\n  \"abstain_when\": [\n    \"The available evidence contains text logs and trace samples showing span durations and error messages, but lacks explicit numeric metric series (such as counter or gauge metrics with defined units) required to construct deterministic time-window threshold rules.\"\n  ],\n  \"counterexamples\": [],\n  \"limitations\": [\n    \"No quantitative metrics or measurement units were provided in the evidence bundle.\",\n    \"Rules cannot be deterministically evaluated without metric names, units, and aggregation functions.\"\n  ],\n  \"pseudocode\": null\n}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "b5a97d2528563c3cb816bc948a88f32d8493b5211a862ef2ccf791edc290f89e",
+    "text_sha256": "b5a97d2528563c3cb816bc948a88f32d8493b5211a862ef2ccf791edc290f89e",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1",
+  "logical_model": "gemini",
+  "model_id": "gemini-3.5-flash-lite",
+  "model_provider": "google",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "package_sha256": "67202e08842dcba4ad4692557fadf95c12ef68e43511a9f4dd1597253b819ac7",
+    "parents": [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:gemini:A1:C",
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:gemini:A1:D"
+    ],
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 1.526527,
+          "finish_reason": "STOP",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "input_tokens": 4404,
+            "output_token_details": null,
+            "output_tokens": 242,
+            "total_tokens": 4646
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "system_prompt_sha256": "0935e2b7232715b623bb174f0a059387659f8d9bc7939804c8a372d8aa27ba71"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\n  \"schema_version\": \"rq2_candidate_rule_v0\",\n  \"status\": \"insufficient_evidence\",\n  \"hypothesized_fault_type\": null,\n  \"rule_name\": null,\n  \"scope\": null,\n  \"evidence_ids\": [\n    \"E001\",\n    \"E002\",\n    \"E003\",\n    \"E004\"\n  ],\n  \"required_signals\": [],\n  \"conditions\": [],\n  \"combination\": null,\n  \"abstain_when\": [\n    \"The available evidence contains text logs and trace samples showing span durations and error messages, but lacks explicit numeric metric series (such as counter or gauge metrics with defined units) required to construct deterministic time-window threshold rules.\"\n  ],\n  \"counterexamples\": [],\n  \"limitations\": [\n    \"No quantitative metrics or measurement units were provided in the evidence bundle.\",\n    \"Rules cannot be deterministically evaluated without metric names, units, and aggregation functions.\"\n  ],\n  \"pseudocode\": null\n}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 4404,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 242,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 0,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:gemini:A1:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "ecbb317f1cbfb2d4566b8a9f05bc7fe0b6b0821850544b0729468063da9681ff",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:gemini:A1:K",
+  "started_at_utc": "2026-11-16T12:30:44Z",
+  "status": "RECORDED_COMPLETE"
+}

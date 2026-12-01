@@ -1,0 +1,94 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-2_q026",
+  "claim_sha256": "71128dae36dae948c4ae2c57f74e870aa6c58850e554bb280e594d8efd058133",
+  "elapsed_seconds": 10.23,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-18T09:43:43Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":null,\"rule_name\":null,\"scope\":\"cloudbed-2, window 1647784800-1647786600 (2022-03-20 22:00-22:30 UTC); nodes node-1, node-5, node-6 and containers under node-5 (recommendationservice-0/1/2)\",\"evidence_ids\":[\"E001\",\"E002\",\"E003\",\"E004\",\"E005\",\"E006\",\"E007\",\"E008\",\"E009\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"No candidate rule can be specified: the only I/O-related signals (system.io.w_s, system.io.w_await) are observed on both node-5 and node-6 over the same window, so they do not separate a faulty node from a healthy one.\",\"The observed I/O pattern is not shown to coincide with the reported failure, because no failure-time symptom (error log, latency, or request failure) is present in the evidence, and the failure window is not localized to any sub-interval.\",\"Units of system.io.w_s, system.io.w_await, system.disk.used, and system.cpu.pct_usage are not verified (units_verified=false for all evidence), so no threshold can be defined without inventing units.\",\"The service log query for node-5 (E006) returned no records, so the log stream cannot confirm or exclude a service-level fault.\",\"Container metrics for node-5 recommendationservice (E007-E009) show cfs throttling and CPU usage values without a clear excursion that is tied to a fault signature, and no baseline or comparison window was retrieved.\"],\"counterexamples\":[\"node-6 shows a higher mean system.io.w_s (95.65) than node-5 (78.82) over the same window (E004, E005), so a write-I/O threshold would flag the healthy-looking node as strongly as the candidate node.\",\"node-5 system.io.w_await maximum (79.74) and node-6 maximum (84.99) are similar, so await alone does not single out one node.\",\"node-5 disk usage is low relative to total capacity (mean system.disk.used 4.58e7 against system.disk.total 6.19e8, E001), so a capacity-exhaustion explanation is not supported by this evidence.\",\"node-5 system.cpu.pct_usage stays low (mean 9.45, max 19.06, E004), which argues against a CPU-saturation explanation on node-5.\",\"Within-window averages cannot show whether I/O spikes occurred during the 22:00-22:30 failure or outside it, because each query covers one 30-sample window with no per-minute breakdown.\"],\"limitations\":[\"Evidence comes from a single 1800-second window with 30 samples per KPI; the failure timing inside the window is unknown, so the root cause datetime requested by the instruction cannot be pinpointed from this evidence.\",\"Observations were truncated in the middle (truncated=true for E001, E002, E003, E007, E008, E009), so some KPIs and containers may be missing.\",\"No baseline window, peer comparison, or time-series resolution was retrieved; all statistics are summary values (mean, min, max, first and last timestamps).\",\"Tool outputs are untrusted observations, and no causal diagnosis is verified (diagnosis_is_gt_verified=false); any detector observation here is not a proven root cause.\",\"The log query was restricted to log_type 'service' with keyword 'None' (E006), so other log types were not checked.\",\"Units and aggregation semantics of the w_s and w_await KPIs are not established, so no threshold is set here.\"],\"pseudocode\":null}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "0c2ee9a85a9dac17d850e1e3ef46f3e70d590a91c3b9b091ec23fdd864e20b50",
+    "text_sha256": "0c2ee9a85a9dac17d850e1e3ef46f3e70d590a91c3b9b091ec23fdd864e20b50",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1_8R_Planning",
+  "logical_model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_dk_ablation_matrix_v0",
+  "provenance": {
+    "package_sha256": "97a2cce5269f5e6c5c12b7efb6493a250ab90e3c702e70249a8e8ef9805f2fc1",
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 10.110195,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 9984,
+            "output_token_details": {
+              "reasoning": 866
+            },
+            "output_tokens": 2048,
+            "total_tokens": 12032
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "source_d_record_sha256": "4a09b3d169eab9cb607aaff36eeafd049cedf28ff4712a84b4bd12dac0e6ad51",
+    "source_namespace": "data/rq2_v5_format_fair_v1",
+    "system_prompt_sha256": "7ffe92fab8e48230ef38e51ca8644b838a9f04788d8a7fa01c11401545446b63",
+    "variant": "K_NO_CAUSE"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":null,\"rule_name\":null,\"scope\":\"cloudbed-2, window 1647784800-1647786600 (2022-03-20 22:00-22:30 UTC); nodes node-1, node-5, node-6 and containers under node-5 (recommendationservice-0/1/2)\",\"evidence_ids\":[\"E001\",\"E002\",\"E003\",\"E004\",\"E005\",\"E006\",\"E007\",\"E008\",\"E009\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"No candidate rule can be specified: the only I/O-related signals (system.io.w_s, system.io.w_await) are observed on both node-5 and node-6 over the same window, so they do not separate a faulty node from a healthy one.\",\"The observed I/O pattern is not shown to coincide with the reported failure, because no failure-time symptom (error log, latency, or request failure) is present in the evidence, and the failure window is not localized to any sub-interval.\",\"Units of system.io.w_s, system.io.w_await, system.disk.used, and system.cpu.pct_usage are not verified (units_verified=false for all evidence), so no threshold can be defined without inventing units.\",\"The service log query for node-5 (E006) returned no records, so the log stream cannot confirm or exclude a service-level fault.\",\"Container metrics for node-5 recommendationservice (E007-E009) show cfs throttling and CPU usage values without a clear excursion that is tied to a fault signature, and no baseline or comparison window was retrieved.\"],\"counterexamples\":[\"node-6 shows a higher mean system.io.w_s (95.65) than node-5 (78.82) over the same window (E004, E005), so a write-I/O threshold would flag the healthy-looking node as strongly as the candidate node.\",\"node-5 system.io.w_await maximum (79.74) and node-6 maximum (84.99) are similar, so await alone does not single out one node.\",\"node-5 disk usage is low relative to total capacity (mean system.disk.used 4.58e7 against system.disk.total 6.19e8, E001), so a capacity-exhaustion explanation is not supported by this evidence.\",\"node-5 system.cpu.pct_usage stays low (mean 9.45, max 19.06, E004), which argues against a CPU-saturation explanation on node-5.\",\"Within-window averages cannot show whether I/O spikes occurred during the 22:00-22:30 failure or outside it, because each query covers one 30-sample window with no per-minute breakdown.\"],\"limitations\":[\"Evidence comes from a single 1800-second window with 30 samples per KPI; the failure timing inside the window is unknown, so the root cause datetime requested by the instruction cannot be pinpointed from this evidence.\",\"Observations were truncated in the middle (truncated=true for E001, E002, E003, E007, E008, E009), so some KPIs and containers may be missing.\",\"No baseline window, peer comparison, or time-series resolution was retrieved; all statistics are summary values (mean, min, max, first and last timestamps).\",\"Tool outputs are untrusted observations, and no causal diagnosis is verified (diagnosis_is_gt_verified=false); any detector observation here is not a proven root cause.\",\"The log query was restricted to log_type 'service' with keyword 'None' (E006), so other log types were not checked.\",\"Units and aggregation semantics of the w_s and w_await KPIs are not established, so no threshold is set here.\"],\"pseudocode\":null}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 9984,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 2048,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:haiku:A1_8R_Planning:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "4258a46d87a2cb1e2d5259d766c8eef7c03cb86316b6e2abf88b37444999bb5f",
+  "runner_version": "rq2_dk_ablation_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "784277cc864eadf3ede7806f37f13af08979cfee",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:haiku:A1_8R_Planning:K",
+  "started_at_utc": "2026-11-18T09:43:33Z",
+  "status": "RECORDED_COMPLETE"
+}

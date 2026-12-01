@@ -1,0 +1,95 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-1_q050",
+  "claim_sha256": "a1ef6f2445363bf511636a219525099a4f77c16589ec903aa63634d0416c71fa",
+  "elapsed_seconds": 10.919,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T12:01:35Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Unconfirmed latency degradation on the productcatalogservice-grpc call path. Node-6 CPU contention is one low-confidence possibility. Network, application-internal, transient-load, and downstream-symptom explanations remain open.\",\"rule_name\":null,\"scope\":\"cloudbed-1, window 1647828000-1647829800 (Unix seconds), productcatalogservice-0 and node-6 as the candidate locus\",\"evidence_ids\":[\"E001\",\"E002\",\"E003\",\"E004\",\"E005\",\"E006\",\"E007\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Units for system.cpu.pct_usage, system.tcp.retrans_pct, and trace duration are not verified, so no threshold can be stated in a verified unit.\",\"No verified placement record links productcatalogservice-0 to node-6. The link rests on the series-name prefix in E007.\",\"No container-level metrics exist for node-6 (E004), so pod-level CPU or memory on that node cannot be checked.\",\"The node-6 CPU peak (about 76) cannot be time-aligned with the slow productcatalogservice spans in E005, which the bundle does not show.\",\"The node-6 CPU statistics come from a single 30-sample window and have no baseline, so they cannot set a threshold.\",\"E001 is truncated in the middle, so some node-6 KPIs were not observed.\",\"Service success rate is 100% in E003, so the window shows latency degradation only, not an error outage.\"],\"counterexamples\":[\"node-1 also shows a CPU peak (about 33) in E002, so an elevated CPU peak alone does not isolate node-6.\",\"productcatalogservice-0 container CFS throttled periods and throttled seconds are zero in E007, which argues against CPU throttling inside that container.\",\"productcatalogservice-grpc mean MRT is about 4.4 and max about 6.9 in E003, far below the slow spans in E005 (about 1.0 to 1.5 s). The slowness appears in specific traced spans, not as a uniform service-wide shift.\",\"frontend-http and checkoutservice-grpc show higher MRT (about 74.6 and 71.8 max), which may be downstream or upstream symptoms rather than the cause.\",\"Transient workload spikes could produce the same pattern, and a 30-sample window cannot separate them from a persistent fault.\"],\"limitations\":[\"The cause probe is unverified and was marked low confidence by the model that produced it. It is not ground truth.\",\"No logs exist for productcatalogservice-0 (E006), so no error-level evidence supports a specific fault.\",\"Network-level evidence is weak: node-6 system.tcp.retrans_pct is 0.01 versus 0 on node-1 (E001, E002), and this difference is too small to confirm a network fault.\",\"The trace sample is small (10 spans in E005) and covers only spans at or above 1000 ms.\",\"The bundle contains a single window with no baseline or pre-incident comparison, so the degradation cannot be confirmed as a change from normal behavior.\",\"The model's candidate mapping of node-6 CPU saturation to productcatalogservice latency is correlational only.\",\"A candidate rule would need verified units, a verified pod-to-node placement, time-aligned signals, and a baseline window before any threshold can be defined.\"],\"pseudocode\":null}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "c9d8ffa7b9464668de0b11f85585bbb823d4fa2d68f911c9c2780b8e87fe941c",
+    "text_sha256": "c9d8ffa7b9464668de0b11f85585bbb823d4fa2d68f911c9c2780b8e87fe941c",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1_PAVE",
+  "logical_model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "package_sha256": "46f9376679fa2e90ad9dce13d8ae73364247bf1e9ca4ee4037e020d612ad5bb0",
+    "parents": [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:haiku:A1_PAVE:C",
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:haiku:A1_PAVE:D"
+    ],
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 10.779668,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 7945,
+            "output_token_details": {
+              "reasoning": 1156
+            },
+            "output_tokens": 2298,
+            "total_tokens": 10243
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "system_prompt_sha256": "0935e2b7232715b623bb174f0a059387659f8d9bc7939804c8a372d8aa27ba71"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Unconfirmed latency degradation on the productcatalogservice-grpc call path. Node-6 CPU contention is one low-confidence possibility. Network, application-internal, transient-load, and downstream-symptom explanations remain open.\",\"rule_name\":null,\"scope\":\"cloudbed-1, window 1647828000-1647829800 (Unix seconds), productcatalogservice-0 and node-6 as the candidate locus\",\"evidence_ids\":[\"E001\",\"E002\",\"E003\",\"E004\",\"E005\",\"E006\",\"E007\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Units for system.cpu.pct_usage, system.tcp.retrans_pct, and trace duration are not verified, so no threshold can be stated in a verified unit.\",\"No verified placement record links productcatalogservice-0 to node-6. The link rests on the series-name prefix in E007.\",\"No container-level metrics exist for node-6 (E004), so pod-level CPU or memory on that node cannot be checked.\",\"The node-6 CPU peak (about 76) cannot be time-aligned with the slow productcatalogservice spans in E005, which the bundle does not show.\",\"The node-6 CPU statistics come from a single 30-sample window and have no baseline, so they cannot set a threshold.\",\"E001 is truncated in the middle, so some node-6 KPIs were not observed.\",\"Service success rate is 100% in E003, so the window shows latency degradation only, not an error outage.\"],\"counterexamples\":[\"node-1 also shows a CPU peak (about 33) in E002, so an elevated CPU peak alone does not isolate node-6.\",\"productcatalogservice-0 container CFS throttled periods and throttled seconds are zero in E007, which argues against CPU throttling inside that container.\",\"productcatalogservice-grpc mean MRT is about 4.4 and max about 6.9 in E003, far below the slow spans in E005 (about 1.0 to 1.5 s). The slowness appears in specific traced spans, not as a uniform service-wide shift.\",\"frontend-http and checkoutservice-grpc show higher MRT (about 74.6 and 71.8 max), which may be downstream or upstream symptoms rather than the cause.\",\"Transient workload spikes could produce the same pattern, and a 30-sample window cannot separate them from a persistent fault.\"],\"limitations\":[\"The cause probe is unverified and was marked low confidence by the model that produced it. It is not ground truth.\",\"No logs exist for productcatalogservice-0 (E006), so no error-level evidence supports a specific fault.\",\"Network-level evidence is weak: node-6 system.tcp.retrans_pct is 0.01 versus 0 on node-1 (E001, E002), and this difference is too small to confirm a network fault.\",\"The trace sample is small (10 spans in E005) and covers only spans at or above 1000 ms.\",\"The bundle contains a single window with no baseline or pre-incident comparison, so the degradation cannot be confirmed as a change from normal behavior.\",\"The model's candidate mapping of node-6 CPU saturation to productcatalogservice latency is correlational only.\",\"A candidate rule would need verified units, a verified pod-to-node placement, time-aligned signals, and a baseline window before any threshold can be defined.\"],\"pseudocode\":null}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 7945,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 2298,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:haiku:A1_PAVE:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "196aadd99f21b84e5818c18553820112f128696e89158710edd18d255491999a",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:haiku:A1_PAVE:K",
+  "started_at_utc": "2026-11-16T12:01:24Z",
+  "status": "RECORDED_COMPLETE"
+}

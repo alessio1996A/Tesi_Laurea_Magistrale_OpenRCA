@@ -1,0 +1,232 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-1_q032",
+  "claim_sha256": "8d5f2ff2efa413e6019fdae929935e82e5cca3a37a1aa143f08bd9c89bdff797",
+  "elapsed_seconds": 99.87,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T11:13:50Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\n  \"1\": {\n    \"root cause reason\": \"payment service slow response leading to high checkout latency\"\n  }\n}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "12aa76f5af9da5b9a12f909cfa1ed93211c8a450c3725fffa93d4db9292d1b7c",
+    "text_sha256": "12aa76f5af9da5b9a12f909cfa1ed93211c8a450c3725fffa93d4db9292d1b7c",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A0",
+  "logical_model": "gemini",
+  "model_id": "gemini-3.5-flash-lite",
+  "model_provider": "google",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "max_tool_rounds": 6,
+    "max_verification_checks": 2,
+    "output_contract_mode": "v2_enforce",
+    "recursion_limit": 30,
+    "retry": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "elapsed_seconds": 99.812,
+          "error_message_sha256": null,
+          "error_type": null,
+          "stage_meter": {
+            "cost_estimate_usd_not_invoice": "UNKNOWN",
+            "input_tokens_observed": 43157,
+            "observed_model_requests": 7,
+            "output_tokens_observed": 394,
+            "schema": "rq2_v2_unified_stage_meter_v0",
+            "usage_complete": true,
+            "usd_hard_cap_guaranteed": false
+          },
+          "status": "RECORDED_COMPLETE"
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    }
+  },
+  "receipt": {
+    "artifact": {
+      "d_final_text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 0,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_d_final_text_meta_v0",
+        "text_blocks": 1
+      },
+      "diagnostic_run": {
+        "case_id": "cloudbed-1_q032",
+        "cloudbed": "cloudbed-1",
+        "error": null,
+        "evidence_sha256": null,
+        "historical_variant": "A0",
+        "json_status": "valid_json",
+        "max_tool_rounds": 6,
+        "metrics": {
+          "duration_seconds": 98.311,
+          "end_to_end_seconds": 98.35,
+          "input_tokens": 43157,
+          "llm_calls": 7,
+          "output_tokens": 394,
+          "preprocessing_seconds": 0.0,
+          "token_usage_complete": true,
+          "tool_calls": 6,
+          "tool_rounds": 6,
+          "total_tokens": 43551
+        },
+        "model": "gemini-3.5-flash-lite",
+        "model_provider": "google",
+        "output_contract_mode": "v2_enforce",
+        "output_contract_v2": {
+          "chronological_order": null,
+          "contract": "openrca_v2_task_aware_v1",
+          "diagnosed_faults": 1,
+          "error": null,
+          "expected_faults": 1,
+          "extra_fields": [],
+          "required_fields": [
+            "root cause reason"
+          ],
+          "task_index": "task_2",
+          "temporal_outliers": [],
+          "timestamp_in_window": null,
+          "valid": true
+        },
+        "prediction": "{\"1\": {\"root cause reason\": \"payment service slow response leading to high checkout latency\"}}",
+        "query_index": 32,
+        "raw_response": "{\n  \"1\": {\n    \"root cause reason\": \"payment service slow response leading to high checkout latency\"\n  }\n}",
+        "system_prompt_sha256": "309f9b80b5073b5d476eea45f3fe065db0e2ca8ff0aec31958f4e2f6edb6f6fd",
+        "task_index": "task_2",
+        "tool_trajectory": [
+          {
+            "nome": "tool_get_service_metrics",
+            "parametri": {
+              "end_unix": 1647761400,
+              "start_unix": 1647759600
+            },
+            "tipo": "tool_call",
+            "tool_call_id": "call_6489906699536777417"
+          },
+          {
+            "nome": "tool_get_service_metrics",
+            "risposta": "Intervallo Unix: 1647759600 - 1647761400\nServizi trovati: 11\nServizi mostrati: 11\n\n                   service  campioni  rr_media  sr_media  mrt_media     mrt_max\n            adservice-grpc        30 100.00000 100.00000   2.524536    2.691080\n            adservice-http        30 100.00000 100.00000   8.719167    8.912500\n          cartservice-grpc        30  99.98993  99.98993  25.991699  747.465559\n      checkoutservice-grpc        30 100.00000 100.00000 287.279555 2713.750000\n      currencyservice-grpc        30 100.00000 100.00000   0.661477    0.882504\n         emailservice-grpc        30 100.00000 100.00000   1.055588    1.211538\n             frontend-http        30 100.00000 100.00000  77.862725  778.354142\n       paymentservice-grpc        30 100.00000 100.00000   1.055851    1.292308\nproductcatalogservice-grpc        30 100.00000 100.00000   4.119457    4.317411\nrecommendationservice-grpc        30 100.00000 100.00000   3.399451    3.492593\n      shippingservice-grpc        30 100.00000 100.00000   0.030652    0.339583",
+            "tipo": "tool_result",
+            "tool_call_id": "call_6489906699536777417"
+          },
+          {
+            "nome": "tool_get_traces",
+            "parametri": {
+              "end_unix": 1647761400,
+              "min_duration_ms": 500,
+              "start_unix": 1647759600
+            },
+            "tipo": "tool_call",
+            "tool_call_id": "call_4526192298028368100"
+          },
+          {
+            "nome": "tool_get_traces",
+            "risposta": "Intervallo: 1647759600 - 1647761400\nComponente: Tutti\nTrace ID: Tutti\nDurata Minima (ms): 500\nSpan trovati: 118\nSpan mostrati: 30\n\n    timestamp           cmdb_id          span_id                         trace_id  duration                         operation_name      parent_span status_code\n1647759839999        frontend-0 1edc9d334470b832 92051c8bcb07cca0e9711ac575f0af6f 26860.170             hipstershop.Frontend/Recv.              NaN           0\n1647759840000        frontend-0 26e7ebe96cec7cd6 92051c8bcb07cca0e9711ac575f0af6f 26818.487 hipstershop.CheckoutService/PlaceOrder 1edc9d334470b832           0\n1647759840001 checkoutservice-0 3576e3e50cd98b72 92051c8bcb07cca0e9711ac575f0af6f 26816.426 hipstershop.CheckoutService/PlaceOrder 26e7ebe96cec7cd6           0\n1647759840031 checkoutservice-0 cfc8b6b9a78e3db5 92051c8bcb07cca0e9711ac575f0af6f 26775.422      hipstershop.PaymentService/Charge 3576e3e50cd98b72           0\n1647760109662        frontend-2 97a4170b79f60db1 c0497c21cde45ac26782c96e274fc72d 18978.996             hipstershop.Frontend/Recv.              NaN           0\n1647760109670        frontend-2 e3694684fd3929ed c0497c21cde45ac26782c96e274fc72d 18970.825        hipstershop.CartService/AddItem 97a4170b79f60db1           0\n1647760109813        frontend-0 e7d67a68ca52aad9 d8d313945030fe2d5e0bcad4b72cdd3e 18932.878             hipstershop.Frontend/Recv.              NaN           0\n1647760109742     cartservice-0 deb217284af04648 c0497c21cde45ac26782c96e274fc72d 18890.000       /hipstershop.CartService/AddItem e3694684fd3929ed         200\n1647760109815        frontend-0 e3a5e349d10a9747 d8d313945030fe2d5e0bcad4b72cdd3e 18827.302        hipstershop.CartService/GetCart e7d67a68ca52aad9           0\n1647760110171        frontend-2 ed1a4ea4276f4ae1 51d232b4d2b623bf86bd765fa375caa8 18533.449             hipstershop.Frontend/Recv.              NaN           0\n1647760110182        frontend-2 e97ba676d1960c93 51d232b4d2b623bf86bd765fa375caa8 18458.497        hipstershop.CartService/GetCart ed1a4ea4276f4ae1           0\n1647760110463     cartservice-0 fff1066d0eba0f4b d8d313945030fe2d5e0bcad4b72cdd3e 18169.000       /hipstershop.CartService/GetCart e3a5e349d10a9747         200\n1647760111277        frontend-0 c8b28ae30f51422b a372525d8d3abc8adbc41cbf44b875c1 17427.440             hipstershop.Frontend/Recv.              NaN           0\n1647760111288        frontend-0 fc3136d645f22351 a372525d8d3abc8adbc41cbf44b875c1 17353.547        hipstershop.CartService/GetCart c8b28ae30f51422b           0\n1647760111461     cartservice-0 73294521dadfd447 51d232b4d2b623bf86bd765fa375caa8 17171.000       /hipstershop.CartService/GetCart e97ba676d1960c93         200\n1647760112452        frontend-2 a1b289b471d5359f fed723d40b53083ae0d8db079330ae56 16285.710             hipstershop.Frontend/Recv.              NaN           0\n1647760112452        frontend-2 f14164c47c0d93c6 fed723d40b53083ae0d8db079330ae56 16224.166 hipstershop.CheckoutService/PlaceOrder a1b289b471d5359f           0\n1647760112453 checkoutservice-2 5e37f792c90551a3 fed723d40b53083ae0d8db079330ae56 16222.257 hipstershop.CheckoutService/PlaceOrder f14164c47c0d93c6           0\n1647760112453 checkoutservice-2 86a310fa9ebb72ca fed723d40b53083ae0d8db079330ae56 16183.379        hipstershop.CartService/GetCart 5e37f792c90551a3           0\n1647760112462     cartservice-0 8f233b6595237742 fed723d40b53083ae0d8db079330ae56 16169.000       /hipstershop.CartService/GetCart 86a310fa9ebb72ca         200\n1647760112755        frontend-0 d9b165a43a2b428d 708d5f8b58cd77c351b832cb6d37d552 15973.563             hipstershop.Frontend/Recv.              NaN           0\n1647760112757        frontend-0 e0e9c383087c7125 708d5f8b58cd77c351b832cb6d37d552 15884.051        hipstershop.CartService/GetCart d9b165a43a2b428d           0\n1647760112993        frontend-2 560ae1f7d57bf98f 8ae321cb8a8c1340ffff1ab716a60803 15647.566             hipstershop.Frontend/Recv.              NaN           0\n1647760113001        frontend-2 cfc188e1143162bd 8ae321cb8a8c1340ffff1ab716a60803 15639.629        hipstershop.CartService/AddItem 560ae1f7d57bf98f           0\n1647760113367        frontend-2 a9aefdf246d3cb7e 3abc8b234213de3fc9ad76bce8cc6713 15377.545             hipstershop.Frontend/Recv.              NaN           0\n1647760113367        frontend-2 c566a9005e42cbad 3abc8b234213de3fc9ad76bce8cc6713 15324.124 hipstershop.CheckoutService/PlaceOrder a9aefdf246d3cb7e           0\n1647760113369 checkoutservice-1 049eb981949c1d24 3abc8b234213de3fc9ad76bce8cc6713 15321.559 hipstershop.CheckoutService/PlaceOrder c566a9005e42cbad           0\n1647760113369 checkoutservice-1 d6818e791dcaf6e2 3abc8b234213de3fc9ad76bce8cc6713 15270.733        hipstershop.CartService/GetCart 049eb981949c1d24           0\n1647760113462     cartservice-0 c32d46d9ca19c74f a372525d8d3abc8adbc41cbf44b875c1 15170.000       /hipstershop.CartService/GetCart fc3136d645f22351         200\n1647760113816        frontend-0 8e96e19fc31341a1 372a89b0fcc296607480d6adc5c64219 14858.624             hipstershop.Frontend/Recv.              NaN           0",
+            "tipo": "tool_result",
+            "tool_call_id": "call_4526192298028368100"
+          },
+          {
+            "nome": "tool_get_container_metrics",
+            "parametri": {
+              "end_unix": 1647761400,
+              "max_rows": 20,
+              "start_unix": 1647759600
+            },
+            "tipo": "tool_call",
+            "tool_call_id": "call_17762986228330687932"
+          },
+          {
+            "nome": "tool_get_container_metrics",
+            "risposta": "Query troppo ampia. Specificare almeno cmdb_id oppure kpi_name.",
+            "tipo": "tool_result",
+            "tool_call_id": "call_17762986228330687932"
+          },
+          {
+            "nome": "tool_get_container_metrics",
+            "parametri": {
+              "cmdb_id": "checkoutservice-0",
+              "end_unix": 1647761400,
+              "max_rows": 20,
+              "start_unix": 1647759600
+            },
+            "tipo": "tool_call",
+            "tool_call_id": "call_18398650958077989419"
+          },
+          {
+            "nome": "tool_get_container_metrics",
+            "risposta": "Intervallo Unix (secondi): 1647759600 - 1647761400\nFiltro componente: checkoutservice-0\nFiltro KPI: Nessuno\nRecord analizzati: 1920\nGruppi componente/KPI trovati: 64\nGruppi mostrati: 20\n\n                 cmdb_id                                        kpi_name  campioni         media        minimo  timestamp_minimo       massimo  timestamp_massimo  primo_valore  primo_timestamp  ultimo_valore  ultimo_timestamp\nnode-6.checkoutservice-0                       container_cpu_cfs_periods        30     22.066667     14.000000        1647760260     30.000000         1647759600     30.000000       1647759600      22.000000        1647761340\nnode-6.checkoutservice-0             container_cpu_cfs_throttled_periods        30      2.616667      1.000000        1647759600      4.500000         1647760140      1.000000       1647759600       1.500000        1647761340\nnode-6.checkoutservice-0             container_cpu_cfs_throttled_seconds        30      0.162713      0.006027        1647761280      0.473827         1647760620      0.028115       1647759600       0.140167        1647761340\nnode-6.checkoutservice-0                  container_cpu_load_average_10s        30      0.000000      0.000000        1647759600      0.000000         1647759600      0.000000       1647759600       0.000000        1647761340\nnode-6.checkoutservice-0                    container_cpu_system_seconds        30      0.047167      0.025000        1647760440      0.070000         1647760320      0.055000       1647759600       0.045000        1647761340\nnode-6.checkoutservice-0                     container_cpu_usage_seconds        30      0.124088      0.084205        1647760440      0.176044         1647760320      0.137154       1647759600       0.104486        1647761340\nnode-6.checkoutservice-0                      container_cpu_user_seconds        30      0.059500      0.035000        1647760260      0.085000         1647760320      0.075000       1647759600       0.045000        1647761340\nnode-6.checkoutservice-0                      container_file_descriptors        30     10.016667     10.000000        1647759600     10.500000         1647759840     10.000000       1647759600      10.000000        1647761340\nnode-6.checkoutservice-0                   container_fs_inodes./dev/vda1        30      0.000000      0.000000        1647759600      0.000000         1647759600      0.000000       1647759600       0.000000        1647761340\nnode-6.checkoutservice-0              container_fs_inodes_free./dev/vda1        30      0.000000      0.000000        1647759600      0.000000         1647759600      0.000000       1647759600       0.000000        1647761340\nnode-6.checkoutservice-0               container_fs_io_current./dev/vda1        30      0.000000      0.000000        1647759600      0.000000         1647759600      0.000000       1647759600       0.000000        1647761340\nnode-6.checkoutservice-0          container_fs_io_time_seconds./dev/vda1        30      0.000000      0.000000        1647759600      0.000000         1647759600      0.000000       1647759600       0.000000        1647761340\nnode-6.checkoutservice-0 container_fs_io_time_weighted_seconds./dev/vda1        30      0.000000      0.000000        1647759600      0.000000         1647759600      0.000000       1647759600       0.000000        1647761340\nnode-6.checkoutservice-0                 container_fs_limit_MB./dev/vda1        30 604630.738281 604630.738281        1647759600 604630.738281         1647759600 604630.738281       1647759600  604630.738281        1647761340\nnode-6.checkoutservice-0             container_fs_read_seconds./dev/vda1        30      0.000000      0.000000        1647759600      0.000000         1647759600      0.000000       1647759600       0.000000        1647761340\nnode-6.checkoutservice-0                     container_fs_reads./dev/vda        30      0.000000      0.000000        1647759600      0.000000         1647759600      0.000000       1647759600       0.000000        1647761340\nnode-6.checkoutservice-0                    container_fs_reads./dev/vda1        30      0.000000      0.000000        1647759600      0.000000         1647759600      0.000000       1647759600       0.000000        1647761340\nnode-6.checkoutservice-0                  container_fs_reads_MB./dev/vda        30      0.000000      0.000000        1647759600      0.000000         1647759600      0.000000       1647759600       0.000000        1647761340\nnode-6.checkoutservice-0             container_fs_reads_merged./dev/vda1        30      0.000000      0.000000        1647759600      0.000000         1647759600      0.000000       1647759600       0.000000        1647761340\nnode-6.checkoutservice-0             container_fs_sector_reads./dev/vda1        30      0.000000      0.000000        1647759600      0.000000         1647759600      0.000000       1647759600       0.000000        1647761340",
+            "tipo": "tool_result",
+            "tool_call_id": "call_18398650958077989419"
+          },
+          {
+            "nome": "tool_get_logs",
+            "parametri": {
+              "cmdb_id": "checkoutservice",
+              "end_unix": 1647761400,
+              "log_type": "service",
+              "max_rows": 50,
+              "start_unix": 1647759600
+            },
+            "tipo": "tool_call",
+            "tool_call_id": "call_7244284160655569006"
+          },
+          {
+            "nome": "tool_get_logs",
+            "risposta": "Intervallo Unix: 1647759600 - 1647761400\nTipo Log: service\nComponente: checkoutservice\nFiltro: Nessuna\nRecord trovati: 1104\nRecord mostrati: 50\n\n              log_id  timestamp           cmdb_id                                log_name                                                                                                    value\nDBkgpn8BDiVcQfZwUYzV 1647759604 checkoutservice-1 log_checkoutservice-service_application severity: info, message: [PlaceOrder] user_id=\"1cceedc9-a958-48c1-8cb2-24054d09f8e9\" user_currency=\"EUR\"\nDRkgpn8BDiVcQfZwUYzV 1647759604 checkoutservice-1 log_checkoutservice-service_application     severity: info, message: payment went through (transaction_id: a380a029-8f8c-45a2-8db1-5543928c60db)\nDhkgpn8BDiVcQfZwUYzV 1647759604 checkoutservice-1 log_checkoutservice-service_application                          severity: info, message: order confirmation email sent to \"someone@example.com\"\ncBkgpn8BDiVcQfZwYZBl 1647759607 checkoutservice-0 log_checkoutservice-service_application severity: info, message: [PlaceOrder] user_id=\"b2b8e330-6711-4c24-b895-021c487bf47f\" user_currency=\"CAD\"\ncRkgpn8BDiVcQfZwYZBl 1647759607 checkoutservice-0 log_checkoutservice-service_application     severity: info, message: payment went through (transaction_id: 49db6c09-a645-45d9-bd00-f85c2bd03eea)\nchkgpn8BDiVcQfZwYZBl 1647759607 checkoutservice-0 log_checkoutservice-service_application                          severity: info, message: order confirmation email sent to \"someone@example.com\"\npRkgpn8BDiVcQfZwdZUn 1647759612 checkoutservice-2 log_checkoutservice-service_application severity: info, message: [PlaceOrder] user_id=\"2ef2bbf6-5858-4967-9f5c-2c902b4bb509\" user_currency=\"EUR\"\nphkgpn8BDiVcQfZwdZUn 1647759612 checkoutservice-2 log_checkoutservice-service_application     severity: info, message: payment went through (transaction_id: 70b3d7ec-3213-4bac-9de3-a834f13d6e74)\npxkgpn8BDiVcQfZwdZUn 1647759612 checkoutservice-2 log_checkoutservice-service_application                          severity: info, message: order confirmation email sent to \"someone@example.com\"\nrBkgpn8BDiVcQfZwaJAE 1647759614 checkoutservice-0 log_checkoutservice-service_application severity: info, message: [PlaceOrder] user_id=\"44782689-a8de-4194-b4b2-6271bbba6a47\" user_currency=\"CAD\"\nrRkgpn8BDiVcQfZwaJAE 1647759614 checkoutservice-0 log_checkoutservice-service_application     severity: info, message: payment went through (transaction_id: 2f122a05-c43a-45b4-a075-99ad5b9d7862)\nrhkgpn8BDiVcQfZwaJAE 1647759614 checkoutservice-0 log_checkoutservice-service_application                          severity: info, message: order confirmation email sent to \"someone@example.com\"\n3hkgpn8BDiVcQfZwr6W_ 1647759629 checkoutservice-2 log_checkoutservice-service_application severity: info, message: [PlaceOrder] user_id=\"5d66c089-9784-4f87-b67d-047553cc7083\" user_currency=\"CAD\"\n3xkgpn8BDiVcQfZwr6W_ 1647759629 checkoutservice-2 log_checkoutservice-service_application     severity: info, message: payment went through (transaction_id: d7fd1f51-ab2a-4578-b34b-2f7e97b458a0)\n4Bkgpn8BDiVcQfZwr6W_ 1647759629 checkoutservice-2 log_checkoutservice-service_application                          severity: info, message: order confirmation email sent to \"someone@example.com\"\njhkgpn8BDiVcQfZws6b_ 1647759630 checkoutservice-1 log_checkoutservice-service_application severity: info, message: [PlaceOrder] user_id=\"5dd696ae-1f33-478f-bcbb-c7f82fd3fc14\" user_currency=\"JPY\"\njxkgpn8BDiVcQfZws6b_ 1647759630 checkoutservice-1 log_checkoutservice-service_application     severity: info, message: payment went through (transaction_id: e87ba951-7827-4e1b-9c03-5bfa2ea56ff3)\nkBkgpn8BDiVcQfZws6b_ 1647759630 checkoutservice-1 log_checkoutservice-service_application                          severity: info, message: order confirmation email sent to \"someone@example.com\"\n_Bkgpn8BDiVcQfZwxKsP 1647759632 checkoutservice-0 log_checkoutservice-service_application severity: info, message: [PlaceOrder] user_id=\"b5a6d2d1-cd78-4d34-92e5-276ae746797f\" user_currency=\"USD\"\n_Rkgpn8BDiVcQfZwxKsP 1647759632 checkoutservice-0 log_checkoutservice-service_application     severity: info, message: payment went through (transaction_id: fe0738b3-606b-4770-a75f-0070f4cb0403)\n_hkgpn8BDiVcQfZwxKsP 1647759632 checkoutservice-0 log_checkoutservice-service_application                          severity: info, message: order confirmation email sent to \"someone@example.com\"\n1xkgpn8BDiVcQfZwt6fu 1647759635 checkoutservice-1 log_checkoutservice-service_application severity: info, message: [PlaceOrder] user_id=\"bc179102-f62f-46ce-a114-f98dbcb9b626\" user_currency=\"EUR\"\n2Bkgpn8BDiVcQfZwt6fu 1647759635 checkoutservice-1 log_checkoutservice-service_application     severity: info, message: payment went through (transaction_id: 1f39b09d-7049-4fda-8233-d2b55e1d9ca2)\n2Rkgpn8BDiVcQfZwt6fu 1647759635 checkoutservice-1 log_checkoutservice-service_application                          severity: info, message: order confirmation email sent to \"someone@example.com\"\nyhkgpn8BDiVcQfZw4rN5 1647759642 checkoutservice-0 log_checkoutservice-service_application severity: info, message: [PlaceOrder] user_id=\"b7dd4c2f-06d4-428e-969f-72e1ffbffb53\" user_currency=\"CAD\"\nyxkgpn8BDiVcQfZw4rN5 1647759642 checkoutservice-0 log_checkoutservice-service_application     severity: info, message: payment went through (transaction_id: 29e3f4cf-a707-4092-9302-4c5d271c59d6)\nzBkgpn8BDiVcQfZw4rN5 1647759642 checkoutservice-0 log_checkoutservice-service_application                          severity: info, message: order confirmation email sent to \"someone@example.com\"\n8Rkgpn8BDiVcQfZw67Sf 1647759643 checkoutservice-2 log_checkoutservice-service_application severity: info, message: [PlaceOrder] user_id=\"36a66cc2-d64c-4e98-a5ed-9706d86bb46a\" user_currency=\"USD\"\n8hkgpn8BDiVcQfZw67Sf 1647759644 checkoutservice-2 log_checkoutservice-service_application     severity: info, message: payment went through (transaction_id: 3095f2b6-6ff7-4403-8b0a-012cf9c7ecc2)\n8xkgpn8BDiVcQfZw67Sf 1647759644 checkoutservice-2 log_checkoutservice-service_application                          severity: info, message: order confirmation email sent to \"someone@example.com\"\nPBkgpn8BDiVcQfZw-bjJ 1647759650 checkoutservice-2 log_checkoutservice-service_application severity: info, message: [PlaceOrder] user_id=\"819cf035-6525-4d99-b4c7-ddbe236e4301\" user_currency=\"USD\"\nPRkgpn8BDiVcQfZw-bjJ 1647759650 checkoutservice-2 log_checkoutservice-service_application     severity: info, message: payment went through (transaction_id: bc4dffb7-992e-48fa-9956-036e06ff5471)\nPhkgpn8BDiVcQfZw-bjJ 1647759650 checkoutservice-2 log_checkoutservice-service_application                          severity: info, message: order confirmation email sent to \"someone@example.com\"\nmxkhpn8BDiVcQfZwFsGz 1647759652 checkoutservice-1 log_checkoutservice-service_application severity: info, message: [PlaceOrder] user_id=\"445c86fd-0d6c-41c7-89f0-bcfadbfcd09b\" user_currency=\"EUR\"\nnBkhpn8BDiVcQfZwFsGz 1647759652 checkoutservice-1 log_checkoutservice-service_application     severity: info, message: payment went through (transaction_id: 292d8fed-92a1-4d50-be4f-bc19cbf64f7d)\nnRkhpn8BDiVcQfZwFsGz 1647759652 checkoutservice-1 log_checkoutservice-service_application                          severity: info, message: order confirmation email sent to \"someone@example.com\"\nahkhpn8BDiVcQfZwHsNf 1647759654 checkoutservice-0 log_checkoutservice-service_application severity: info, message: [PlaceOrder] user_id=\"33386f20-2c2c-472c-a3b8-8d6fa053d976\" user_currency=\"USD\"\nnhkhpn8BDiVcQfZwFsGz 1647759658 checkoutservice-1 log_checkoutservice-service_application severity: info, message: [PlaceOrder] user_id=\"79ddd741-92d6-41d3-8261-7d231aab79f1\" user_currency=\"CAD\"\nnxkhpn8BDiVcQfZwFsGz 1647759658 checkoutservice-1 log_checkoutservice-service_application     severity: info, message: payment went through (transaction_id: 97ac4a0b-87f7-4d3d-8760-612e375190b6)\noBkhpn8BDiVcQfZwFsGz 1647759658 checkoutservice-1 log_checkoutservice-service_application                          severity: info, message: order confirmation email sent to \"someone@example.com\"\naxkhpn8BDiVcQfZwHsNf 1647759659 checkoutservice-0 log_checkoutservice-service_application     severity: info, message: payment went through (transaction_id: 29978523-6759-453f-8259-01356bacd10b)\nbBkhpn8BDiVcQfZwHsNf 1647759659 checkoutservice-0 log_checkoutservice-service_application                          severity: info, message: order confirmation email sent to \"someone@example.com\"\ntBkhpn8BDiVcQfZwW9J5 1647759670 checkoutservice-2 log_checkoutservice-service_application severity: info, message: [PlaceOrder] user_id=\"bf6299ab-9109-4b86-986b-3f3b22b45c7c\" user_currency=\"JPY\"\ntRkhpn8BDiVcQfZwW9J5 1647759670 checkoutservice-2 log_checkoutservice-service_application     severity: info, message: payment went through (transaction_id: 99cac048-5dc6-40ff-951b-1969c8f78965)\nthkhpn8BDiVcQfZwW9J5 1647759670 checkoutservice-2 log_checkoutservice-service_application                          severity: info, message: order confirmation email sent to \"someone@example.com\"\nihkhpn8BDiVcQfZwV9Km 1647759673 checkoutservice-0 log_checkoutservice-service_application severity: info, message: [PlaceOrder] user_id=\"52deb3d0-33fb-4aa9-ae1b-4a599ba15681\" user_currency=\"USD\"\nixkhpn8BDiVcQfZwV9Km 1647759673 checkoutservice-0 log_checkoutservice-service_application     severity: info, message: payment went through (transaction_id: 8c9dbb39-6c98-4a49-a8a3-434213e1dcbb)\njBkhpn8BDiVcQfZwV9Km 1647759673 checkoutservice-0 log_checkoutservice-service_application                          severity: info, message: order confirmation email sent to \"someone@example.com\"\nTxkhpn8BDiVcQfZwZNXR 1647759678 checkoutservice-2 log_checkoutservice-service_application severity: info, message: [PlaceOrder] user_id=\"41d3976d-a3ae-44b4-bdf5-64174bcf7cb9\" user_currency=\"USD\"\nUBkhpn8BDiVcQfZwZNXR 1647759678 checkoutservice-2 log_checkoutservice-service_application severity: info, message: [PlaceOrder] user_id=\"afa67aee-1567-4e16-aed7-e6870b36aad2\" user_currency=\"EUR\"",
+            "tipo": "tool_result",
+            "tool_call_id": "call_7244284160655569006"
+          },
+          {
+            "nome": "tool_get_traces",
+            "parametri": {
+              "end_unix": 1647759850,
+              "min_duration_ms": 10000,
+              "start_unix": 1647759600,
+              "trace_id": "92051c8bcb07cca0e9711ac575f0af6f"
+            },
+            "tipo": "tool_call",
+            "tool_call_id": "call_17043150422609966790"
+          },
+          {
+            "nome": "tool_get_traces",
+            "risposta": "Intervallo: 1647759600 - 1647759850\nComponente: Tutti\nTrace ID: 92051c8bcb07cca0e9711ac575f0af6f\nDurata Minima (ms): 10000\nSpan trovati: 4\nSpan mostrati: 4\n\n    timestamp           cmdb_id          span_id                         trace_id  duration                         operation_name      parent_span status_code\n1647759839999        frontend-0 1edc9d334470b832 92051c8bcb07cca0e9711ac575f0af6f 26860.170             hipstershop.Frontend/Recv.              NaN           0\n1647759840000        frontend-0 26e7ebe96cec7cd6 92051c8bcb07cca0e9711ac575f0af6f 26818.487 hipstershop.CheckoutService/PlaceOrder 1edc9d334470b832           0\n1647759840001 checkoutservice-0 3576e3e50cd98b72 92051c8bcb07cca0e9711ac575f0af6f 26816.426 hipstershop.CheckoutService/PlaceOrder 26e7ebe96cec7cd6           0\n1647759840031 checkoutservice-0 cfc8b6b9a78e3db5 92051c8bcb07cca0e9711ac575f0af6f 26775.422      hipstershop.PaymentService/Charge 3576e3e50cd98b72           0",
+            "tipo": "tool_result",
+            "tool_call_id": "call_17043150422609966790"
+          }
+        ],
+        "variant": "A0",
+        "variant_scheme": "current"
+      },
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 43157,
+        "observed_model_requests": 7,
+        "output_tokens_observed": 394,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:gemini:A0:D",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "caf15e05871d60d72dbcdaacf724b78f19fa39f22d8529a26a2638b887510e62",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "D",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:gemini:A0:D",
+  "started_at_utc": "2026-11-16T11:12:10Z",
+  "status": "RECORDED_COMPLETE"
+}

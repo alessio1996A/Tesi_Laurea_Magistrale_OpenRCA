@@ -1,0 +1,94 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-2_q026",
+  "claim_sha256": "45f3a6b09852914b37571eb3530d5a46c4094f1da3315a71cdbd11b26e51ce75",
+  "elapsed_seconds": 7.512,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T12:19:37Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_cause_probe_v0\",\"decision\":\"diagnosis\",\"predicted_fault_type\":\"Disk I/O latency degradation (storage I/O contention or saturation) on node-5, with secondary I/O pressure on node-6\",\"predicted_component\":\"node-5 (block storage I/O path); node-6 as secondary affected node\",\"confidence\":\"medium\",\"evidence_ids\":[\"E001\",\"E003\",\"E004\"],\"alternatives\":[\"CPU-side contention that inflates iowait rather than a storage fault (E001 shows node-5 cpu.iowait mean 2.48 with max 10.17, which is modest)\",\"A transient burst or workload-driven I/O spike on node-5 rather than a persistent storage fault; the 30-minute window cannot distinguish these\",\"Network or upstream service latency, since checkoutservice-grpc and frontend-http show high mrt (E002), with I/O only correlated, not shown causal\",\"node-6 as the primary origin, given its higher mean await-related queue depth (avg_q_sz up to 46.22 in E003) and disk.used growth, with node-5 as a symptom\",\"Container-level CPU throttling in the adservice/checkoutservice pods (E006 is truncated and not analysed)\"],\"limitations\":[\"Telemetry is aggregated per node over the window (mean/min/max over 30 samples), so the onset time of the root cause cannot be pinpointed from this evidence; the requested datetime is not determined.\",\"Units are not verified by the bundler (units_verified=false for all observations), so the magnitudes of await, util and used are relative only.\",\"E005 (logs) and E006 (container metrics) are truncated in the middle, so per-pod and log-level evidence is incomplete.\",\"The fault type is inferred from correlation of I/O KPIs with service latency; no direct causal test or per-process I/O attribution was captured.\",\"node-5 disk.pct_usage is low (about 7.7) and disk.used fluctuates between about 44M and 53M, which does not indicate a full disk; this argues against capacity exhaustion but does not rule out other storage faults.\",\"No evidence on the network or on a fault injection event itself, so the diagnosis is a probe result and not verified ground truth.\"]}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "5b998f0597cdfd6846d7be9ffba46cd01a3b6dde045fb87956ea657b6a4b1587",
+    "text_sha256": "5b998f0597cdfd6846d7be9ffba46cd01a3b6dde045fb87956ea657b6a4b1587",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1",
+  "logical_model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "package_sha256": "9285c65a81effed0d819bd227c07184525d3958e97446a395ca0bfe379826219",
+    "parents": [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:haiku:A1:D"
+    ],
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 7.44441,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 5908,
+            "output_token_details": {
+              "reasoning": 702
+            },
+            "output_tokens": 1438,
+            "total_tokens": 7346
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "system_prompt_sha256": "81a5800500b3fafc23af4b7643e79a3d206c3ca6c80f6924514001ec85dc2a42"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_cause_probe_v0\",\"decision\":\"diagnosis\",\"predicted_fault_type\":\"Disk I/O latency degradation (storage I/O contention or saturation) on node-5, with secondary I/O pressure on node-6\",\"predicted_component\":\"node-5 (block storage I/O path); node-6 as secondary affected node\",\"confidence\":\"medium\",\"evidence_ids\":[\"E001\",\"E003\",\"E004\"],\"alternatives\":[\"CPU-side contention that inflates iowait rather than a storage fault (E001 shows node-5 cpu.iowait mean 2.48 with max 10.17, which is modest)\",\"A transient burst or workload-driven I/O spike on node-5 rather than a persistent storage fault; the 30-minute window cannot distinguish these\",\"Network or upstream service latency, since checkoutservice-grpc and frontend-http show high mrt (E002), with I/O only correlated, not shown causal\",\"node-6 as the primary origin, given its higher mean await-related queue depth (avg_q_sz up to 46.22 in E003) and disk.used growth, with node-5 as a symptom\",\"Container-level CPU throttling in the adservice/checkoutservice pods (E006 is truncated and not analysed)\"],\"limitations\":[\"Telemetry is aggregated per node over the window (mean/min/max over 30 samples), so the onset time of the root cause cannot be pinpointed from this evidence; the requested datetime is not determined.\",\"Units are not verified by the bundler (units_verified=false for all observations), so the magnitudes of await, util and used are relative only.\",\"E005 (logs) and E006 (container metrics) are truncated in the middle, so per-pod and log-level evidence is incomplete.\",\"The fault type is inferred from correlation of I/O KPIs with service latency; no direct causal test or per-process I/O attribution was captured.\",\"node-5 disk.pct_usage is low (about 7.7) and disk.used fluctuates between about 44M and 53M, which does not indicate a full disk; this argues against capacity exhaustion but does not rule out other storage faults.\",\"No evidence on the network or on a fault injection event itself, so the diagnosis is a probe result and not verified ground truth.\"]}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 5908,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 1438,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:haiku:A1:C",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "c3e406989449a121ea500added3adaee6eabac0a113ce5bc29268ec25e4d93b4",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "C",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:haiku:A1:C",
+  "started_at_utc": "2026-11-16T12:19:30Z",
+  "status": "RECORDED_COMPLETE"
+}

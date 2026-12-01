@@ -1,0 +1,89 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-2_q026",
+  "claim_sha256": "fab907cc8198afca59542e85093a46e9a6a2b2d4017f7bc2f9e056adf031597d",
+  "elapsed_seconds": 1.466,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T12:07:59Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\n  \"schema_version\": \"rq2_cause_probe_v0\",\n  \"decision\": \"diagnosis\",\n  \"predicted_fault_type\": \"CPU iowait and resource performance variation\",\n  \"predicted_component\": \"node-6 / node-5\",\n  \"confidence\": \"low\",\n  \"evidence_ids\": [\n    \"E001\",\n    \"E002\"\n  ],\n  \"alternatives\": [\n    \"Storage latency or disk bottleneck on node-6 causing elevated iowait\",\n    \"Transient resource contention or workload shift between node-5 and node-6\"\n  ],\n  \"limitations\": [\n    \"Metrics show elevated system.cpu.iowait on node-6 and variable iowait on node-5, but lack deeper storage or application error logs to confirm the exact root cause component or failure mechanism.\"\n  ]\n}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "46df6df0f5f7b6dab16cd64c71fe311c11759b128bc40227c00a4c23e99bfd64",
+    "text_sha256": "46df6df0f5f7b6dab16cd64c71fe311c11759b128bc40227c00a4c23e99bfd64",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1_PAVE",
+  "logical_model": "gemini",
+  "model_id": "gemini-3.5-flash-lite",
+  "model_provider": "google",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "package_sha256": "871351969fe01ae6be864dc90119f64f74cea59d98913d828adcf8f87df515f2",
+    "parents": [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:gemini:A1_PAVE:D"
+    ],
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 1.400663,
+          "finish_reason": "STOP",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "input_tokens": 3777,
+            "output_token_details": null,
+            "output_tokens": 201,
+            "total_tokens": 3978
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "system_prompt_sha256": "81a5800500b3fafc23af4b7643e79a3d206c3ca6c80f6924514001ec85dc2a42"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\n  \"schema_version\": \"rq2_cause_probe_v0\",\n  \"decision\": \"diagnosis\",\n  \"predicted_fault_type\": \"CPU iowait and resource performance variation\",\n  \"predicted_component\": \"node-6 / node-5\",\n  \"confidence\": \"low\",\n  \"evidence_ids\": [\n    \"E001\",\n    \"E002\"\n  ],\n  \"alternatives\": [\n    \"Storage latency or disk bottleneck on node-6 causing elevated iowait\",\n    \"Transient resource contention or workload shift between node-5 and node-6\"\n  ],\n  \"limitations\": [\n    \"Metrics show elevated system.cpu.iowait on node-6 and variable iowait on node-5, but lack deeper storage or application error logs to confirm the exact root cause component or failure mechanism.\"\n  ]\n}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 3777,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 201,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 0,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:gemini:A1_PAVE:C",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "58b24211d72fcd0f35d7d506ed62545e3c0873b562dbfd6c5b44348316e0d33e",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "C",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:gemini:A1_PAVE:C",
+  "started_at_utc": "2026-11-16T12:07:57Z",
+  "status": "RECORDED_COMPLETE"
+}

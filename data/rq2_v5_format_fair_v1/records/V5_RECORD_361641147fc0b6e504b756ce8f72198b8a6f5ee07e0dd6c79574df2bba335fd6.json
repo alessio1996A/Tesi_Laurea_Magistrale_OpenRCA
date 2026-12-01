@@ -1,0 +1,95 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-2_q045",
+  "claim_sha256": "0440da0c9d2976168371fef09f0aa5538aae0b14ba783b3f3cb2dbb167bcbcf0",
+  "elapsed_seconds": 9.601,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T12:43:47Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Possible container write I/O or filesystem load on the adservice pods (node-5). This is only the unverified probe's hypothesis and is not supported strongly enough to state as a cause.\",\"rule_name\":null,\"scope\":null,\"evidence_ids\":[\"E001\",\"E004\",\"E005\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"No healthy baseline or pre-fault window exists for container_fs_writes_MB, container_fs_usage_MB, container_fs_reads_MB, container_memory_usage_MB or container_cpu_usage_seconds, so any threshold would be invented.\",\"It is unknown whether the fs write/read and cpu_usage_seconds series are cumulative counters or gauges, so the observed values cannot be turned into a level or rate threshold.\",\"Units are unverified (units_verified=false for all evidence), so MB or seconds cannot be assumed.\",\"No comparison is available with other components, such as non-faulty pods or other nodes, to separate fault effects from normal workload behaviour.\",\"The fault is not shown to be specific to adservice. Only adservice pods were queried, and E002 returned no service-level metrics.\"],\"counterexamples\":[\"Memory usage peaks at about 600 MB in both pods (E004, E005), which fits a memory limit or memory stress as well as I/O stress. A rule keyed only on fs writes would misattribute that case.\",\"CFS throttled periods and cpu_usage_seconds rise on adservice-0 (E001), which fits CPU stress. The fs growth could be a side effect of normal workload or of log writing.\",\"The NullPointerException in AdService.getAdsByCategory (E003) appears at the first timestamps of the window (1647820804). It may be a pre-existing application bug unrelated to the fault, so a rule built on it would fire on healthy periods.\",\"If fs_writes and fs_usage are cumulative counters, the high 'max' values only reflect accumulation over time and not an abnormal write rate.\"],\"limitations\":[\"E001 and E003 were truncated in the middle, so some KPIs and log lines were not seen.\",\"The fs, memory and CPU KPIs were queried only for the last 360 s (1647822240–1647822600) of the 1800 s fault window, and only for adservice-0 and adservice-1.\",\"The cause probe has low confidence and lists CPU, memory and application-bug alternatives that the evidence does not exclude.\",\"With about 6 samples per KPI, no stable aggregation or window can be justified.\",\"The observed fs_usage growth (about 78 MB to about 6926 MB on adservice-0) and write maxima are descriptive observations only. They are not validated thresholds.\"],\"pseudocode\":null}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "57542875bb0c4919a8fa7a90f8c5207c7e8a76882d72ca355b144d1191c56699",
+    "text_sha256": "57542875bb0c4919a8fa7a90f8c5207c7e8a76882d72ca355b144d1191c56699",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1_8R",
+  "logical_model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "package_sha256": "7c1a1ed51ed559e81f0bd0a515cd53ac8c57eb35775ed8d5032f3ea93aeeb7fb",
+    "parents": [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:sonnet:A1_8R:C",
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:sonnet:A1_8R:D"
+    ],
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 9.531784,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 5913,
+            "output_token_details": {
+              "reasoning": 322
+            },
+            "output_tokens": 1260,
+            "total_tokens": 7173
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "system_prompt_sha256": "0935e2b7232715b623bb174f0a059387659f8d9bc7939804c8a372d8aa27ba71"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Possible container write I/O or filesystem load on the adservice pods (node-5). This is only the unverified probe's hypothesis and is not supported strongly enough to state as a cause.\",\"rule_name\":null,\"scope\":null,\"evidence_ids\":[\"E001\",\"E004\",\"E005\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"No healthy baseline or pre-fault window exists for container_fs_writes_MB, container_fs_usage_MB, container_fs_reads_MB, container_memory_usage_MB or container_cpu_usage_seconds, so any threshold would be invented.\",\"It is unknown whether the fs write/read and cpu_usage_seconds series are cumulative counters or gauges, so the observed values cannot be turned into a level or rate threshold.\",\"Units are unverified (units_verified=false for all evidence), so MB or seconds cannot be assumed.\",\"No comparison is available with other components, such as non-faulty pods or other nodes, to separate fault effects from normal workload behaviour.\",\"The fault is not shown to be specific to adservice. Only adservice pods were queried, and E002 returned no service-level metrics.\"],\"counterexamples\":[\"Memory usage peaks at about 600 MB in both pods (E004, E005), which fits a memory limit or memory stress as well as I/O stress. A rule keyed only on fs writes would misattribute that case.\",\"CFS throttled periods and cpu_usage_seconds rise on adservice-0 (E001), which fits CPU stress. The fs growth could be a side effect of normal workload or of log writing.\",\"The NullPointerException in AdService.getAdsByCategory (E003) appears at the first timestamps of the window (1647820804). It may be a pre-existing application bug unrelated to the fault, so a rule built on it would fire on healthy periods.\",\"If fs_writes and fs_usage are cumulative counters, the high 'max' values only reflect accumulation over time and not an abnormal write rate.\"],\"limitations\":[\"E001 and E003 were truncated in the middle, so some KPIs and log lines were not seen.\",\"The fs, memory and CPU KPIs were queried only for the last 360 s (1647822240–1647822600) of the 1800 s fault window, and only for adservice-0 and adservice-1.\",\"The cause probe has low confidence and lists CPU, memory and application-bug alternatives that the evidence does not exclude.\",\"With about 6 samples per KPI, no stable aggregation or window can be justified.\",\"The observed fs_usage growth (about 78 MB to about 6926 MB on adservice-0) and write maxima are descriptive observations only. They are not validated thresholds.\"],\"pseudocode\":null}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 5913,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 1260,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:sonnet:A1_8R:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "8227b1d1755ea5e1aef041d8175f6e39011c795380e94f6df39f0042ebeaca0b",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:sonnet:A1_8R:K",
+  "started_at_utc": "2026-11-16T12:43:37Z",
+  "status": "RECORDED_COMPLETE"
+}

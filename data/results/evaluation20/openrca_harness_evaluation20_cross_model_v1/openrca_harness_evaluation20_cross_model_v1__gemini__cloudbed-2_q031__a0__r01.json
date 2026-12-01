@@ -1,0 +1,151 @@
+{
+  "case_id": "cloudbed-2_q031",
+  "cloudbed": "cloudbed-2",
+  "error": null,
+  "evaluation20_provenance": {
+    "git_commit": "e4845e7fe9a399e10dd2db6f320dfeaeeddf3379",
+    "model_key": "gemini",
+    "model_name": "gemini-3.5-flash-lite",
+    "plan_sha256": "d390d7acd3db6931c48a64bcd35757ebadf7a7dbdb12b718c1154b45e8757342",
+    "provider": "google",
+    "provider_max_retries": 0,
+    "provider_versions": {
+      "google-genai": "2.34.0",
+      "langchain-core": "1.7.1",
+      "langchain-google-genai": "4.4.2",
+      "langgraph": "1.2.18"
+    },
+    "run_id": "openrca_harness_evaluation20_cross_model_v1__gemini__cloudbed-2_q031__a0__r01"
+  },
+  "evidence_sha256": null,
+  "historical_variant": "A0",
+  "json_status": "valid_json",
+  "max_tool_rounds": 6,
+  "metrics": {
+    "duration_seconds": 47.253,
+    "end_to_end_seconds": 47.286,
+    "input_tokens": 25758,
+    "llm_calls": 7,
+    "output_tokens": 373,
+    "preprocessing_seconds": 0.0,
+    "token_usage_complete": true,
+    "tool_calls": 6,
+    "tool_rounds": 6,
+    "total_tokens": 26131
+  },
+  "model": "gemini-3.5-flash-lite",
+  "model_provider": "google",
+  "output_contract_mode": "v2_enforce",
+  "output_contract_v2": {
+    "chronological_order": null,
+    "contract": "openrca_v2_task_aware_v1",
+    "diagnosed_faults": 2,
+    "error": null,
+    "expected_faults": 2,
+    "extra_fields": [],
+    "required_fields": [
+      "root cause component"
+    ],
+    "task_index": "task_3",
+    "temporal_outliers": [],
+    "timestamp_in_window": null,
+    "valid": true
+  },
+  "prediction": "{\"1\": {\"root cause component\": \"adservice\"}, \"2\": {\"root cause component\": \"recommendationservice\"}}",
+  "query_index": 31,
+  "raw_response": "{\n  \"1\": {\n    \"root cause component\": \"adservice\"\n  },\n  \"2\": {\n    \"root cause component\": \"recommendationservice\"\n  }\n}",
+  "system_prompt_sha256": "b6a803edafe328fa63f12177343c30cf3d30034a32a3592f4b635d84556556a0",
+  "task_index": "task_3",
+  "tool_trajectory": [
+    {
+      "nome": "tool_get_service_metrics",
+      "parametri": {
+        "end_unix": 1647757800,
+        "start_unix": 1647756000
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "risposta": "Intervallo Unix: 1647756000 - 1647757800\nServizi trovati: 11\nServizi mostrati: 11\n\n                   service  campioni  rr_media   sr_media  mrt_media    mrt_max\n            adservice-grpc        30     100.0  55.648494   2.311151   2.389119\n            adservice-http        30     100.0 100.000000   9.001875   9.343750\n          cartservice-grpc        30     100.0 100.000000   1.066312   1.166921\n      checkoutservice-grpc        30     100.0 100.000000  69.568275 347.083333\n      currencyservice-grpc        30     100.0 100.000000   1.750448   2.280347\n         emailservice-grpc        30     100.0 100.000000   1.053338   1.260000\n             frontend-http        30     100.0 100.000000 235.660168 943.877760\n       paymentservice-grpc        30     100.0 100.000000   0.272354   0.787500\nproductcatalogservice-grpc        30     100.0 100.000000   3.585320   3.736810\nrecommendationservice-grpc        30     100.0 100.000000 130.320803 592.663755\n      shippingservice-grpc        30     100.0 100.000000   0.015989   0.040551",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "parametri": {
+        "end_unix": 1647757800,
+        "max_rows": 50,
+        "start_unix": 1647756000
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "risposta": "Query troppo ampia. Specificare almeno cmdb_id oppure kpi_name.",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "parametri": {
+        "end_unix": 1647757800,
+        "max_rows": 50,
+        "start_unix": 1647756000
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "risposta": "Specificare almeno cmdb_id oppure kpi_name.",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_logs",
+      "parametri": {
+        "end_unix": 1647757800,
+        "log_type": "service",
+        "max_rows": 50,
+        "start_unix": 1647756000
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_logs",
+      "risposta": "Intervallo Unix: 1647756000 - 1647757800\nTipo Log: service\nComponente: Tutti\nFiltro: Nessuna\nRecord trovati: 213893\nRecord mostrati: 50\n\n              log_id  timestamp                 cmdb_id                                      log_name                                                                                                                                  value\n-8jppX8BmS57GQLkRSlr 1647756000           cartservice-2           log_cartservice-service_application                                                       [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]\n-cjppX8BmS57GQLkRSlr 1647756000           cartservice-2           log_cartservice-service_application                                                              [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[1]\n-sjppX8BmS57GQLkRSlr 1647756000           cartservice-2           log_cartservice-service_application                                 Request starting HTTP/2 POST http://cartservice:7070/hipstershop.CartService/GetCart application/grpc \n08jppX8BmS57GQLkRSla 1647756000           cartservice-0           log_cartservice-service_application                                  ddItemAsync called with userId=132a13fb-1aa7-4fbc-be48-62c32699806d, productId=9SIQT8TOJO, quantity=1\n0MjppX8BmS57GQLkRSla 1647756000           cartservice-0           log_cartservice-service_application                                 Request starting HTTP/2 POST http://cartservice:7070/hipstershop.CartService/AddItem application/grpc \n0cjppX8BmS57GQLkRSla 1647756000           cartservice-0           log_cartservice-service_application                                                       [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]\n0sjppX8BmS57GQLkRSla 1647756000           cartservice-0           log_cartservice-service_application                                                                           Executing endpoint 'gRPC - /hipstershop.CartService/AddItem'\n18jppX8BmS57GQLkRSlr 1647756000           cartservice-0           log_cartservice-service_application                                                                                      Request finished in 0.8917ms 200 application/grpc\n1MjppX8BmS57GQLkRSla 1647756000           cartservice-0           log_cartservice-service_application                                                       [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]\n1cjppX8BmS57GQLkRSlr 1647756000           cartservice-0           log_cartservice-service_application                                                                            Executed endpoint 'gRPC - /hipstershop.CartService/AddItem'\n1sjppX8BmS57GQLkRSlr 1647756000           cartservice-0           log_cartservice-service_application                                                              [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[2]\n28jppX8BmS57GQLkRSlr 1647756000           cartservice-1           log_cartservice-service_application                                                                           Executing endpoint 'gRPC - /hipstershop.CartService/GetCart'\n2MjppX8BmS57GQLkRSlr 1647756000           cartservice-1           log_cartservice-service_application                                                              [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[1]\n2cjppX8BmS57GQLkRSlr 1647756000           cartservice-1           log_cartservice-service_application                                 Request starting HTTP/2 POST http://cartservice:7070/hipstershop.CartService/GetCart application/grpc \n2sjppX8BmS57GQLkRSlr 1647756000           cartservice-1           log_cartservice-service_application                                                       [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]\n38jppX8BmS57GQLkRSlr 1647756000           cartservice-1           log_cartservice-service_application                                                              [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[2]\n3MjppX8BmS57GQLkRSlr 1647756000           cartservice-1           log_cartservice-service_application                                                                    etCartAsync called with userId=de7544a6-70d7-4da9-b896-11ca96e94171\n3cjppX8BmS57GQLkRSlr 1647756000           cartservice-1           log_cartservice-service_application                                                       [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]\n3sjppX8BmS57GQLkRSlr 1647756000           cartservice-1           log_cartservice-service_application                                                                            Executed endpoint 'gRPC - /hipstershop.CartService/GetCart'\n48jppX8BmS57GQLkRSlr 1647756000           cartservice-1           log_cartservice-service_application                                                       [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]\n4MjppX8BmS57GQLkRSlr 1647756000           cartservice-1           log_cartservice-service_application                                                                                       Request finished in 0.578ms 200 application/grpc\n4cjppX8BmS57GQLkRSlr 1647756000           cartservice-1           log_cartservice-service_application                                                              [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[1]\n4sjppX8BmS57GQLkRSlr 1647756000           cartservice-1           log_cartservice-service_application                                 Request starting HTTP/2 POST http://cartservice:7070/hipstershop.CartService/GetCart application/grpc \n58jppX8BmS57GQLkRSlr 1647756000           cartservice-1           log_cartservice-service_application                                                                            Executed endpoint 'gRPC - /hipstershop.CartService/GetCart'\n5MjppX8BmS57GQLkRSlr 1647756000           cartservice-1           log_cartservice-service_application                                                                           Executing endpoint 'gRPC - /hipstershop.CartService/GetCart'\n5cjppX8BmS57GQLkRSlr 1647756000           cartservice-1           log_cartservice-service_application                                                                    etCartAsync called with userId=efd0d29c-448b-465f-a511-590b6209d9e5\n5sjppX8BmS57GQLkRSlr 1647756000           cartservice-1           log_cartservice-service_application                                                       [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]\n6MjppX8BmS57GQLkRSlr 1647756000           cartservice-1           log_cartservice-service_application                                                              [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[2]\n6cjppX8BmS57GQLkRSlr 1647756000           cartservice-1           log_cartservice-service_application                                                                                      Request finished in 0.5846ms 200 application/grpc\nAMjppX8BmS57GQLkRSpr 1647756000           cartservice-2           log_cartservice-service_application                                                              [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[2]\nAcjppX8BmS57GQLkRSpr 1647756000           cartservice-2           log_cartservice-service_application                                                                                      Request finished in 0.6446ms 200 application/grpc\nAsjppX8BmS57GQLkRSpr 1647756000 recommendationservice-2 log_recommendationservice-service_application severity: INFO, message: [Recv ListRecommendations] product_ids=['2ZYFJ3GM2N', '1YMWWN1N4O', '9SIQT8TOJO', 'OLJCESPC7Z', '6E92ZMYYFZ']\nB8jppX8BmS57GQLkRSp7 1647756000       currencyservice-1       log_currencyservice-service_application                                                                                 severity: info, message: conversion request successful\nBMjppX8BmS57GQLkRSpr 1647756000       currencyservice-1       log_currencyservice-service_application                                                                                   severity: info, message: received conversion request\nBcjppX8BmS57GQLkRSpr 1647756000       currencyservice-1       log_currencyservice-service_application                                                                                 severity: info, message: conversion request successful\nBsjppX8BmS57GQLkRSpr 1647756000       currencyservice-1       log_currencyservice-service_application                                                                                   severity: info, message: received conversion request\nCMjppX8BmS57GQLkRSp7 1647756000       currencyservice-1       log_currencyservice-service_application                                                                                   severity: info, message: received conversion request\nCcjppX8BmS57GQLkRSp7 1647756000       currencyservice-1       log_currencyservice-service_application                                                                                 severity: info, message: conversion request successful\nD8jppX8BmS57GQLkRSp7 1647756000       currencyservice-0       log_currencyservice-service_application                                                                               severity: info, message: Getting supported currencies...\nDsjppX8BmS57GQLkRSp7 1647756000       currencyservice-2       log_currencyservice-service_application                                                                                   severity: info, message: received conversion request\nE8jppX8BmS57GQLkRSp7 1647756000       currencyservice-2       log_currencyservice-service_application                                                                               severity: info, message: Getting supported currencies...\nEMjppX8BmS57GQLkRSp7 1647756000       currencyservice-2       log_currencyservice-service_application                                                                                 severity: info, message: conversion request successful\nEcjppX8BmS57GQLkRSp7 1647756000       currencyservice-0       log_currencyservice-service_application                                                                               severity: info, message: Getting supported currencies...\nEsjppX8BmS57GQLkRSp7 1647756000       currencyservice-0       log_currencyservice-service_application                                                                               severity: info, message: Getting supported currencies...\nHcjppX8BmS57GQLkRSp7 1647756000              frontend-1              log_frontend-service_application                                                                                              severity: debug, message: request started\nHsjppX8BmS57GQLkRSp7 1647756000              frontend-1              log_frontend-service_application                                                                                               severity: debug, message: view user cart\nJ8jppX8BmS57GQLkRSp7 1647756000           cartservice-0           log_cartservice-service_application                                                                           Executing endpoint 'gRPC - /hipstershop.CartService/GetCart'\nJMjppX8BmS57GQLkRSp7 1647756000           cartservice-0           log_cartservice-service_application                                                              [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[1]\nJcjppX8BmS57GQLkRSp7 1647756000           cartservice-0           log_cartservice-service_application                                 Request starting HTTP/2 POST http://cartservice:7070/hipstershop.CartService/GetCart application/grpc \nJsjppX8BmS57GQLkRSp7 1647756000           cartservice-0           log_cartservice-service_application                                                       [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_logs",
+      "parametri": {
+        "end_unix": 1647757800,
+        "keyword": "error",
+        "log_type": "service",
+        "max_rows": 50,
+        "start_unix": 1647756000
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_logs",
+      "risposta": "Nessun log 'service' per cmdb_id=None e keyword='error'.",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_logs",
+      "parametri": {
+        "end_unix": 1647757800,
+        "keyword": "Exception",
+        "log_type": "service",
+        "max_rows": 50,
+        "start_unix": 1647756000
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_logs",
+      "risposta": "Intervallo Unix: 1647756000 - 1647757800\nTipo Log: service\nComponente: Tutti\nFiltro: Exception\nRecord trovati: 3768\nRecord mostrati: 50\n\n              log_id  timestamp     cmdb_id                          log_name                                                                                                                                  value\nOMjppX8BmS57GQLkRSp7 1647756000 adservice-0 log_adservice-service_application EVERE: Exception while executing runnable io.grpc.internal.ServerImpl$JumpToApplicationThreadServerStreamListener$1HalfClosed@303932c4\nOcjppX8BmS57GQLkRSqL 1647756000 adservice-0 log_adservice-service_application                                                                                                          ava.lang.NullPointerException\n08jppX8BmS57GQLkTSoq 1647756003 adservice-0 log_adservice-service_application EVERE: Exception while executing runnable io.grpc.internal.ServerImpl$JumpToApplicationThreadServerStreamListener$1HalfClosed@3f0c446e\n1MjppX8BmS57GQLkTSoq 1647756003 adservice-0 log_adservice-service_application                                                                                                          ava.lang.NullPointerException\nE8jppX8BmS57GQLkTStD 1647756003 adservice-0 log_adservice-service_application                                                                                                          ava.lang.NullPointerException\nEsjppX8BmS57GQLkTStD 1647756003 adservice-0 log_adservice-service_application EVERE: Exception while executing runnable io.grpc.internal.ServerImpl$JumpToApplicationThreadServerStreamListener$1HalfClosed@76147feb\nEMjppX8BmS57GQLkUSxC 1647756004 adservice-0 log_adservice-service_application EVERE: Exception while executing runnable io.grpc.internal.ServerImpl$JumpToApplicationThreadServerStreamListener$1HalfClosed@6fabed4b\nEcjppX8BmS57GQLkUSxC 1647756004 adservice-0 log_adservice-service_application                                                                                                          ava.lang.NullPointerException\nbcjppX8BmS57GQLkUSxi 1647756005 adservice-0 log_adservice-service_application EVERE: Exception while executing runnable io.grpc.internal.ServerImpl$JumpToApplicationThreadServerStreamListener$1HalfClosed@23d09501\nbsjppX8BmS57GQLkUSxi 1647756005 adservice-0 log_adservice-service_application                                                                                                          ava.lang.NullPointerException\nX8jppX8BmS57GQLkYDDi 1647756006 adservice-0 log_adservice-service_application                                                                                                          ava.lang.NullPointerException\nXsjppX8BmS57GQLkYDDi 1647756006 adservice-0 log_adservice-service_application EVERE: Exception while executing runnable io.grpc.internal.ServerImpl$JumpToApplicationThreadServerStreamListener$1HalfClosed@6e8705a1\nc8jppX8BmS57GQLkYDDi 1647756006 adservice-0 log_adservice-service_application                                                                                                          ava.lang.NullPointerException\ncsjppX8BmS57GQLkYDDi 1647756006 adservice-0 log_adservice-service_application EVERE: Exception while executing runnable io.grpc.internal.ServerImpl$JumpToApplicationThreadServerStreamListener$1HalfClosed@4d0ae160\nh8jppX8BmS57GQLkYDDi 1647756008 adservice-0 log_adservice-service_application                                                                                                          ava.lang.NullPointerException\nhsjppX8BmS57GQLkYDDi 1647756008 adservice-0 log_adservice-service_application EVERE: Exception while executing runnable io.grpc.internal.ServerImpl$JumpToApplicationThreadServerStreamListener$1HalfClosed@76398b16\nA8jppX8BmS57GQLkbDN9 1647756010 adservice-0 log_adservice-service_application                                                                                                          ava.lang.NullPointerException\nAsjppX8BmS57GQLkbDN9 1647756010 adservice-0 log_adservice-service_application EVERE: Exception while executing runnable io.grpc.internal.ServerImpl$JumpToApplicationThreadServerStreamListener$1HalfClosed@2ef8d243\nSMjppX8BmS57GQLkbDOM 1647756010 adservice-0 log_adservice-service_application EVERE: Exception while executing runnable io.grpc.internal.ServerImpl$JumpToApplicationThreadServerStreamListener$1HalfClosed@1d2ab155\nScjppX8BmS57GQLkbDOM 1647756010 adservice-0 log_adservice-service_application                                                                                                          ava.lang.NullPointerException\nXMjppX8BmS57GQLkbDOM 1647756010 adservice-0 log_adservice-service_application EVERE: Exception while executing runnable io.grpc.internal.ServerImpl$JumpToApplicationThreadServerStreamListener$1HalfClosed@5844117b\nXcjppX8BmS57GQLkbDOM 1647756010 adservice-0 log_adservice-service_application                                                                                                          ava.lang.NullPointerException\nC8jppX8BmS57GQLkbDSo 1647756012 adservice-0 log_adservice-service_application EVERE: Exception while executing runnable io.grpc.internal.ServerImpl$JumpToApplicationThreadServerStreamListener$1HalfClosed@38896f7a\nDMjppX8BmS57GQLkbDSo 1647756012 adservice-0 log_adservice-service_application                                                                                                          ava.lang.NullPointerException\n0MjppX8BmS57GQLkfDgN 1647756013 adservice-0 log_adservice-service_application EVERE: Exception while executing runnable io.grpc.internal.ServerImpl$JumpToApplicationThreadServerStreamListener$1HalfClosed@4542777a\n0cjppX8BmS57GQLkfDgN 1647756013 adservice-0 log_adservice-service_application                                                                                                          ava.lang.NullPointerException\n5MjppX8BmS57GQLkfDhk 1647756014 adservice-0 log_adservice-service_application EVERE: Exception while executing runnable io.grpc.internal.ServerImpl$JumpToApplicationThreadServerStreamListener$1HalfClosed@481d9d56\n5cjppX8BmS57GQLkfDhk 1647756014 adservice-0 log_adservice-service_application                                                                                                          ava.lang.NullPointerException\nhMjppX8BmS57GQLkgDkO 1647756015 adservice-0 log_adservice-service_application  EVERE: Exception while executing runnable io.grpc.internal.ServerImpl$JumpToApplicationThreadServerStreamListener$1HalfClosed@8e2d1f1\nhcjppX8BmS57GQLkgDkO 1647756015 adservice-0 log_adservice-service_application                                                                                                          ava.lang.NullPointerException\nmMjppX8BmS57GQLkgDkO 1647756016 adservice-0 log_adservice-service_application EVERE: Exception while executing runnable io.grpc.internal.ServerImpl$JumpToApplicationThreadServerStreamListener$1HalfClosed@71cf6412\nmcjppX8BmS57GQLkgDkO 1647756016 adservice-0 log_adservice-service_application                                                                                                          ava.lang.NullPointerException\npcjppX8BmS57GQLkgDpj 1647756017 adservice-0 log_adservice-service_application EVERE: Exception while executing runnable io.grpc.internal.ServerImpl$JumpToApplicationThreadServerStreamListener$1HalfClosed@5d641028\npsjppX8BmS57GQLkgDpj 1647756017 adservice-0 log_adservice-service_application                                                                                                          ava.lang.NullPointerException\n0cjppX8BmS57GQLkiDuC 1647756018 adservice-0 log_adservice-service_application EVERE: Exception while executing runnable io.grpc.internal.ServerImpl$JumpToApplicationThreadServerStreamListener$1HalfClosed@678b43e1\n0sjppX8BmS57GQLkiDuC 1647756018 adservice-0 log_adservice-service_application                                                                                                          ava.lang.NullPointerException\nUMjppX8BmS57GQLkiDzQ 1647756019 adservice-0 log_adservice-service_application EVERE: Exception while executing runnable io.grpc.internal.ServerImpl$JumpToApplicationThreadServerStreamListener$1HalfClosed@60192506\nUcjppX8BmS57GQLkiDzQ 1647756019 adservice-0 log_adservice-service_application                                                                                                          ava.lang.NullPointerException\nccjppX8BmS57GQLklz-t 1647756021 adservice-0 log_adservice-service_application EVERE: Exception while executing runnable io.grpc.internal.ServerImpl$JumpToApplicationThreadServerStreamListener$1HalfClosed@426c3ff8\ncsjppX8BmS57GQLklz-t 1647756021 adservice-0 log_adservice-service_application                                                                                                          ava.lang.NullPointerException\neMjppX8BmS57GQLkn0K_ 1647756023 adservice-0 log_adservice-service_application  EVERE: Exception while executing runnable io.grpc.internal.ServerImpl$JumpToApplicationThreadServerStreamListener$1HalfClosed@9220478\necjppX8BmS57GQLkn0K_ 1647756023 adservice-0 log_adservice-service_application                                                                                                          ava.lang.NullPointerException\nlMjppX8BmS57GQLkl0Dq 1647756023 adservice-0 log_adservice-service_application EVERE: Exception while executing runnable io.grpc.internal.ServerImpl$JumpToApplicationThreadServerStreamListener$1HalfClosed@7afae567\nlcjppX8BmS57GQLkl0Dq 1647756023 adservice-0 log_adservice-service_application                                                                                                          ava.lang.NullPointerException\nV8jppX8BmS57GQLkn0P- 1647756024 adservice-0 log_adservice-service_application                                                                                                          ava.lang.NullPointerException\nVsjppX8BmS57GQLkn0P- 1647756024 adservice-0 log_adservice-service_application EVERE: Exception while executing runnable io.grpc.internal.ServerImpl$JumpToApplicationThreadServerStreamListener$1HalfClosed@417b9dd2\njMjppX8BmS57GQLkn0K_ 1647756024 adservice-0 log_adservice-service_application EVERE: Exception while executing runnable io.grpc.internal.ServerImpl$JumpToApplicationThreadServerStreamListener$1HalfClosed@6121b1ee\njcjppX8BmS57GQLkn0K_ 1647756024 adservice-0 log_adservice-service_application                                                                                                          ava.lang.NullPointerException\nZ8jppX8BmS57GQLkp0QK 1647756025 adservice-0 log_adservice-service_application                                                                                                          ava.lang.NullPointerException\nZsjppX8BmS57GQLkp0QK 1647756025 adservice-0 log_adservice-service_application  EVERE: Exception while executing runnable io.grpc.internal.ServerImpl$JumpToApplicationThreadServerStreamListener$1HalfClosed@c6351c5",
+      "tipo": "tool_result"
+    }
+  ],
+  "variant": "A0",
+  "variant_scheme": "current"
+}

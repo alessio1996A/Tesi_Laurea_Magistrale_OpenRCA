@@ -1,0 +1,94 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-1_q032",
+  "claim_sha256": "514a4e632e355414c3d0bd58405f5e373edefbdfd15362a6fef46e09c46746a1",
+  "elapsed_seconds": 20.907,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-18T09:38:22Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"candidate\",\"hypothesized_fault_type\":\"Possible memory/CPU resource pressure on the cartservice-0 container (memory near its limit with CPU throttling) causing very slow cart-related spans. This is a detector hypothesis, not a verified root cause.\",\"rule_name\":\"cartservice-0 high memory plus CPU throttling plus multi-second spans\",\"scope\":\"Container cartservice-0 (node-6.cartservice-0) in cloudbed-1, and its spans in traces. Exploratory only.\",\"evidence_ids\":[\"E006\",\"E008\",\"E010\",\"E011\",\"E012\"],\"required_signals\":[{\"metric\":\"container_memory_usage_MB\",\"unit\":\"MB (from KPI name suffix, unverified)\",\"aggregation\":\"max\",\"window_seconds\":600},{\"metric\":\"container_cpu_cfs_throttled_periods\",\"unit\":\"periods (unverified)\",\"aggregation\":\"max\",\"window_seconds\":600},{\"metric\":\"span_duration_cartservice-0\",\"unit\":\"ms (assumed from the min_duration_ms argument, unverified)\",\"aggregation\":\"max\",\"window_seconds\":600}],\"conditions\":[{\"metric\":\"container_memory_usage_MB\",\"operator\":\">=\",\"threshold\":238,\"unit\":\"MB (from KPI name suffix, unverified)\",\"aggregation\":\"max\",\"window_seconds\":600},{\"metric\":\"container_cpu_cfs_throttled_periods\",\"operator\":\">\",\"threshold\":0,\"unit\":\"periods (unverified)\",\"aggregation\":\"max\",\"window_seconds\":600},{\"metric\":\"span_duration_cartservice-0\",\"operator\":\">=\",\"threshold\":1000,\"unit\":\"ms (assumed from the min_duration_ms argument, unverified)\",\"aggregation\":\"max\",\"window_seconds\":600}],\"combination\":\"all\",\"abstain_when\":[\"Any of the three signals is missing or the query was too broad to return data for cartservice-0.\",\"Units of memory, throttling or span duration cannot be confirmed.\",\"Memory limit (container_spec_memory_limit_MB, observed as 256) is unavailable, so proximity to the limit cannot be judged.\",\"Slow spans appear only on other components with no cartservice-0 involvement.\"],\"counterexamples\":[\"Memory stays at or above 238 MB with throttled periods above 0 but no span lasts 1000 ms or more: the rule should not indicate a fault.\",\"Slow cartservice-0 spans occur while memory is well below its limit and throttled periods are 0, which would point away from resource pressure.\",\"High memory is already present at the start of the window (E012 shows about 237 MB at 1647759600-1647759960, before the slow spans around 1647760109) and no degradation follows, so high memory alone is not discriminative.\",\"Slow spans in frontend or checkoutservice (E006) with healthy cartservice-0 metrics would contradict a cartservice-0 localization.\"],\"limitations\":[\"Thresholds are copied from values observed in this single incident (max memory about 238.9 MB, throttled periods max 5, spans of 15-27 s), not calibrated against a baseline.\",\"Observation tools reported units_verified=false; units are inferred from names or arguments only.\",\"Five of the twelve observations are truncated, so some KPIs and spans were not seen.\",\"Memory usage fell from about 238 MB to about 44 MB around 1647760080, which may indicate a restart or OOM event, but no evidence confirms this.\",\"Log search for 'error' returned nothing (E007) and cartservice logs were truncated; no direct error evidence.\",\"Only one component and one incident window were examined; the correlation of slow spans with resource signals is not causally established.\",\"Trace evidence shows slow spans in frontend and checkoutservice as well, so cartservice-0 may be a propagated symptom rather than the origin.\",\"The evidence is not ground-truth verified.\"],\"pseudocode\":\"In the last 600 s for cartservice-0: mem_max = max(container_memory_usage_MB); thr_max = max(container_cpu_cfs_throttled_periods); span_max = max(span duration for cartservice-0 spans). If any signal is missing, abstain. If mem_max >= 238 AND thr_max > 0 AND span_max >= 1000 then flag a candidate resource-pressure anomaly on cartservice-0 for human review; otherwise do not flag.\"}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "363475de260c7d296528831a733fadbab780f8dc5d07673f428c420e2a7bd639",
+    "text_sha256": "363475de260c7d296528831a733fadbab780f8dc5d07673f428c420e2a7bd639",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A0",
+  "logical_model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_dk_ablation_matrix_v0",
+  "provenance": {
+    "package_sha256": "48ebe4be055b4053bee967727aa4fcbacf50051b5095e2baf6bd85e25140b518",
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 20.791444,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 10096,
+            "output_token_details": {
+              "reasoning": 1100
+            },
+            "output_tokens": 2553,
+            "total_tokens": 12649
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "source_d_record_sha256": "19525999b962666db756c4d62939c6a595ff2998f023a17555c968fdb48b8be2",
+    "source_namespace": "data/rq2_v5_format_fair_v1",
+    "system_prompt_sha256": "7ffe92fab8e48230ef38e51ca8644b838a9f04788d8a7fa01c11401545446b63",
+    "variant": "K_NO_CAUSE"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"candidate\",\"hypothesized_fault_type\":\"Possible memory/CPU resource pressure on the cartservice-0 container (memory near its limit with CPU throttling) causing very slow cart-related spans. This is a detector hypothesis, not a verified root cause.\",\"rule_name\":\"cartservice-0 high memory plus CPU throttling plus multi-second spans\",\"scope\":\"Container cartservice-0 (node-6.cartservice-0) in cloudbed-1, and its spans in traces. Exploratory only.\",\"evidence_ids\":[\"E006\",\"E008\",\"E010\",\"E011\",\"E012\"],\"required_signals\":[{\"metric\":\"container_memory_usage_MB\",\"unit\":\"MB (from KPI name suffix, unverified)\",\"aggregation\":\"max\",\"window_seconds\":600},{\"metric\":\"container_cpu_cfs_throttled_periods\",\"unit\":\"periods (unverified)\",\"aggregation\":\"max\",\"window_seconds\":600},{\"metric\":\"span_duration_cartservice-0\",\"unit\":\"ms (assumed from the min_duration_ms argument, unverified)\",\"aggregation\":\"max\",\"window_seconds\":600}],\"conditions\":[{\"metric\":\"container_memory_usage_MB\",\"operator\":\">=\",\"threshold\":238,\"unit\":\"MB (from KPI name suffix, unverified)\",\"aggregation\":\"max\",\"window_seconds\":600},{\"metric\":\"container_cpu_cfs_throttled_periods\",\"operator\":\">\",\"threshold\":0,\"unit\":\"periods (unverified)\",\"aggregation\":\"max\",\"window_seconds\":600},{\"metric\":\"span_duration_cartservice-0\",\"operator\":\">=\",\"threshold\":1000,\"unit\":\"ms (assumed from the min_duration_ms argument, unverified)\",\"aggregation\":\"max\",\"window_seconds\":600}],\"combination\":\"all\",\"abstain_when\":[\"Any of the three signals is missing or the query was too broad to return data for cartservice-0.\",\"Units of memory, throttling or span duration cannot be confirmed.\",\"Memory limit (container_spec_memory_limit_MB, observed as 256) is unavailable, so proximity to the limit cannot be judged.\",\"Slow spans appear only on other components with no cartservice-0 involvement.\"],\"counterexamples\":[\"Memory stays at or above 238 MB with throttled periods above 0 but no span lasts 1000 ms or more: the rule should not indicate a fault.\",\"Slow cartservice-0 spans occur while memory is well below its limit and throttled periods are 0, which would point away from resource pressure.\",\"High memory is already present at the start of the window (E012 shows about 237 MB at 1647759600-1647759960, before the slow spans around 1647760109) and no degradation follows, so high memory alone is not discriminative.\",\"Slow spans in frontend or checkoutservice (E006) with healthy cartservice-0 metrics would contradict a cartservice-0 localization.\"],\"limitations\":[\"Thresholds are copied from values observed in this single incident (max memory about 238.9 MB, throttled periods max 5, spans of 15-27 s), not calibrated against a baseline.\",\"Observation tools reported units_verified=false; units are inferred from names or arguments only.\",\"Five of the twelve observations are truncated, so some KPIs and spans were not seen.\",\"Memory usage fell from about 238 MB to about 44 MB around 1647760080, which may indicate a restart or OOM event, but no evidence confirms this.\",\"Log search for 'error' returned nothing (E007) and cartservice logs were truncated; no direct error evidence.\",\"Only one component and one incident window were examined; the correlation of slow spans with resource signals is not causally established.\",\"Trace evidence shows slow spans in frontend and checkoutservice as well, so cartservice-0 may be a propagated symptom rather than the origin.\",\"The evidence is not ground-truth verified.\"],\"pseudocode\":\"In the last 600 s for cartservice-0: mem_max = max(container_memory_usage_MB); thr_max = max(container_cpu_cfs_throttled_periods); span_max = max(span duration for cartservice-0 spans). If any signal is missing, abstain. If mem_max >= 238 AND thr_max > 0 AND span_max >= 1000 then flag a candidate resource-pressure anomaly on cartservice-0 for human review; otherwise do not flag.\"}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 10096,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 2553,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:sonnet:A0:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "4926527848519bb1b3e2a89fe5caee7bee313fd3af466949c4ee107b1ba66c13",
+  "runner_version": "rq2_dk_ablation_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "784277cc864eadf3ede7806f37f13af08979cfee",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:sonnet:A0:K",
+  "started_at_utc": "2026-11-18T09:38:01Z",
+  "status": "RECORDED_COMPLETE"
+}

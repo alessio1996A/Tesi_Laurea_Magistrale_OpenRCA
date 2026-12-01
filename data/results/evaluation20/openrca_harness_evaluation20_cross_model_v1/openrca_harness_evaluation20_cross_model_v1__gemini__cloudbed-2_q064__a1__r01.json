@@ -1,0 +1,152 @@
+{
+  "case_id": "cloudbed-2_q064",
+  "cloudbed": "cloudbed-2",
+  "error": null,
+  "evaluation20_provenance": {
+    "git_commit": "e4845e7fe9a399e10dd2db6f320dfeaeeddf3379",
+    "model_key": "gemini",
+    "model_name": "gemini-3.5-flash-lite",
+    "plan_sha256": "d390d7acd3db6931c48a64bcd35757ebadf7a7dbdb12b718c1154b45e8757342",
+    "provider": "google",
+    "provider_max_retries": 0,
+    "provider_versions": {
+      "google-genai": "2.34.0",
+      "langchain-core": "1.7.1",
+      "langchain-google-genai": "4.4.2",
+      "langgraph": "1.2.18"
+    },
+    "run_id": "openrca_harness_evaluation20_cross_model_v1__gemini__cloudbed-2_q064__a1__r01"
+  },
+  "evidence_sha256": "d06c9159a467ac052751de1ddb78316f7ddbe7c576c031516e1e6b88b6830fcc",
+  "historical_variant": "A1_V2",
+  "json_status": "valid_json",
+  "max_tool_rounds": 6,
+  "metrics": {
+    "duration_seconds": 82.383,
+    "end_to_end_seconds": 88.948,
+    "input_tokens": 46268,
+    "llm_calls": 7,
+    "output_tokens": 423,
+    "preprocessing_seconds": 6.523,
+    "token_usage_complete": true,
+    "tool_calls": 6,
+    "tool_rounds": 6,
+    "total_tokens": 46691
+  },
+  "model": "gemini-3.5-flash-lite",
+  "model_provider": "google",
+  "output_contract_mode": "v2_enforce",
+  "output_contract_v2": {
+    "chronological_order": null,
+    "contract": "openrca_v2_task_aware_v1",
+    "diagnosed_faults": 1,
+    "error": null,
+    "expected_faults": 1,
+    "extra_fields": [],
+    "required_fields": [
+      "root cause component",
+      "root cause reason"
+    ],
+    "task_index": "task_6",
+    "temporal_outliers": [],
+    "timestamp_in_window": null,
+    "valid": true
+  },
+  "prediction": "{\"1\": {\"root cause component\": \"cartservice\", \"root cause reason\": \"high request latency due to resource bottleneck\"}}",
+  "query_index": 64,
+  "raw_response": "{\n  \"1\": {\n    \"root cause component\": \"cartservice\",\n    \"root cause reason\": \"high request latency due to resource bottleneck\"\n  }\n}",
+  "system_prompt_sha256": "7bb588261853001afe1b0ac3c3ed834ab64c38f85046c2a6b353c0aed68a8a52",
+  "task_index": "task_6",
+  "tool_trajectory": [
+    {
+      "nome": "tool_get_service_metrics",
+      "parametri": {
+        "end_unix": 1647860400,
+        "service_name": "cartservice",
+        "start_unix": 1647858600
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "risposta": "Nessuna metrica trovata per il servizio cartservice.",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "parametri": {
+        "cmdb_id": "cartservice-2",
+        "end_unix": 1647860400,
+        "kpi_name": "container_memory_usage_MB",
+        "start_unix": 1647858600
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "risposta": "Intervallo Unix (secondi): 1647858600 - 1647860400\nFiltro componente: cartservice-2\nFiltro KPI: container_memory_usage_MB\nRecord analizzati: 31\nGruppi componente/KPI trovati: 1\nGruppi mostrati: 1\n\n             cmdb_id                  kpi_name  campioni      media    minimo  timestamp_minimo    massimo  timestamp_massimo  primo_valore  primo_timestamp  ultimo_valore  ultimo_timestamp\nnode-5.cartservice-2 container_memory_usage_MB        31 126.341923 27.539062        1647859320 240.464844         1647859320    238.171875       1647858600      45.738281        1647860340",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_logs",
+      "parametri": {
+        "cmdb_id": "cartservice-2",
+        "end_unix": 1647860400,
+        "log_type": "service",
+        "max_rows": 50,
+        "start_unix": 1647858600
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_logs",
+      "risposta": "Intervallo Unix: 1647858600 - 1647860400\nTipo Log: service\nComponente: cartservice-2\nFiltro: Nessuna\nRecord trovati: 27658\nRecord mostrati: 50\n\n              log_id  timestamp       cmdb_id                            log_name                                                                                                       value\n-0QGrH8B8vQa58bZ1oZn 1647858600 cartservice-2 log_cartservice-service_application                                   [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[1]\nA0QGrH8B8vQa58bZ1odn 1647858600 cartservice-2 log_cartservice-service_application                                                           Request finished in 0.8968ms 200 application/grpc\nAEQGrH8B8vQa58bZ1odn 1647858600 cartservice-2 log_cartservice-service_application                            [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]\nAUQGrH8B8vQa58bZ1odn 1647858600 cartservice-2 log_cartservice-service_application                                                 Executed endpoint 'gRPC - /hipstershop.CartService/AddItem'\nAkQGrH8B8vQa58bZ1odn 1647858600 cartservice-2 log_cartservice-service_application                                   [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[2]\n_0QGrH8B8vQa58bZ1oZn 1647858600 cartservice-2 log_cartservice-service_application      ddItemAsync called with userId=4c164bcd-ec73-4c1e-b4f9-9cf31461a5ff, productId=OLJCESPC7Z, quantity=10\n_EQGrH8B8vQa58bZ1oZn 1647858600 cartservice-2 log_cartservice-service_application      Request starting HTTP/2 POST http://cartservice:7070/hipstershop.CartService/AddItem application/grpc \n_UQGrH8B8vQa58bZ1oZn 1647858600 cartservice-2 log_cartservice-service_application                            [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]\n_kQGrH8B8vQa58bZ1oZn 1647858600 cartservice-2 log_cartservice-service_application                                                Executing endpoint 'gRPC - /hipstershop.CartService/AddItem'\nB0QGrH8B8vQa58bZ1odn 1647858601 cartservice-2 log_cartservice-service_application                                                Executing endpoint 'gRPC - /hipstershop.CartService/GetCart'\nBEQGrH8B8vQa58bZ1odn 1647858601 cartservice-2 log_cartservice-service_application                                   [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[1]\nBUQGrH8B8vQa58bZ1odn 1647858601 cartservice-2 log_cartservice-service_application      Request starting HTTP/2 POST http://cartservice:7070/hipstershop.CartService/GetCart application/grpc \nBkQGrH8B8vQa58bZ1odn 1647858601 cartservice-2 log_cartservice-service_application                            [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]\nC0QGrH8B8vQa58bZ1odn 1647858601 cartservice-2 log_cartservice-service_application                                   [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[2]\nCEQGrH8B8vQa58bZ1odn 1647858601 cartservice-2 log_cartservice-service_application                                         etCartAsync called with userId=9aac53f0-0016-4a4a-8ea8-cb3ba0d5ca35\nCUQGrH8B8vQa58bZ1odn 1647858601 cartservice-2 log_cartservice-service_application                            [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]\nCkQGrH8B8vQa58bZ1odn 1647858601 cartservice-2 log_cartservice-service_application                                                 Executed endpoint 'gRPC - /hipstershop.CartService/GetCart'\nDEQGrH8B8vQa58bZ1odn 1647858601 cartservice-2 log_cartservice-service_application                                                           Request finished in 0.5851ms 200 application/grpc\nD0QGrH8B8vQa58bZ1odn 1647858602 cartservice-2 log_cartservice-service_application                            [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]\nDUQGrH8B8vQa58bZ1odn 1647858602 cartservice-2 log_cartservice-service_application                                   [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[1]\nDkQGrH8B8vQa58bZ1odn 1647858602 cartservice-2 log_cartservice-service_application      Request starting HTTP/2 POST http://cartservice:7070/hipstershop.CartService/GetCart application/grpc \nE0QGrH8B8vQa58bZ1odn 1647858602 cartservice-2 log_cartservice-service_application                                                 Executed endpoint 'gRPC - /hipstershop.CartService/GetCart'\nEEQGrH8B8vQa58bZ1odn 1647858602 cartservice-2 log_cartservice-service_application                                                Executing endpoint 'gRPC - /hipstershop.CartService/GetCart'\nEUQGrH8B8vQa58bZ1odn 1647858602 cartservice-2 log_cartservice-service_application                                         etCartAsync called with userId=5b46822d-e8cf-4824-b5de-854dbf95bb07\nEkQGrH8B8vQa58bZ1odn 1647858602 cartservice-2 log_cartservice-service_application                            [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]\nFEQGrH8B8vQa58bZ1odn 1647858602 cartservice-2 log_cartservice-service_application                                   [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[2]\nFUQGrH8B8vQa58bZ1odn 1647858602 cartservice-2 log_cartservice-service_application                                                           Request finished in 0.5835ms 200 application/grpc\nk0QGrH8B8vQa58bZ2oda 1647858602 cartservice-2 log_cartservice-service_application                                   [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[1]\nl0QGrH8B8vQa58bZ2oda 1647858602 cartservice-2 log_cartservice-service_application                                         etCartAsync called with userId=476b76c0-4235-4985-8742-c63ead0b385e\nlEQGrH8B8vQa58bZ2oda 1647858602 cartservice-2 log_cartservice-service_application      Request starting HTTP/2 POST http://cartservice:7070/hipstershop.CartService/GetCart application/grpc \nlUQGrH8B8vQa58bZ2oda 1647858602 cartservice-2 log_cartservice-service_application                            [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]\nlkQGrH8B8vQa58bZ2oda 1647858602 cartservice-2 log_cartservice-service_application                                                Executing endpoint 'gRPC - /hipstershop.CartService/GetCart'\nm0QGrH8B8vQa58bZ2oda 1647858602 cartservice-2 log_cartservice-service_application                                                           Request finished in 0.6376ms 200 application/grpc\nmEQGrH8B8vQa58bZ2oda 1647858602 cartservice-2 log_cartservice-service_application                            [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]\nmUQGrH8B8vQa58bZ2oda 1647858602 cartservice-2 log_cartservice-service_application                                                 Executed endpoint 'gRPC - /hipstershop.CartService/GetCart'\nmkQGrH8B8vQa58bZ2oda 1647858602 cartservice-2 log_cartservice-service_application                                   [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[2]\nn0QGrH8B8vQa58bZ2oda 1647858602 cartservice-2 log_cartservice-service_application                                                Executing endpoint 'gRPC - /hipstershop.CartService/GetCart'\nnEQGrH8B8vQa58bZ2oda 1647858602 cartservice-2 log_cartservice-service_application                                   [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[1]\nnUQGrH8B8vQa58bZ2oda 1647858602 cartservice-2 log_cartservice-service_application      Request starting HTTP/2 POST http://cartservice:7070/hipstershop.CartService/GetCart application/grpc \nnkQGrH8B8vQa58bZ2oda 1647858602 cartservice-2 log_cartservice-service_application                            [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]\no0QGrH8B8vQa58bZ2oda 1647858602 cartservice-2 log_cartservice-service_application                                   [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[2]\noEQGrH8B8vQa58bZ2oda 1647858602 cartservice-2 log_cartservice-service_application                                         etCartAsync called with userId=a4aff260-bd9f-42f9-b56f-4668f51c5bdf\noUQGrH8B8vQa58bZ2oda 1647858602 cartservice-2 log_cartservice-service_application                            [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]\nokQGrH8B8vQa58bZ2oda 1647858602 cartservice-2 log_cartservice-service_application                                                 Executed endpoint 'gRPC - /hipstershop.CartService/GetCart'\npEQGrH8B8vQa58bZ2oda 1647858602 cartservice-2 log_cartservice-service_application                                                           Request finished in 0.5892ms 200 application/grpc\nY0QGrH8B8vQa58bZ2oh6 1647858603 cartservice-2 log_cartservice-service_application                                                Executing endpoint 'gRPC - /hipstershop.CartService/GetCart'\nYEQGrH8B8vQa58bZ2oh6 1647858603 cartservice-2 log_cartservice-service_application                                   [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[1]\nYUQGrH8B8vQa58bZ2oh6 1647858603 cartservice-2 log_cartservice-service_application      Request starting HTTP/2 POST http://cartservice:7070/hipstershop.CartService/GetCart application/grpc \nYkQGrH8B8vQa58bZ2oh6 1647858603 cartservice-2 log_cartservice-service_application                            [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]\nZ0QGrH8B8vQa58bZ2oh6 1647858603 cartservice-2 log_cartservice-service_application                                   [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[2]",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "parametri": {
+        "end_unix": 1647860400,
+        "service_name": "frontend",
+        "start_unix": 1647858600
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "risposta": "Nessuna metrica trovata per il servizio frontend.",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_traces",
+      "parametri": {
+        "end_unix": 1647860400,
+        "min_duration_ms": 1000,
+        "start_unix": 1647858600
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_traces",
+      "risposta": "Intervallo: 1647858600 - 1647860400\nComponente: Tutti\nTrace ID: Tutti\nDurata Minima (ms): 1000\nSpan trovati: 137\nSpan mostrati: 30\n\n    timestamp           cmdb_id          span_id                         trace_id  duration                         operation_name      parent_span status_code\n1647859867984        frontend-1 14fb747daab505e1 f7817dad697c60818e41106aafe14193 23297.110             hipstershop.Frontend/Recv.              NaN           0\n1647859867993        frontend-1 23a61dfc656d6666 f7817dad697c60818e41106aafe14193 23229.017        hipstershop.CartService/GetCart 14fb747daab505e1           0\n1647859868056     cartservice-1 5729bb2b27e1bb40 f7817dad697c60818e41106aafe14193 23170.000       /hipstershop.CartService/GetCart 23a61dfc656d6666         200\n1647859868677        frontend-0 31a3032a066103f9 bb93b0a09610a48fab8cb527e609ee7d 22609.743             hipstershop.Frontend/Recv.              NaN           0\n1647859868685        frontend-0 985cac768ebfa9ba bb93b0a09610a48fab8cb527e609ee7d 22537.898        hipstershop.CartService/GetCart 31a3032a066103f9           0\n1647859868832        frontend-0 1ac7f6c27d6665c2 5e7866f269ff1b93421d2a999bf6b6e5 22497.906             hipstershop.Frontend/Recv.              NaN           0\n1647859868840        frontend-0 1a4be7025e961e2f 5e7866f269ff1b93421d2a999bf6b6e5 22382.680        hipstershop.CartService/GetCart 1ac7f6c27d6665c2           0\n1647859869046     cartservice-1 f8af1a7ab1843243 bb93b0a09610a48fab8cb527e609ee7d 22181.000       /hipstershop.CartService/GetCart 985cac768ebfa9ba         200\n1647859869591        frontend-0 5f2cb52043dd4b25 167f4dffa2f9dd25d31cb4b36fc1291c 21749.518             hipstershop.Frontend/Recv.              NaN           0\n1647859869591        frontend-0 8cd053c31f7e96c5 167f4dffa2f9dd25d31cb4b36fc1291c 21672.206 hipstershop.CheckoutService/PlaceOrder 5f2cb52043dd4b25           0\n1647859869592 checkoutservice-0 fedd6c2400306788 167f4dffa2f9dd25d31cb4b36fc1291c 21670.574 hipstershop.CheckoutService/PlaceOrder 8cd053c31f7e96c5           0\n1647859869592 checkoutservice-0 b26cc167250bc90a 167f4dffa2f9dd25d31cb4b36fc1291c 21628.528        hipstershop.CartService/GetCart fedd6c2400306788           0\n1647859869785        frontend-2 166c90aec4c558c0 ebb4289acd69e37ca543d5ea9fea1479 21541.281             hipstershop.Frontend/Recv.              NaN           0\n1647859869800        frontend-2 f19fc50d35268e3b cbd51624dcb5ba3cfe9b498bac660b6e 21532.376             hipstershop.Frontend/Recv.              NaN           0\n1647859869785        frontend-2 11d00d0f2529160a ebb4289acd69e37ca543d5ea9fea1479 21440.872 hipstershop.CheckoutService/PlaceOrder 166c90aec4c558c0           0\n1647859869786 checkoutservice-1 c64e50c81dfb8326 ebb4289acd69e37ca543d5ea9fea1479 21438.707 hipstershop.CheckoutService/PlaceOrder 11d00d0f2529160a           0\n1647859869803        frontend-2 77759bdd1a55a329 cbd51624dcb5ba3cfe9b498bac660b6e 21419.003        hipstershop.CartService/GetCart f19fc50d35268e3b           0\n1647859869809 checkoutservice-1 d3cd0039b82102dc ebb4289acd69e37ca543d5ea9fea1479 21411.526      hipstershop.CartService/EmptyCart c64e50c81dfb8326           0\n1647859869960        frontend-0 9e3c6d8871e247f5 3c36d778beb1a6039726f230559ba4a4 21363.535             hipstershop.Frontend/Recv.              NaN           0\n1647859869961        frontend-0 ea3b876d55c6ebf5 3c36d778beb1a6039726f230559ba4a4 21260.904        hipstershop.CartService/GetCart 9e3c6d8871e247f5           0\n1647859870046     cartservice-1 a5d69c4e2d9db94f 5e7866f269ff1b93421d2a999bf6b6e5 21181.000       /hipstershop.CartService/GetCart 1a4be7025e961e2f         200\n1647859871046     cartservice-1 c0bbd69c181e1344 167f4dffa2f9dd25d31cb4b36fc1291c 20182.000       /hipstershop.CartService/GetCart b26cc167250bc90a         200\n1647859871161        frontend-1 7636473b07eb350b 2980f9edeec1f9f6f28c6cdc2399b919 20166.547             hipstershop.Frontend/Recv.              NaN           0\n1647859871171        frontend-1 3a1f3e190fd6c1ff 2980f9edeec1f9f6f28c6cdc2399b919 20050.817        hipstershop.CartService/GetCart 7636473b07eb350b           0\n1647859350550        frontend-2 6dab8ffc6004485b 5741fd562fd70cfed1cd3768979eddc8 19807.740             hipstershop.Frontend/Recv.              NaN           0\n1647859350621     cartservice-2 601761b730cf4943 5741fd562fd70cfed1cd3768979eddc8 19795.000       /hipstershop.CartService/GetCart 81a26eeca8c0a001         200\n1647859350554        frontend-2 81a26eeca8c0a001 5741fd562fd70cfed1cd3768979eddc8 19776.362        hipstershop.CartService/GetCart 6dab8ffc6004485b           0\n1647859350632        frontend-0 01fd2b080c11c45c 2597e8c880979470518c15840d7e29c6 19727.441             hipstershop.Frontend/Recv.              NaN           0\n1647859350637        frontend-0 507f3d70412d1de2 2597e8c880979470518c15840d7e29c6 19692.992        hipstershop.CartService/GetCart 01fd2b080c11c45c           0\n1647859871694        frontend-1 e3defe66fcd11360 0298cdce79d3a311d0b673f2d89a73c7 19635.641             hipstershop.Frontend/Recv.              NaN           0",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_traces",
+      "parametri": {
+        "end_unix": 1647858900,
+        "min_duration_ms": 10000,
+        "start_unix": 1647858600,
+        "trace_id": "5741fd562fd70cfed1cd3768979eddc8"
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_traces",
+      "risposta": "Nessuna traccia per cmdb_id=None e trace_id=5741fd562fd70cfed1cd3768979eddc8.",
+      "tipo": "tool_result"
+    }
+  ],
+  "variant": "A1",
+  "variant_scheme": "current"
+}

@@ -1,0 +1,95 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-2_q026",
+  "claim_sha256": "25881252ae7b2075c3def3652648cc6f851030013732a9f95b3c0352bae6a3a5",
+  "elapsed_seconds": 9.182,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T12:12:45Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\n  \"schema_version\": \"rq2_candidate_rule_v0\",\n  \"status\": \"insufficient_evidence\",\n  \"hypothesized_fault_type\": \"Possible node-level disk I/O / disk-space spike on node-5 (unverified, low confidence)\",\n  \"rule_name\": null,\n  \"scope\": \"node-5 (cloudbed-2), window 1647784800-1647786600; no generalization supported\",\n  \"evidence_ids\": [\"E001\", \"E007\", \"E008\", \"E009\", \"E010\"],\n  \"required_signals\": [],\n  \"conditions\": [],\n  \"combination\": null,\n  \"abstain_when\": [\n    \"Units for system.disk.used and system.io.util are unverified, so no threshold can be tied to a physical unit.\",\n    \"No baseline from a healthy period or from other nodes is available to justify a threshold.\",\n    \"No service-level degradation (rr, sr, mrt) correlates in time with the node-5 disk anomaly.\",\n    \"The only service anomaly (adservice-grpc sr about 70%) is constant over the whole window, so it cannot be tied to an onset time.\"\n  ],\n  \"counterexamples\": [\n    \"adservice-grpc success rate stays near 70% both before and after the disk spike, so the spike does not explain it (E003).\",\n    \"At 1647785880 node-5 io.util is 0.0 and disk.used is about 44.48M (E008). At 1647786000 io.util is 44.1 and disk.used is about 48.59M (E009). This could be benign background writes with no failure impact.\",\n    \"Container CPU throttling on adservice-0 is zero (E006), which gives no support for a CPU-limit fault.\",\n    \"The other node-5 KPIs, including mem.used (7967-8121) and cpu.iowait (max 10.17), do not clearly show an anomaly (E001).\"\n  ],\n  \"limitations\": [\n    \"Only about 30 samples per KPI at 60 s granularity cover the window, and the spike is seen in only a few of them (E009, E010).\",\n    \"The onset is only bracketed between 1647785880 and 1647786000. The root-cause time is not pinned down.\",\n    \"Logs (E004) and container metrics (E006) were truncated and show no clear fault signature.\",\n    \"The evidence contains no cross-node comparison and no causal link between the disk anomaly and any service-level impact.\",\n    \"The cause probe is unverified, and any threshold derived from these few observations would be invented rather than evidence-based.\"\n  ],\n  \"pseudocode\": null\n}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "334aec6510fcc90f10c587ccfa5701e21fe5d048188055960fc397ec2507b597",
+    "text_sha256": "334aec6510fcc90f10c587ccfa5701e21fe5d048188055960fc397ec2507b597",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1",
+  "logical_model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "package_sha256": "79e85580970405ac6b1e2f0978b0e45b6a71a03b3a810dcbb23c07c400aaa027",
+    "parents": [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:sonnet:A1:C",
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:sonnet:A1:D"
+    ],
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 9.059008,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 8921,
+            "output_token_details": {
+              "reasoning": 376
+            },
+            "output_tokens": 1213,
+            "total_tokens": 10134
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "system_prompt_sha256": "0935e2b7232715b623bb174f0a059387659f8d9bc7939804c8a372d8aa27ba71"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\n  \"schema_version\": \"rq2_candidate_rule_v0\",\n  \"status\": \"insufficient_evidence\",\n  \"hypothesized_fault_type\": \"Possible node-level disk I/O / disk-space spike on node-5 (unverified, low confidence)\",\n  \"rule_name\": null,\n  \"scope\": \"node-5 (cloudbed-2), window 1647784800-1647786600; no generalization supported\",\n  \"evidence_ids\": [\"E001\", \"E007\", \"E008\", \"E009\", \"E010\"],\n  \"required_signals\": [],\n  \"conditions\": [],\n  \"combination\": null,\n  \"abstain_when\": [\n    \"Units for system.disk.used and system.io.util are unverified, so no threshold can be tied to a physical unit.\",\n    \"No baseline from a healthy period or from other nodes is available to justify a threshold.\",\n    \"No service-level degradation (rr, sr, mrt) correlates in time with the node-5 disk anomaly.\",\n    \"The only service anomaly (adservice-grpc sr about 70%) is constant over the whole window, so it cannot be tied to an onset time.\"\n  ],\n  \"counterexamples\": [\n    \"adservice-grpc success rate stays near 70% both before and after the disk spike, so the spike does not explain it (E003).\",\n    \"At 1647785880 node-5 io.util is 0.0 and disk.used is about 44.48M (E008). At 1647786000 io.util is 44.1 and disk.used is about 48.59M (E009). This could be benign background writes with no failure impact.\",\n    \"Container CPU throttling on adservice-0 is zero (E006), which gives no support for a CPU-limit fault.\",\n    \"The other node-5 KPIs, including mem.used (7967-8121) and cpu.iowait (max 10.17), do not clearly show an anomaly (E001).\"\n  ],\n  \"limitations\": [\n    \"Only about 30 samples per KPI at 60 s granularity cover the window, and the spike is seen in only a few of them (E009, E010).\",\n    \"The onset is only bracketed between 1647785880 and 1647786000. The root-cause time is not pinned down.\",\n    \"Logs (E004) and container metrics (E006) were truncated and show no clear fault signature.\",\n    \"The evidence contains no cross-node comparison and no causal link between the disk anomaly and any service-level impact.\",\n    \"The cause probe is unverified, and any threshold derived from these few observations would be invented rather than evidence-based.\"\n  ],\n  \"pseudocode\": null\n}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 8921,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 1213,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:sonnet:A1:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "e207306cd2e29a2a8309eb3113ba42ca746dd9038dee3a49839af83b5cb8cd01",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:sonnet:A1:K",
+  "started_at_utc": "2026-11-16T12:12:35Z",
+  "status": "RECORDED_COMPLETE"
+}

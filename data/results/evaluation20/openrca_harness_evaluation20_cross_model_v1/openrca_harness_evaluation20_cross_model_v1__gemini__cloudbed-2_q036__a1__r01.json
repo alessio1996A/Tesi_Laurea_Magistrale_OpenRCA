@@ -1,0 +1,127 @@
+{
+  "case_id": "cloudbed-2_q036",
+  "cloudbed": "cloudbed-2",
+  "error": null,
+  "evaluation20_provenance": {
+    "git_commit": "e4845e7fe9a399e10dd2db6f320dfeaeeddf3379",
+    "model_key": "gemini",
+    "model_name": "gemini-3.5-flash-lite",
+    "plan_sha256": "d390d7acd3db6931c48a64bcd35757ebadf7a7dbdb12b718c1154b45e8757342",
+    "provider": "google",
+    "provider_max_retries": 0,
+    "provider_versions": {
+      "google-genai": "2.34.0",
+      "langchain-core": "1.7.1",
+      "langchain-google-genai": "4.4.2",
+      "langgraph": "1.2.18"
+    },
+    "run_id": "openrca_harness_evaluation20_cross_model_v1__gemini__cloudbed-2_q036__a1__r01"
+  },
+  "evidence_sha256": "7fb01aaca3d3a71a72c58d360e4f7fd784b25976aec3c8958d02ae334b9c2b1c",
+  "historical_variant": "A1_V2",
+  "json_status": "valid_json",
+  "max_tool_rounds": 6,
+  "metrics": {
+    "duration_seconds": 13.32,
+    "end_to_end_seconds": 20.999,
+    "input_tokens": 26178,
+    "llm_calls": 5,
+    "output_tokens": 333,
+    "preprocessing_seconds": 7.645,
+    "token_usage_complete": true,
+    "tool_calls": 4,
+    "tool_rounds": 4,
+    "total_tokens": 26511
+  },
+  "model": "gemini-3.5-flash-lite",
+  "model_provider": "google",
+  "output_contract_mode": "v2_enforce",
+  "output_contract_v2": {
+    "chronological_order": null,
+    "contract": "openrca_v2_task_aware_v1",
+    "diagnosed_faults": 1,
+    "error": null,
+    "expected_faults": 1,
+    "extra_fields": [],
+    "required_fields": [
+      "root cause occurrence datetime",
+      "root cause component"
+    ],
+    "task_index": "task_5",
+    "temporal_outliers": [],
+    "timestamp_in_window": true,
+    "valid": true
+  },
+  "prediction": "{\"1\": {\"root cause occurrence datetime\": \"2022-03-21 02:02:20\", \"root cause component\": \"node-2\"}}",
+  "query_index": 36,
+  "raw_response": "{\n  \"1\": {\n    \"root cause occurrence datetime\": \"2022-03-21 02:02:20\",\n    \"root cause component\": \"node-2\"\n  }\n}",
+  "system_prompt_sha256": "79c7e6aafa6078f0051ab1f40eb63305fa2951ec63fee134831cc0b904f9eae8",
+  "task_index": "task_5",
+  "tool_trajectory": [
+    {
+      "nome": "tool_get_node_metrics",
+      "parametri": {
+        "cmdb_id": "node-2",
+        "end_unix": 1647801000,
+        "kpi_name": "system.cpu.iowait",
+        "max_rows": 50,
+        "start_unix": 1647799200
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "risposta": "Cloudbed: cloudbed-2\\nIntervallo Unix: 1647799200 - 1647801000\\nNodo: node-2\\nFiltro KPI: system.cpu.iowait\\nRecord analizzati: 30\\nGruppi trovati: 1\\nGruppi mostrati: 1\\n\\ncmdb_id          kpi_name  campioni    media  minimo  massimo  primo_timestamp  ultimo_timestamp\n node-2 system.cpu.iowait        30 3.530333    0.38    13.89       1647799200        1647800940",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "parametri": {
+        "cmdb_id": "node-2",
+        "end_unix": 1647801000,
+        "kpi_name": "system.io.await",
+        "max_rows": 50,
+        "start_unix": 1647799200
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "risposta": "Cloudbed: cloudbed-2\\nIntervallo Unix: 1647799200 - 1647801000\\nNodo: node-2\\nFiltro KPI: system.io.await\\nRecord analizzati: 30\\nGruppi trovati: 1\\nGruppi mostrati: 1\\n\\ncmdb_id        kpi_name  campioni     media  minimo  massimo  primo_timestamp  ultimo_timestamp\n node-2 system.io.await        30 18.948333    0.17   123.78       1647799200        1647800940",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "parametri": {
+        "end_unix": 1647801000,
+        "max_rows": 50,
+        "service_name": null,
+        "start_unix": 1647799200
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "risposta": "Intervallo Unix: 1647799200 - 1647801000\nServizi trovati: 11\nServizi mostrati: 11\n\n                   service  campioni  rr_media  sr_media  mrt_media   mrt_max\n            adservice-grpc        30     100.0  76.48904   2.449839  2.673780\n            adservice-http        30     100.0 100.00000   9.517986 10.510417\n          cartservice-grpc        30     100.0 100.00000   1.072967  1.222800\n      checkoutservice-grpc        30     100.0 100.00000  55.012560 90.833333\n      currencyservice-grpc        30     100.0 100.00000   3.347900  3.967671\n         emailservice-grpc        30     100.0 100.00000   1.066250  1.750000\n             frontend-http        30     100.0 100.00000  50.986820 54.923361\n       paymentservice-grpc        30     100.0 100.00000   0.514208  1.050000\nproductcatalogservice-grpc        30     100.0 100.00000   3.619741  3.754826\nrecommendationservice-grpc        30     100.0 100.00000   3.058997  3.282530\n      shippingservice-grpc        30     100.0 100.00000   0.043246  0.097674",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "parametri": {
+        "cmdb_id": null,
+        "end_unix": 1647801000,
+        "kpi_name": "container.cpu.usage",
+        "max_rows": 50,
+        "start_unix": 1647799200
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "risposta": "Intervallo Unix (secondi): 1647799200 - 1647801000\nFiltro componente: Tutti\nFiltro KPI: container.cpu.usage\nRecord analizzati: 1199\nGruppi componente/KPI trovati: 40\nGruppi mostrati: 40\n\n                        cmdb_id                    kpi_name  campioni    media   minimo  timestamp_minimo  massimo  timestamp_massimo  primo_valore  primo_timestamp  ultimo_valore  ultimo_timestamp\n             node-5.adservice-0 container_cpu_usage_seconds        30 0.153364 0.084270        1647800100 0.206638         1647800040      0.140072       1647799200       0.153997        1647800940\n             node-5.adservice-1 container_cpu_usage_seconds        30 0.038721 0.025288        1647800100 0.055975         1647800040      0.040715       1647799200       0.037873        1647800940\n             node-5.adservice-2 container_cpu_usage_seconds        30 0.038079 0.026177        1647800100 0.064533         1647800280      0.040264       1647799200       0.035545        1647800940\n           node-5.cartservice-0 container_cpu_usage_seconds        30 0.182097 0.142869        1647800100 0.213177         1647800040      0.175146       1647799200       0.191101        1647800940\n           node-5.cartservice-1 container_cpu_usage_seconds        30 0.183668 0.127937        1647800100 0.266727         1647799800      0.165331       1647799200       0.202488        1647800940\n           node-5.cartservice-2 container_cpu_usage_seconds        30 0.196071 0.112901        1647800100 0.274045         1647800040      0.199739       1647799200       0.185811        1647800940\n       node-5.checkoutservice-0 container_cpu_usage_seconds        30 0.031473 0.000527        1647799860 0.062947         1647800460      0.051319       1647799200       0.044334        1647800940\n       node-5.checkoutservice-1 container_cpu_usage_seconds        30 0.032021 0.000267        1647799620 0.075862         1647800040      0.022422       1647799200       0.059132        1647800940\n       node-5.checkoutservice-2 container_cpu_usage_seconds        30 0.029690 0.000100        1647799740 0.075799         1647800340      0.011985       1647799200       0.024630        1647800940\n      node-5.checkoutservice2-0 container_cpu_usage_seconds        30 0.040957 0.022035        1647799740 0.058122         1647799560      0.054884       1647799200       0.039002        1647800940\n       node-5.currencyservice-0 container_cpu_usage_seconds        30 0.081203 0.064021        1647800100 0.123357         1647800700      0.071020       1647799200       0.077750        1647800940\n       node-5.currencyservice-1 container_cpu_usage_seconds        30 0.081505 0.043777        1647800100 0.112341         1647800520      0.068524       1647799200       0.089021        1647800940\n       node-5.currencyservice-2 container_cpu_usage_seconds        30 0.081919 0.057027        1647800220 0.116175         1647800820      0.077508       1647799200       0.098632        1647800940\n          node-5.emailservice-0 container_cpu_usage_seconds        30 0.025278 0.014650        1647800100 0.032401         1647800040      0.025044       1647799200       0.028801        1647800940\n          node-5.emailservice-1 container_cpu_usage_seconds        30 0.023257 0.013842        1647799860 0.032019         1647799800      0.020401       1647799200       0.025364        1647800940\n          node-5.emailservice-2 container_cpu_usage_seconds        30 0.027220 0.017286        1647799860 0.038540         1647799800      0.026352       1647799200       0.025917        1647800940\n         node-5.emailservice2-0 container_cpu_usage_seconds        30 0.023713 0.016433        1647799860 0.030309         1647800040      0.024522       1647799200       0.020711        1647800940\n              node-5.frontend-0 container_cpu_usage_seconds        30 0.247548 0.150635        1647800100 0.382931         1647800040      0.220109       1647799200       0.258542        1647800940\n              node-5.frontend-1 container_cpu_usage_seconds        30 0.166925 0.093979        1647799860 0.228689         1647800160      0.177125       1647799200       0.152894        1647800940\n              node-5.frontend-2 container_cpu_usage_seconds        30 0.167019 0.102809        1647799860 0.233069         1647799800      0.167743       1647799200       0.181360        1647800940\n        node-5.paymentservice-0 container_cpu_usage_seconds        30 0.001271 0.000060        1647800160 0.002423         1647800400      0.001034       1647799200       0.001126        1647800940\n        node-5.paymentservice-1 container_cpu_usage_seconds        30 0.001247 0.000000        1647799860 0.002447         1647799980      0.001507       1647799200       0.000973        1647800940\n        node-5.paymentservice-2 container_cpu_usage_seconds        30 0.001320 0.000000        1647800100 0.002582         1647800940      0.000995       1647799200       0.002582        1647800940\n node-5.productcatalogservice-0 container_cpu_usage_seconds        30 0.276537 0.187115        1647799860 0.393711         1647800040      0.259490       1647799200       0.248057        1647800940\n node-5.productcatalogservice-1 container_cpu_usage_seconds        30 0.279825 0.165461        1647800100 0.424508         1647800040      0.313783       1647799200       0.240648        1647800940\n node-5.productcatalogservice-2 container_cpu_usage_seconds        30 0.279179 0.197771        1647800100 0.358140         1647799800      0.285649       1647799200       0.275273        1647800940\n node-5.recommendationservice-0 container_cpu_usage_seconds        30 0.075259 0.051359        1647800100 0.105859         1647799800      0.083305       1647799200       0.079386        1647800940\n node-5.recommendationservice-1 container_cpu_usage_seconds        30 0.075232 0.054435        1647799860 0.098292         1647800040      0.077611       1647799200       0.067979        1647800940\n node-5.recommendationservice-2 container_cpu_usage_seconds        30 0.077874 0.058222        1647799860 0.103387         1647800040      0.087170       1647799200       0.078038        1647800940\n       node-5.shippingservice-0 container_cpu_usage_seconds        30 0.010166 0.002751        1647799860 0.017770         1647799920      0.005892       1647799200       0.008310        1647800940\n       node-5.shippingservice-1 container_cpu_usage_seconds        30 0.010144 0.003418        1647800100 0.020229         1647800040      0.007991       1647799200       0.012276        1647800940\n       node-5.shippingservice-2 container_cpu_usage_seconds        30 0.010108 0.004298        1647799620 0.016394         1647799440      0.006729       1647799200       0.011196        1647800940\n      node-5.shippingservice2-0 container_cpu_usage_seconds        30 0.012065 0.003795        1647799320 0.018076         1647799620      0.015206       1647799200       0.008684        1647800940\n            node-6.adservice2-0 container_cpu_usage_seconds        30 0.222008 0.134803        1647799500 0.308765         1647800100      0.188440       1647799200       0.266683        1647800940\n          node-6.cartservice2-0 container_cpu_usage_seconds        30 0.162487 0.102013        1647799740 0.254271         1647799920      0.201600       1647799200       0.137829        1647800940\n      node-6.currencyservice2-0 container_cpu_usage_seconds        30 6.592234 3.690691        1647800040 9.489974         1647799920      7.521502       1647799200       6.909385        1647800940\n             node-6.frontend2-0 container_cpu_usage_seconds        30 0.277683 0.146861        1647800460 0.384523         1647799920      0.273129       1647799200       0.321607        1647800940\n       node-6.paymentservice2-0 container_cpu_usage_seconds        30 0.001950 0.000000        1647799380 0.003787         1647799440      0.001972       1647799200       0.001846        1647800940\nnode-6.productcatalogservice2-0 container_cpu_usage_seconds        29 0.354609 0.215716        1647799440 0.686197         1647800100      0.312925       1647799200       0.353749        1647800940\nnode-6.recommendationservice2-0 container_cpu_usage_seconds        30 0.095021 0.067361        1647800220 0.122217         1647800040      0.119266       1647799200       0.108472        1647800940",
+      "tipo": "tool_result"
+    }
+  ],
+  "variant": "A1",
+  "variant_scheme": "current"
+}

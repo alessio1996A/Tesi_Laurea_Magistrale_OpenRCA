@@ -1,0 +1,94 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-2_q026",
+  "claim_sha256": "648a4f9e88f84bfcac78e82ec9556c2346672f3667e7c81e38825b5eec4a421f",
+  "elapsed_seconds": 15.319,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-18T09:37:00Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"candidate\",\"hypothesized_fault_type\":\"Application-level exception in adservice (NullPointerException in AdService.getAds) associated with reduced success rate of adservice-grpc; not confirmed as root cause.\",\"rule_name\":\"adservice_grpc_sr_below_baseline_with_npe_logs\",\"scope\":\"adservice-grpc service and adservice-0 container logs, cloudbed-2, Unix window 1647784800-1647786600 (1800 s). Exploratory only; onset time not localized.\",\"evidence_ids\":[\"E001\",\"E009\",\"E010\",\"E011\"],\"required_signals\":[{\"metric\":\"sr (service success rate, as labeled by tool_get_service_metrics for adservice-grpc)\",\"unit\":\"unverified_as_reported\",\"aggregation\":\"mean\",\"window_seconds\":1800},{\"metric\":\"NullPointerException log record count (keyword filter on adservice service logs)\",\"unit\":\"records\",\"aggregation\":\"count\",\"window_seconds\":1800}],\"conditions\":[{\"metric\":\"sr (service success rate, as labeled by tool_get_service_metrics for adservice-grpc)\",\"operator\":\"<\",\"threshold\":100,\"unit\":\"unverified_as_reported\",\"aggregation\":\"mean\",\"window_seconds\":1800},{\"metric\":\"NullPointerException log record count (keyword filter on adservice service logs)\",\"operator\":\">\",\"threshold\":0,\"unit\":\"records\",\"aggregation\":\"count\",\"window_seconds\":1800}],\"combination\":\"all\",\"abstain_when\":[\"sr units or definition are not verified against the tool documentation\",\"Trace or log outputs are truncated such that the relevant spans or records cannot be checked (E004, E007 and E010 are truncated)\",\"The window is too coarse to localize onset: sr for adservice-grpc was roughly flat (about 67 to 73) across all 30 samples in E009, so the rule cannot return a datetime\",\"The NPE keyword count is not confirmed to come from the same window and component as the sr measurement\",\"Any required signal is missing or returns an error or query-too-broad response (as E002 and E003 did for container and node queries)\"],\"counterexamples\":[\"adservice-grpc sr below 100 with zero NullPointerException records in the window: the rule would not fire, and the degradation would need another explanation\",\"NullPointerException records present while adservice-grpc sr stays at 100 (no degradation)\",\"Other services (for example checkoutservice-grpc, frontend-http, recommendationservice-grpc) show sr below 100 without NPE records, which would indicate a different or broader fault\",\"Sampled container metrics for node-5.adservice-0 (E005, E013) show flat memory and low CPU, so a resource-saturation explanation is not supported by these samples but is not excluded for other containers or times\",\"NPE records may be repeated benign logging rather than failing requests, so log count alone does not prove request failure\"],\"limitations\":[\"Single window observation; no baseline window was captured, so 100 is used only as the observed value for other services in the same window, not as a validated baseline.\",\"Tool outputs are untrusted observations and units_verified is false for all evidence; no units are inferred here.\",\"The original task asks for the exact root-cause datetime; this rule does not localize onset, since sr is flat across the window and no per-minute change point was identified.\",\"Traces (E004) are truncated and do not show adservice spans in the visible portion, so span-level causality was not established.\",\"Log keyword counts come from a keyword filter (E011) and the total is 683 for the window; the relationship between these exceptions and the sr drop is temporal co-occurrence only.\",\"Node-level metrics for node-5 and node-6 (E008, E012) show no obvious saturation in the sampled values, but coverage is partial.\",\"Correlation of sr and NPE logs does not establish that the exception causes the success-rate drop.\"],\"pseudocode\":\"Inputs: window [1647784800, 1647786600]; service=adservice-grpc; log_component=adservice.\\nStep 1: sr_mean = mean(sr for adservice-grpc over 1800 s). If sr units or definition are unverified, abstain.\\nStep 2: npe_count = count(log records containing 'NullPointerException' for cmdb_id adservice over 1800 s).\\nStep 3: If sr_mean < 100 AND npe_count > 0, emit candidate 'adservice-grpc degradation co-occurring with NPE logs'. Otherwise do not emit.\\nStep 4: Do not report an onset datetime; abstain on time localization unless a per-interval change point is available from a validated baseline.\\nNote: pseudocode is descriptive text only and is not executed.\"}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "aa30243d2585bb683467b8b9eba9a04ee61ddea1b1ea7ee91f81dcaf60f63977",
+    "text_sha256": "aa30243d2585bb683467b8b9eba9a04ee61ddea1b1ea7ee91f81dcaf60f63977",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A0",
+  "logical_model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_dk_ablation_matrix_v0",
+  "provenance": {
+    "package_sha256": "6ff8a62769cb02773d430d393753d8d13ec2ff3e589da53455aca284677fdd5d",
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 15.222003,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 11338,
+            "output_token_details": {
+              "reasoning": 1544
+            },
+            "output_tokens": 3091,
+            "total_tokens": 14429
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "source_d_record_sha256": "50c98e78b989663bad296573bf51af4467f0c7b419ce3167ab1e9269d86c1303",
+    "source_namespace": "data/rq2_v5_format_fair_v1",
+    "system_prompt_sha256": "7ffe92fab8e48230ef38e51ca8644b838a9f04788d8a7fa01c11401545446b63",
+    "variant": "K_NO_CAUSE"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"candidate\",\"hypothesized_fault_type\":\"Application-level exception in adservice (NullPointerException in AdService.getAds) associated with reduced success rate of adservice-grpc; not confirmed as root cause.\",\"rule_name\":\"adservice_grpc_sr_below_baseline_with_npe_logs\",\"scope\":\"adservice-grpc service and adservice-0 container logs, cloudbed-2, Unix window 1647784800-1647786600 (1800 s). Exploratory only; onset time not localized.\",\"evidence_ids\":[\"E001\",\"E009\",\"E010\",\"E011\"],\"required_signals\":[{\"metric\":\"sr (service success rate, as labeled by tool_get_service_metrics for adservice-grpc)\",\"unit\":\"unverified_as_reported\",\"aggregation\":\"mean\",\"window_seconds\":1800},{\"metric\":\"NullPointerException log record count (keyword filter on adservice service logs)\",\"unit\":\"records\",\"aggregation\":\"count\",\"window_seconds\":1800}],\"conditions\":[{\"metric\":\"sr (service success rate, as labeled by tool_get_service_metrics for adservice-grpc)\",\"operator\":\"<\",\"threshold\":100,\"unit\":\"unverified_as_reported\",\"aggregation\":\"mean\",\"window_seconds\":1800},{\"metric\":\"NullPointerException log record count (keyword filter on adservice service logs)\",\"operator\":\">\",\"threshold\":0,\"unit\":\"records\",\"aggregation\":\"count\",\"window_seconds\":1800}],\"combination\":\"all\",\"abstain_when\":[\"sr units or definition are not verified against the tool documentation\",\"Trace or log outputs are truncated such that the relevant spans or records cannot be checked (E004, E007 and E010 are truncated)\",\"The window is too coarse to localize onset: sr for adservice-grpc was roughly flat (about 67 to 73) across all 30 samples in E009, so the rule cannot return a datetime\",\"The NPE keyword count is not confirmed to come from the same window and component as the sr measurement\",\"Any required signal is missing or returns an error or query-too-broad response (as E002 and E003 did for container and node queries)\"],\"counterexamples\":[\"adservice-grpc sr below 100 with zero NullPointerException records in the window: the rule would not fire, and the degradation would need another explanation\",\"NullPointerException records present while adservice-grpc sr stays at 100 (no degradation)\",\"Other services (for example checkoutservice-grpc, frontend-http, recommendationservice-grpc) show sr below 100 without NPE records, which would indicate a different or broader fault\",\"Sampled container metrics for node-5.adservice-0 (E005, E013) show flat memory and low CPU, so a resource-saturation explanation is not supported by these samples but is not excluded for other containers or times\",\"NPE records may be repeated benign logging rather than failing requests, so log count alone does not prove request failure\"],\"limitations\":[\"Single window observation; no baseline window was captured, so 100 is used only as the observed value for other services in the same window, not as a validated baseline.\",\"Tool outputs are untrusted observations and units_verified is false for all evidence; no units are inferred here.\",\"The original task asks for the exact root-cause datetime; this rule does not localize onset, since sr is flat across the window and no per-minute change point was identified.\",\"Traces (E004) are truncated and do not show adservice spans in the visible portion, so span-level causality was not established.\",\"Log keyword counts come from a keyword filter (E011) and the total is 683 for the window; the relationship between these exceptions and the sr drop is temporal co-occurrence only.\",\"Node-level metrics for node-5 and node-6 (E008, E012) show no obvious saturation in the sampled values, but coverage is partial.\",\"Correlation of sr and NPE logs does not establish that the exception causes the success-rate drop.\"],\"pseudocode\":\"Inputs: window [1647784800, 1647786600]; service=adservice-grpc; log_component=adservice.\\nStep 1: sr_mean = mean(sr for adservice-grpc over 1800 s). If sr units or definition are unverified, abstain.\\nStep 2: npe_count = count(log records containing 'NullPointerException' for cmdb_id adservice over 1800 s).\\nStep 3: If sr_mean < 100 AND npe_count > 0, emit candidate 'adservice-grpc degradation co-occurring with NPE logs'. Otherwise do not emit.\\nStep 4: Do not report an onset datetime; abstain on time localization unless a per-interval change point is available from a validated baseline.\\nNote: pseudocode is descriptive text only and is not executed.\"}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 11338,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 3091,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:haiku:A0:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "38da8ddec875ee732c60403d949a6048b2d224ab18a511a414d849711a43f150",
+  "runner_version": "rq2_dk_ablation_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "784277cc864eadf3ede7806f37f13af08979cfee",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:haiku:A0:K",
+  "started_at_utc": "2026-11-18T09:36:44Z",
+  "status": "RECORDED_COMPLETE"
+}

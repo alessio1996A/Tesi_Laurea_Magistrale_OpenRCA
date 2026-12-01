@@ -1,0 +1,95 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-2_q026",
+  "claim_sha256": "ffd445641ae76c85e89b63f6acb8e4371d6d2b0909bb43890425b4ed34c0f9a0",
+  "elapsed_seconds": 7.264,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T12:23:34Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Unverified hypothesis from the prior cause probe: CPU quota throttling of recommendationservice containers on node-5. Not confirmed as a root cause.\",\"rule_name\":null,\"scope\":null,\"evidence_ids\":[\"E001\",\"E002\",\"E003\",\"E004\",\"E005\",\"E006\",\"E007\",\"E008\",\"E009\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"No observed failure symptom for cloudbed-2 in the window (no latency, error-rate, or availability KPI or log), so throttling cannot be tied to the reported failure.\",\"Container CPU throttling units and cfs counter semantics are unverified (units_verified is false for all observations), so no unit can be specified without inventing one.\",\"Throttling appears in all three recommendationservice replicas, which may reflect normal load or a deployment-wide limit rather than a localized fault.\",\"Observations E001, E002, E003 and E007 are truncated in the middle, so some KPIs were not visible.\",\"No deterministic threshold is supported by the evidence. Any numeric threshold would be invented.\",\"The root-cause datetime cannot be established from the evidence; throttling maxima near 1647786300-1647786480 are only a correlation.\"],\"counterexamples\":[\"Throttled-period counters are non-zero in recommendationservice-0, -1 and -2 while the cloudbed-2 failure is not observed, which would falsify throttling as the cause.\",\"Throttling occurs without any failure symptom in the same window, so the rule would fire on normal bursty load.\",\"A failure occurs with zero throttling on recommendationservice and on node-5, which would falsify the CPU-throttling hypothesis.\",\"Node-5 CPU usage averages about 9% (E001), so node-level CPU exhaustion does not explain the observation, though container-level quota limits are not ruled out by node averages.\",\"Disk write I/O spikes on node-5 and node-6 (E004, E005) co-occur with throttling and could be the true driver, with no I/O-to-failure link established.\"],\"limitations\":[\"The prior cause probe is unverified, low-confidence, and explicitly says the throttling-to-failure link is unproven.\",\"The bundle contains no deterministic detector finding and no failure KPI, so the diagnosis rests only on captured correlations.\",\"The service log query for node-5 returned no records (E006), and no recommendationservice logs were checked.\",\"Units and aggregation semantics for container_cpu_cfs_throttled_periods and related counters were not verified.\",\"Only one cloudbed window (1647784800-1647786600) was observed, with no baseline or comparison window.\",\"Pinpointing the root-cause datetime requires a failure-symptom signal that is absent from the evidence.\"],\"pseudocode\":null}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "0469d92ec700a2def1c0618d69051e1ab2b52176568fc00a0eb6e56f910f4405",
+    "text_sha256": "0469d92ec700a2def1c0618d69051e1ab2b52176568fc00a0eb6e56f910f4405",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1_8R_Planning",
+  "logical_model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "package_sha256": "e75bfae7fca788acdd2303edd289d82d91ae504f8f8b080bb979e13d90ff86e2",
+    "parents": [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:haiku:A1_8R_Planning:C",
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:haiku:A1_8R_Planning:D"
+    ],
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 7.06845,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 10641,
+            "output_token_details": {
+              "reasoning": 635
+            },
+            "output_tokens": 1584,
+            "total_tokens": 12225
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "system_prompt_sha256": "0935e2b7232715b623bb174f0a059387659f8d9bc7939804c8a372d8aa27ba71"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Unverified hypothesis from the prior cause probe: CPU quota throttling of recommendationservice containers on node-5. Not confirmed as a root cause.\",\"rule_name\":null,\"scope\":null,\"evidence_ids\":[\"E001\",\"E002\",\"E003\",\"E004\",\"E005\",\"E006\",\"E007\",\"E008\",\"E009\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"No observed failure symptom for cloudbed-2 in the window (no latency, error-rate, or availability KPI or log), so throttling cannot be tied to the reported failure.\",\"Container CPU throttling units and cfs counter semantics are unverified (units_verified is false for all observations), so no unit can be specified without inventing one.\",\"Throttling appears in all three recommendationservice replicas, which may reflect normal load or a deployment-wide limit rather than a localized fault.\",\"Observations E001, E002, E003 and E007 are truncated in the middle, so some KPIs were not visible.\",\"No deterministic threshold is supported by the evidence. Any numeric threshold would be invented.\",\"The root-cause datetime cannot be established from the evidence; throttling maxima near 1647786300-1647786480 are only a correlation.\"],\"counterexamples\":[\"Throttled-period counters are non-zero in recommendationservice-0, -1 and -2 while the cloudbed-2 failure is not observed, which would falsify throttling as the cause.\",\"Throttling occurs without any failure symptom in the same window, so the rule would fire on normal bursty load.\",\"A failure occurs with zero throttling on recommendationservice and on node-5, which would falsify the CPU-throttling hypothesis.\",\"Node-5 CPU usage averages about 9% (E001), so node-level CPU exhaustion does not explain the observation, though container-level quota limits are not ruled out by node averages.\",\"Disk write I/O spikes on node-5 and node-6 (E004, E005) co-occur with throttling and could be the true driver, with no I/O-to-failure link established.\"],\"limitations\":[\"The prior cause probe is unverified, low-confidence, and explicitly says the throttling-to-failure link is unproven.\",\"The bundle contains no deterministic detector finding and no failure KPI, so the diagnosis rests only on captured correlations.\",\"The service log query for node-5 returned no records (E006), and no recommendationservice logs were checked.\",\"Units and aggregation semantics for container_cpu_cfs_throttled_periods and related counters were not verified.\",\"Only one cloudbed window (1647784800-1647786600) was observed, with no baseline or comparison window.\",\"Pinpointing the root-cause datetime requires a failure-symptom signal that is absent from the evidence.\"],\"pseudocode\":null}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 10641,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 1584,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:haiku:A1_8R_Planning:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "f52a53d525f49e3215391ee290cb5dd0ae40ad45eda4f56388df2141bc430635",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:haiku:A1_8R_Planning:K",
+  "started_at_utc": "2026-11-16T12:23:26Z",
+  "status": "RECORDED_COMPLETE"
+}

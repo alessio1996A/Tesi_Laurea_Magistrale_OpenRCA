@@ -1,0 +1,235 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-2_q026",
+  "claim_sha256": "6b200abc893682943930e951c0be9569df576a43adce69903aa7897178eadbb9",
+  "elapsed_seconds": 87.614,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T12:03:02Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\n  \"1\": {\n    \"root cause occurrence datetime\": \"2022-03-20 22:00:00\",\n    \"root cause component\": \"adservice\",\n    \"root cause reason\": \"degraded success rate and performance anomaly in adservice\"\n  }\n}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "52a40a2fd873f6796a5c6853282a047b2516766007ee94759f0af329159ce2e1",
+    "text_sha256": "52a40a2fd873f6796a5c6853282a047b2516766007ee94759f0af329159ce2e1",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A0",
+  "logical_model": "gemini",
+  "model_id": "gemini-3.5-flash-lite",
+  "model_provider": "google",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "max_tool_rounds": 6,
+    "max_verification_checks": 2,
+    "output_contract_mode": "v2_enforce",
+    "recursion_limit": 30,
+    "retry": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "elapsed_seconds": 87.585,
+          "error_message_sha256": null,
+          "error_type": null,
+          "stage_meter": {
+            "cost_estimate_usd_not_invoice": "UNKNOWN",
+            "input_tokens_observed": 27531,
+            "observed_model_requests": 7,
+            "output_tokens_observed": 405,
+            "schema": "rq2_v2_unified_stage_meter_v0",
+            "usage_complete": true,
+            "usd_hard_cap_guaranteed": false
+          },
+          "status": "RECORDED_COMPLETE"
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    }
+  },
+  "receipt": {
+    "artifact": {
+      "d_final_text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 0,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_d_final_text_meta_v0",
+        "text_blocks": 1
+      },
+      "diagnostic_run": {
+        "case_id": "cloudbed-2_q026",
+        "cloudbed": "cloudbed-2",
+        "error": null,
+        "evidence_sha256": null,
+        "historical_variant": "A0",
+        "json_status": "valid_json",
+        "max_tool_rounds": 6,
+        "metrics": {
+          "duration_seconds": 87.302,
+          "end_to_end_seconds": 87.44,
+          "input_tokens": 27531,
+          "llm_calls": 7,
+          "output_tokens": 405,
+          "preprocessing_seconds": 0.0,
+          "token_usage_complete": true,
+          "tool_calls": 6,
+          "tool_rounds": 6,
+          "total_tokens": 27936
+        },
+        "model": "gemini-3.5-flash-lite",
+        "model_provider": "google",
+        "output_contract_mode": "v2_enforce",
+        "output_contract_v2": {
+          "chronological_order": null,
+          "contract": "openrca_v2_task_aware_v1",
+          "diagnosed_faults": 1,
+          "error": null,
+          "expected_faults": 1,
+          "extra_fields": [
+            "root cause component",
+            "root cause reason"
+          ],
+          "required_fields": [
+            "root cause occurrence datetime"
+          ],
+          "task_index": "task_1",
+          "temporal_outliers": [],
+          "timestamp_in_window": true,
+          "valid": true
+        },
+        "prediction": "{\"1\": {\"root cause occurrence datetime\": \"2022-03-20 22:00:00\", \"root cause component\": \"adservice\", \"root cause reason\": \"degraded success rate and performance anomaly in adservice\"}}",
+        "query_index": 26,
+        "raw_response": "{\n  \"1\": {\n    \"root cause occurrence datetime\": \"2022-03-20 22:00:00\",\n    \"root cause component\": \"adservice\",\n    \"root cause reason\": \"degraded success rate and performance anomaly in adservice\"\n  }\n}",
+        "system_prompt_sha256": "a4881d163ec88c3d34dd5cae39383987d3a13884dabeb9d6e3c0177c0255dc6b",
+        "task_index": "task_1",
+        "tool_trajectory": [
+          {
+            "nome": "tool_get_service_metrics",
+            "parametri": {
+              "end_unix": 1647786600,
+              "start_unix": 1647784800
+            },
+            "tipo": "tool_call",
+            "tool_call_id": "call_6664647457323585277"
+          },
+          {
+            "nome": "tool_get_service_metrics",
+            "risposta": "Intervallo Unix: 1647784800 - 1647786600\nServizi trovati: 11\nServizi mostrati: 11\n\n                   service  campioni  rr_media   sr_media  mrt_media   mrt_max\n            adservice-grpc        30     100.0  70.171587   2.263566  2.632192\n            adservice-http        30     100.0 100.000000  10.355000 29.427083\n          cartservice-grpc        30     100.0 100.000000   1.080127  1.607317\n      checkoutservice-grpc        30     100.0 100.000000  47.834563 80.000000\n      currencyservice-grpc        30     100.0 100.000000   1.919770  4.279091\n         emailservice-grpc        30     100.0 100.000000   1.052917  1.312500\n             frontend-http        30     100.0 100.000000  46.971007 55.597107\n       paymentservice-grpc        30     100.0 100.000000   0.235000  0.630000\nproductcatalogservice-grpc        30     100.0 100.000000   3.660553  3.853916\nrecommendationservice-grpc        30     100.0 100.000000   3.907970  8.247561\n      shippingservice-grpc        30     100.0 100.000000   0.045238  0.095455",
+            "tipo": "tool_result",
+            "tool_call_id": "call_6664647457323585277"
+          },
+          {
+            "nome": "tool_get_logs",
+            "parametri": {
+              "end_unix": 1647786600,
+              "keyword": "error",
+              "log_type": "service",
+              "max_rows": 50,
+              "start_unix": 1647784800
+            },
+            "tipo": "tool_call",
+            "tool_call_id": "call_8794938020187642634"
+          },
+          {
+            "nome": "tool_get_logs",
+            "risposta": "Nessun log 'service' per cmdb_id=None e keyword='error'.",
+            "tipo": "tool_result",
+            "tool_call_id": "call_8794938020187642634"
+          },
+          {
+            "nome": "tool_get_logs",
+            "parametri": {
+              "end_unix": 1647786600,
+              "log_type": "service",
+              "max_rows": 50,
+              "start_unix": 1647784800
+            },
+            "tipo": "tool_call",
+            "tool_call_id": "call_8085963226537868175"
+          },
+          {
+            "nome": "tool_get_logs",
+            "risposta": "Intervallo Unix: 1647784800 - 1647786600\nTipo Log: service\nComponente: Tutti\nFiltro: Nessuna\nRecord trovati: 77684\nRecord mostrati: 50\n\n              log_id  timestamp                 cmdb_id                                      log_name                                                                                                                                  value\n-2Cgp38BmS57GQLku223 1647784800              frontend-2              log_frontend-service_application                                                                                             severity: debug, message: request complete\n-GCgp38BmS57GQLku223 1647784800              frontend-2              log_frontend-service_application                                                                                             severity: debug, message: request complete\n-WCgp38BmS57GQLku223 1647784800              frontend-2              log_frontend-service_application                                                                                              severity: debug, message: request started\n-mCgp38BmS57GQLku223 1647784800              frontend-2              log_frontend-service_application                                                                                         severity: debug, message: serving product page\n32Cgp38BmS57GQLkt22P 1647784800       shippingservice-2       log_shippingservice-service_application                                                                                  severity: info, message: [GetQuote] completed request\n92Cgp38BmS57GQLku223 1647784800              frontend-2              log_frontend-service_application                                                                                         severity: debug, message: serving product page\n9WCgp38BmS57GQLku223 1647784800              frontend-2              log_frontend-service_application                                                                                             severity: debug, message: request complete\n9mCgp38BmS57GQLku223 1647784800              frontend-2              log_frontend-service_application                                                                                              severity: debug, message: request started\nA2Cgp38BmS57GQLku263 1647784800           cartservice-1           log_cartservice-service_application                                                                    etCartAsync called with userId=9b9fd7b0-a72a-4cec-b7ad-8f99efa4d755\nAGCgp38BmS57GQLku263 1647784800           cartservice-1           log_cartservice-service_application                                 Request starting HTTP/2 POST http://cartservice:7070/hipstershop.CartService/GetCart application/grpc \nAWCgp38BmS57GQLku263 1647784800           cartservice-1           log_cartservice-service_application                                                       [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]\nAmCgp38BmS57GQLku263 1647784800           cartservice-1           log_cartservice-service_application                                                                           Executing endpoint 'gRPC - /hipstershop.CartService/GetCart'\nB2Cgp38BmS57GQLku263 1647784800           cartservice-1           log_cartservice-service_application                                                                                      Request finished in 0.5766ms 200 application/grpc\nBGCgp38BmS57GQLku263 1647784800           cartservice-1           log_cartservice-service_application                                                       [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]\nBWCgp38BmS57GQLku263 1647784800           cartservice-1           log_cartservice-service_application                                                                            Executed endpoint 'gRPC - /hipstershop.CartService/GetCart'\nBmCgp38BmS57GQLku263 1647784800           cartservice-1           log_cartservice-service_application                                                              [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[2]\nCGCgp38BmS57GQLku263 1647784800       currencyservice-1       log_currencyservice-service_application                                                                               severity: info, message: Getting supported currencies...\nCmCgp38BmS57GQLku263 1647784800 recommendationservice-2 log_recommendationservice-service_application severity: INFO, message: [Recv ListRecommendations] product_ids=['6E92ZMYYFZ', '1YMWWN1N4O', 'LS4PSXUNUM', '66VCHSJNUP', 'OLJCESPC7Z']\nD2Cgp38BmS57GQLku263 1647784800       currencyservice-2       log_currencyservice-service_application                                                                                 severity: info, message: conversion request successful\nDWCgp38BmS57GQLku263 1647784800       currencyservice-2       log_currencyservice-service_application                                                                                   severity: info, message: received conversion request\nDmCgp38BmS57GQLku263 1647784800           cartservice-2           log_cartservice-service_application                                                              [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[1]\nE2Cgp38BmS57GQLku263 1647784800           cartservice-2           log_cartservice-service_application                                                                           Executing endpoint 'gRPC - /hipstershop.CartService/GetCart'\nEGCgp38BmS57GQLku263 1647784800           cartservice-2           log_cartservice-service_application                                 Request starting HTTP/2 POST http://cartservice:7070/hipstershop.CartService/GetCart application/grpc \nEWCgp38BmS57GQLku263 1647784800       currencyservice-2       log_currencyservice-service_application                                                                               severity: info, message: Getting supported currencies...\nEmCgp38BmS57GQLku263 1647784800           cartservice-2           log_cartservice-service_application                                                       [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]\nF2Cgp38BmS57GQLku263 1647784800           cartservice-2           log_cartservice-service_application                                                       [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]\nFWCgp38BmS57GQLku263 1647784800           cartservice-2           log_cartservice-service_application                                                                    etCartAsync called with userId=3e786fac-676e-4b79-a09e-36bc06aff5ff\nG2Cgp38BmS57GQLku263 1647784800           cartservice-2           log_cartservice-service_application                                                              [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[1]\nGGCgp38BmS57GQLku263 1647784800           cartservice-2           log_cartservice-service_application                                                                            Executed endpoint 'gRPC - /hipstershop.CartService/GetCart'\nGWCgp38BmS57GQLku263 1647784800           cartservice-2           log_cartservice-service_application                                                              [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[2]\nGmCgp38BmS57GQLku263 1647784800           cartservice-2           log_cartservice-service_application                                                                                      Request finished in 0.5762ms 200 application/grpc\nH2Cgp38BmS57GQLku263 1647784800           cartservice-2           log_cartservice-service_application                                                                    etCartAsync called with userId=a563a23f-43ca-42e8-b4a6-278f1b489f59\nHGCgp38BmS57GQLku263 1647784800           cartservice-2           log_cartservice-service_application                                 Request starting HTTP/2 POST http://cartservice:7070/hipstershop.CartService/GetCart application/grpc \nHWCgp38BmS57GQLku263 1647784800           cartservice-2           log_cartservice-service_application                                                       [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]\nHmCgp38BmS57GQLku263 1647784800           cartservice-2           log_cartservice-service_application                                                                           Executing endpoint 'gRPC - /hipstershop.CartService/GetCart'\nIGCgp38BmS57GQLku263 1647784800           cartservice-2           log_cartservice-service_application                                                       [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]\nIWCgp38BmS57GQLku263 1647784800           cartservice-2           log_cartservice-service_application                                                                            Executed endpoint 'gRPC - /hipstershop.CartService/GetCart'\nW2Cgp38BmS57GQLkvG5K 1647784800           cartservice-2           log_cartservice-service_application                                                                                      Request finished in 0.6076ms 200 application/grpc\nWmCgp38BmS57GQLkvG5K 1647784800           cartservice-2           log_cartservice-service_application                                                              [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[2]\n_2Cgp38BmS57GQLku223 1647784800           cartservice-1           log_cartservice-service_application                                                              [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[1]\n_GCgp38BmS57GQLku223 1647784800       currencyservice-0       log_currencyservice-service_application                                                                               severity: info, message: Getting supported currencies...\n_GCgp38BmS57GQLkw26Z 1647784800 recommendationservice-0 log_recommendationservice-service_application severity: INFO, message: [Recv ListRecommendations] product_ids=['LS4PSXUNUM', '6E92ZMYYFZ', '0PUK6V6EV0', 'L9ECAV7KIM', '9SIQT8TOJO']\n_WCgp38BmS57GQLku223 1647784800       currencyservice-0       log_currencyservice-service_application                                                                                   severity: info, message: received conversion request\n_mCgp38BmS57GQLku223 1647784800       currencyservice-0       log_currencyservice-service_application                                                                                 severity: info, message: conversion request successful\ndGCgp38BmS57GQLkv26f 1647784800              frontend-0              log_frontend-service_application                                                                                              severity: debug, message: request started\ndWCgp38BmS57GQLkv26f 1647784800              frontend-0              log_frontend-service_application                                                                                         severity: debug, message: serving product page\ndmCgp38BmS57GQLkv26f 1647784800              frontend-0              log_frontend-service_application                                                                                             severity: debug, message: request complete\numCgp38BmS57GQLkt21- 1647784800       currencyservice-1       log_currencyservice-service_application                                                                                   severity: info, message: received conversion request\nvGCgp38BmS57GQLkt21- 1647784800       currencyservice-1       log_currencyservice-service_application                                                                                 severity: info, message: conversion request successful\nvmCgp38BmS57GQLkt21- 1647784800       currencyservice-1       log_currencyservice-service_application                                                                                   severity: info, message: received conversion request",
+            "tipo": "tool_result",
+            "tool_call_id": "call_8085963226537868175"
+          },
+          {
+            "nome": "tool_get_node_metrics",
+            "parametri": {
+              "end_unix": 1647786600,
+              "max_rows": 20,
+              "start_unix": 1647784800
+            },
+            "tipo": "tool_call",
+            "tool_call_id": "call_8624111137999482597"
+          },
+          {
+            "nome": "tool_get_node_metrics",
+            "risposta": "Specificare almeno cmdb_id oppure kpi_name.",
+            "tipo": "tool_result",
+            "tool_call_id": "call_8624111137999482597"
+          },
+          {
+            "nome": "tool_get_container_metrics",
+            "parametri": {
+              "end_unix": 1647786600,
+              "max_rows": 20,
+              "start_unix": 1647784800
+            },
+            "tipo": "tool_call",
+            "tool_call_id": "call_14504633252379647687"
+          },
+          {
+            "nome": "tool_get_container_metrics",
+            "risposta": "Query troppo ampia. Specificare almeno cmdb_id oppure kpi_name.",
+            "tipo": "tool_result",
+            "tool_call_id": "call_14504633252379647687"
+          },
+          {
+            "nome": "tool_get_container_metrics",
+            "parametri": {
+              "end_unix": 1647786600,
+              "kpi_name": "container_cpu_usage_seconds_total",
+              "max_rows": 20,
+              "start_unix": 1647784800
+            },
+            "tipo": "tool_call",
+            "tool_call_id": "call_14695879064641430150"
+          },
+          {
+            "nome": "tool_get_container_metrics",
+            "risposta": "Nessun dato per cmdb_id=None e kpi_name=container_cpu_usage_seconds_total.",
+            "tipo": "tool_result",
+            "tool_call_id": "call_14695879064641430150"
+          }
+        ],
+        "variant": "A0",
+        "variant_scheme": "current"
+      },
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 27531,
+        "observed_model_requests": 7,
+        "output_tokens_observed": 405,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:gemini:A0:D",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "c27bdd595b7c6f9e16ec4e4dd6ea03a25adb8719fd7e80137863673e7ab0d797",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "D",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:gemini:A0:D",
+  "started_at_utc": "2026-11-16T12:01:35Z",
+  "status": "RECORDED_COMPLETE"
+}

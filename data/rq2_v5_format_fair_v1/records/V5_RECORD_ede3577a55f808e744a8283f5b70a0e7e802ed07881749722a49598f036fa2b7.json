@@ -1,0 +1,94 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-2_q045",
+  "claim_sha256": "dfe046bcd677d44feabfe8d753d25b6eb84b857cc8239b91bce82f7ac775c018",
+  "elapsed_seconds": 8.137,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T12:43:37Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_cause_probe_v0\",\"decision\":\"diagnosis\",\"predicted_fault_type\":\"container write I/O load (disk write/filesystem stress)\",\"predicted_component\":\"adservice-0 and adservice-1 containers (node-5)\",\"confidence\":\"low\",\"evidence_ids\":[\"E004\",\"E005\",\"E001\"],\"alternatives\":[\"Container memory load: memory usage in both pods peaks at about 600 MB (E004, E005), which could indicate a memory limit or memory stress.\",\"Container CPU load: CFS throttling and high CPU usage seconds on adservice-0 (E001).\",\"Application-level bug: the NullPointerException in AdService.getAdsByCategory (E003) may be a symptom or an unrelated, pre-existing error.\"],\"limitations\":[\"The metric units are unverified.\",\"Parts of E001 and E003 were truncated.\",\"No service-level metrics were found (E002).\",\"The window was narrow: only the last 360 s of the fault range was queried for the file-system KPIs.\",\"Cumulative counters versus gauges are not distinguished, so the write and read values may be cumulative.\",\"Only the adservice pods were examined; other components in cloudbed-2 were not checked.\",\"Metric and log symptoms do not conclusively separate I/O stress from memory or CPU stress.\"]}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "2dff05cffe686c7606b7f044b7bb6e42517db968acac87daff6de07816ef8fbd",
+    "text_sha256": "2dff05cffe686c7606b7f044b7bb6e42517db968acac87daff6de07816ef8fbd",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1_8R",
+  "logical_model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "package_sha256": "57a2304338ceb7e604499f791b99d4786448765178f6f536b22d8108cc75c8c7",
+    "parents": [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:sonnet:A1_8R:D"
+    ],
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 8.067793,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 5238,
+            "output_token_details": {
+              "reasoning": 465
+            },
+            "output_tokens": 898,
+            "total_tokens": 6136
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "system_prompt_sha256": "81a5800500b3fafc23af4b7643e79a3d206c3ca6c80f6924514001ec85dc2a42"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_cause_probe_v0\",\"decision\":\"diagnosis\",\"predicted_fault_type\":\"container write I/O load (disk write/filesystem stress)\",\"predicted_component\":\"adservice-0 and adservice-1 containers (node-5)\",\"confidence\":\"low\",\"evidence_ids\":[\"E004\",\"E005\",\"E001\"],\"alternatives\":[\"Container memory load: memory usage in both pods peaks at about 600 MB (E004, E005), which could indicate a memory limit or memory stress.\",\"Container CPU load: CFS throttling and high CPU usage seconds on adservice-0 (E001).\",\"Application-level bug: the NullPointerException in AdService.getAdsByCategory (E003) may be a symptom or an unrelated, pre-existing error.\"],\"limitations\":[\"The metric units are unverified.\",\"Parts of E001 and E003 were truncated.\",\"No service-level metrics were found (E002).\",\"The window was narrow: only the last 360 s of the fault range was queried for the file-system KPIs.\",\"Cumulative counters versus gauges are not distinguished, so the write and read values may be cumulative.\",\"Only the adservice pods were examined; other components in cloudbed-2 were not checked.\",\"Metric and log symptoms do not conclusively separate I/O stress from memory or CPU stress.\"]}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 5238,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 898,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:sonnet:A1_8R:C",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "6605c2f7826c2b2ce234a22d7c7dcb69643b56ba1c4f521b867e2d270a7f0d62",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "C",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:sonnet:A1_8R:C",
+  "started_at_utc": "2026-11-16T12:43:29Z",
+  "status": "RECORDED_COMPLETE"
+}

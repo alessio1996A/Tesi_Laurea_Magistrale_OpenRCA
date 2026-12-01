@@ -1,0 +1,95 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-1_q050",
+  "claim_sha256": "71547c6f4b3ef9c8b6b2f84a71f54ce730d56640de692b849cc24d3c1d939cfd",
+  "elapsed_seconds": 11.785,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T11:49:29Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"possible transient node CPU spike on node-6 (unconfirmed)\",\"rule_name\":null,\"scope\":\"node-6 only; no evidence generalises beyond this single node and incident\",\"evidence_ids\":[\"E003\",\"E005\",\"E007\",\"E008\",\"E009\",\"E010\",\"E011\",\"E002\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Only window-aggregated statistics (count/mean/min/max per query) are available, with no raw time series to locate and date the spike.\",\"Units and KPI semantics are unverified (units_verified=false), so system.cpu.pct_usage cannot be assumed to be a percentage.\",\"Service-level metrics show no degradation (E002: rr and sr at 100 for all services), so there is no observed impact to link to the CPU change.\",\"A competing explanation, the node-6 system.disk.used drop from about 6.26e9 to about 3.67e9 early in the window (E005, E007), has not been excluded.\",\"The container and node telemetry for other components is truncated (E001, E004), so the CPU consumer cannot be attributed.\"],\"counterexamples\":[\"If the same node-6 CPU excursion (max 76.18 against a baseline near 9) also appears in a healthy period, it is ordinary workload variation, not a fault signature.\",\"If services stay at 100% success with normal response times during the excursion, the CPU rise has no demonstrated fault impact.\",\"If the disk.used drop at the start of the window coincides with the real fault onset, the CPU excursion is incidental.\"],\"limitations\":[\"Any threshold would be derived from this one incident's observed values (baseline about 9, max 76.18), not from an independent baseline, so it would be invented and overfit.\",\"The CPU excursion is only inferred from sub-window aggregates (E008-E011): roughly 1647828900-1647829440, with 5 samples in 1647829200-1647829440 averaging 33.8 and ranging 8.54-76.18.\",\"The model's cause probe is low confidence and unverified against ground truth.\",\"The incident timezone mapping is assumed.\",\"No process-level or per-container evidence on node-6 identifies the source of the CPU load.\"],\"pseudocode\":null}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "c18d07252e70a73435e4c730ff5230e01c497a0585659d6261fb20df3532c2ed",
+    "text_sha256": "c18d07252e70a73435e4c730ff5230e01c497a0585659d6261fb20df3532c2ed",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1",
+  "logical_model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "package_sha256": "3c4f4c16682aeb25dddc23345f52a9bab2f96af6c8099a25b5a86f736f1ee68c",
+    "parents": [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:sonnet:A1:C",
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:sonnet:A1:D"
+    ],
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 11.695117,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 8557,
+            "output_token_details": {
+              "reasoning": 630
+            },
+            "output_tokens": 1392,
+            "total_tokens": 9949
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "system_prompt_sha256": "0935e2b7232715b623bb174f0a059387659f8d9bc7939804c8a372d8aa27ba71"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"possible transient node CPU spike on node-6 (unconfirmed)\",\"rule_name\":null,\"scope\":\"node-6 only; no evidence generalises beyond this single node and incident\",\"evidence_ids\":[\"E003\",\"E005\",\"E007\",\"E008\",\"E009\",\"E010\",\"E011\",\"E002\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Only window-aggregated statistics (count/mean/min/max per query) are available, with no raw time series to locate and date the spike.\",\"Units and KPI semantics are unverified (units_verified=false), so system.cpu.pct_usage cannot be assumed to be a percentage.\",\"Service-level metrics show no degradation (E002: rr and sr at 100 for all services), so there is no observed impact to link to the CPU change.\",\"A competing explanation, the node-6 system.disk.used drop from about 6.26e9 to about 3.67e9 early in the window (E005, E007), has not been excluded.\",\"The container and node telemetry for other components is truncated (E001, E004), so the CPU consumer cannot be attributed.\"],\"counterexamples\":[\"If the same node-6 CPU excursion (max 76.18 against a baseline near 9) also appears in a healthy period, it is ordinary workload variation, not a fault signature.\",\"If services stay at 100% success with normal response times during the excursion, the CPU rise has no demonstrated fault impact.\",\"If the disk.used drop at the start of the window coincides with the real fault onset, the CPU excursion is incidental.\"],\"limitations\":[\"Any threshold would be derived from this one incident's observed values (baseline about 9, max 76.18), not from an independent baseline, so it would be invented and overfit.\",\"The CPU excursion is only inferred from sub-window aggregates (E008-E011): roughly 1647828900-1647829440, with 5 samples in 1647829200-1647829440 averaging 33.8 and ranging 8.54-76.18.\",\"The model's cause probe is low confidence and unverified against ground truth.\",\"The incident timezone mapping is assumed.\",\"No process-level or per-container evidence on node-6 identifies the source of the CPU load.\"],\"pseudocode\":null}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 8557,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 1392,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:sonnet:A1:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "2f5b44e3d5ba22462e66e50dac415c7cb5ee74f20cd103b083a25f3e3fe135fa",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:sonnet:A1:K",
+  "started_at_utc": "2026-11-16T11:49:17Z",
+  "status": "RECORDED_COMPLETE"
+}

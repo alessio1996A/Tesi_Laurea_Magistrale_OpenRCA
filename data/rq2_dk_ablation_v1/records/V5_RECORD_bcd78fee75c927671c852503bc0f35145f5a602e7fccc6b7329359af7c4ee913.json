@@ -1,0 +1,94 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-1_q050",
+  "claim_sha256": "f52307c46aef512e52c5a2bfc1b2b71ab3de34045dc3f133a117db4db6f1df6a",
+  "elapsed_seconds": 11.262,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-18T09:41:29Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":null,\"rule_name\":null,\"scope\":\"cloudbed-1, window 1647828000-1647829800 (Unix seconds), focused on node-6 and the frontend/productcatalogservice trace path; the scope is exploratory and not a confirmed fault scope.\",\"evidence_ids\":[\"E001\",\"E002\",\"E003\",\"E004\",\"E005\",\"E006\",\"E007\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Abstain because no observed signal is shown to separate a fault from normal variation: node-6 system.cpu.pct_usage has mean 18.374 with a single-window maximum of 76.18, and the other node-6 disk and memory series show no sustained shift in the observed rows.\",\"Abstain because the latency evidence (E005) lists 10 spans with duration of at least 1000 (duration unit not verified) across frontend-0, frontend-2 and productcatalogservice-0/1/2, but it does not show a rate or aggregate over time, so no measurable trace signal can be specified with a window.\",\"Abstain because the only log checks (E003 for node-6, E007 for productcatalogservice-0) returned no 'service' log lines, so log-based corroboration is unavailable.\",\"Abstain because the units of every observed metric are unverified (units_verified=false in all evidence items), so no threshold can be stated without inventing units, which this rule must not do.\",\"Abstain because E001, E002 and E006 are truncated in the middle, so the full set of KPIs and components cannot be checked for a consistent anomaly pattern.\"],\"counterexamples\":[\"A short node-6 CPU spike (maximum 76.18 with mean 18.374) could be ordinary load and would not by itself establish a failure.\",\"The slow spans in E005 could come from a different hop or from sampling; the observation does not establish that a CPU or container condition causes them.\",\"The single cfs_throttled_periods maximum of 1.0 for node-6.currencyservice-0 (E002) occurs at one timestamp with mean 0.0667, which does not establish sustained throttling.\",\"The node-6 disk and memory series in E001 and E004 show low variation, which argues against a storage or memory fault on node-6 in this window.\"],\"limitations\":[\"Every tool observation is an untrusted observation, not a confirmed causal diagnosis, and diagnosis_is_gt_verified is false.\",\"The bundle is captured from a single tool trajectory with three truncated observations (E001, E002, E006), so coverage is partial.\",\"Units are not verified for any metric or trace duration, so no threshold can be defined from the evidence without inventing units.\",\"Sampling is 30 samples per series over 1800 seconds, which is too coarse to distinguish transient spikes from sustained faults.\",\"No log evidence was found for the implicated service components, so the evidence is limited to metrics and a small set of traces.\",\"The rule candidate would require a further evidence collection step, such as verified units, complete (untruncated) series, and trace aggregates over time, before a deterministic condition could be specified.\"],\"pseudocode\":null}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "c6b7bb82ddba2e1c90bd4f0e668b74ba8b827f702f628b8e9282949c66b66967",
+    "text_sha256": "c6b7bb82ddba2e1c90bd4f0e668b74ba8b827f702f628b8e9282949c66b66967",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1",
+  "logical_model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_dk_ablation_matrix_v0",
+  "provenance": {
+    "package_sha256": "5b5c0b15acef4f3125bf1fcb2b22d5e49c7d518de5511aed93fd9d068ae989ee",
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 11.107222,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 7743,
+            "output_token_details": {
+              "reasoning": 1200
+            },
+            "output_tokens": 2249,
+            "total_tokens": 9992
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "source_d_record_sha256": "de71f1e5f0659e7c044b38cec12b2db89d845f9d9c00f359b7bda08df98fe9d4",
+    "source_namespace": "data/rq2_v5_format_fair_v1",
+    "system_prompt_sha256": "7ffe92fab8e48230ef38e51ca8644b838a9f04788d8a7fa01c11401545446b63",
+    "variant": "K_NO_CAUSE"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":null,\"rule_name\":null,\"scope\":\"cloudbed-1, window 1647828000-1647829800 (Unix seconds), focused on node-6 and the frontend/productcatalogservice trace path; the scope is exploratory and not a confirmed fault scope.\",\"evidence_ids\":[\"E001\",\"E002\",\"E003\",\"E004\",\"E005\",\"E006\",\"E007\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Abstain because no observed signal is shown to separate a fault from normal variation: node-6 system.cpu.pct_usage has mean 18.374 with a single-window maximum of 76.18, and the other node-6 disk and memory series show no sustained shift in the observed rows.\",\"Abstain because the latency evidence (E005) lists 10 spans with duration of at least 1000 (duration unit not verified) across frontend-0, frontend-2 and productcatalogservice-0/1/2, but it does not show a rate or aggregate over time, so no measurable trace signal can be specified with a window.\",\"Abstain because the only log checks (E003 for node-6, E007 for productcatalogservice-0) returned no 'service' log lines, so log-based corroboration is unavailable.\",\"Abstain because the units of every observed metric are unverified (units_verified=false in all evidence items), so no threshold can be stated without inventing units, which this rule must not do.\",\"Abstain because E001, E002 and E006 are truncated in the middle, so the full set of KPIs and components cannot be checked for a consistent anomaly pattern.\"],\"counterexamples\":[\"A short node-6 CPU spike (maximum 76.18 with mean 18.374) could be ordinary load and would not by itself establish a failure.\",\"The slow spans in E005 could come from a different hop or from sampling; the observation does not establish that a CPU or container condition causes them.\",\"The single cfs_throttled_periods maximum of 1.0 for node-6.currencyservice-0 (E002) occurs at one timestamp with mean 0.0667, which does not establish sustained throttling.\",\"The node-6 disk and memory series in E001 and E004 show low variation, which argues against a storage or memory fault on node-6 in this window.\"],\"limitations\":[\"Every tool observation is an untrusted observation, not a confirmed causal diagnosis, and diagnosis_is_gt_verified is false.\",\"The bundle is captured from a single tool trajectory with three truncated observations (E001, E002, E006), so coverage is partial.\",\"Units are not verified for any metric or trace duration, so no threshold can be defined from the evidence without inventing units.\",\"Sampling is 30 samples per series over 1800 seconds, which is too coarse to distinguish transient spikes from sustained faults.\",\"No log evidence was found for the implicated service components, so the evidence is limited to metrics and a small set of traces.\",\"The rule candidate would require a further evidence collection step, such as verified units, complete (untruncated) series, and trace aggregates over time, before a deterministic condition could be specified.\"],\"pseudocode\":null}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 7743,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 2249,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:haiku:A1:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "2c5d887142304b5dc5f487ef42c897af21076f165a6c1fa2674ada43be8b7798",
+  "runner_version": "rq2_dk_ablation_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "784277cc864eadf3ede7806f37f13af08979cfee",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:haiku:A1:K",
+  "started_at_utc": "2026-11-18T09:41:18Z",
+  "status": "RECORDED_COMPLETE"
+}

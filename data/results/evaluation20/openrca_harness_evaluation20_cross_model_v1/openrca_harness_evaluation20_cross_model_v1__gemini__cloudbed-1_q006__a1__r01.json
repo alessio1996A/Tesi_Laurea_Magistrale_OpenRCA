@@ -1,0 +1,149 @@
+{
+  "case_id": "cloudbed-1_q006",
+  "cloudbed": "cloudbed-1",
+  "error": null,
+  "evaluation20_provenance": {
+    "git_commit": "e4845e7fe9a399e10dd2db6f320dfeaeeddf3379",
+    "model_key": "gemini",
+    "model_name": "gemini-3.5-flash-lite",
+    "plan_sha256": "d390d7acd3db6931c48a64bcd35757ebadf7a7dbdb12b718c1154b45e8757342",
+    "provider": "google",
+    "provider_max_retries": 0,
+    "provider_versions": {
+      "google-genai": "2.34.0",
+      "langchain-core": "1.7.1",
+      "langchain-google-genai": "4.4.2",
+      "langgraph": "1.2.18"
+    },
+    "run_id": "openrca_harness_evaluation20_cross_model_v1__gemini__cloudbed-1_q006__a1__r01"
+  },
+  "evidence_sha256": "4a102362160552483452163d6356bb94e4b4e18b78bf6baf98c8640dd1e88e29",
+  "historical_variant": "A1_V2",
+  "json_status": "valid_json",
+  "max_tool_rounds": 6,
+  "metrics": {
+    "duration_seconds": 70.534,
+    "end_to_end_seconds": 84.26,
+    "input_tokens": 72089,
+    "llm_calls": 7,
+    "output_tokens": 415,
+    "preprocessing_seconds": 13.683,
+    "token_usage_complete": true,
+    "tool_calls": 6,
+    "tool_rounds": 6,
+    "total_tokens": 72504
+  },
+  "model": "gemini-3.5-flash-lite",
+  "model_provider": "google",
+  "output_contract_mode": "v2_enforce",
+  "output_contract_v2": {
+    "chronological_order": null,
+    "contract": "openrca_v2_task_aware_v1",
+    "diagnosed_faults": 2,
+    "error": null,
+    "expected_faults": 2,
+    "extra_fields": [],
+    "required_fields": [
+      "root cause component",
+      "root cause reason"
+    ],
+    "task_index": "task_6",
+    "temporal_outliers": [],
+    "timestamp_in_window": null,
+    "valid": true
+  },
+  "prediction": "{\"1\": {\"root cause component\": \"node-6\", \"root cause reason\": \"system.cpu.pct_usage\"}, \"2\": {\"root cause component\": \"recommendationservice\", \"root cause reason\": \"container_memory_rss\"}}",
+  "query_index": 6,
+  "raw_response": "{\n  \"1\": {\n    \"root cause component\": \"node-6\",\n    \"root cause reason\": \"system.cpu.pct_usage\"\n  },\n  \"2\": {\n    \"root cause component\": \"recommendationservice\",\n    \"root cause reason\": \"container_memory_rss\"\n  }\n}",
+  "system_prompt_sha256": "bb678b8945c7a4e3741818b1f2de8d8742b70fd92a860a5cb3589354fe2ea876",
+  "task_index": "task_6",
+  "tool_trajectory": [
+    {
+      "nome": "tool_get_container_metrics",
+      "parametri": {
+        "end_unix": 1647750600,
+        "kpi_name": "container_memory_rss",
+        "start_unix": 1647748800
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "risposta": "Intervallo Unix (secondi): 1647748800 - 1647750600\nFiltro componente: Tutti\nFiltro KPI: container_memory_rss\nRecord analizzati: 1200\nGruppi componente/KPI trovati: 40\nGruppi mostrati: 40\n\n                        cmdb_id             kpi_name  campioni        media      minimo  timestamp_minimo     massimo  timestamp_massimo  primo_valore  primo_timestamp  ultimo_valore  ultimo_timestamp\n             node-5.adservice-2 container_memory_rss        30 1.477632e+08 147628032.0        1647749640 147898368.0         1647750480   147763200.0       1647748800    147898368.0        1647750540\n          node-5.cartservice2-0 container_memory_rss        30 7.415535e+07  71264256.0        1647748800  76873728.0         1647750540    71264256.0       1647748800     76873728.0        1647750540\n       node-5.checkoutservice-2 container_memory_rss        30 1.734615e+07  17215488.0        1647750540  17350656.0         1647748800    17350656.0       1647748800     17215488.0        1647750540\n              node-5.frontend-1 container_memory_rss        30 1.648968e+07  16363520.0        1647750480  16498688.0         1647748800    16498688.0       1647748800     16363520.0        1647750540\n              node-5.frontend-2 container_memory_rss        30 1.934172e+07  19337216.0        1647748860  19472384.0         1647748800    19472384.0       1647748800     19337216.0        1647750540\n       node-5.shippingservice-2 container_memory_rss        30 1.465139e+07  14651392.0        1647748800  14651392.0         1647748800    14651392.0       1647748800     14651392.0        1647750540\n             node-6.adservice-0 container_memory_rss        30 2.316696e+08 231559168.0        1647748800 231694336.0         1647749160   231559168.0       1647748800    231694336.0        1647750540\n             node-6.adservice-1 container_memory_rss        30 1.387530e+08 138674176.0        1647748800 138809344.0         1647749580   138674176.0       1647748800    138809344.0        1647750540\n            node-6.adservice2-0 container_memory_rss        30 2.244784e+08 224440320.0        1647750540 224591872.0         1647750240   224456704.0       1647748800    224440320.0        1647750540\n           node-6.cartservice-0 container_memory_rss        30 1.815298e+08 178362368.0        1647748800 184918016.0         1647750540   178362368.0       1647748800    184918016.0        1647750540\n           node-6.cartservice-1 container_memory_rss        30 1.877746e+08 184512512.0        1647748800 190932992.0         1647750540   184512512.0       1647748800    190932992.0        1647750540\n           node-6.cartservice-2 container_memory_rss        30 1.830836e+08 179720192.0        1647748800 186546176.0         1647750540   179720192.0       1647748800    186546176.0        1647750540\n       node-6.checkoutservice-0 container_memory_rss        30 1.462682e+07  14626816.0        1647748800  14626816.0         1647748800    14626816.0       1647748800     14626816.0        1647750540\n       node-6.checkoutservice-1 container_memory_rss        30 1.306214e+07  13062144.0        1647748800  13062144.0         1647748800    13062144.0       1647748800     13062144.0        1647750540\n      node-6.checkoutservice2-0 container_memory_rss        30 1.504051e+07  15040512.0        1647748800  15040512.0         1647748800    15040512.0       1647748800     15040512.0        1647750540\n       node-6.currencyservice-0 container_memory_rss        30 3.446941e+07  34148352.0        1647750120  34906112.0         1647748920    34338816.0       1647748800     34402304.0        1647750540\n       node-6.currencyservice-1 container_memory_rss        30 3.421976e+07  34041856.0        1647749580  34516992.0         1647750120    34275328.0       1647748800     34140160.0        1647750540\n       node-6.currencyservice-2 container_memory_rss        30 3.328649e+07  32944128.0        1647749040  33873920.0         1647748800    33873920.0       1647748800     33257472.0        1647750540\n      node-6.currencyservice2-0 container_memory_rss        30 3.451788e+07  34267136.0        1647749760  35291136.0         1647749280    34340864.0       1647748800     34459648.0        1647750540\n          node-6.emailservice-0 container_memory_rss        30 3.749888e+07  37498880.0        1647748800  37498880.0         1647748800    37498880.0       1647748800     37498880.0        1647750540\n          node-6.emailservice-1 container_memory_rss        30 3.743334e+07  37433344.0        1647748800  37433344.0         1647748800    37433344.0       1647748800     37433344.0        1647750540\n          node-6.emailservice-2 container_memory_rss        30 3.939123e+07  39391232.0        1647748800  39391232.0         1647748800    39391232.0       1647748800     39391232.0        1647750540\n         node-6.emailservice2-0 container_memory_rss        30 3.824845e+07  38248448.0        1647748800  38248448.0         1647748800    38248448.0       1647748800     38248448.0        1647750540\n              node-6.frontend-0 container_memory_rss        30 1.603174e+07  16031744.0        1647748800  16031744.0         1647748800    16031744.0       1647748800     16031744.0        1647750540\n             node-6.frontend2-0 container_memory_rss        30 1.711309e+07  17113088.0        1647748800  17113088.0         1647748800    17113088.0       1647748800     17113088.0        1647750540\n        node-6.paymentservice-0 container_memory_rss        30 3.442688e+07  34426880.0        1647748800  34426880.0         1647748800    34426880.0       1647748800     34426880.0        1647750540\n        node-6.paymentservice-1 container_memory_rss        30 3.351347e+07  33513472.0        1647748800  33513472.0         1647748800    33513472.0       1647748800     33513472.0        1647750540\n        node-6.paymentservice-2 container_memory_rss        30 3.405005e+07  34050048.0        1647748800  34050048.0         1647748800    34050048.0       1647748800     34050048.0        1647750540\n       node-6.paymentservice2-0 container_memory_rss        30 3.323904e+07  33239040.0        1647748800  33239040.0         1647748800    33239040.0       1647748800     33239040.0        1647750540\n node-6.productcatalogservice-0 container_memory_rss        30 1.314475e+07  13139968.0        1647748860  13283328.0         1647748800    13283328.0       1647748800     13139968.0        1647750540\n node-6.productcatalogservice-1 container_memory_rss        30 1.232077e+07  12320768.0        1647748800  12320768.0         1647748800    12320768.0       1647748800     12320768.0        1647750540\n node-6.productcatalogservice-2 container_memory_rss        30 1.868227e+07  18677760.0        1647748860  18812928.0         1647748800    18812928.0       1647748800     18677760.0        1647750540\nnode-6.productcatalogservice2-0 container_memory_rss        30 1.409106e+07  14086144.0        1647748860  14233600.0         1647748800    14233600.0       1647748800     14086144.0        1647750540\n node-6.recommendationservice-0 container_memory_rss        30 4.141889e+07  37498880.0        1647748800  87367680.0         1647749760    37498880.0       1647748800     37879808.0        1647750540\n node-6.recommendationservice-1 container_memory_rss        30 4.259540e+07  39051264.0        1647748800  75499520.0         1647749760    39051264.0       1647748800     39505920.0        1647750540\n node-6.recommendationservice-2 container_memory_rss        30 4.269268e+07  39157760.0        1647748800  76699648.0         1647749760    39157760.0       1647748800     39583744.0        1647750540\nnode-6.recommendationservice2-0 container_memory_rss        30 4.426417e+07  37613568.0        1647748800 103899136.0         1647749760    37613568.0       1647748800     37875712.0        1647750540\n       node-6.shippingservice-0 container_memory_rss        30 1.003110e+07  10031104.0        1647748800  10031104.0         1647748800    10031104.0       1647748800     10031104.0        1647750540\n       node-6.shippingservice-1 container_memory_rss        30 8.847770e+06   8663040.0        1647748800   9068544.0         1647750480     8663040.0       1647748800      9068544.0        1647750540\n      node-6.shippingservice2-0 container_memory_rss        30 1.098670e+07  10973184.0        1647748980  11108352.0         1647748800    11108352.0       1647748800     10973184.0        1647750540",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_logs",
+      "parametri": {
+        "cmdb_id": "recommendationservice-0",
+        "end_unix": 1647750600,
+        "log_type": "service",
+        "start_unix": 1647748800
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_logs",
+      "risposta": "Intervallo Unix: 1647748800 - 1647750600\nTipo Log: service\nComponente: recommendationservice-0\nFiltro: Nessuna\nRecord trovati: 2209\nRecord mostrati: 30\n\n              log_id  timestamp                 cmdb_id                                      log_name                                                                                                                                  value\nTOh7pX8BDiVcQfZwadvf 1647748800 recommendationservice-0 log_recommendationservice-service_application severity: INFO, message: [Recv ListRecommendations] product_ids=['L9ECAV7KIM', 'OLJCESPC7Z', '9SIQT8TOJO', 'LS4PSXUNUM', '1YMWWN1N4O']\nl-h7pX8BDiVcQfZwbduK 1647748800 recommendationservice-0 log_recommendationservice-service_application severity: INFO, message: [Recv ListRecommendations] product_ids=['9SIQT8TOJO', '66VCHSJNUP', '2ZYFJ3GM2N', '6E92ZMYYFZ', 'OLJCESPC7Z']\nhuh7pX8BDiVcQfZwbt1F 1647748802 recommendationservice-0 log_recommendationservice-service_application severity: INFO, message: [Recv ListRecommendations] product_ids=['6E92ZMYYFZ', '2ZYFJ3GM2N', '0PUK6V6EV0', 'L9ECAV7KIM', '9SIQT8TOJO']\nm-h7pX8BDiVcQfZwbduK 1647748802 recommendationservice-0 log_recommendationservice-service_application severity: INFO, message: [Recv ListRecommendations] product_ids=['L9ECAV7KIM', '6E92ZMYYFZ', '2ZYFJ3GM2N', '0PUK6V6EV0', 'LS4PSXUNUM']\nmOh7pX8BDiVcQfZwbduK 1647748802 recommendationservice-0 log_recommendationservice-service_application severity: INFO, message: [Recv ListRecommendations] product_ids=['9SIQT8TOJO', '0PUK6V6EV0', 'OLJCESPC7Z', '6E92ZMYYFZ', 'L9ECAV7KIM']\ni-h7pX8BDiVcQfZwbt1F 1647748803 recommendationservice-0 log_recommendationservice-service_application severity: INFO, message: [Recv ListRecommendations] product_ids=['1YMWWN1N4O', '0PUK6V6EV0', 'LS4PSXUNUM', '66VCHSJNUP', '9SIQT8TOJO']\ny-h7pX8BDiVcQfZwdd8J 1647748803 recommendationservice-0 log_recommendationservice-service_application severity: INFO, message: [Recv ListRecommendations] product_ids=['9SIQT8TOJO', '2ZYFJ3GM2N', 'OLJCESPC7Z', '66VCHSJNUP', '6E92ZMYYFZ']\nzeh7pX8BDiVcQfZwdd8J 1647748804 recommendationservice-0 log_recommendationservice-service_application severity: INFO, message: [Recv ListRecommendations] product_ids=['LS4PSXUNUM', '6E92ZMYYFZ', '0PUK6V6EV0', 'OLJCESPC7Z', '9SIQT8TOJO']\nHuh7pX8BDiVcQfZwfeQ_ 1647748805 recommendationservice-0 log_recommendationservice-service_application severity: INFO, message: [Recv ListRecommendations] product_ids=['9SIQT8TOJO', '6E92ZMYYFZ', 'LS4PSXUNUM', '2ZYFJ3GM2N', '0PUK6V6EV0']\nH-h7pX8BDiVcQfZwfeQ_ 1647748807 recommendationservice-0 log_recommendationservice-service_application severity: INFO, message: [Recv ListRecommendations] product_ids=['1YMWWN1N4O', 'OLJCESPC7Z', 'LS4PSXUNUM', '0PUK6V6EV0', '66VCHSJNUP']\nG-h7pX8BDiVcQfZwhOfh 1647748808 recommendationservice-0 log_recommendationservice-service_application severity: INFO, message: [Recv ListRecommendations] product_ids=['1YMWWN1N4O', 'L9ECAV7KIM', '66VCHSJNUP', '6E92ZMYYFZ', '0PUK6V6EV0']\nzeh7pX8BDiVcQfZwiOfK 1647748809 recommendationservice-0 log_recommendationservice-service_application severity: INFO, message: [Recv ListRecommendations] product_ids=['L9ECAV7KIM', '0PUK6V6EV0', '1YMWWN1N4O', '9SIQT8TOJO', '6E92ZMYYFZ']\nzuh7pX8BDiVcQfZwiOfK 1647748809 recommendationservice-0 log_recommendationservice-service_application severity: INFO, message: [Recv ListRecommendations] product_ids=['0PUK6V6EV0', '66VCHSJNUP', '1YMWWN1N4O', 'OLJCESPC7Z', 'LS4PSXUNUM']\n5Oh7pX8BDiVcQfZwjOqy 1647748810 recommendationservice-0 log_recommendationservice-service_application severity: INFO, message: [Recv ListRecommendations] product_ids=['L9ECAV7KIM', '66VCHSJNUP', 'LS4PSXUNUM', '1YMWWN1N4O', '2ZYFJ3GM2N']\ncuh7pX8BDiVcQfZwjOvp 1647748810 recommendationservice-0 log_recommendationservice-service_application severity: INFO, message: [Recv ListRecommendations] product_ids=['OLJCESPC7Z', '2ZYFJ3GM2N', '9SIQT8TOJO', 'LS4PSXUNUM', '0PUK6V6EV0']\nfuh7pX8BDiVcQfZwlO00 1647748811 recommendationservice-0 log_recommendationservice-service_application severity: INFO, message: [Recv ListRecommendations] product_ids=['1YMWWN1N4O', '66VCHSJNUP', 'LS4PSXUNUM', '0PUK6V6EV0', '2ZYFJ3GM2N']\nbeh7pX8BDiVcQfZwmO4d 1647748812 recommendationservice-0 log_recommendationservice-service_application severity: INFO, message: [Recv ListRecommendations] product_ids=['1YMWWN1N4O', 'LS4PSXUNUM', '6E92ZMYYFZ', 'L9ECAV7KIM', '66VCHSJNUP']\ngOh7pX8BDiVcQfZwlO00 1647748812 recommendationservice-0 log_recommendationservice-service_application severity: INFO, message: [Recv ListRecommendations] product_ids=['2ZYFJ3GM2N', 'L9ECAV7KIM', '0PUK6V6EV0', '66VCHSJNUP', '6E92ZMYYFZ']\n2uh7pX8BDiVcQfZwnPAF 1647748813 recommendationservice-0 log_recommendationservice-service_application severity: INFO, message: [Recv ListRecommendations] product_ids=['66VCHSJNUP', 'LS4PSXUNUM', '6E92ZMYYFZ', '1YMWWN1N4O', 'OLJCESPC7Z']\nb-h7pX8BDiVcQfZwmO4d 1647748813 recommendationservice-0 log_recommendationservice-service_application severity: INFO, message: [Recv ListRecommendations] product_ids=['2ZYFJ3GM2N', 'LS4PSXUNUM', '66VCHSJNUP', 'L9ECAV7KIM', '1YMWWN1N4O']\nvuh7pX8BDiVcQfZwqPQN 1647748816 recommendationservice-0 log_recommendationservice-service_application severity: INFO, message: [Recv ListRecommendations] product_ids=['LS4PSXUNUM', '9SIQT8TOJO', '1YMWWN1N4O', '2ZYFJ3GM2N', '0PUK6V6EV0']\nieh7pX8BDiVcQfZwqPUx 1647748817 recommendationservice-0 log_recommendationservice-service_application severity: INFO, message: [Recv ListRecommendations] product_ids=['LS4PSXUNUM', 'OLJCESPC7Z', '2ZYFJ3GM2N', '9SIQT8TOJO', '6E92ZMYYFZ']\nwOh7pX8BDiVcQfZwqPQN 1647748817 recommendationservice-0 log_recommendationservice-service_application severity: INFO, message: [Recv ListRecommendations] product_ids=['66VCHSJNUP', 'L9ECAV7KIM', '9SIQT8TOJO', '2ZYFJ3GM2N', '1YMWWN1N4O']\ntuh7pX8BDiVcQfZwr_iP 1647748818 recommendationservice-0 log_recommendationservice-service_application severity: INFO, message: [Recv ListRecommendations] product_ids=['0PUK6V6EV0', 'LS4PSXUNUM', '66VCHSJNUP', '1YMWWN1N4O', 'L9ECAV7KIM']\nuOh7pX8BDiVcQfZwr_iP 1647748818 recommendationservice-0 log_recommendationservice-service_application severity: INFO, message: [Recv ListRecommendations] product_ids=['LS4PSXUNUM', 'OLJCESPC7Z', '9SIQT8TOJO', '1YMWWN1N4O', '0PUK6V6EV0']\nuuh7pX8BDiVcQfZwr_iP 1647748819 recommendationservice-0 log_recommendationservice-service_application severity: INFO, message: [Recv ListRecommendations] product_ids=['0PUK6V6EV0', 'OLJCESPC7Z', '66VCHSJNUP', '9SIQT8TOJO', '2ZYFJ3GM2N']\n2Oh7pX8BDiVcQfZwu_yY 1647748821 recommendationservice-0 log_recommendationservice-service_application severity: INFO, message: [Recv ListRecommendations] product_ids=['L9ECAV7KIM', '1YMWWN1N4O', '2ZYFJ3GM2N', '66VCHSJNUP', '0PUK6V6EV0']\n2eh7pX8BDiVcQfZwu_yY 1647748822 recommendationservice-0 log_recommendationservice-service_application severity: INFO, message: [Recv ListRecommendations] product_ids=['6E92ZMYYFZ', '66VCHSJNUP', '9SIQT8TOJO', 'OLJCESPC7Z', '1YMWWN1N4O']\ngOh7pX8BDiVcQfZwv_6B 1647748822 recommendationservice-0 log_recommendationservice-service_application severity: INFO, message: [Recv ListRecommendations] product_ids=['L9ECAV7KIM', 'LS4PSXUNUM', '9SIQT8TOJO', '6E92ZMYYFZ', '66VCHSJNUP']\nl-l7pX8BDiVcQfZwwwBs 1647748824 recommendationservice-0 log_recommendationservice-service_application severity: INFO, message: [Recv ListRecommendations] product_ids=['OLJCESPC7Z', '2ZYFJ3GM2N', '0PUK6V6EV0', 'L9ECAV7KIM', '9SIQT8TOJO']",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_traces",
+      "parametri": {
+        "end_unix": 1647750600,
+        "min_duration_ms": 10000,
+        "start_unix": 1647748800
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_traces",
+      "risposta": "Nessuna traccia per cmdb_id=None e trace_id=None.",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "parametri": {
+        "end_unix": 1647750600,
+        "service_name": "recommendationservice",
+        "start_unix": 1647748800
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "risposta": "Nessuna metrica trovata per il servizio recommendationservice.",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "parametri": {
+        "end_unix": 1647750600,
+        "start_unix": 1647748800
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "risposta": "Intervallo Unix: 1647748800 - 1647750600\nServizi trovati: 11\nServizi mostrati: 11\n\n                   service  campioni  rr_media  sr_media  mrt_media    mrt_max\n            adservice-grpc        30     100.0     100.0   2.498727   2.694304\n            adservice-http        30     100.0     100.0   8.784306   8.995833\n          cartservice-grpc        30     100.0     100.0   1.103697   1.198118\n      checkoutservice-grpc        30     100.0     100.0  54.045413  67.533333\n      currencyservice-grpc        30     100.0     100.0   0.652042   0.730975\n         emailservice-grpc        30     100.0     100.0   1.077716   1.500000\n             frontend-http        30     100.0     100.0  96.921734 414.649454\n       paymentservice-grpc        30     100.0     100.0   1.121008   2.288462\nproductcatalogservice-grpc        30     100.0     100.0   4.182510   4.459036\nrecommendationservice-grpc        30     100.0     100.0  71.009309 510.304688\n      shippingservice-grpc        30     100.0     100.0   0.030315   0.117816",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "parametri": {
+        "cmdb_id": "node-6",
+        "end_unix": 1647750600,
+        "kpi_name": "system.mem.used",
+        "start_unix": 1647748800
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "risposta": "Cloudbed: cloudbed-1\\nIntervallo Unix: 1647748800 - 1647750600\\nNodo: node-6\\nFiltro KPI: system.mem.used\\nRecord analizzati: 30\\nGruppi trovati: 1\\nGruppi mostrati: 1\\n\\ncmdb_id        kpi_name  campioni       media  minimo  massimo  primo_timestamp  ultimo_timestamp\n node-6 system.mem.used        30 7123.133333  6933.0   8521.0       1647748800        1647750540",
+      "tipo": "tool_result"
+    }
+  ],
+  "variant": "A1",
+  "variant_scheme": "current"
+}

@@ -1,0 +1,90 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-2_q026",
+  "claim_sha256": "5f0dc94810bef6487a80bea0ea440c85f23b30da26ad712511e644d9173f796c",
+  "elapsed_seconds": 5.842,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T12:04:49Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\n  \"schema_version\": \"rq2_candidate_rule_v0\",\n  \"status\": \"insufficient_evidence\",\n  \"hypothesized_fault_type\": null,\n  \"rule_name\": null,\n  \"scope\": null,\n  \"evidence_ids\": [\n    \"E001\",\n    \"E002\",\n    \"E003\",\n    \"E004\",\n    \"E005\",\n    \"E006\"\n  ],\n  \"required_signals\": [],\n  \"conditions\": [],\n  \"combination\": null,\n  \"abstain_when\": [\n    \"The available metrics show elevated system.cpu.iowait and container metrics, but lack verified physical units, explicit threshold definitions for fault states, and a clear causal mechanism linking node metrics to system failure.\"\n  ],\n  \"counterexamples\": [\n    \"Elevated iowait or container CPU throttling may occur during normal heavy batch processing without causing a systemic outage.\"\n  ],\n  \"limitations\": [\n    \"No proven ground truth or root cause occurrence datetime has been established.\",\n    \"Container and node telemetry show high values in some dimensions, but without verified units or direct error log evidence, any threshold rule risks high false positive rates.\"\n  ],\n  \"pseudocode\": null\n}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "a805c13a89ceca0de28a93e69d2ed7467ceaeaf0a7ac0089fc7872fcfb9e2dbf",
+    "text_sha256": "a805c13a89ceca0de28a93e69d2ed7467ceaeaf0a7ac0089fc7872fcfb9e2dbf",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1",
+  "logical_model": "gemini",
+  "model_id": "gemini-3.5-flash-lite",
+  "model_provider": "google",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "package_sha256": "bd0d0f86d55de735d438c7e4861a50988b8b14ad0c0d8c01f1ab7c2a78c213a6",
+    "parents": [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:gemini:A1:C",
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:gemini:A1:D"
+    ],
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 5.783705,
+          "finish_reason": "STOP",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "input_tokens": 4617,
+            "output_token_details": null,
+            "output_tokens": 298,
+            "total_tokens": 4915
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "system_prompt_sha256": "0935e2b7232715b623bb174f0a059387659f8d9bc7939804c8a372d8aa27ba71"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\n  \"schema_version\": \"rq2_candidate_rule_v0\",\n  \"status\": \"insufficient_evidence\",\n  \"hypothesized_fault_type\": null,\n  \"rule_name\": null,\n  \"scope\": null,\n  \"evidence_ids\": [\n    \"E001\",\n    \"E002\",\n    \"E003\",\n    \"E004\",\n    \"E005\",\n    \"E006\"\n  ],\n  \"required_signals\": [],\n  \"conditions\": [],\n  \"combination\": null,\n  \"abstain_when\": [\n    \"The available metrics show elevated system.cpu.iowait and container metrics, but lack verified physical units, explicit threshold definitions for fault states, and a clear causal mechanism linking node metrics to system failure.\"\n  ],\n  \"counterexamples\": [\n    \"Elevated iowait or container CPU throttling may occur during normal heavy batch processing without causing a systemic outage.\"\n  ],\n  \"limitations\": [\n    \"No proven ground truth or root cause occurrence datetime has been established.\",\n    \"Container and node telemetry show high values in some dimensions, but without verified units or direct error log evidence, any threshold rule risks high false positive rates.\"\n  ],\n  \"pseudocode\": null\n}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 4617,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 298,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 0,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:gemini:A1:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "83d7755c55f69f45876bc41e3286e3ef33ec73c976baf76216a4fea2edd7c5e4",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:gemini:A1:K",
+  "started_at_utc": "2026-11-16T12:04:43Z",
+  "status": "RECORDED_COMPLETE"
+}

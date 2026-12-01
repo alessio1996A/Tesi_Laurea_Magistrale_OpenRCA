@@ -1,0 +1,95 @@
+{
+  "case_id": "cloudbed-2_q039",
+  "cloudbed": "cloudbed-2",
+  "error": null,
+  "evaluation20_provenance": {
+    "git_commit": "e4845e7fe9a399e10dd2db6f320dfeaeeddf3379",
+    "model_key": "gemini",
+    "model_name": "gemini-3.5-flash-lite",
+    "plan_sha256": "d390d7acd3db6931c48a64bcd35757ebadf7a7dbdb12b718c1154b45e8757342",
+    "provider": "google",
+    "provider_max_retries": 0,
+    "provider_versions": {
+      "google-genai": "2.34.0",
+      "langchain-core": "1.7.1",
+      "langchain-google-genai": "4.4.2",
+      "langgraph": "1.2.18"
+    },
+    "run_id": "openrca_harness_evaluation20_cross_model_v1__gemini__cloudbed-2_q039__a1__r01"
+  },
+  "evidence_sha256": "1ed4bf7453f4bc21c14d420b04e4f24818683740a9bbf9105dda337da86d2281",
+  "historical_variant": "A1_V2",
+  "json_status": "valid_json",
+  "max_tool_rounds": 6,
+  "metrics": {
+    "duration_seconds": 19.706,
+    "end_to_end_seconds": 27.43,
+    "input_tokens": 15451,
+    "llm_calls": 3,
+    "output_tokens": 176,
+    "preprocessing_seconds": 7.682,
+    "token_usage_complete": true,
+    "tool_calls": 2,
+    "tool_rounds": 2,
+    "total_tokens": 15627
+  },
+  "model": "gemini-3.5-flash-lite",
+  "model_provider": "google",
+  "output_contract_mode": "v2_enforce",
+  "output_contract_v2": {
+    "chronological_order": null,
+    "contract": "openrca_v2_task_aware_v1",
+    "diagnosed_faults": 1,
+    "error": null,
+    "expected_faults": 1,
+    "extra_fields": [],
+    "required_fields": [
+      "root cause reason"
+    ],
+    "task_index": "task_2",
+    "temporal_outliers": [],
+    "timestamp_in_window": null,
+    "valid": true
+  },
+  "prediction": "{\"1\": {\"root cause reason\": \"emailservice container memory usage spike\"}}",
+  "query_index": 39,
+  "raw_response": "{\n  \"1\": {\n    \"root cause reason\": \"emailservice container memory usage spike\"\n  }\n}",
+  "system_prompt_sha256": "309f9b80b5073b5d476eea45f3fe065db0e2ca8ff0aec31958f4e2f6edb6f6fd",
+  "task_index": "task_2",
+  "tool_trajectory": [
+    {
+      "nome": "tool_get_container_metrics",
+      "parametri": {
+        "cmdb_id": "node-5.emailservice-1",
+        "end_unix": 1647808200,
+        "kpi_name": "container_memory_usage_MB",
+        "max_rows": 50,
+        "start_unix": 1647806400
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "risposta": "Intervallo Unix (secondi): 1647806400 - 1647808200\nFiltro componente: node-5.emailservice-1\nFiltro KPI: container_memory_usage_MB\nRecord analizzati: 30\nGruppi componente/KPI trovati: 1\nGruppi mostrati: 1\n\n              cmdb_id                  kpi_name  campioni      media    minimo  timestamp_minimo    massimo  timestamp_massimo  primo_valore  primo_timestamp  ultimo_valore  ultimo_timestamp\nnode-5.emailservice-1 container_memory_usage_MB        30 150.798698 99.113281        1647806400 739.693359         1647807240     99.113281       1647806400     118.324219        1647808140",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_logs",
+      "parametri": {
+        "cmdb_id": "emailservice",
+        "end_unix": 1647808200,
+        "log_type": "service",
+        "max_rows": 50,
+        "start_unix": 1647806400
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_logs",
+      "risposta": "Intervallo Unix: 1647806400 - 1647808200\nTipo Log: service\nComponente: emailservice\nFiltro: Nessuna\nRecord trovati: 107\nRecord mostrati: 50\n\n              log_id  timestamp        cmdb_id                             log_name                                                                                                         value\nXbTqqH8B8vQa58bZwpK9 1647806428 emailservice-0 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\ngLTqqH8B8vQa58bZ3ZQM 1647806435 emailservice-0 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nFrTrqH8B8vQa58bZLpuo 1647806455 emailservice-2 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nRbTrqH8B8vQa58bZkKJ8 1647806476 emailservice-2 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nRrTrqH8B8vQa58bZkKJ8 1647806482 emailservice-2 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nirTrqH8B8vQa58bZ5KlB 1647806504 emailservice-1 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nVLTsqH8B8vQa58bZRLHn 1647806528 emailservice-1 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nW7TsqH8B8vQa58bZYrNt 1647806533 emailservice-1 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\ndbTsqH8B8vQa58bZxbun 1647806552 emailservice-0 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nd7TsqH8B8vQa58bZxbun 1647806561 emailservice-0 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nnLTtqH8B8vQa58bZTscL 1647806596 emailservice-0 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nG7TtqH8B8vQa58bZeMuc 1647806602 emailservice-2 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nZrTtqH8B8vQa58bZ29Mx 1647806626 emailservice-2 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\naLTtqH8B8vQa58bZ39Q3 1647806633 emailservice-2 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nirTuqH8B8vQa58bZStvB 1647806658 emailservice-1 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nHLTuqH8B8vQa58bZc-CL 1647806670 emailservice-0 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nI7TuqH8B8vQa58bZ-OoX 1647806702 emailservice-1 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\ncLTuqH8B8vQa58bZ_Orv 1647806705 emailservice-0 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nH7TvqH8B8vQa58bZLu4e 1647806718 emailservice-2 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\np7TvqH8B8vQa58bZrPcO 1647806746 emailservice-0 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nErTvqH8B8vQa58bZ2vu9 1647806764 emailservice-2 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nabTwqH8B8vQa58bZFf-a 1647806775 emailservice-2 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\ncbXwqH8B8vQa58bZkgoI 1647806802 emailservice-1 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nfLXwqH8B8vQa58bZrAwy 1647806816 emailservice-0 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nibXxqH8B8vQa58bZHhY- 1647806838 emailservice-1 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nirXxqH8B8vQa58bZHhY- 1647806839 emailservice-1 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nhLXxqH8B8vQa58bZMhkw 1647806848 emailservice-0 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nd7XxqH8B8vQa58bZiCBT 1647806873 emailservice-2 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nQ7XxqH8B8vQa58bZuyQa 1647806886 emailservice-0 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nx7XxqH8B8vQa58bZ8SiN 1647806897 emailservice-1 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nG7XyqH8B8vQa58bZhzej 1647806932 emailservice-2 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nA7XyqH8B8vQa58bZlDiJ 1647806942 emailservice-2 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nJrXyqH8B8vQa58bZoDny 1647806945 emailservice-2 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nmrXyqH8B8vQa58bZyz45 1647806948 emailservice-1 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nFLXzqH8B8vQa58bZKkYe 1647806973 emailservice-1 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nQ7XzqH8B8vQa58bZRkgB 1647806985 emailservice-1 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nzLXzqH8B8vQa58bZylFM 1647807015 emailservice-0 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\narX0qH8B8vQa58bZK1n3 1647807047 emailservice-0 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\n6bX0qH8B8vQa58bZbV8_ 1647807057 emailservice-1 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\norX0qH8B8vQa58bZpWVA 1647807074 emailservice-1 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nobX0qH8B8vQa58bZuGYc 1647807079 emailservice-0 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nkbX0qH8B8vQa58bZ1Wm0 1647807082 emailservice-2 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\norX0qH8B8vQa58bZuGYc 1647807082 emailservice-0 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nfrX1qH8B8vQa58bZ1X9F 1647807146 emailservice-2 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nf7X1qH8B8vQa58bZ1X9F 1647807154 emailservice-2 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\n27X1qH8B8vQa58bZ8YGo 1647807160 emailservice-1 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nuLX2qH8B8vQa58bZA4Ml 1647807167 emailservice-0 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nc7X2qH8B8vQa58bZNoju 1647807174 emailservice-2 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nqbX2qH8B8vQa58bZoZBK 1647807199 emailservice-1 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\n87X2qH8B8vQa58bZrJGV 1647807210 emailservice-1 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.",
+      "tipo": "tool_result"
+    }
+  ],
+  "variant": "A1",
+  "variant_scheme": "current"
+}

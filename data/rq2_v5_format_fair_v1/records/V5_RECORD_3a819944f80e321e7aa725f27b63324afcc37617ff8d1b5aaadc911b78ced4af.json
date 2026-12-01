@@ -1,0 +1,95 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-2_q026",
+  "claim_sha256": "1b29c54c68c4bb3b5bd42378e853a396f9006c718da3053ef2a8b721cd8c5ef9",
+  "elapsed_seconds": 10.222,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T12:18:31Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Unverified hypothesis: application-level runtime exception (NullPointerException) in adservice causing partial adservice-grpc request failures; the probe's own confidence is medium and it is not confirmed.\",\"rule_name\":null,\"scope\":\"adservice-grpc / adservice-0 within the captured window 1647784800-1647786600 on cloudbed-2. Not a general rule for other services or onset times.\",\"evidence_ids\":[\"E001\",\"E005\",\"E009\",\"E010\",\"E011\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Any rule built on these observations would need an adservice-grpc success-rate or NullPointerException-count signal whose unit and definition are unverified, and no threshold is grounded in the bundle.\",\"Onset cannot be pinned: the first NullPointerException (timestamp 1647784801) sits at the start of the query window, so the true onset may fall before the captured range.\",\"The causal link from NullPointerException to request failure is not verified; the stack trace only reaches AdService.getAds, and the triggering input is unknown.\",\"Coverage is incomplete: traces (E004) and several metric and log queries (E005, E006, E007, E010) were truncated, and the container-level (E002) and node-level (E003) queries for other services were rejected as too broad.\",\"Symptoms of downstream services (checkoutservice-grpc and frontend-http high mrt) have not been separated from the origin.\"],\"counterexamples\":[\"adservice-grpc sr_media stays near 70% for the whole window (E001, E009) with no NullPointerException spike, which would argue against a single exception-driven onset.\",\"NullPointerException logs (683 matches in E011) occurring without matching drops in success rate would falsify the log-to-failure link.\",\"Failures appearing on other services (for example checkoutservice-grpc mrt_max 80 in E001) without an adservice exception would point to an upstream or network cause instead.\",\"Node-5 and adservice container CPU (about 0.16) and memory (about 238 MB, flat, E013) show no saturation, which argues against resource exhaustion as the origin.\"],\"limitations\":[\"No KPI, service-metric or log units were verified (units_verified is false throughout), so the meaning of sr_media (presumed success rate) and mrt cannot be fixed.\",\"The 30-sample window is a single 30-minute range; no baseline or other time range was retrieved to show the failure is anomalous.\",\"The NullPointerException count comes from a keyword query with max_rows 10, so the 683 total is a query result, not a verified per-window metric.\",\"The unverified model cause probe (confidence medium) selected adservice-0 and an application exception; it is treated as a hypothesis only.\",\"The exact root-cause datetime cannot be determined from this bundle, which is the original task's goal.\",\"Network or inter-service communication faults were listed as alternatives but never tested; no network KPIs were retrieved.\",\"Thresholds are not given because none are grounded in the observed data; inventing them would violate the rule's constraints.\"],\"pseudocode\":null}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "a8275b9597523d2770b13080792d4d47636eb07d864231e78ab47a862ac8cdc6",
+    "text_sha256": "a8275b9597523d2770b13080792d4d47636eb07d864231e78ab47a862ac8cdc6",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A0",
+  "logical_model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "package_sha256": "27ab5fe1746cbdfb35ae7512f8d0a002505a0aa9850c4d10b10d31affe18bb6b",
+    "parents": [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:haiku:A0:C",
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:haiku:A0:D"
+    ],
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 10.033306,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 12040,
+            "output_token_details": {
+              "reasoning": 990
+            },
+            "output_tokens": 2038,
+            "total_tokens": 14078
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "system_prompt_sha256": "0935e2b7232715b623bb174f0a059387659f8d9bc7939804c8a372d8aa27ba71"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Unverified hypothesis: application-level runtime exception (NullPointerException) in adservice causing partial adservice-grpc request failures; the probe's own confidence is medium and it is not confirmed.\",\"rule_name\":null,\"scope\":\"adservice-grpc / adservice-0 within the captured window 1647784800-1647786600 on cloudbed-2. Not a general rule for other services or onset times.\",\"evidence_ids\":[\"E001\",\"E005\",\"E009\",\"E010\",\"E011\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Any rule built on these observations would need an adservice-grpc success-rate or NullPointerException-count signal whose unit and definition are unverified, and no threshold is grounded in the bundle.\",\"Onset cannot be pinned: the first NullPointerException (timestamp 1647784801) sits at the start of the query window, so the true onset may fall before the captured range.\",\"The causal link from NullPointerException to request failure is not verified; the stack trace only reaches AdService.getAds, and the triggering input is unknown.\",\"Coverage is incomplete: traces (E004) and several metric and log queries (E005, E006, E007, E010) were truncated, and the container-level (E002) and node-level (E003) queries for other services were rejected as too broad.\",\"Symptoms of downstream services (checkoutservice-grpc and frontend-http high mrt) have not been separated from the origin.\"],\"counterexamples\":[\"adservice-grpc sr_media stays near 70% for the whole window (E001, E009) with no NullPointerException spike, which would argue against a single exception-driven onset.\",\"NullPointerException logs (683 matches in E011) occurring without matching drops in success rate would falsify the log-to-failure link.\",\"Failures appearing on other services (for example checkoutservice-grpc mrt_max 80 in E001) without an adservice exception would point to an upstream or network cause instead.\",\"Node-5 and adservice container CPU (about 0.16) and memory (about 238 MB, flat, E013) show no saturation, which argues against resource exhaustion as the origin.\"],\"limitations\":[\"No KPI, service-metric or log units were verified (units_verified is false throughout), so the meaning of sr_media (presumed success rate) and mrt cannot be fixed.\",\"The 30-sample window is a single 30-minute range; no baseline or other time range was retrieved to show the failure is anomalous.\",\"The NullPointerException count comes from a keyword query with max_rows 10, so the 683 total is a query result, not a verified per-window metric.\",\"The unverified model cause probe (confidence medium) selected adservice-0 and an application exception; it is treated as a hypothesis only.\",\"The exact root-cause datetime cannot be determined from this bundle, which is the original task's goal.\",\"Network or inter-service communication faults were listed as alternatives but never tested; no network KPIs were retrieved.\",\"Thresholds are not given because none are grounded in the observed data; inventing them would violate the rule's constraints.\"],\"pseudocode\":null}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 12040,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 2038,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:haiku:A0:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "c3d0fd20bdb5fe6535af3dca8e8f6543852cf99a74c278b8e167b40483e2b722",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:haiku:A0:K",
+  "started_at_utc": "2026-11-16T12:18:21Z",
+  "status": "RECORDED_COMPLETE"
+}

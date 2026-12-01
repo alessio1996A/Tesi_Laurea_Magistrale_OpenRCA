@@ -1,0 +1,155 @@
+{
+  "case_id": "cloudbed-1_q012",
+  "cloudbed": "cloudbed-1",
+  "error": null,
+  "evaluation20_provenance": {
+    "git_commit": "e4845e7fe9a399e10dd2db6f320dfeaeeddf3379",
+    "model_key": "gemini",
+    "model_name": "gemini-3.5-flash-lite",
+    "plan_sha256": "d390d7acd3db6931c48a64bcd35757ebadf7a7dbdb12b718c1154b45e8757342",
+    "provider": "google",
+    "provider_max_retries": 0,
+    "provider_versions": {
+      "google-genai": "2.34.0",
+      "langchain-core": "1.7.1",
+      "langchain-google-genai": "4.4.2",
+      "langgraph": "1.2.18"
+    },
+    "run_id": "openrca_harness_evaluation20_cross_model_v1__gemini__cloudbed-1_q012__a0__r01"
+  },
+  "evidence_sha256": null,
+  "historical_variant": "A0",
+  "json_status": "valid_json",
+  "max_tool_rounds": 6,
+  "metrics": {
+    "duration_seconds": 58.366,
+    "end_to_end_seconds": 58.402,
+    "input_tokens": 32163,
+    "llm_calls": 7,
+    "output_tokens": 410,
+    "preprocessing_seconds": 0.0,
+    "token_usage_complete": true,
+    "tool_calls": 6,
+    "tool_rounds": 6,
+    "total_tokens": 32573
+  },
+  "model": "gemini-3.5-flash-lite",
+  "model_provider": "google",
+  "output_contract_mode": "v2_enforce",
+  "output_contract_v2": {
+    "chronological_order": null,
+    "contract": "openrca_v2_task_aware_v1",
+    "diagnosed_faults": 1,
+    "error": null,
+    "expected_faults": 1,
+    "extra_fields": [
+      "root cause component",
+      "root cause occurrence datetime"
+    ],
+    "required_fields": [
+      "root cause reason"
+    ],
+    "task_index": "task_2",
+    "temporal_outliers": [],
+    "timestamp_in_window": true,
+    "valid": true
+  },
+  "prediction": "{\"1\": {\"root cause occurrence datetime\": \"2022-03-20 16:00:00\", \"root cause component\": \"checkoutservice\", \"root cause reason\": \"checkoutservice response latency degradation and increased processing time\"}}",
+  "query_index": 12,
+  "raw_response": "{\n  \"1\": {\n    \"root cause occurrence datetime\": \"2022-03-20 16:00:00\",\n    \"root cause component\": \"checkoutservice\",\n    \"root cause reason\": \"checkoutservice response latency degradation and increased processing time\"\n  }\n}",
+  "system_prompt_sha256": "309f9b80b5073b5d476eea45f3fe065db0e2ca8ff0aec31958f4e2f6edb6f6fd",
+  "task_index": "task_2",
+  "tool_trajectory": [
+    {
+      "nome": "tool_get_service_metrics",
+      "parametri": {
+        "end_unix": 1647765000,
+        "start_unix": 1647763200
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "risposta": "Intervallo Unix: 1647763200 - 1647765000\nServizi trovati: 11\nServizi mostrati: 11\n\n                   service  campioni  rr_media  sr_media  mrt_media   mrt_max\n            adservice-grpc        30     100.0     100.0   2.531530  2.711765\n            adservice-http        30     100.0     100.0   8.751736  8.912500\n          cartservice-grpc        30     100.0     100.0   1.092557  1.157580\n      checkoutservice-grpc        30     100.0     100.0  50.763673 62.366667\n      currencyservice-grpc        30     100.0     100.0   0.657930  0.745493\n         emailservice-grpc        30     100.0     100.0   1.058044  1.216667\n             frontend-http        30     100.0     100.0  47.947831 50.458270\n       paymentservice-grpc        30     100.0     100.0   1.057330  1.166667\nproductcatalogservice-grpc        30     100.0     100.0   4.122789  4.289074\nrecommendationservice-grpc        30     100.0     100.0   3.403349  3.549084\n      shippingservice-grpc        30     100.0     100.0   0.014272  0.051500",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_logs",
+      "parametri": {
+        "end_unix": 1647765000,
+        "log_type": "service",
+        "max_rows": 50,
+        "start_unix": 1647763200
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_logs",
+      "risposta": "Intervallo Unix: 1647763200 - 1647765000\nTipo Log: service\nComponente: Tutti\nFiltro: Nessuna\nRecord trovati: 180691\nRecord mostrati: 50\n\n              log_id  timestamp           cmdb_id                                log_name                                                                                                       value\n0ClXpn8BDiVcQfZwIf5O 1647763200     cartservice-0     log_cartservice-service_application                                         etCartAsync called with userId=3852d86d-64b3-4f5c-b5c8-1b0525b7083b\n0SlXpn8BDiVcQfZwIf5O 1647763200     cartservice-0     log_cartservice-service_application                            [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]\n0ilXpn8BDiVcQfZwIf5O 1647763200     cartservice-0     log_cartservice-service_application                                                 Executed endpoint 'gRPC - /hipstershop.CartService/GetCart'\n0ylXpn8BDiVcQfZwIf5O 1647763200     cartservice-0     log_cartservice-service_application                                   [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[2]\n1ClXpn8BDiVcQfZwIf5O 1647763200     cartservice-0     log_cartservice-service_application                                                           Request finished in 0.7801ms 200 application/grpc\n1ylXpn8BDiVcQfZwIf5O 1647763200 currencyservice-2 log_currencyservice-service_application                                                        severity: info, message: received conversion request\n2ClXpn8BDiVcQfZwIf5O 1647763200 currencyservice-2 log_currencyservice-service_application                                                      severity: info, message: conversion request successful\n2SlXpn8BDiVcQfZwIf5O 1647763200 currencyservice-2 log_currencyservice-service_application                                                        severity: info, message: received conversion request\n2ilXpn8BDiVcQfZwIf5O 1647763200 currencyservice-2 log_currencyservice-service_application                                                      severity: info, message: conversion request successful\n2ylXpn8BDiVcQfZwIf5O 1647763200 currencyservice-2 log_currencyservice-service_application                                                        severity: info, message: received conversion request\n3ClXpn8BDiVcQfZwIf5O 1647763200 currencyservice-2 log_currencyservice-service_application                                                      severity: info, message: conversion request successful\n3SlXpn8BDiVcQfZwIf5O 1647763200 currencyservice-2 log_currencyservice-service_application                                                    severity: info, message: Getting supported currencies...\n3ilXpn8BDiVcQfZwIf5O 1647763200 currencyservice-2 log_currencyservice-service_application                                                        severity: info, message: received conversion request\n3ylXpn8BDiVcQfZwIf5O 1647763200 currencyservice-2 log_currencyservice-service_application                                                      severity: info, message: conversion request successful\n4ClXpn8BDiVcQfZwIf5O 1647763200     cartservice-2     log_cartservice-service_application                                   [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[1]\n4SlXpn8BDiVcQfZwIf5O 1647763200     cartservice-2     log_cartservice-service_application      Request starting HTTP/2 POST http://cartservice:7070/hipstershop.CartService/GetCart application/grpc \n4ilXpn8BDiVcQfZwIf5O 1647763200     cartservice-2     log_cartservice-service_application                            [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]\n4ylXpn8BDiVcQfZwIf5O 1647763200     cartservice-2     log_cartservice-service_application                                                Executing endpoint 'gRPC - /hipstershop.CartService/GetCart'\n5ClXpn8BDiVcQfZwIf5O 1647763200     cartservice-2     log_cartservice-service_application                                         etCartAsync called with userId=019aae62-e123-4185-9534-5fa7d5c13fd5\n5SlXpn8BDiVcQfZwIf5O 1647763200     cartservice-2     log_cartservice-service_application                            [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]\n5ilXpn8BDiVcQfZwIf5O 1647763200     cartservice-2     log_cartservice-service_application                                                 Executed endpoint 'gRPC - /hipstershop.CartService/GetCart'\n5ylXpn8BDiVcQfZwIf5O 1647763200     cartservice-2     log_cartservice-service_application                                   [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[2]\nLipXpn8BDiVcQfZwJwAE 1647763200 currencyservice-2 log_currencyservice-service_application                                                    severity: info, message: Getting supported currencies...\nLypXpn8BDiVcQfZwJwAE 1647763200 currencyservice-2 log_currencyservice-service_application                                                    severity: info, message: Getting supported currencies...\nMCpXpn8BDiVcQfZwJwAE 1647763200 currencyservice-2 log_currencyservice-service_application                                                        severity: info, message: received conversion request\nMSpXpn8BDiVcQfZwJwAE 1647763200 currencyservice-2 log_currencyservice-service_application                                                      severity: info, message: conversion request successful\nMipXpn8BDiVcQfZwJwAE 1647763200 currencyservice-2 log_currencyservice-service_application                                                        severity: info, message: received conversion request\nMypXpn8BDiVcQfZwJwAE 1647763200 currencyservice-2 log_currencyservice-service_application                                                      severity: info, message: conversion request successful\nNClXpn8BDiVcQfZwIv92 1647763200     cartservice-2     log_cartservice-service_application                                                           Request finished in 0.7579ms 200 application/grpc\nNCpXpn8BDiVcQfZwJwAE 1647763200 currencyservice-2 log_currencyservice-service_application                                                        severity: info, message: received conversion request\nNSlXpn8BDiVcQfZwIv92 1647763200     cartservice-2     log_cartservice-service_application                                   [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[1]\nNSpXpn8BDiVcQfZwJwAE 1647763200 currencyservice-2 log_currencyservice-service_application                                                      severity: info, message: conversion request successful\nNilXpn8BDiVcQfZwIv92 1647763200     cartservice-2     log_cartservice-service_application      Request starting HTTP/2 POST http://cartservice:7070/hipstershop.CartService/GetCart application/grpc \nNylXpn8BDiVcQfZwIv92 1647763200     cartservice-2     log_cartservice-service_application                            [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]\nOClXpn8BDiVcQfZwIv92 1647763200     cartservice-2     log_cartservice-service_application                                                Executing endpoint 'gRPC - /hipstershop.CartService/GetCart'\nOSlXpn8BDiVcQfZwIv92 1647763200     cartservice-2     log_cartservice-service_application                                         etCartAsync called with userId=9df78782-4415-46c9-ad6e-03eae4cdf913\nOilXpn8BDiVcQfZwIv92 1647763200     cartservice-2     log_cartservice-service_application                            [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]\nOylXpn8BDiVcQfZwIv92 1647763200     cartservice-2     log_cartservice-service_application                                                 Executed endpoint 'gRPC - /hipstershop.CartService/GetCart'\nPClXpn8BDiVcQfZwIv92 1647763200     cartservice-2     log_cartservice-service_application                                   [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[2]\nPSlXpn8BDiVcQfZwIv92 1647763200     cartservice-2     log_cartservice-service_application                                                           Request finished in 0.7603ms 200 application/grpc\nPSpXpn8BDiVcQfZwJwAE 1647763200        frontend-0        log_frontend-service_application                                                                   severity: debug, message: request started\nPilXpn8BDiVcQfZwIv92 1647763200     cartservice-2     log_cartservice-service_application                                   [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[1]\nPipXpn8BDiVcQfZwJwAE 1647763200        frontend-0        log_frontend-service_application                                                                  severity: debug, message: setting currency\nPylXpn8BDiVcQfZwIv92 1647763200     cartservice-2     log_cartservice-service_application      Request starting HTTP/2 POST http://cartservice:7070/hipstershop.CartService/GetCart application/grpc \nPypXpn8BDiVcQfZwJwAE 1647763200        frontend-0        log_frontend-service_application                                                                  severity: debug, message: request complete\nQClXpn8BDiVcQfZwIv92 1647763200     cartservice-2     log_cartservice-service_application                            [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]\nQCpXpn8BDiVcQfZwJwAE 1647763200        frontend-0        log_frontend-service_application                                                                   severity: debug, message: request started\nQSlXpn8BDiVcQfZwIv92 1647763200     cartservice-2     log_cartservice-service_application                                                Executing endpoint 'gRPC - /hipstershop.CartService/GetCart'\nQSpXpn8BDiVcQfZwJwAE 1647763200        frontend-0        log_frontend-service_application                                                                               severity: info, message: home\nQilXpn8BDiVcQfZwIv92 1647763200     cartservice-2     log_cartservice-service_application                                         etCartAsync called with userId=94b86217-a484-4cd1-a6e5-813d06b3a6dd",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_logs",
+      "parametri": {
+        "end_unix": 1647765000,
+        "keyword": "error",
+        "log_type": "service",
+        "max_rows": 50,
+        "start_unix": 1647763200
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_logs",
+      "risposta": "Nessun log 'service' per cmdb_id=None e keyword='error'.",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_logs",
+      "parametri": {
+        "end_unix": 1647765000,
+        "keyword": "Exception",
+        "log_type": "service",
+        "max_rows": 50,
+        "start_unix": 1647763200
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_logs",
+      "risposta": "Nessun log 'service' per cmdb_id=None e keyword='Exception'.",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "parametri": {
+        "end_unix": 1647765000,
+        "max_rows": 20,
+        "start_unix": 1647763200
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "risposta": "Query troppo ampia. Specificare almeno cmdb_id oppure kpi_name.",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "parametri": {
+        "end_unix": 1647765000,
+        "kpi_name": "container_cpu",
+        "max_rows": 20,
+        "start_unix": 1647763200
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "risposta": "Intervallo Unix (secondi): 1647763200 - 1647765000\nFiltro componente: Tutti\nFiltro KPI: container_cpu\nRecord analizzati: 8400\nGruppi componente/KPI trovati: 280\nGruppi mostrati: 20\n\n                 cmdb_id                            kpi_name  campioni      media     minimo  timestamp_minimo    massimo  timestamp_massimo  primo_valore  primo_timestamp  ultimo_valore  ultimo_timestamp\n      node-5.adservice-2           container_cpu_cfs_periods        30 143.883333  97.500000        1647764100 184.500000         1647763200    184.500000       1647763200     155.500000        1647764940\n      node-5.adservice-2 container_cpu_cfs_throttled_periods        30   0.000000   0.000000        1647763200   0.000000         1647763200      0.000000       1647763200       0.000000        1647764940\n      node-5.adservice-2 container_cpu_cfs_throttled_seconds        30   0.000000   0.000000        1647763200   0.000000         1647763200      0.000000       1647763200       0.000000        1647764940\n      node-5.adservice-2      container_cpu_load_average_10s        30   0.000000   0.000000        1647763200   0.000000         1647763200      0.000000       1647763200       0.000000        1647764940\n      node-5.adservice-2        container_cpu_system_seconds        30   0.023944   0.015000        1647764460   0.031667         1647763200      0.031667       1647763200       0.030000        1647764940\n      node-5.adservice-2         container_cpu_usage_seconds        30   0.092437   0.059858        1647764100   0.119276         1647763200      0.119276       1647763200       0.102382        1647764940\n      node-5.adservice-2          container_cpu_user_seconds        30   0.052056   0.025000        1647764100   0.068333         1647763200      0.068333       1647763200       0.050000        1647764940\n   node-5.cartservice2-0           container_cpu_cfs_periods        30 205.316667 140.000000        1647764460 263.500000         1647764220    189.500000       1647763200     213.500000        1647764940\n   node-5.cartservice2-0 container_cpu_cfs_throttled_periods        30   0.200000   0.000000        1647763200   3.000000         1647764580      0.000000       1647763200       0.000000        1647764940\n   node-5.cartservice2-0 container_cpu_cfs_throttled_seconds        30   0.010901   0.000000        1647763200   0.184519         1647764580      0.000000       1647763200       0.000000        1647764940\n   node-5.cartservice2-0      container_cpu_load_average_10s        30   0.000000   0.000000        1647763200   0.000000         1647763200      0.000000       1647763200       0.000000        1647764940\n   node-5.cartservice2-0        container_cpu_system_seconds        30   0.069833   0.045000        1647763620   0.105000         1647764940      0.065000       1647763200       0.105000        1647764940\n   node-5.cartservice2-0         container_cpu_usage_seconds        30   0.360197   0.245795        1647764460   0.462668         1647764760      0.330939       1647763200       0.375497        1647764940\n   node-5.cartservice2-0          container_cpu_user_seconds        30   0.276167   0.190000        1647764460   0.361667         1647764760      0.245000       1647763200       0.290000        1647764940\nnode-5.checkoutservice-2           container_cpu_cfs_periods        30  20.750000  12.500000        1647763740  31.000000         1647764280     14.500000       1647763200      29.000000        1647764940\nnode-5.checkoutservice-2 container_cpu_cfs_throttled_periods        30   2.883333   1.000000        1647763620   5.000000         1647763680      2.500000       1647763200       4.500000        1647764940\nnode-5.checkoutservice-2 container_cpu_cfs_throttled_seconds        30   0.214476   0.015117        1647763800   0.790350         1647763680      0.165810       1647763200       0.412545        1647764940\nnode-5.checkoutservice-2      container_cpu_load_average_10s        30   0.000000   0.000000        1647763200   0.000000         1647763200      0.000000       1647763200       0.000000        1647764940\nnode-5.checkoutservice-2        container_cpu_system_seconds        30   0.042167   0.020000        1647763800   0.065000         1647764520      0.035000       1647763200       0.060000        1647764940\nnode-5.checkoutservice-2         container_cpu_usage_seconds        30   0.121991   0.063011        1647763800   0.170218         1647764520      0.089238       1647763200       0.160012        1647764940",
+      "tipo": "tool_result"
+    }
+  ],
+  "variant": "A0",
+  "variant_scheme": "current"
+}

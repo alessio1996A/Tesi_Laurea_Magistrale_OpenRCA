@@ -1,0 +1,152 @@
+{
+  "case_id": "cloudbed-2_q031",
+  "cloudbed": "cloudbed-2",
+  "error": null,
+  "evaluation20_provenance": {
+    "git_commit": "e4845e7fe9a399e10dd2db6f320dfeaeeddf3379",
+    "model_key": "gemini",
+    "model_name": "gemini-3.5-flash-lite",
+    "plan_sha256": "d390d7acd3db6931c48a64bcd35757ebadf7a7dbdb12b718c1154b45e8757342",
+    "provider": "google",
+    "provider_max_retries": 0,
+    "provider_versions": {
+      "google-genai": "2.34.0",
+      "langchain-core": "1.7.1",
+      "langchain-google-genai": "4.4.2",
+      "langgraph": "1.2.18"
+    },
+    "run_id": "openrca_harness_evaluation20_cross_model_v1__gemini__cloudbed-2_q031__a1__r01"
+  },
+  "evidence_sha256": "9b334c350c5b92af0bcaf405fae2b8c49c8ea409fe2f4639df7629ec51cc8d44",
+  "historical_variant": "A1_V2",
+  "json_status": "valid_json",
+  "max_tool_rounds": 6,
+  "metrics": {
+    "duration_seconds": 42.748,
+    "end_to_end_seconds": 50.255,
+    "input_tokens": 44175,
+    "llm_calls": 7,
+    "output_tokens": 483,
+    "preprocessing_seconds": 7.464,
+    "token_usage_complete": true,
+    "tool_calls": 6,
+    "tool_rounds": 6,
+    "total_tokens": 44658
+  },
+  "model": "gemini-3.5-flash-lite",
+  "model_provider": "google",
+  "output_contract_mode": "v2_enforce",
+  "output_contract_v2": {
+    "chronological_order": true,
+    "contract": "openrca_v2_task_aware_v1",
+    "diagnosed_faults": 2,
+    "error": null,
+    "expected_faults": 2,
+    "extra_fields": [
+      "root cause occurrence datetime",
+      "root cause reason"
+    ],
+    "required_fields": [
+      "root cause component"
+    ],
+    "task_index": "task_3",
+    "temporal_outliers": [],
+    "timestamp_in_window": true,
+    "valid": true
+  },
+  "prediction": "{\"1\": {\"root cause occurrence datetime\": \"2022-03-20 14:00:00\", \"root cause component\": \"node-6\", \"root cause reason\": \"system_cpu_usage_anomaly\"}, \"2\": {\"root cause occurrence datetime\": \"2022-03-20 14:11:00\", \"root cause component\": \"node-5.checkoutservice-0\", \"root cause reason\": \"container_memory_exhaustion\"}}",
+  "query_index": 31,
+  "raw_response": "{\n  \"1\": {\n    \"root cause occurrence datetime\": \"2022-03-20 14:00:00\",\n    \"root cause component\": \"node-6\",\n    \"root cause reason\": \"system_cpu_usage_anomaly\"\n  },\n  \"2\": {\n    \"root cause occurrence datetime\": \"2022-03-20 14:11:00\",\n    \"root cause component\": \"node-5.checkoutservice-0\",\n    \"root cause reason\": \"container_memory_exhaustion\"\n  }\n}",
+  "system_prompt_sha256": "b6a803edafe328fa63f12177343c30cf3d30034a32a3592f4b635d84556556a0",
+  "task_index": "task_3",
+  "tool_trajectory": [
+    {
+      "nome": "tool_get_service_metrics",
+      "parametri": {
+        "end_unix": 1647757800,
+        "service_name": "checkoutservice",
+        "start_unix": 1647756000
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "risposta": "Nessuna metrica trovata per il servizio checkoutservice.",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_traces",
+      "parametri": {
+        "end_unix": 1647757800,
+        "min_duration_ms": 1000,
+        "start_unix": 1647756000
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_traces",
+      "risposta": "Intervallo: 1647756000 - 1647757800\nComponente: Tutti\nTrace ID: Tutti\nDurata Minima (ms): 1000\nSpan trovati: 2842\nSpan mostrati: 30\n\n    timestamp     cmdb_id          span_id                         trace_id  duration                                        operation_name      parent_span status_code\n1647756397651 frontend2-0 15183b8bd58557a2 0e92eaff8e589c3325f0fba32c50aa62  1420.859                            hipstershop.Frontend/Recv.              NaN           0\n1647756397664 frontend2-0 20f9cafee619fb86 0e92eaff8e589c3325f0fba32c50aa62  1374.734 hipstershop.RecommendationService/ListRecommendations 15183b8bd58557a2           0\n1647756118711 frontend2-0 45da3d85784d5558 b7475b67e85e7f695ba4f360dc177b31  1353.211                            hipstershop.Frontend/Recv.              NaN           0\n1647756196468 frontend2-0 a6fe9e83efc844f0 3e984d12dd1e73a3091aebfcaf0bd41b  1346.938                            hipstershop.Frontend/Recv.              NaN           0\n1647756348454 frontend2-0 4cfc289504d36622 2322ce76d71a0baad76e32298a908ad1  1341.965                            hipstershop.Frontend/Recv.              NaN           0\n1647756097757 frontend2-0 87631e87a9ef3a1a 73a2717410c303517c593a69a4ea18c8  1340.667                            hipstershop.Frontend/Recv.              NaN           0\n1647756225470 frontend2-0 56b9f9519329aa7b 2a7353e9609086a43d3a06ef86559cfd  1337.153                            hipstershop.Frontend/Recv.              NaN           0\n1647756293582 frontend2-0 b0e6e2839e913c89 334e749f80d74d016023dd6fb77e9b9c  1335.485                            hipstershop.Frontend/Recv.              NaN           0\n1647756185133 frontend2-0 f9d8584897cbd931 160b40cd558fb07f7e0b219f7decf345  1333.924                            hipstershop.Frontend/Recv.              NaN           0\n1647756106099 frontend2-0 c90b6d4afeb98a0f 5050915014c8829d025e3d7b3e1e9901  1333.860                            hipstershop.Frontend/Recv.              NaN           0\n1647756364772 frontend2-0 705663e11d7629bf 169845afaa673c2a041f32a851ad16e5  1333.568                            hipstershop.Frontend/Recv.              NaN           0\n1647756250361 frontend2-0 542d339d24e1c0f7 4591b6e08b6f448efc6c235e88e4b8f2  1333.191                            hipstershop.Frontend/Recv.              NaN           0\n1647756231808 frontend2-0 37b96e153755eb31 ed75609f83c8c5a49e134ae4a00d6251  1333.124                            hipstershop.Frontend/Recv.              NaN           0\n1647756371107 frontend2-0 d682cf66ca3bd46a 05af899e12e56b8144fe1504c355cb54  1332.822                            hipstershop.Frontend/Recv.              NaN           0\n1647756388797 frontend2-0 68e6f72a06eca990 c0319ebef1d3aa92b0eb3fce7ae60d78  1332.427                            hipstershop.Frontend/Recv.              NaN           0\n1647756109479 frontend2-0 5e320a1958f9f149 eec5d5b2c54069aa2954a84e89b23042  1331.503                            hipstershop.Frontend/Recv.              NaN           0\n1647756088864 frontend2-0 f6835e2a052ddd14 5ed5367b0e01d5bba3a6309d2ca6d823  1329.170                            hipstershop.Frontend/Recv.              NaN           0\n1647756301761 frontend2-0 73f07802f9e8e469 2cd1c8a26a1e32166c7aaeabba792166  1328.970                            hipstershop.Frontend/Recv.              NaN           0\n1647756359739 frontend2-0 70e456ad292593da a08f921f52311686db15d67e80c3521e  1328.935                            hipstershop.Frontend/Recv.              NaN           0\n1647756280961 frontend2-0 66f48af4af2e35b6 3a7ba2448742537bdab32b210cd2f179  1327.980                            hipstershop.Frontend/Recv.              NaN           0\n1647756322586 frontend2-0 eab478654958f35c 9d52e72c88d0849577bfe4e2324665f5  1327.740                            hipstershop.Frontend/Recv.              NaN           0\n1647756113449 frontend2-0 34efe79f621ac3d1 730769b5513714dfd15b22c1fbaf90dd  1326.563                            hipstershop.Frontend/Recv.              NaN           0\n1647756130983 frontend2-0 8200e849b8e52e5d 2b7487baac96df5dd838120ff1a9f84b  1326.411                            hipstershop.Frontend/Recv.              NaN           0\n1647756069835 frontend2-0 da288de0facce68d afbd182beff689acc2e2370852e02d89  1326.344                            hipstershop.Frontend/Recv.              NaN           0\n1647756216908 frontend2-0 4d7ecdc61cb0f27a 0733c54014109159d6db188c43e2ec9e  1325.202                            hipstershop.Frontend/Recv.              NaN           0\n1647756159217 frontend2-0 61e289817440aba7 3e19a4cdb5d6c5bb052caa22acfd43dd  1323.251                            hipstershop.Frontend/Recv.              NaN           0\n1647756297919 frontend2-0 53593e0580c905a9 e0863b7b262a7304521ead70b2faaa02  1322.502                            hipstershop.Frontend/Recv.              NaN           0\n1647756238815 frontend2-0 991c20c6f7994186 6f37f971054f716273f56050ccacdd82  1320.585                            hipstershop.Frontend/Recv.              NaN           0\n1647756175813 frontend2-0 9b9d72758d06026a acce06948c43d09b8a6cfe276ed69a61  1319.052                            hipstershop.Frontend/Recv.              NaN           0\n1647756133337 frontend2-0 cb49bc65e48a4675 4513ea61954cf54b510f6a5df7d53685  1316.237                            hipstershop.Frontend/Recv.              NaN           0",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "parametri": {
+        "end_unix": 1647757800,
+        "service_name": "frontend",
+        "start_unix": 1647756000
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "risposta": "Nessuna metrica trovata per il servizio frontend.",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "parametri": {
+        "end_unix": 1647757800,
+        "max_rows": 20,
+        "start_unix": 1647756000
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "risposta": "Query troppo ampia. Specificare almeno cmdb_id oppure kpi_name.",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "parametri": {
+        "end_unix": 1647757800,
+        "kpi_name": "container_cpu_usage_seconds_total",
+        "max_rows": 20,
+        "start_unix": 1647756000
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "risposta": "Nessun dato per cmdb_id=None e kpi_name=container_cpu_usage_seconds_total.",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "parametri": {
+        "cmdb_id": "node-5.checkoutservice-0",
+        "end_unix": 1647757800,
+        "max_rows": 20,
+        "start_unix": 1647756000
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "risposta": "Intervallo Unix (secondi): 1647756000 - 1647757800\nFiltro componente: node-5.checkoutservice-0\nFiltro KPI: Nessuno\nRecord analizzati: 1920\nGruppi componente/KPI trovati: 64\nGruppi mostrati: 20\n\n                 cmdb_id                                        kpi_name  campioni         media        minimo  timestamp_minimo       massimo  timestamp_massimo  primo_valore  primo_timestamp  ultimo_valore  ultimo_timestamp\nnode-5.checkoutservice-0                       container_cpu_cfs_periods        30     82.216667     14.000000        1647756300    583.500000         1647756840     21.000000       1647756000      22.000000        1647757740\nnode-5.checkoutservice-0             container_cpu_cfs_throttled_periods        30     16.316667      0.500000        1647756300    218.500000         1647756960      2.000000       1647756000       2.000000        1647757740\nnode-5.checkoutservice-0             container_cpu_cfs_throttled_seconds        30      3.164979      0.007914        1647756600     46.192215         1647756960      0.054048       1647756000       0.196905        1647757740\nnode-5.checkoutservice-0                  container_cpu_load_average_10s        30      0.000000      0.000000        1647756000      0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\nnode-5.checkoutservice-0                    container_cpu_system_seconds        30      0.312500      0.020000        1647756300      5.075000         1647756960      0.040000       1647756000       0.045000        1647757740\nnode-5.checkoutservice-0                     container_cpu_usage_seconds        30      0.731562      0.080021        1647756120      8.599781         1647756960      0.113502       1647756000       0.121593        1647757740\nnode-5.checkoutservice-0                      container_cpu_user_seconds        30      0.243500      0.025000        1647756000      2.950000         1647756960      0.025000       1647756000       0.055000        1647757740\nnode-5.checkoutservice-0                      container_file_descriptors        30     10.266667      9.000000        1647756000     23.000000         1647756780      9.000000       1647756000       9.000000        1647757740\nnode-5.checkoutservice-0                   container_fs_inodes./dev/vda1        30      0.666667      0.000000        1647756000     20.000000         1647756840      0.000000       1647756000       0.000000        1647757740\nnode-5.checkoutservice-0              container_fs_inodes_free./dev/vda1        30      0.000000      0.000000        1647756000      0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\nnode-5.checkoutservice-0               container_fs_io_current./dev/vda1        30      0.000000      0.000000        1647756000      0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\nnode-5.checkoutservice-0          container_fs_io_time_seconds./dev/vda1        30      0.000000      0.000000        1647756000      0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\nnode-5.checkoutservice-0 container_fs_io_time_weighted_seconds./dev/vda1        30      0.000000      0.000000        1647756000      0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\nnode-5.checkoutservice-0                 container_fs_limit_MB./dev/vda1        30 604630.738281 604630.738281        1647756000 604630.738281         1647756000 604630.738281       1647756000  604630.738281        1647757740\nnode-5.checkoutservice-0             container_fs_read_seconds./dev/vda1        30      0.000000      0.000000        1647756000      0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\nnode-5.checkoutservice-0                     container_fs_reads./dev/vda        30   4140.533333      0.000000        1647756000  58324.000000         1647756960      0.000000       1647756000       0.000000        1647757740\nnode-5.checkoutservice-0                    container_fs_reads./dev/vda1        30      0.000000      0.000000        1647756000      0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\nnode-5.checkoutservice-0                  container_fs_reads_MB./dev/vda        30    509.624479      0.000000        1647756000   7207.562500         1647756960      0.000000       1647756000       0.000000        1647757740\nnode-5.checkoutservice-0             container_fs_reads_merged./dev/vda1        30      0.000000      0.000000        1647756000      0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\nnode-5.checkoutservice-0             container_fs_sector_reads./dev/vda1        30      0.000000      0.000000        1647756000      0.000000         1647756000      0.000000       1647756000       0.000000        1647757740",
+      "tipo": "tool_result"
+    }
+  ],
+  "variant": "A1",
+  "variant_scheme": "current"
+}

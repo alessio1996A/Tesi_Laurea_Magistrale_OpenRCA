@@ -1,0 +1,94 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-1_q032",
+  "claim_sha256": "f15d29084a429b217bd6dc58553622d1044afe6b3b6a0642239ada93651d997c",
+  "elapsed_seconds": 11.318,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-18T09:40:07Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Undetermined. Observations co-occur on cartservice-0 (memory RSS and page-fault peaks, CFS throttled-period peak, and slow cartservice-related traces at the same timestamps), but no causal link is established.\",\"rule_name\":null,\"scope\":null,\"evidence_ids\":[\"E002\",\"E005\",\"E006\",\"E007\",\"E003\",\"E004\",\"E008\",\"E009\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Abstain because units are not verified: the bundle sets units_verified=false for every observation, and the rule format requires explicit units for each signal. Units are not inferred here.\",\"Abstain because no threshold is supported by the evidence. Specifying thresholds for memory RSS, page faults, CFS throttled periods, or trace duration would mean inventing values from a single 30-minute window.\",\"Abstain because the evidence is one incident window on one cloudbed. No baseline, healthy comparison window, or second occurrence is present, so the observed peaks cannot be separated from normal variation.\",\"Abstain because the diagnosis is explicitly unverified (diagnosis_is_gt_verified=false) and the original instruction states the underlying reason is unknown. Detector-style observations are not confirmed root causes.\",\"Abstain because the trace view is incomplete: 89 spans matched the filter but only 30 were shown (min duration 1000 ms), and the shown traces span several frontend, checkout, and cart calls. Whether cartservice is the origin of the latency cannot be determined from this sample.\",\"Abstain because the log evidence is weak: the service-log searches for node-6, node-6.cartservice-0, and the keyword 'error' returned no records, and the cartservice-0 log sample was truncated and showed only routine request-handling entries in the visible rows.\"],\"counterexamples\":[\"Memory RSS and page-fault peaks at 1647760080 could come from normal request bursts. Without a baseline, they would not discriminate a fault from load.\",\"CFS throttled-period peaks may reflect a CPU limit that is always reached under this workload, not a new fault.\",\"Slow traces may originate in a downstream service (for example PaymentService or CheckoutService) or in the frontend, with cartservice spans reflecting waiting rather than the cause.\",\"Node-6 host metrics (cpu, disk, swap, tcp retransmissions, ping) show no strong anomaly in the visible rows. This argues against a node-wide cause but does not rule out a container-scoped one.\"],\"limitations\":[\"Single incident window (1647759600–1647761400) and a single cloudbed, with no repeated occurrences or healthy baseline in the evidence bundle.\",\"Units are unverified for all observations, and some aggregated fields are truncated (E001, E002, E005, E007). The middle of several outputs is missing.\",\"Aggregations in the evidence are per-window statistics (mean, min, max, first, last). Whether a rule can be expressed with the allowed aggregations at a chosen window cannot be confirmed without the full time series.\",\"Traces show durations, not per-span error codes that clearly isolate a cause. Most sampled cartservice spans have status_code 200, which reduces the evidence for a hard error and leaves latency as the main signal.\",\"Next steps to make a rule actionable: verify units for container memory and CPU metrics; obtain a baseline window and at least one additional incident; retrieve the complete trace set and the full cartservice-0 log stream; then re-evaluate candidate conditions with a falsifiable threshold.\"],\"pseudocode\":null}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "42316a2478580565b3eb1f0242fd0be9ed9c8eb33763a03b459b595f69872a4c",
+    "text_sha256": "42316a2478580565b3eb1f0242fd0be9ed9c8eb33763a03b459b595f69872a4c",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1_PAVE",
+  "logical_model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_dk_ablation_matrix_v0",
+  "provenance": {
+    "package_sha256": "f48da922edf5e9765b85ce942d382ee2978bda2fc8bb0e58657cefe72381d82f",
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 11.242119,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 8079,
+            "output_token_details": {
+              "reasoning": 1070
+            },
+            "output_tokens": 2285,
+            "total_tokens": 10364
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "source_d_record_sha256": "4de8adb9183262853c5bd9785749eaf302cf9ece244d25d8c369d1825a3362ad",
+    "source_namespace": "data/rq2_v5_format_fair_v1",
+    "system_prompt_sha256": "7ffe92fab8e48230ef38e51ca8644b838a9f04788d8a7fa01c11401545446b63",
+    "variant": "K_NO_CAUSE"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Undetermined. Observations co-occur on cartservice-0 (memory RSS and page-fault peaks, CFS throttled-period peak, and slow cartservice-related traces at the same timestamps), but no causal link is established.\",\"rule_name\":null,\"scope\":null,\"evidence_ids\":[\"E002\",\"E005\",\"E006\",\"E007\",\"E003\",\"E004\",\"E008\",\"E009\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Abstain because units are not verified: the bundle sets units_verified=false for every observation, and the rule format requires explicit units for each signal. Units are not inferred here.\",\"Abstain because no threshold is supported by the evidence. Specifying thresholds for memory RSS, page faults, CFS throttled periods, or trace duration would mean inventing values from a single 30-minute window.\",\"Abstain because the evidence is one incident window on one cloudbed. No baseline, healthy comparison window, or second occurrence is present, so the observed peaks cannot be separated from normal variation.\",\"Abstain because the diagnosis is explicitly unverified (diagnosis_is_gt_verified=false) and the original instruction states the underlying reason is unknown. Detector-style observations are not confirmed root causes.\",\"Abstain because the trace view is incomplete: 89 spans matched the filter but only 30 were shown (min duration 1000 ms), and the shown traces span several frontend, checkout, and cart calls. Whether cartservice is the origin of the latency cannot be determined from this sample.\",\"Abstain because the log evidence is weak: the service-log searches for node-6, node-6.cartservice-0, and the keyword 'error' returned no records, and the cartservice-0 log sample was truncated and showed only routine request-handling entries in the visible rows.\"],\"counterexamples\":[\"Memory RSS and page-fault peaks at 1647760080 could come from normal request bursts. Without a baseline, they would not discriminate a fault from load.\",\"CFS throttled-period peaks may reflect a CPU limit that is always reached under this workload, not a new fault.\",\"Slow traces may originate in a downstream service (for example PaymentService or CheckoutService) or in the frontend, with cartservice spans reflecting waiting rather than the cause.\",\"Node-6 host metrics (cpu, disk, swap, tcp retransmissions, ping) show no strong anomaly in the visible rows. This argues against a node-wide cause but does not rule out a container-scoped one.\"],\"limitations\":[\"Single incident window (1647759600–1647761400) and a single cloudbed, with no repeated occurrences or healthy baseline in the evidence bundle.\",\"Units are unverified for all observations, and some aggregated fields are truncated (E001, E002, E005, E007). The middle of several outputs is missing.\",\"Aggregations in the evidence are per-window statistics (mean, min, max, first, last). Whether a rule can be expressed with the allowed aggregations at a chosen window cannot be confirmed without the full time series.\",\"Traces show durations, not per-span error codes that clearly isolate a cause. Most sampled cartservice spans have status_code 200, which reduces the evidence for a hard error and leaves latency as the main signal.\",\"Next steps to make a rule actionable: verify units for container memory and CPU metrics; obtain a baseline window and at least one additional incident; retrieve the complete trace set and the full cartservice-0 log stream; then re-evaluate candidate conditions with a falsifiable threshold.\"],\"pseudocode\":null}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 8079,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 2285,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:haiku:A1_PAVE:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "9c1eb48fc9c7b01067b16e0d08ffe0e0c6bb35a363ea6bfd0e0699b66ba52799",
+  "runner_version": "rq2_dk_ablation_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "784277cc864eadf3ede7806f37f13af08979cfee",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:haiku:A1_PAVE:K",
+  "started_at_utc": "2026-11-18T09:39:55Z",
+  "status": "RECORDED_COMPLETE"
+}

@@ -1,0 +1,3 @@
+# Nessuna conversione degli a-capo, su nessuna macchina.
+# Gli hash (SHA-256 dei file di risultato, hash git dei sorgenti protetti) devono restare identici dopo ogni clone.
+* -text

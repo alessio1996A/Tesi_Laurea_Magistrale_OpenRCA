@@ -1,0 +1,14 @@
+{
+  "case_id": "cloudbed-2_q026",
+  "claim_sha256": "fab907cc8198afca59542e85093a46e9a6a2b2d4017f7bc2f9e056adf031597d",
+  "claimed_at_utc": "2026-11-16T12:07:57Z",
+  "harness": "A1_PAVE",
+  "logical_model": "gemini",
+  "model_id": "gemini-3.5-flash-lite",
+  "model_provider": "google",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "schema": "rq2_v5_stage_claim_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "C",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:gemini:A1_PAVE:C"
+}

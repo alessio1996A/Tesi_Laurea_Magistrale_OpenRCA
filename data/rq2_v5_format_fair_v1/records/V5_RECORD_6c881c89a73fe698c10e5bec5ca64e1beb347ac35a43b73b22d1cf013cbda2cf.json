@@ -1,0 +1,89 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-1_q050",
+  "claim_sha256": "87a4939bab6107b9913f47893350d6f66c4d72f18169f4f4e55f6274eb01148c",
+  "elapsed_seconds": 1.285,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T11:44:49Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\n  \"schema_version\": \"rq2_cause_probe_v0\",\n  \"decision\": \"abstain\",\n  \"predicted_fault_type\": null,\n  \"predicted_component\": null,\n  \"confidence\": \"unassessed\",\n  \"evidence_ids\": [\n    \"E001\",\n    \"E002\",\n    \"E003\",\n    \"E004\",\n    \"E005\"\n  ],\n  \"alternatives\": [\n    \"High CPU utilization on node-6\",\n    \"Service performance latency anomalies\"\n  ],\n  \"limitations\": [\n    \"Service success rates and request rates remain at normal levels (100% success rate across all services in E003).\",\n    \"Logs show standard application startup and gRPC/HTTP traffic without clear error signatures or failure exceptions pointing to a specific root cause.\",\n    \"CPU usage spikes (e.g., node-6 reaching 76.18%) are observed, but there is insufficient evidence connecting resource utilization spikes to a service failure or user-facing outage.\"\n  ]\n}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "3f79adab0a9a64dce043b36eaed81bb9db86ed0b4b25d9146a5de3a67c9f24d4",
+    "text_sha256": "3f79adab0a9a64dce043b36eaed81bb9db86ed0b4b25d9146a5de3a67c9f24d4",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1_PAVE",
+  "logical_model": "gemini",
+  "model_id": "gemini-3.5-flash-lite",
+  "model_provider": "google",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "package_sha256": "1d37392fc70ed84d6a01b05d6a5ed8b01a07340ce80db1ab76a7b70db520ef36",
+    "parents": [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:gemini:A1_PAVE:D"
+    ],
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 1.222901,
+          "finish_reason": "STOP",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "input_tokens": 3724,
+            "output_token_details": null,
+            "output_tokens": 252,
+            "total_tokens": 3976
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "system_prompt_sha256": "81a5800500b3fafc23af4b7643e79a3d206c3ca6c80f6924514001ec85dc2a42"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\n  \"schema_version\": \"rq2_cause_probe_v0\",\n  \"decision\": \"abstain\",\n  \"predicted_fault_type\": null,\n  \"predicted_component\": null,\n  \"confidence\": \"unassessed\",\n  \"evidence_ids\": [\n    \"E001\",\n    \"E002\",\n    \"E003\",\n    \"E004\",\n    \"E005\"\n  ],\n  \"alternatives\": [\n    \"High CPU utilization on node-6\",\n    \"Service performance latency anomalies\"\n  ],\n  \"limitations\": [\n    \"Service success rates and request rates remain at normal levels (100% success rate across all services in E003).\",\n    \"Logs show standard application startup and gRPC/HTTP traffic without clear error signatures or failure exceptions pointing to a specific root cause.\",\n    \"CPU usage spikes (e.g., node-6 reaching 76.18%) are observed, but there is insufficient evidence connecting resource utilization spikes to a service failure or user-facing outage.\"\n  ]\n}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 3724,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 252,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 0,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:gemini:A1_PAVE:C",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "7f73c489c49ea1e76264f404a404d11e0f21caf13e8de54aff65e73fc01a3d10",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "C",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:gemini:A1_PAVE:C",
+  "started_at_utc": "2026-11-16T11:44:48Z",
+  "status": "RECORDED_COMPLETE"
+}

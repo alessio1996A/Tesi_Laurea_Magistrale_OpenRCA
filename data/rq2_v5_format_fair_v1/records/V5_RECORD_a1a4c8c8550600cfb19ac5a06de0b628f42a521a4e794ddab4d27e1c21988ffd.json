@@ -1,0 +1,94 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-2_q045",
+  "claim_sha256": "7298d4bbce1100e6919ef1baa89a655285b746bf813307313df817c9646734f3",
+  "elapsed_seconds": 9.052,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T13:00:42Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_cause_probe_v0\",\"decision\":\"diagnosis\",\"predicted_fault_type\":\"Intermittent downstream dependency failure: DNS resolution timeouts to the external database host, causing ProductCatalog latency and cascading timeouts\",\"predicted_component\":\"productcatalogservice-grpc (productcatalogservice-0) and its dependency on basic-tidb-external.tidb-cluster via cluster DNS\",\"confidence\":\"medium\",\"evidence_ids\":[\"E001\",\"E009\",\"E010\",\"E005\",\"E002\",\"E003\"],\"alternatives\":[\"Container CPU throttling in node-5 adservice pods (E003, E011, E012 show nonzero cfs_throttled_periods) as a contributor to adservice-grpc success-rate drop (sr_media 82.5), but adservice is not on the slow path of the traced failures\",\"Node-level resource saturation: rejected for now because E002 shows low cpu usage and low io await on all nodes, but the bundle is truncated and may hide spikes\",\"Frontend-only or recommendation-only fault: less likely, since the traces (E010) show recommendationservice calling ProductCatalogService/ListProducts with roughly 80 s durations, which points the latency upstream to ProductCatalog\",\"Network-level fault on the cluster DNS path (168.254.20.10) rather than the database itself: the log shows an i/o timeout on DNS, so the fault could sit in DNS or the network, not in ProductCatalog\"],\"limitations\":[\"The DNS timeout warnings in E009 are only 2 log records and do not by themselves prove they caused the latency; no direct correlation between DNS warnings and slow spans was shown\",\"E005 shows productcatalogservice-grpc with mean mrt around 3.5 ms in the sampled window, while E001 shows mrt_max of about 42,277 ms, so the fault looks intermittent and the sampled rows may not cover the failure periods\",\"E010 is truncated and covers only a 200-second window (1647821880-1647822080), so it shows only part of the failure period\",\"E007 returned no data for node-5 with the requested KPIs, so the container-level picture for node-5 is incomplete\",\"Units were not verified (units_verified=false on all evidence), so magnitudes such as ms and MB are not confirmed\",\"No evidence shows the database (TiDB) health itself, so whether the database is down, slow, or unreachable is unknown\",\"E006 frontend errors (7 records, 1647821922-1647821998) are sparse and do not establish the scope of the outage\"]}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "48da97188a45ffb825f49f4d5d3df797d97eef798d8e3d2af4d5c3c59625e1e0",
+    "text_sha256": "48da97188a45ffb825f49f4d5d3df797d97eef798d8e3d2af4d5c3c59625e1e0",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1_PAVE",
+  "logical_model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "package_sha256": "61fe47d33ba127300d0a50712e3651890ddbd660cf8b919fb918568516943159",
+    "parents": [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:haiku:A1_PAVE:D"
+    ],
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 8.943413,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 11626,
+            "output_token_details": {
+              "reasoning": 875
+            },
+            "output_tokens": 1717,
+            "total_tokens": 13343
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "system_prompt_sha256": "81a5800500b3fafc23af4b7643e79a3d206c3ca6c80f6924514001ec85dc2a42"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_cause_probe_v0\",\"decision\":\"diagnosis\",\"predicted_fault_type\":\"Intermittent downstream dependency failure: DNS resolution timeouts to the external database host, causing ProductCatalog latency and cascading timeouts\",\"predicted_component\":\"productcatalogservice-grpc (productcatalogservice-0) and its dependency on basic-tidb-external.tidb-cluster via cluster DNS\",\"confidence\":\"medium\",\"evidence_ids\":[\"E001\",\"E009\",\"E010\",\"E005\",\"E002\",\"E003\"],\"alternatives\":[\"Container CPU throttling in node-5 adservice pods (E003, E011, E012 show nonzero cfs_throttled_periods) as a contributor to adservice-grpc success-rate drop (sr_media 82.5), but adservice is not on the slow path of the traced failures\",\"Node-level resource saturation: rejected for now because E002 shows low cpu usage and low io await on all nodes, but the bundle is truncated and may hide spikes\",\"Frontend-only or recommendation-only fault: less likely, since the traces (E010) show recommendationservice calling ProductCatalogService/ListProducts with roughly 80 s durations, which points the latency upstream to ProductCatalog\",\"Network-level fault on the cluster DNS path (168.254.20.10) rather than the database itself: the log shows an i/o timeout on DNS, so the fault could sit in DNS or the network, not in ProductCatalog\"],\"limitations\":[\"The DNS timeout warnings in E009 are only 2 log records and do not by themselves prove they caused the latency; no direct correlation between DNS warnings and slow spans was shown\",\"E005 shows productcatalogservice-grpc with mean mrt around 3.5 ms in the sampled window, while E001 shows mrt_max of about 42,277 ms, so the fault looks intermittent and the sampled rows may not cover the failure periods\",\"E010 is truncated and covers only a 200-second window (1647821880-1647822080), so it shows only part of the failure period\",\"E007 returned no data for node-5 with the requested KPIs, so the container-level picture for node-5 is incomplete\",\"Units were not verified (units_verified=false on all evidence), so magnitudes such as ms and MB are not confirmed\",\"No evidence shows the database (TiDB) health itself, so whether the database is down, slow, or unreachable is unknown\",\"E006 frontend errors (7 records, 1647821922-1647821998) are sparse and do not establish the scope of the outage\"]}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 11626,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 1717,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:haiku:A1_PAVE:C",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "3e797886686c12f8e415261c60f4b9f4b4ea69c8f7ce15a94fe0f09405cb07ae",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "C",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:haiku:A1_PAVE:C",
+  "started_at_utc": "2026-11-16T13:00:33Z",
+  "status": "RECORDED_COMPLETE"
+}

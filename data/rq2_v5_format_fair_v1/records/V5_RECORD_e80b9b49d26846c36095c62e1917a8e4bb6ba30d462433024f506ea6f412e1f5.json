@@ -1,0 +1,94 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-1_q032",
+  "claim_sha256": "9252c9107b0ff42ca5d353049b4a9f723e6ce6d6b64aeafc082e611228d58045",
+  "elapsed_seconds": 6.963,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T11:32:41Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_cause_probe_v0\",\"decision\":\"diagnosis\",\"predicted_fault_type\":\"Latency degradation from request serialization or stall in cartservice-0, with possible CPU throttling contribution (low-confidence type)\",\"predicted_component\":\"cartservice-0 (CartService gRPC handling)\",\"confidence\":\"low\",\"evidence_ids\":[\"E001\",\"E005\",\"E007\",\"E010\"],\"alternatives\":[\"CPU throttling of the cartservice-0 container as the primary cause, which E007 hints at but does not establish given small throttled-period counts and truncated output\",\"Downstream dependency or network delay affecting CartService calls, which the available data does not isolate\",\"Node-6 resource exhaustion, which E009 does not support since node CPU usage appears low (about 10%)\",\"Checkout or payment path issue, since checkoutservice max latency is high in E001 but the trace evidence points to cartservice spans\",\"Transient GC or runtime pause inside the cartservice process, which cannot be confirmed without runtime metrics\"],\"limitations\":[\"E002 and E003 returned only query-scope errors, so no usable container or node metrics were obtained for most components.\",\"E006 and E011 found no service log entries matching error or warn, so no log-level fault signature was captured.\",\"E004, E005, E007, E008 and E009 were truncated in the middle, so the full time series is unavailable.\",\"E010 shows cartservice-0 spans with durations falling by roughly 1 s per second from about 18.9 s to about 1.2 s. This pattern suggests queued requests draining after a stall, but it does not identify the stall's cause.\",\"Container throttling counters in E007 are small and their timing is not aligned with the span peak, so the throttling link is weak.\",\"Units are not verified in any observation, and the cause of the 99.98993 success rate for cartservice-grpc is unexplained.\",\"The fault type is inferred from latency shape and sparse counters, not from a direct error signature, so the diagnosis is low confidence.\"]}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "e3d4a9d209957860996f7378957ce925183e3b1b61ce39da4b301333cd996648",
+    "text_sha256": "e3d4a9d209957860996f7378957ce925183e3b1b61ce39da4b301333cd996648",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A0",
+  "logical_model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "package_sha256": "8edeefe7d9a3eff1cce27418e6d4b1885ada180290b0470f595b9f0bb3abb5ee",
+    "parents": [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:haiku:A0:D"
+    ],
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 6.863797,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 9822,
+            "output_token_details": {
+              "reasoning": 587
+            },
+            "output_tokens": 1248,
+            "total_tokens": 11070
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "system_prompt_sha256": "81a5800500b3fafc23af4b7643e79a3d206c3ca6c80f6924514001ec85dc2a42"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_cause_probe_v0\",\"decision\":\"diagnosis\",\"predicted_fault_type\":\"Latency degradation from request serialization or stall in cartservice-0, with possible CPU throttling contribution (low-confidence type)\",\"predicted_component\":\"cartservice-0 (CartService gRPC handling)\",\"confidence\":\"low\",\"evidence_ids\":[\"E001\",\"E005\",\"E007\",\"E010\"],\"alternatives\":[\"CPU throttling of the cartservice-0 container as the primary cause, which E007 hints at but does not establish given small throttled-period counts and truncated output\",\"Downstream dependency or network delay affecting CartService calls, which the available data does not isolate\",\"Node-6 resource exhaustion, which E009 does not support since node CPU usage appears low (about 10%)\",\"Checkout or payment path issue, since checkoutservice max latency is high in E001 but the trace evidence points to cartservice spans\",\"Transient GC or runtime pause inside the cartservice process, which cannot be confirmed without runtime metrics\"],\"limitations\":[\"E002 and E003 returned only query-scope errors, so no usable container or node metrics were obtained for most components.\",\"E006 and E011 found no service log entries matching error or warn, so no log-level fault signature was captured.\",\"E004, E005, E007, E008 and E009 were truncated in the middle, so the full time series is unavailable.\",\"E010 shows cartservice-0 spans with durations falling by roughly 1 s per second from about 18.9 s to about 1.2 s. This pattern suggests queued requests draining after a stall, but it does not identify the stall's cause.\",\"Container throttling counters in E007 are small and their timing is not aligned with the span peak, so the throttling link is weak.\",\"Units are not verified in any observation, and the cause of the 99.98993 success rate for cartservice-grpc is unexplained.\",\"The fault type is inferred from latency shape and sparse counters, not from a direct error signature, so the diagnosis is low confidence.\"]}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 9822,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 1248,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:haiku:A0:C",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "bbb2496ee2c99d2000e67c9bc6ebb0343d0828e908ba99dd5648f4fd73968e5d",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "C",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:haiku:A0:C",
+  "started_at_utc": "2026-11-16T11:32:34Z",
+  "status": "RECORDED_COMPLETE"
+}

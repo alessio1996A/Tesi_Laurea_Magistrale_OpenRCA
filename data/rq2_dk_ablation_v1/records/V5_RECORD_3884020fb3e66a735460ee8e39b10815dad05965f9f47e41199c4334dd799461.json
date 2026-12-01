@@ -1,0 +1,94 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-1_q050",
+  "claim_sha256": "f9fc043336299e14023bd1b52fe535ba087018fbe7b59b5739bc846757bdc323",
+  "elapsed_seconds": 11.123,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-18T09:40:43Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":null,\"rule_name\":null,\"scope\":\"node-6 in cloudbed-1, 2022-03-21 10:00-10:30 (unix 1647828000-1647829800). This is a description of what was observed, not a rule scope.\",\"evidence_ids\":[\"E001\",\"E002\",\"E003\",\"E005\",\"E007\",\"E008\",\"E009\",\"E010\",\"E011\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Units are unverified for every metric (units_verified=false), so no numeric threshold can be justified.\",\"No service-level degradation is observed that would tie a node anomaly to the reported failure.\",\"E001 and E004 were truncated in the middle, so most KPI and container groups were never seen.\",\"Only node-6 was examined in detail; no other node or container showed a confirmed anomaly.\"],\"counterexamples\":[\"E002: all 11 services show rr_media=100 and sr_media=100 over the whole window. A node-6 CPU spike therefore does not coincide with any visible request or success-rate failure.\",\"E008-E011: node-6 system.cpu.pct_usage peaks at 76.18 only within about 1647829200-1647829440 and returns to about 9 by 1647829500-1647829800. A short transient like this could be normal load rather than a fault.\",\"E005 vs E007: node-6 system.disk.used falls from about 6.26e9 to about 3.67e9 between the first window (to 1647828240) and the next, with system.io.w_s at 0. This looks like a cleanup or a change in the reported disk, not a fill-up, and no fault link is shown.\",\"E001: node-6 ping.can_connect, system.disk.readonly, swap usage and tcp retrans show no abnormal values.\"],\"limitations\":[\"The evidence bundle is a discovery trace, not a verified diagnosis (diagnosis_is_gt_verified=false).\",\"No baseline or normal-period data is available to calibrate thresholds, so any threshold would be invented.\",\"Only min/mean/max aggregates per query window are available, with no full time series or event timestamps.\",\"The CPU spike and the disk.used step change are observations only, and no causal mechanism is supported.\",\"Container-level evidence (E004, E006) is truncated or covers only a short window for a single container, so it is too thin to implicate any component.\",\"No traces or logs were gathered to link any anomaly to the reported failure.\"],\"pseudocode\":null}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "665a3b80bea6dff0777c068af587e016c0e0188cfc2b96ace2c6b233b0f33c3c",
+    "text_sha256": "665a3b80bea6dff0777c068af587e016c0e0188cfc2b96ace2c6b233b0f33c3c",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1",
+  "logical_model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_dk_ablation_matrix_v0",
+  "provenance": {
+    "package_sha256": "a1c1324b9a584ff4c50e3a583db18d2b4d5a58df3daaf2039e39e3721e9a0e20",
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 11.046722,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 8053,
+            "output_token_details": {
+              "reasoning": 345
+            },
+            "output_tokens": 1176,
+            "total_tokens": 9229
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "source_d_record_sha256": "77ec9f3a8445a7f10ccaffcc9fa9039968f5d149b25c977f7db8b3c0d1263240",
+    "source_namespace": "data/rq2_v5_format_fair_v1",
+    "system_prompt_sha256": "7ffe92fab8e48230ef38e51ca8644b838a9f04788d8a7fa01c11401545446b63",
+    "variant": "K_NO_CAUSE"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":null,\"rule_name\":null,\"scope\":\"node-6 in cloudbed-1, 2022-03-21 10:00-10:30 (unix 1647828000-1647829800). This is a description of what was observed, not a rule scope.\",\"evidence_ids\":[\"E001\",\"E002\",\"E003\",\"E005\",\"E007\",\"E008\",\"E009\",\"E010\",\"E011\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Units are unverified for every metric (units_verified=false), so no numeric threshold can be justified.\",\"No service-level degradation is observed that would tie a node anomaly to the reported failure.\",\"E001 and E004 were truncated in the middle, so most KPI and container groups were never seen.\",\"Only node-6 was examined in detail; no other node or container showed a confirmed anomaly.\"],\"counterexamples\":[\"E002: all 11 services show rr_media=100 and sr_media=100 over the whole window. A node-6 CPU spike therefore does not coincide with any visible request or success-rate failure.\",\"E008-E011: node-6 system.cpu.pct_usage peaks at 76.18 only within about 1647829200-1647829440 and returns to about 9 by 1647829500-1647829800. A short transient like this could be normal load rather than a fault.\",\"E005 vs E007: node-6 system.disk.used falls from about 6.26e9 to about 3.67e9 between the first window (to 1647828240) and the next, with system.io.w_s at 0. This looks like a cleanup or a change in the reported disk, not a fill-up, and no fault link is shown.\",\"E001: node-6 ping.can_connect, system.disk.readonly, swap usage and tcp retrans show no abnormal values.\"],\"limitations\":[\"The evidence bundle is a discovery trace, not a verified diagnosis (diagnosis_is_gt_verified=false).\",\"No baseline or normal-period data is available to calibrate thresholds, so any threshold would be invented.\",\"Only min/mean/max aggregates per query window are available, with no full time series or event timestamps.\",\"The CPU spike and the disk.used step change are observations only, and no causal mechanism is supported.\",\"Container-level evidence (E004, E006) is truncated or covers only a short window for a single container, so it is too thin to implicate any component.\",\"No traces or logs were gathered to link any anomaly to the reported failure.\"],\"pseudocode\":null}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 8053,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 1176,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:sonnet:A1:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "1c4ac83cdfc69388193c843f1383f624e5d5b450fb214868d28aeb0d038c1ab0",
+  "runner_version": "rq2_dk_ablation_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "784277cc864eadf3ede7806f37f13af08979cfee",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:sonnet:A1:K",
+  "started_at_utc": "2026-11-18T09:40:32Z",
+  "status": "RECORDED_COMPLETE"
+}

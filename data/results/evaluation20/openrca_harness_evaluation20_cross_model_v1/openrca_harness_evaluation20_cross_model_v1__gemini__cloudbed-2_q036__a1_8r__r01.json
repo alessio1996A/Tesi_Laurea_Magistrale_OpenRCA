@@ -1,0 +1,158 @@
+{
+  "case_id": "cloudbed-2_q036",
+  "cloudbed": "cloudbed-2",
+  "error": null,
+  "evaluation20_provenance": {
+    "git_commit": "e4845e7fe9a399e10dd2db6f320dfeaeeddf3379",
+    "model_key": "gemini",
+    "model_name": "gemini-3.5-flash-lite",
+    "plan_sha256": "d390d7acd3db6931c48a64bcd35757ebadf7a7dbdb12b718c1154b45e8757342",
+    "provider": "google",
+    "provider_max_retries": 0,
+    "provider_versions": {
+      "google-genai": "2.34.0",
+      "langchain-core": "1.7.1",
+      "langchain-google-genai": "4.4.2",
+      "langgraph": "1.2.18"
+    },
+    "run_id": "openrca_harness_evaluation20_cross_model_v1__gemini__cloudbed-2_q036__a1_8r__r01"
+  },
+  "evidence_sha256": "65b50f4dbf08bd4f6afb874620a2d163a1cdd828acc1b48e1be229bae1aa08cf",
+  "historical_variant": "A1",
+  "json_status": "valid_json",
+  "max_tool_rounds": 6,
+  "metrics": {
+    "duration_seconds": 64.242,
+    "end_to_end_seconds": 73.141,
+    "input_tokens": 45513,
+    "llm_calls": 7,
+    "output_tokens": 476,
+    "preprocessing_seconds": 8.857,
+    "token_usage_complete": true,
+    "tool_calls": 6,
+    "tool_rounds": 6,
+    "total_tokens": 45989
+  },
+  "model": "gemini-3.5-flash-lite",
+  "model_provider": "google",
+  "output_contract_mode": "v2_enforce",
+  "output_contract_v2": {
+    "chronological_order": null,
+    "contract": "openrca_v2_task_aware_v1",
+    "diagnosed_faults": 1,
+    "error": null,
+    "expected_faults": 1,
+    "extra_fields": [],
+    "required_fields": [
+      "root cause occurrence datetime",
+      "root cause component"
+    ],
+    "task_index": "task_5",
+    "temporal_outliers": [],
+    "timestamp_in_window": true,
+    "valid": true
+  },
+  "prediction": "{\"1\": {\"root cause occurrence datetime\": \"2022-03-21 02:05:20\", \"root cause component\": \"node-2\"}}",
+  "query_index": 36,
+  "raw_response": "{\n  \"1\": {\n    \"root cause occurrence datetime\": \"2022-03-21 02:05:20\",\n    \"root cause component\": \"node-2\"\n  }\n}",
+  "system_prompt_sha256": "79c7e6aafa6078f0051ab1f40eb63305fa2951ec63fee134831cc0b904f9eae8",
+  "task_index": "task_5",
+  "tool_trajectory": [
+    {
+      "nome": "tool_get_node_metrics",
+      "parametri": {
+        "end_unix": 1647801000,
+        "kpi_name": "system.cpu.iowait",
+        "max_rows": 50,
+        "start_unix": 1647799200
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "risposta": "Cloudbed: cloudbed-2\\nIntervallo Unix: 1647799200 - 1647801000\\nNodo: Tutti\\nFiltro KPI: system.cpu.iowait\\nRecord analizzati: 180\\nGruppi trovati: 6\\nGruppi mostrati: 6\\n\\ncmdb_id          kpi_name  campioni    media  minimo  massimo  primo_timestamp  ultimo_timestamp\n node-1 system.cpu.iowait        30 0.760000    0.40     2.09       1647799200        1647800940\n node-2 system.cpu.iowait        30 3.530333    0.38    13.89       1647799200        1647800940\n node-3 system.cpu.iowait        30 0.545333    0.31     0.77       1647799200        1647800940\n node-4 system.cpu.iowait        30 0.664000    0.33     1.09       1647799200        1647800940\n node-5 system.cpu.iowait        30 0.027333    0.00     0.38       1647799200        1647800940\n node-6 system.cpu.iowait        30 5.449333    5.19     6.11       1647799200        1647800940",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "parametri": {
+        "cmdb_id": "node-2",
+        "end_unix": 1647801000,
+        "kpi_name": "system.io.w_s",
+        "max_rows": 50,
+        "start_unix": 1647799200
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "risposta": "Cloudbed: cloudbed-2\\nIntervallo Unix: 1647799200 - 1647801000\\nNodo: node-2\\nFiltro KPI: system.io.w_s\\nRecord analizzati: 30\\nGruppi trovati: 1\\nGruppi mostrati: 1\\n\\ncmdb_id      kpi_name  campioni      media  minimo  massimo  primo_timestamp  ultimo_timestamp\n node-2 system.io.w_s        30 125.833333     4.0    737.5       1647799200        1647800940",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "parametri": {
+        "cmdb_id": "node-2",
+        "end_unix": 1647800500,
+        "kpi_name": "system.io.w_s",
+        "max_rows": 50,
+        "start_unix": 1647799500
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "risposta": "Cloudbed: cloudbed-2\\nIntervallo Unix: 1647799500 - 1647800500\\nNodo: node-2\\nFiltro KPI: system.io.w_s\\nRecord analizzati: 17\\nGruppi trovati: 1\\nGruppi mostrati: 1\\n\\ncmdb_id      kpi_name  campioni      media  minimo  massimo  primo_timestamp  ultimo_timestamp\n node-2 system.io.w_s        17 203.264706     7.0    737.5       1647799500        1647800460",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_logs",
+      "parametri": {
+        "cmdb_id": "node-2",
+        "end_unix": 1647801000,
+        "log_type": "service",
+        "max_rows": 20,
+        "start_unix": 1647799200
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_logs",
+      "risposta": "Nessun log 'service' per cmdb_id=node-2 e keyword='None'.",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_traces",
+      "parametri": {
+        "cmdb_id": "node-2",
+        "end_unix": 1647801000,
+        "max_rows": 20,
+        "start_unix": 1647799200
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_traces",
+      "risposta": "Nessuna traccia per cmdb_id=node-2 e trace_id=None.",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "parametri": {
+        "cmdb_id": "node-2",
+        "end_unix": 1647801000,
+        "kpi_name": "container.cpu.usage",
+        "max_rows": 20,
+        "start_unix": 1647799200
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "risposta": "Nessun dato per cmdb_id=node-2 e kpi_name=container.cpu.usage.",
+      "tipo": "tool_result"
+    }
+  ],
+  "variant": "A1_8R",
+  "variant_scheme": "current"
+}

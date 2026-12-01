@@ -1,0 +1,94 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-2_q045",
+  "claim_sha256": "678e5ef69b54c6b2d72261d371e9406a60eae246ca9117550937366f4c201fbe",
+  "elapsed_seconds": 10.459,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-18T09:44:51Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":null,\"rule_name\":null,\"scope\":\"adservice-0 and adservice-1 containers on node-5 (cloudbed-2), 1647820800-1647822600. This is observational context only, not a verified fault scope.\",\"evidence_ids\":[\"E001\",\"E003\",\"E004\",\"E005\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"No healthy baseline or pre-incident window exists for the same containers, so an anomalous value cannot be separated from normal behaviour.\",\"Metric units are unverified (units_verified=false for all evidence), so no threshold can be tied to a physical unit.\",\"No ground-truth fault label or independent corroboration exists. The detector observations are not a proven cause.\",\"Any alert would depend on E001/E003 content that was truncated in the bundle.\"],\"counterexamples\":[\"Memory near 600 on both adservice-0 and adservice-1 (max 599.98 and 599.93) could be a normal plateau or limit rather than a fault. Without a baseline or limit metric, healthy peaks cannot be excluded.\",\"fs_usage, fs_writes and CPU usage rise within the 360 s window in E004/E005. These may be cumulative counters or routine startup or restart behaviour, and the evidence does not show which.\",\"The NullPointerException stack traces in the adservice-0 logs at 1647820804 may be a long-standing application bug unrelated to the cloudbed-2 incident. No comparison with a normal period is available.\",\"E002 returned no service-level metrics for adservice, so the user-facing impact on the service is unconfirmed.\"],\"limitations\":[\"Only 5 tool observations were captured, and E001 and E003 were truncated in the middle.\",\"E004 and E005 cover only 360 s (6 samples per KPI) and are not compared with any baseline period or with unaffected containers.\",\"Metric semantics are unknown (gauge vs cumulative counter), and no units are verified.\",\"Any threshold would have to be copied from this single incident's observed values, which would be an invented threshold with no validation.\",\"The evidence does not isolate a fault type. Candidate signals (memory, filesystem, CPU throttling, application exceptions) are all consistent with several explanations.\",\"No cross-component evidence (node-level metrics, traces, other services) was collected.\"],\"pseudocode\":null}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "560cafc8f3b453419943bf224eb9fa9bf764319caede6762ce2311db0887c8df",
+    "text_sha256": "560cafc8f3b453419943bf224eb9fa9bf764319caede6762ce2311db0887c8df",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1_8R",
+  "logical_model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_dk_ablation_matrix_v0",
+  "provenance": {
+    "package_sha256": "456b3d681e7240813a46f11b87747f2dbec28487a9245af2b9abea0a7fddc222",
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 10.390967,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 5456,
+            "output_token_details": {
+              "reasoning": 309
+            },
+            "output_tokens": 1118,
+            "total_tokens": 6574
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "source_d_record_sha256": "9e029231b02d857b7d40fa2cd00d744b7e3d4bb24745585ae2f9086391e9674b",
+    "source_namespace": "data/rq2_v5_format_fair_v1",
+    "system_prompt_sha256": "7ffe92fab8e48230ef38e51ca8644b838a9f04788d8a7fa01c11401545446b63",
+    "variant": "K_NO_CAUSE"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":null,\"rule_name\":null,\"scope\":\"adservice-0 and adservice-1 containers on node-5 (cloudbed-2), 1647820800-1647822600. This is observational context only, not a verified fault scope.\",\"evidence_ids\":[\"E001\",\"E003\",\"E004\",\"E005\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"No healthy baseline or pre-incident window exists for the same containers, so an anomalous value cannot be separated from normal behaviour.\",\"Metric units are unverified (units_verified=false for all evidence), so no threshold can be tied to a physical unit.\",\"No ground-truth fault label or independent corroboration exists. The detector observations are not a proven cause.\",\"Any alert would depend on E001/E003 content that was truncated in the bundle.\"],\"counterexamples\":[\"Memory near 600 on both adservice-0 and adservice-1 (max 599.98 and 599.93) could be a normal plateau or limit rather than a fault. Without a baseline or limit metric, healthy peaks cannot be excluded.\",\"fs_usage, fs_writes and CPU usage rise within the 360 s window in E004/E005. These may be cumulative counters or routine startup or restart behaviour, and the evidence does not show which.\",\"The NullPointerException stack traces in the adservice-0 logs at 1647820804 may be a long-standing application bug unrelated to the cloudbed-2 incident. No comparison with a normal period is available.\",\"E002 returned no service-level metrics for adservice, so the user-facing impact on the service is unconfirmed.\"],\"limitations\":[\"Only 5 tool observations were captured, and E001 and E003 were truncated in the middle.\",\"E004 and E005 cover only 360 s (6 samples per KPI) and are not compared with any baseline period or with unaffected containers.\",\"Metric semantics are unknown (gauge vs cumulative counter), and no units are verified.\",\"Any threshold would have to be copied from this single incident's observed values, which would be an invented threshold with no validation.\",\"The evidence does not isolate a fault type. Candidate signals (memory, filesystem, CPU throttling, application exceptions) are all consistent with several explanations.\",\"No cross-component evidence (node-level metrics, traces, other services) was collected.\"],\"pseudocode\":null}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 5456,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 1118,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:sonnet:A1_8R:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "aa246c3384b66830bd6a8166cf2e91f1d880545b41696cc5e4b067bf064bcbd9",
+  "runner_version": "rq2_dk_ablation_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "784277cc864eadf3ede7806f37f13af08979cfee",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:sonnet:A1_8R:K",
+  "started_at_utc": "2026-11-18T09:44:40Z",
+  "status": "RECORDED_COMPLETE"
+}

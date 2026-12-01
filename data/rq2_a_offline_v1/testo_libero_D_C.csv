@@ -1,0 +1,121 @@
+stage,case_id,model,harness,status,text,component,datetime
+D,cloudbed-1_q032,gemini,A0,RECORDED_COMPLETE,payment service slow response leading to high checkout latency,,
+D,cloudbed-1_q032,gemini,A1,RECORDED_COMPLETE,high memory usage and memory exhaustion in cartservice leading to container memory constraints and performance degradation,,
+D,cloudbed-1_q032,gemini,A1_8R,RECORDED_COMPLETE,container memory exhaustion,node-6.cartservice-0,2022-03-20 15:00:00
+D,cloudbed-1_q032,gemini,A1_8R_Planning,RECORDED_COMPLETE,out of memory,,
+D,cloudbed-1_q032,gemini,A1_PAVE,RECORDED_COMPLETE,external network timeout or upstream dependency latency causing gRPC request duration spikes,,
+D,cloudbed-1_q032,sonnet,A0,RECORDED_COMPLETE,"container memory load on cartservice-0: memory usage was near the 256 MB limit (about 238 MB, RSS about 221 MB). It coincided with CPU throttling and 15-19 s latencies on CartService AddItem/GetCart calls.",,
+D,cloudbed-1_q032,sonnet,A1,RECORDED_COMPLETE,"Memory exhaustion in the cartservice-0 container (container memory load). Its memory usage was about 237 MB of the 256 MB limit at the start of the window. GetCart and AddItem calls on cartservice-0 then took 15–19 s, and these delays propagated to the frontend and checkoutservice. At about 1647760080 the container restarted, probably an OOM kill, and its memory dropped to about 44 MB.",cartservice-0,2022-03-20 15:00:00
+D,cloudbed-1_q032,sonnet,A1_8R,RECORDED_COMPLETE,"container memory exhaustion (memory load) in cartservice-0. Its memory grew to about 239 MB against a 256 MB limit, and the container restarted at about 15:08, probably an OOM kill.",,
+D,cloudbed-1_q032,sonnet,A1_8R_Planning,RECORDED_COMPLETE,node disk space consumption,,
+D,cloudbed-1_q032,sonnet,A1_PAVE,RECORDED_COMPLETE,container memory load (memory stress) on cartservice-0 on node-6,,
+D,cloudbed-1_q032,haiku,A0,RECORDED_COMPLETE,"CPU throttling of the cartservice-0 container: the CFS quota (0.6 CPU) was exhausted, causing CPU-starved request processing and multi-second gRPC latency in CartService GetCart/AddItem calls",,
+D,cloudbed-1_q032,haiku,A1,RECORDED_COMPLETE,"Memory leak in the cartservice-0 container: RSS grew from about 41 MB to about 221 MB and working set peaked near 228 MB against a 256 MB limit, with a page-fault spike",,
+D,cloudbed-1_q032,haiku,A1_8R,RECORDED_COMPLETE,"Container memory exhaustion: cartservice-0 memory (RSS/working set) surged from about 62 MB to about 237 MB against a 256 MB limit, with a page-fault burst, causing blocked GetCart/AddItem gRPC requests (about 18 s latency that drained over 15:08-15:10).",node-6.cartservice-0,2022-03-20 15:08:00
+D,cloudbed-1_q032,haiku,A1_8R_Planning,RECORDED_COMPLETE,"Container memory overload in cartservice-0: RSS and working-set memory spiked (RSS up about 435%, peak usage about 238 MB) with a major page-fault burst, which coincided with elevated gRPC latency.",node-6.cartservice-0,2022-03-20 15:08:00
+D,cloudbed-1_q032,haiku,A1_PAVE,RECORDED_COMPLETE,"Container memory exhaustion in cartservice-0 (abrupt RSS and working-set surge with a page-fault spike, likely a memory leak or unbounded allocation), causing CPU throttling and gRPC latency",,
+D,cloudbed-1_q050,gemini,A0,RECORDED_COMPLETE,high latency in GetProduct requests due to internal processing delay,productcatalogservice-2,2022-03-21 10:06:23
+D,cloudbed-1_q050,gemini,A1,RECORDED_COMPLETE,system memory pressure and disk space usage anomaly,node-6,2022-03-21 10:00:00
+D,cloudbed-1_q050,gemini,A1_8R,RECORDED_COMPLETE,node CPU saturation,,
+D,cloudbed-1_q050,gemini,A1_8R_Planning,RECORDED_COMPLETE,node CPU load spike,,
+D,cloudbed-1_q050,gemini,A1_PAVE,RECORDED_COMPLETE,node CPU load,node-6,2022-03-21 10:29:20
+D,cloudbed-1_q050,sonnet,A0,RECORDED_COMPLETE,container CPU load (CPU saturation and CFS throttling in adservice2-0 on node-6),,
+D,cloudbed-1_q050,sonnet,A1,RECORDED_COMPLETE,node CPU spike on node-6 (system.cpu.pct_usage and system.cpu.user rose to ~76% around 1647829200-1647829440 from a baseline of ~9%),,
+D,cloudbed-1_q050,sonnet,A1_8R,RECORDED_COMPLETE,node CPU spike (node-6 CPU load),,
+D,cloudbed-1_q050,sonnet,A1_8R_Planning,RECORDED_COMPLETE,"node CPU load: node-6 had a CPU spike with user-space CPU saturation (system.cpu.pct_usage peaked at 76.18% against a baseline of about 10%, driven by system.cpu.user), with no memory, disk or I/O pressure on the node.",,
+D,cloudbed-1_q050,sonnet,A1_PAVE,RECORDED_COMPLETE,"node CPU load spike on node-6 (system.cpu.pct_usage rising from ~10% baseline to a peak of 76%, mainly user-mode CPU)",,
+D,cloudbed-1_q050,haiku,A0,RECORDED_COMPLETE,"CPU resource contention on node-6 affecting productcatalogservice-0: sustained elevated container CPU usage (about 0.88 s mean, 0.99 s max) and node-6 CPU user spikes (max 71.57%), with GetProduct latency up to about 1.2 s. No CFS throttling was observed, so a CPU limit cap is not supported as the fault type.",,
+D,cloudbed-1_q050,haiku,A1,RECORDED_COMPLETE,"Host-level CPU saturation on node-6: a sustained user-space CPU usage spike (system.cpu.pct_usage up to about 76%, system.cpu.user up to about 72%, against a median of about 9.5%) starting at the beginning of the window, with slow ProductCatalogService GetProduct traces observed afterwards.",node-6,2022-03-21 10:00:00
+D,cloudbed-1_q050,haiku,A1_8R,RECORDED_COMPLETE,"node CPU load surge: sustained user-space CPU saturation (system.cpu.user and system.cpu.pct_usage rise to about 76%) with low iowait, indicating CPU-bound load rather than I/O wait",node-6,2022-03-21 10:16:00
+D,cloudbed-1_q050,haiku,A1_8R_Planning,RECORDED_COMPLETE,"Node CPU load fault on node-6: sustained CPU saturation driven by user-space CPU consumption (system.cpu.user rising, system.cpu.pct_usage peaking at about 76%), with iowait flat near zero, indicating CPU-bound contention rather than I/O wait",,
+D,cloudbed-1_q050,haiku,A1_PAVE,RECORDED_COMPLETE,"Sustained user-space CPU load increase on node-6 (system.cpu.pct_usage peak 76.18%, user CPU dominant, iowait negligible), consistent with CPU resource exhaustion on the node; the underlying trigger is not confirmed.",,
+D,cloudbed-2_q026,gemini,A0,RECORDED_COMPLETE,degraded success rate and performance anomaly in adservice,adservice,2022-03-20 22:00:00
+D,cloudbed-2_q026,gemini,A1,RECORDED_COMPLETE,system.cpu.iowait,node-6,2022-03-20 22:00:00
+D,cloudbed-2_q026,gemini,A1_8R,RECORDED_COMPLETE,system.cpu.iowait,node-6,2022-03-20 22:00:00
+D,cloudbed-2_q026,gemini,A1_8R_Planning,RECORDED_COMPLETE,,,2022-03-20 22:00:00
+D,cloudbed-2_q026,gemini,A1_PAVE,RECORDED_COMPLETE,high iowait and disk/io saturation,node-6,2022-03-20 22:00:00
+D,cloudbed-2_q026,sonnet,A0,RECORDED_COMPLETE,,,2022-03-20 22:00:00
+D,cloudbed-2_q026,sonnet,A1,RECORDED_COMPLETE,"node disk write I/O burst with a transient disk space spike (iowait, io.util and disk.used rise sharply on node-5)",node-5,2022-03-20 22:19:00
+D,cloudbed-2_q026,sonnet,A1_8R,RECORDED_COMPLETE,,,2022-03-20 22:19:00
+D,cloudbed-2_q026,sonnet,A1_8R_Planning,RECORDED_COMPLETE,,,2022-03-20 22:19:00
+D,cloudbed-2_q026,sonnet,A1_PAVE,RECORDED_COMPLETE,,,2022-03-20 22:19:00
+D,cloudbed-2_q026,haiku,A0,RECORDED_COMPLETE,,,2022-03-20 22:00:01
+D,cloudbed-2_q026,haiku,A1,RECORDED_COMPLETE,,,2022-03-20 22:19:00
+D,cloudbed-2_q026,haiku,A1_8R,RECORDED_COMPLETE,,,2022-03-20 22:20:00
+D,cloudbed-2_q026,haiku,A1_8R_Planning,RECORDED_COMPLETE,,node-5,2022-03-20 22:19:00
+D,cloudbed-2_q026,haiku,A1_PAVE,RECORDED_COMPLETE,,,2022-03-20 22:19:00
+D,cloudbed-2_q045,gemini,A0,RECORDED_COMPLETE,database connection error or unexpected EOF in productcatalogservice,,
+D,cloudbed-2_q045,gemini,A1,RECORDED_COMPLETE,DNS resolution timeout when connecting to external database,,
+D,cloudbed-2_q045,gemini,A1_8R,RECORDED_COMPLETE,NullPointerException in AdService.java,,
+D,cloudbed-2_q045,gemini,A1_8R_Planning,RECORDED_COMPLETE,NullPointerException in AdService getAds implementation causing repeated application errors and gRPC request processing failures,,
+D,cloudbed-2_q045,gemini,A1_PAVE,RECORDED_COMPLETE,NullPointerException in AdService.java,adservice-0,2022-03-21 08:00:04
+D,cloudbed-2_q045,sonnet,A0,RECORDED_COMPLETE,"container network latency/delay affecting productcatalogservice (its calls to the external TiDB database stalled). GetProduct and ListProducts spans took 70–200 s, and frontend requests timed out at 60 s. Traffic and CPU on productcatalogservice-1 dipped to their minimum at about 1647821940, while packet drops and errors stayed at zero. This points to network delay rather than packet loss, CPU saturation or memory pressure. This is a best-supported inference: the evidence does not show directly where the delay is injected.",,
+D,cloudbed-2_q045,sonnet,A1,RECORDED_COMPLETE,"Broken connections between productcatalogservice and the TiDB database, with a probable network-level fault on that path. productcatalogservice-1 and -2 logged repeated 'mysql packets.go:37: unexpected EOF' and 'driver: bad connection' errors around 1647821906–1647821966. Two GetProduct spans lasted about 89–155 s around 1647821876. All three productcatalogservice replicas showed a simultaneous dip in CPU and network traffic at 1647821940. Frontend request durations to productcatalogservice rose from 1647822120. The evidence does not confirm a specific fault type, and TiDB container metrics were unavailable.",,
+D,cloudbed-2_q045,sonnet,A1_8R,RECORDED_COMPLETE,"container write I/O load on adservice (adservice-0/1/2 on node-5). Disk writes rose from 0 to about 4.5 GB and container filesystem usage rose from about 78 MB to about 6.9 GB. Memory usage then hit the 600 MB limit, and CPU usage and throttling spiked.",,
+D,cloudbed-2_q045,sonnet,A1_8R_Planning,RECORDED_COMPLETE,"adservice code fault: NullPointerException in hipstershop.AdService.getAds/getAdsByCategory (AdService.java:161/186), raised repeatedly (e.g. at 1647820804) and causing failed ad requests, with CPU spikes and CFS throttling on the adservice replicas",,
+D,cloudbed-2_q045,sonnet,A1_PAVE,RECORDED_COMPLETE,"container CPU load (CPU stress) on adservice, a sudden CPU usage and CFS throttling spike at the adservice-0/1/2 containers on node-5 from about 08:06 onwards, which caused latency in the downstream frontend gRPC calls",,
+D,cloudbed-2_q045,haiku,A0,RECORDED_COMPLETE,"Database connectivity failure between productcatalogservice and the TiDB backend (basic-tidb-external): DNS lookup timeouts (dial tcp lookup i/o timeout on 168.254.20.10:53) and broken MySQL connections (unexpected EOF, driver bad connection)",,
+D,cloudbed-2_q045,haiku,A1,RECORDED_COMPLETE,"DNS resolution timeout (UDP lookup i/o timeout to DNS server 168.254.20.10:53) for basic-tidb-external.tidb-cluster, causing productcatalogservice GetProduct calls to fail and hang",productcatalogservice-2,2022-03-21 08:18:38
+D,cloudbed-2_q045,haiku,A1_8R,RECORDED_COMPLETE,"Container CPU saturation with CFS quota throttling (usage far above the 0.6-core quota), with memory at its 600 MB limit and elevated page faults",node-5.adservice-0,2022-03-21 08:22:00
+D,cloudbed-2_q045,haiku,A1_8R_Planning,RECORDED_COMPLETE,DNS resolution failure: UDP i/o timeout when resolving basic-tidb-external.tidb-cluster via cluster DNS server 168.254.20.10,,
+D,cloudbed-2_q045,haiku,A1_PAVE,RECORDED_COMPLETE,"DNS lookup failure (UDP i/o timeout) when resolving basic-tidb-external.tidb-cluster via 168.254.20.10:53 from productcatalogservice, causing failed product queries and elevated productcatalogservice gRPC latency",,
+C,cloudbed-1_q032,gemini,A0,RECORDED_COMPLETE,high latency / slow response time,checkoutservice,
+C,cloudbed-1_q032,gemini,A1,RECORDED_COMPLETE,(astensione),,
+C,cloudbed-1_q032,gemini,A1_8R,RECORDED_COMPLETE,high latency / slow response,cartservice,
+C,cloudbed-1_q032,gemini,A1_8R_Planning,RECORDED_COMPLETE,(astensione),,
+C,cloudbed-1_q032,gemini,A1_PAVE,RECORDED_COMPLETE,(astensione),,
+C,cloudbed-1_q032,sonnet,A0,RECORDED_COMPLETE,"container memory pressure / memory load (near the memory limit) on cartservice-0, causing slow requests",cartservice-0,
+C,cloudbed-1_q032,sonnet,A1,RECORDED_COMPLETE,container CPU saturation/throttling (CPU stress) on cartservice-0,node-6.cartservice-0 (cartservice-0 container),
+C,cloudbed-1_q032,sonnet,A1_8R,RECORDED_COMPLETE,Container CPU load (CPU saturation/throttling spike),cartservice-0 (container on node-6),
+C,cloudbed-1_q032,sonnet,A1_8R_Planning,RECORDED_COMPLETE,"Container restart / process termination (pod kill) of cartservice-0, with a startup CPU and memory transient",node-6.cartservice-0,
+C,cloudbed-1_q032,sonnet,A1_PAVE,RECORDED_COMPLETE,Container CPU throttling / CPU contention on cartservice-0 causing latency,cartservice-0,
+C,cloudbed-1_q032,haiku,A0,RECORDED_COMPLETE,"Latency degradation from request serialization or stall in cartservice-0, with possible CPU throttling contribution (low-confidence type)",cartservice-0 (CartService gRPC handling),
+C,cloudbed-1_q032,haiku,A1,RECORDED_COMPLETE,transient container-level resource pressure (memory spike with page faults and CPU throttling),node-6.cartservice-0 (container on node-6),
+C,cloudbed-1_q032,haiku,A1_8R,RECORDED_COMPLETE,"transient request-latency stall or queueing backlog in cartservice-0, possibly from CPU throttling",cartservice-0 (cartservice gRPC service on node-6),
+C,cloudbed-1_q032,haiku,A1_8R_Planning,RECORDED_COMPLETE,container-level resource saturation in cartservice-0 (CPU throttling and memory pressure) causing request latency spike,cartservice-0 container (node-6.cartservice-0),
+C,cloudbed-1_q032,haiku,A1_PAVE,RECORDED_COMPLETE,transient resource saturation (memory and CPU contention) in cartservice-0 causing request latency,cartservice-0 (container on node-6),
+C,cloudbed-1_q050,gemini,A0,RECORDED_COMPLETE,high latency / slow response time in product catalog service calls,productcatalogservice,
+C,cloudbed-1_q050,gemini,A1,RECORDED_COMPLETE,(astensione),,
+C,cloudbed-1_q050,gemini,A1_8R,RECORDED_COMPLETE,(astensione),,
+C,cloudbed-1_q050,gemini,A1_8R_Planning,RECORDED_COMPLETE,(astensione),,
+C,cloudbed-1_q050,gemini,A1_PAVE,RECORDED_COMPLETE,(astensione),,
+C,cloudbed-1_q050,sonnet,A0,RECORDED_COMPLETE,Container CPU throttling (CPU resource exhaustion/limit) on adservice2-0 causing latency,adservice2-0 (container node-6.adservice2-0),
+C,cloudbed-1_q050,sonnet,A1,RECORDED_COMPLETE,node CPU spike (high CPU load on host),node-6,
+C,cloudbed-1_q050,sonnet,A1_8R,RECORDED_COMPLETE,"node disk space consumption (transient disk usage spike), possibly with a CPU load burst",node-6,
+C,cloudbed-1_q050,sonnet,A1_8R_Planning,RECORDED_COMPLETE,Node CPU spike (CPU saturation/high CPU load) on node-6,node-6,
+C,cloudbed-1_q050,sonnet,A1_PAVE,RECORDED_COMPLETE,Node CPU stress / CPU saturation spike (user-space CPU load),node-6,
+C,cloudbed-1_q050,haiku,A0,RECORDED_COMPLETE,Latency degradation in productcatalogservice GetProduct path (cause not isolated; not CPU-quota throttling by the visible container counters),"productcatalogservice (productcatalogservice-0 on node-6, with frontend-http/checkoutservice-grpc showing downstream latency)",
+C,cloudbed-1_q050,haiku,A1,RECORDED_COMPLETE,(astensione),,
+C,cloudbed-1_q050,haiku,A1_8R,RECORDED_COMPLETE,(astensione),,
+C,cloudbed-1_q050,haiku,A1_8R_Planning,RECORDED_COMPLETE,transient resource contention (CPU and disk load spike) on node-6,node-6 host,
+C,cloudbed-1_q050,haiku,A1_PAVE,RECORDED_COMPLETE,Latency degradation from resource contention (suspected CPU saturation on node-6 affecting productcatalogservice calls),node-6 (hosting productcatalogservice-0) and the productcatalogservice-grpc call path,
+C,cloudbed-2_q026,gemini,A0,RECORDED_COMPLETE,(astensione),,
+C,cloudbed-2_q026,gemini,A1,RECORDED_COMPLETE,(astensione),,
+C,cloudbed-2_q026,gemini,A1_8R,RECORDED_COMPLETE,high cpu iowait / resource contention on host nodes,node-6 / node-5,
+C,cloudbed-2_q026,gemini,A1_8R_Planning,RECORDED_COMPLETE,(astensione),,
+C,cloudbed-2_q026,gemini,A1_PAVE,RECORDED_COMPLETE,CPU iowait and resource performance variation,node-6 / node-5,
+C,cloudbed-2_q026,sonnet,A0,RECORDED_COMPLETE,"Node memory consumption (memory pressure on node-6, early in the window)",node-6,
+C,cloudbed-2_q026,sonnet,A1,RECORDED_COMPLETE,Node disk I/O stress (disk write/space consumption spike) on node-5,node-5,
+C,cloudbed-2_q026,sonnet,A1_8R,RECORDED_COMPLETE,Container write I/O load (disk write stress causing page-cache growth and CPU throttling),recommendationservice-0 (container on node-5),
+C,cloudbed-2_q026,sonnet,A1_8R_Planning,RECORDED_COMPLETE,Container CPU throttling / CPU resource saturation (CPU limit contention),recommendationservice-0 (container on node-5),
+C,cloudbed-2_q026,sonnet,A1_PAVE,RECORDED_COMPLETE,container I/O load (file read/write stress causing page-cache growth),recommendationservice-0 (container on node-5),
+C,cloudbed-2_q026,haiku,A0,RECORDED_COMPLETE,application-level runtime exception (NullPointerException) in adservice causing partial request failure,adservice-0 (adservice-grpc service),
+C,cloudbed-2_q026,haiku,A1,RECORDED_COMPLETE,"Disk I/O latency degradation (storage I/O contention or saturation) on node-5, with secondary I/O pressure on node-6",node-5 (block storage I/O path); node-6 as secondary affected node,
+C,cloudbed-2_q026,haiku,A1_8R,RECORDED_COMPLETE,"Disk write I/O saturation or contention (storage-level bottleneck) on node-5, with similar but weaker pattern on node-6",node-5 local disk / block I/O subsystem (node-6 secondary),
+C,cloudbed-2_q026,haiku,A1_8R_Planning,RECORDED_COMPLETE,CPU quota throttling of recommendationservice containers on node-5 (container CPU limit saturation),"node-5 recommendationservice pods (recommendationservice-0, -1, -2)",
+C,cloudbed-2_q026,haiku,A1_PAVE,RECORDED_COMPLETE,Disk write I/O contention or saturation on node-5 (bursty write throughput with elevated iowait),node-5 (host block device / disk I/O path),
+C,cloudbed-2_q045,gemini,A0,RECORDED_COMPLETE,database connection failure,productcatalogservice,
+C,cloudbed-2_q045,gemini,A1,RECORDED_COMPLETE,DNS resolution timeout / DNS lookup failure,productcatalogservice,
+C,cloudbed-2_q045,gemini,A1_8R,RECORDED_COMPLETE,NullPointerException,adservice-0,
+C,cloudbed-2_q045,gemini,A1_8R_Planning,RECORDED_COMPLETE,NullPointerException,adservice-0,
+C,cloudbed-2_q045,gemini,A1_PAVE,RECORDED_COMPLETE,NullPointerException,adservice-0,
+C,cloudbed-2_q045,sonnet,A0,RECORDED_COMPLETE,"DNS resolution failure / network packet loss (UDP DNS lookup timeouts) between productcatalogservice and its TiDB backend, causing connection drops and cascading latency","productcatalogservice (productcatalogservice-1/-2 pods, DNS lookup of basic-tidb-external.tidb-cluster)",
+C,cloudbed-2_q045,sonnet,A1,RECORDED_COMPLETE,Network disruption between productcatalogservice-1 and its TiDB backend (dropped or broken database connections),productcatalogservice-1,
+C,cloudbed-2_q045,sonnet,A1_8R,RECORDED_COMPLETE,container write I/O load (disk write/filesystem stress),adservice-0 and adservice-1 containers (node-5),
+C,cloudbed-2_q045,sonnet,A1_8R_Planning,RECORDED_COMPLETE,Application exception (NullPointerException in AdService.getAdsByCategory) with CPU throttling on the adservice containers,"adservice-0 (adservice pods, node-5)",
+C,cloudbed-2_q045,sonnet,A1_PAVE,RECORDED_COMPLETE,Container CPU throttling / CPU resource exhaustion on adservice pods,adservice-0 and adservice-1 (node-5),
+C,cloudbed-2_q045,haiku,A0,RECORDED_COMPLETE,"Database backend connectivity failure (TiDB reached through DNS lookup and network timeouts, with dropped MySQL connections) causing productcatalogservice query errors and latency","productcatalogservice pods (-0, -1, -2) and their connection path to basic-tidb-external.tidb-cluster (DNS resolution via 168.254.20.10 and the TiDB/MySQL backend)",
+C,cloudbed-2_q045,haiku,A1,RECORDED_COMPLETE,"DNS resolution failure and timeout on the external TiDB database endpoint, causing productcatalog query errors and latency propagation","productcatalogservice (DNS lookup path to basic-tidb-external.tidb-cluster, via DNS server 168.254.20.10)",
+C,cloudbed-2_q045,haiku,A1_8R,RECORDED_COMPLETE,(astensione),,
+C,cloudbed-2_q045,haiku,A1_8R_Planning,RECORDED_COMPLETE,"Network or DNS resolution timeout on productcatalogservice's dependency path to the TiDB backend (basic-tidb-external.tidb-cluster), causing failed product queries",productcatalogservice (pods productcatalogservice-0 and productcatalogservice-2) and its connection to basic-tidb-external.tidb-cluster,
+C,cloudbed-2_q045,haiku,A1_PAVE,RECORDED_COMPLETE,"Intermittent downstream dependency failure: DNS resolution timeouts to the external database host, causing ProductCatalog latency and cascading timeouts",productcatalogservice-grpc (productcatalogservice-0) and its dependency on basic-tidb-external.tidb-cluster via cluster DNS,

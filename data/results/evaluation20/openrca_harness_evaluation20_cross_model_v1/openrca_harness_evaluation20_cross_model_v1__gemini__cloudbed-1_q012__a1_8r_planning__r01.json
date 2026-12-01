@@ -1,0 +1,156 @@
+{
+  "case_id": "cloudbed-1_q012",
+  "cloudbed": "cloudbed-1",
+  "error": null,
+  "evaluation20_provenance": {
+    "git_commit": "e4845e7fe9a399e10dd2db6f320dfeaeeddf3379",
+    "model_key": "gemini",
+    "model_name": "gemini-3.5-flash-lite",
+    "plan_sha256": "d390d7acd3db6931c48a64bcd35757ebadf7a7dbdb12b718c1154b45e8757342",
+    "provider": "google",
+    "provider_max_retries": 0,
+    "provider_versions": {
+      "google-genai": "2.34.0",
+      "langchain-core": "1.7.1",
+      "langchain-google-genai": "4.4.2",
+      "langgraph": "1.2.18"
+    },
+    "run_id": "openrca_harness_evaluation20_cross_model_v1__gemini__cloudbed-1_q012__a1_8r_planning__r01"
+  },
+  "evidence_sha256": "4da930aaf523ea8732c60f75ea51d6f54ca045d01ba2e5831e08e3a9ae105d18",
+  "exploration_round_limit": 4,
+  "historical_variant": "A1_VERIFY",
+  "json_status": "valid_json",
+  "max_tool_rounds": 6,
+  "max_verification_checks": 2,
+  "metrics": {
+    "duration_seconds": 30.02,
+    "end_to_end_seconds": 44.999,
+    "exploration_tool_rounds": 4,
+    "input_tokens": 23536,
+    "llm_calls": 5,
+    "output_tokens": 330,
+    "preprocessing_seconds": 14.907,
+    "token_usage_complete": true,
+    "tool_calls": 4,
+    "tool_rounds": 4,
+    "total_tokens": 23866,
+    "verification_tool_calls": 0,
+    "verification_tool_results": 0,
+    "verification_tool_rounds": 0
+  },
+  "model": "gemini-3.5-flash-lite",
+  "model_provider": "google",
+  "output_contract_mode": "v2_enforce",
+  "output_contract_v2": {
+    "chronological_order": null,
+    "contract": "openrca_v2_task_aware_v1",
+    "diagnosed_faults": 1,
+    "error": null,
+    "expected_faults": 1,
+    "extra_fields": [
+      "root cause component",
+      "root cause occurrence datetime"
+    ],
+    "required_fields": [
+      "root cause reason"
+    ],
+    "task_index": "task_2",
+    "temporal_outliers": [],
+    "timestamp_in_window": true,
+    "valid": true
+  },
+  "prediction": "{\"1\": {\"root cause occurrence datetime\": \"2022-03-20 16:00:00\", \"root cause component\": \"node-6\", \"root cause reason\": \"system disk space anomaly\"}}",
+  "query_index": 12,
+  "raw_response": "{\n  \"1\": {\n    \"root cause occurrence datetime\": \"2022-03-20 16:00:00\",\n    \"root cause component\": \"node-6\",\n    \"root cause reason\": \"system disk space anomaly\"\n  }\n}",
+  "system_prompt_sha256": "309f9b80b5073b5d476eea45f3fe065db0e2ca8ff0aec31958f4e2f6edb6f6fd",
+  "task_index": "task_2",
+  "tool_trajectory": [
+    {
+      "nome": "tool_get_node_metrics",
+      "origine": "llm",
+      "parametri": {
+        "cmdb_id": "node-6",
+        "end_unix": 1647765000,
+        "kpi_name": "system.disk.pct_usage",
+        "start_unix": 1647763200
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "call_10736749575582655833"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "origine": "llm",
+      "risposta": "Cloudbed: cloudbed-1\\nIntervallo Unix: 1647763200 - 1647765000\\nNodo: node-6\\nFiltro KPI: system.disk.pct_usage\\nRecord analizzati: 30\\nGruppi trovati: 1\\nGruppi mostrati: 1\\n\\ncmdb_id              kpi_name  campioni     media  minimo  massimo  primo_timestamp  ultimo_timestamp\n node-6 system.disk.pct_usage        30 19.086333   17.91    26.67       1647763200        1647764940",
+      "tipo": "tool_result",
+      "tool_call_id": "call_10736749575582655833"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "origine": "llm",
+      "parametri": {
+        "end_unix": 1647765000,
+        "start_unix": 1647763200
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "call_2191760632909814710"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "origine": "llm",
+      "risposta": "Intervallo Unix: 1647763200 - 1647765000\nServizi trovati: 11\nServizi mostrati: 11\n\n                   service  campioni  rr_media  sr_media  mrt_media   mrt_max\n            adservice-grpc        30     100.0     100.0   2.531530  2.711765\n            adservice-http        30     100.0     100.0   8.751736  8.912500\n          cartservice-grpc        30     100.0     100.0   1.092557  1.157580\n      checkoutservice-grpc        30     100.0     100.0  50.763673 62.366667\n      currencyservice-grpc        30     100.0     100.0   0.657930  0.745493\n         emailservice-grpc        30     100.0     100.0   1.058044  1.216667\n             frontend-http        30     100.0     100.0  47.947831 50.458270\n       paymentservice-grpc        30     100.0     100.0   1.057330  1.166667\nproductcatalogservice-grpc        30     100.0     100.0   4.122789  4.289074\nrecommendationservice-grpc        30     100.0     100.0   3.403349  3.549084\n      shippingservice-grpc        30     100.0     100.0   0.014272  0.051500",
+      "tipo": "tool_result",
+      "tool_call_id": "call_2191760632909814710"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "origine": "llm",
+      "parametri": {
+        "cmdb_id": "node-6.shippingservice2-0",
+        "end_unix": 1647765000,
+        "kpi_name": "container_memory_working_set_MB",
+        "start_unix": 1647763200
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "call_16585953898320993662"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "origine": "llm",
+      "risposta": "Intervallo Unix (secondi): 1647763200 - 1647765000\nFiltro componente: node-6.shippingservice2-0\nFiltro KPI: container_memory_working_set_MB\nRecord analizzati: 30\nGruppi componente/KPI trovati: 1\nGruppi mostrati: 1\n\n                  cmdb_id                        kpi_name  campioni     media    minimo  timestamp_minimo   massimo  timestamp_massimo  primo_valore  primo_timestamp  ultimo_valore  ultimo_timestamp\nnode-6.shippingservice2-0 container_memory_working_set_MB        30 39.654167 39.460938        1647764460 40.921875         1647763200     40.921875       1647763200      39.554688        1647764940",
+      "tipo": "tool_result",
+      "tool_call_id": "call_16585953898320993662"
+    },
+    {
+      "nome": "tool_get_logs",
+      "origine": "llm",
+      "parametri": {
+        "cmdb_id": "shippingservice2-0",
+        "end_unix": 1647765000,
+        "log_type": "service",
+        "max_rows": 50,
+        "start_unix": 1647763200
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "call_14906231559674570884"
+    },
+    {
+      "nome": "tool_get_logs",
+      "origine": "llm",
+      "risposta": "Nessun log 'service' per cmdb_id=shippingservice2-0 e keyword='None'.",
+      "tipo": "tool_result",
+      "tool_call_id": "call_14906231559674570884"
+    }
+  ],
+  "variant": "A1_8R_Planning",
+  "variant_scheme": "current",
+  "verification": {
+    "causa_verificata": false,
+    "nota": "Controlli deterministici pre-finalizzazione: nessuna verifica causale garantita.",
+    "piano": [],
+    "risposte_tool_del_planner": 0,
+    "stato_piano": "proposte_non_eseguite",
+    "tool_chiamati_dal_planner": 0,
+    "versione": "pre_finalization_verification_v1"
+  }
+}

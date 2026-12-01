@@ -1,0 +1,321 @@
+{
+  "case_id": "cloudbed-2_q031",
+  "cloudbed": "cloudbed-2",
+  "error": null,
+  "evaluation20_provenance": {
+    "git_commit": "e4845e7fe9a399e10dd2db6f320dfeaeeddf3379",
+    "model_key": "sonnet",
+    "model_name": "claude-sonnet-5-5",
+    "plan_sha256": "d390d7acd3db6931c48a64bcd35757ebadf7a7dbdb12b718c1154b45e8757342",
+    "provider": "anthropic",
+    "provider_max_retries": 0,
+    "provider_versions": {
+      "anthropic": "2.6.0",
+      "langchain-anthropic": "1.7.7",
+      "langchain-core": "1.7.1",
+      "langgraph": "1.2.18"
+    },
+    "run_id": "openrca_harness_evaluation20_cross_model_v1__sonnet__cloudbed-2_q031__a1_8r_planning__r01"
+  },
+  "evidence_sha256": "7982e34f1d9530fff00dffe1708a1ac8c95b692a193d749448cc9082b7126805",
+  "exploration_round_limit": 4,
+  "historical_variant": "A1_VERIFY",
+  "json_status": "valid_json",
+  "max_tool_rounds": 6,
+  "max_verification_checks": 2,
+  "metrics": {
+    "duration_seconds": 190.72,
+    "end_to_end_seconds": 203.734,
+    "exploration_tool_rounds": 4,
+    "input_tokens": 99354,
+    "llm_calls": 5,
+    "output_tokens": 1843,
+    "preprocessing_seconds": 12.965,
+    "token_usage_complete": true,
+    "tool_calls": 11,
+    "tool_rounds": 6,
+    "total_tokens": 101197,
+    "verification_tool_calls": 2,
+    "verification_tool_results": 2,
+    "verification_tool_rounds": 2
+  },
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "output_contract_mode": "v2_enforce",
+  "output_contract_v2": {
+    "chronological_order": null,
+    "contract": "openrca_v2_task_aware_v1",
+    "diagnosed_faults": 2,
+    "error": null,
+    "expected_faults": 2,
+    "extra_fields": [],
+    "required_fields": [
+      "root cause component"
+    ],
+    "task_index": "task_3",
+    "temporal_outliers": [],
+    "timestamp_in_window": null,
+    "valid": true
+  },
+  "prediction": "{\"1\": {\"root cause component\": \"checkoutservice-0\"}, \"2\": {\"root cause component\": \"node-5\"}}",
+  "query_index": 31,
+  "raw_response": "{\"1\": {\"root cause component\": \"checkoutservice-0\"}, \"2\": {\"root cause component\": \"node-5\"}}",
+  "system_prompt_sha256": "b6a803edafe328fa63f12177343c30cf3d30034a32a3592f4b635d84556556a0",
+  "task_index": "task_3",
+  "tool_trajectory": [
+    {
+      "nome": "tool_get_service_metrics",
+      "origine": "llm",
+      "parametri": {
+        "end_unix": 1647757800,
+        "max_rows": 40,
+        "start_unix": 1647756000
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "toolu_0166A8LpFmEsa1CLCA5MM3wf"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "origine": "llm",
+      "parametri": {
+        "end_unix": 1647757800,
+        "kpi_name": "container_cpu_usage_seconds|container_memory_working_set_MB|container_fs_reads",
+        "max_rows": 100,
+        "start_unix": 1647756000
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "toolu_01RpLwot5TZ6i56tKiBGmned"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "origine": "llm",
+      "risposta": "Intervallo Unix: 1647756000 - 1647757800\nServizi trovati: 11\nServizi mostrati: 11\n\n                   service  campioni  rr_media   sr_media  mrt_media    mrt_max\n            adservice-grpc        30     100.0  55.648494   2.311151   2.389119\n            adservice-http        30     100.0 100.000000   9.001875   9.343750\n          cartservice-grpc        30     100.0 100.000000   1.066312   1.166921\n      checkoutservice-grpc        30     100.0 100.000000  69.568275 347.083333\n      currencyservice-grpc        30     100.0 100.000000   1.750448   2.280347\n         emailservice-grpc        30     100.0 100.000000   1.053338   1.260000\n             frontend-http        30     100.0 100.000000 235.660168 943.877760\n       paymentservice-grpc        30     100.0 100.000000   0.272354   0.787500\nproductcatalogservice-grpc        30     100.0 100.000000   3.585320   3.736810\nrecommendationservice-grpc        30     100.0 100.000000 130.320803 592.663755\n      shippingservice-grpc        30     100.0 100.000000   0.015989   0.040551",
+      "tipo": "tool_result",
+      "tool_call_id": "toolu_0166A8LpFmEsa1CLCA5MM3wf"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "origine": "llm",
+      "risposta": "Intervallo Unix (secondi): 1647756000 - 1647757800\nFiltro componente: Tutti\nFiltro KPI: container_cpu_usage_seconds|container_memory_working_set_MB|container_fs_reads\nRecord analizzati: 6900\nGruppi componente/KPI trovati: 230\nGruppi mostrati: 100\n\n                  cmdb_id                            kpi_name  campioni       media     minimo  timestamp_minimo      massimo  timestamp_massimo  primo_valore  primo_timestamp  ultimo_valore  ultimo_timestamp\n       node-5.adservice-0         container_cpu_usage_seconds        30    0.193227   0.159304        1647757020     0.228525         1647757140      0.171779       1647756000       0.179144        1647757740\n       node-5.adservice-0         container_fs_reads./dev/vda        30    0.000000   0.000000        1647756000     0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\n       node-5.adservice-0        container_fs_reads./dev/vda1        30    0.000000   0.000000        1647756000     0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\n       node-5.adservice-0      container_fs_reads_MB./dev/vda        30    0.000000   0.000000        1647756000     0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\n       node-5.adservice-0 container_fs_reads_merged./dev/vda1        30    0.000000   0.000000        1647756000     0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\n       node-5.adservice-0     container_memory_working_set_MB        30  171.150326 171.125000        1647756000   171.265625         1647756540    171.125000       1647756000     171.160156        1647757740\n       node-5.adservice-1         container_cpu_usage_seconds        30    0.072339   0.053148        1647756540     0.085522         1647757500      0.075502       1647756000       0.068707        1647757740\n       node-5.adservice-1         container_fs_reads./dev/vda        30    0.000000   0.000000        1647756000     0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\n       node-5.adservice-1        container_fs_reads./dev/vda1        30    0.000000   0.000000        1647756000     0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\n       node-5.adservice-1      container_fs_reads_MB./dev/vda        30    0.000000   0.000000        1647756000     0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\n       node-5.adservice-1 container_fs_reads_merged./dev/vda1        30    0.000000   0.000000        1647756000     0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\n       node-5.adservice-1     container_memory_working_set_MB        30  135.947331 135.902344        1647757320   136.046875         1647756600    135.906250       1647756000     135.902344        1647757740\n       node-5.adservice-2         container_cpu_usage_seconds        30    0.068853   0.057226        1647756240     0.081001         1647756840      0.063245       1647756000       0.071110        1647757740\n       node-5.adservice-2        container_fs_reads./dev/vda1        30    0.000000   0.000000        1647756000     0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\n       node-5.adservice-2 container_fs_reads_merged./dev/vda1        30    0.000000   0.000000        1647756000     0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\n       node-5.adservice-2     container_memory_working_set_MB        30  133.840365 133.800781        1647757200   133.941406         1647756960    133.896484       1647756000     133.800781        1647757740\n     node-5.cartservice-0         container_cpu_usage_seconds        30    0.371924   0.303195        1647756300     0.453301         1647757200      0.346866       1647756000       0.439017        1647757740\n     node-5.cartservice-0        container_fs_reads./dev/vda1        30    0.000000   0.000000        1647756000     0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\n     node-5.cartservice-0 container_fs_reads_merged./dev/vda1        30    0.000000   0.000000        1647756000     0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\n     node-5.cartservice-0     container_memory_working_set_MB        30  116.845443 113.591797        1647756000   120.244141         1647757740    113.591797       1647756000     120.244141        1647757740\n     node-5.cartservice-1         container_cpu_usage_seconds        30    0.378027   0.318060        1647756420     0.475238         1647757500      0.330226       1647756000       0.401140        1647757740\n     node-5.cartservice-1        container_fs_reads./dev/vda1        30    0.000000   0.000000        1647756000     0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\n     node-5.cartservice-1 container_fs_reads_merged./dev/vda1        30    0.000000   0.000000        1647756000     0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\n     node-5.cartservice-1     container_memory_working_set_MB        30  118.320964 115.046875        1647756000   121.687500         1647757740    115.046875       1647756000     121.687500        1647757740\n     node-5.cartservice-2         container_cpu_usage_seconds        30    0.394512   0.316923        1647756480     0.484865         1647756840      0.390687       1647756000       0.419382        1647757740\n     node-5.cartservice-2        container_fs_reads./dev/vda1        30    0.000000   0.000000        1647756000     0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\n     node-5.cartservice-2 container_fs_reads_merged./dev/vda1        30    0.000000   0.000000        1647756000     0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\n     node-5.cartservice-2     container_memory_working_set_MB        30  121.328255 118.097656        1647756000   124.650391         1647757740    118.097656       1647756000     124.650391        1647757740\n node-5.checkoutservice-0         container_cpu_usage_seconds        30    0.731562   0.080021        1647756120     8.599781         1647756960      0.113502       1647756000       0.121593        1647757740\n node-5.checkoutservice-0         container_fs_reads./dev/vda        30 4140.533333   0.000000        1647756000 58324.000000         1647756960      0.000000       1647756000       0.000000        1647757740\n node-5.checkoutservice-0        container_fs_reads./dev/vda1        30    0.000000   0.000000        1647756000     0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\n node-5.checkoutservice-0      container_fs_reads_MB./dev/vda        30  509.624479   0.000000        1647756000  7207.562500         1647756960      0.000000       1647756000       0.000000        1647757740\n node-5.checkoutservice-0 container_fs_reads_merged./dev/vda1        30    0.000000   0.000000        1647756000     0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\n node-5.checkoutservice-0     container_memory_working_set_MB        30   32.622526  22.367188        1647756240   110.679688         1647756900     22.873047       1647756000      28.355469        1647757740\n node-5.checkoutservice-1         container_cpu_usage_seconds        30    0.376518   0.075043        1647756120     2.624793         1647756780      0.098332       1647756000       0.136113        1647757740\n node-5.checkoutservice-1         container_fs_reads./dev/vda        30 1895.733333   0.000000        1647756000 28703.000000         1647756840      0.000000       1647756000       0.000000        1647757740\n node-5.checkoutservice-1        container_fs_reads./dev/vda1        30    0.000000   0.000000        1647756000     0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\n node-5.checkoutservice-1      container_fs_reads_MB./dev/vda        30  232.146745   0.000000        1647756000  3531.591797         1647756840      0.000000       1647756000       0.000000        1647757740\n node-5.checkoutservice-1 container_fs_reads_merged./dev/vda1        30    0.000000   0.000000        1647756000     0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\n node-5.checkoutservice-1     container_memory_working_set_MB        30   29.205339  20.775391        1647756000    85.908203         1647756840     20.775391       1647756000      27.388672        1647757740\n node-5.checkoutservice-2         container_cpu_usage_seconds        30    0.367533   0.063305        1647756120     2.679563         1647756840      0.102801       1647756000       0.099285        1647757740\n node-5.checkoutservice-2         container_fs_reads./dev/vda        30 1907.800000   0.000000        1647756000 30945.500000         1647756840      0.000000       1647756000       0.000000        1647757740\n node-5.checkoutservice-2        container_fs_reads./dev/vda1        30    0.000000   0.000000        1647756000     0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\n node-5.checkoutservice-2      container_fs_reads_MB./dev/vda        30  233.846354   0.000000        1647756000  3814.640625         1647756840      0.000000       1647756000       0.000000        1647757740\n node-5.checkoutservice-2 container_fs_reads_merged./dev/vda1        30    0.000000   0.000000        1647756000     0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\n node-5.checkoutservice-2     container_memory_working_set_MB        30   28.603190  20.943359        1647756480    86.300781         1647756840     21.503906       1647756000      27.921875        1647757740\nnode-5.checkoutservice2-0         container_cpu_usage_seconds        30    0.325496   0.026936        1647756000     2.760790         1647756840      0.026936       1647756000       0.064195        1647757740\nnode-5.checkoutservice2-0         container_fs_reads./dev/vda        30 1879.333333   0.000000        1647756000 30213.500000         1647756840      0.000000       1647756000       0.000000        1647757740\nnode-5.checkoutservice2-0        container_fs_reads./dev/vda1        30    0.000000   0.000000        1647756000     0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\nnode-5.checkoutservice2-0      container_fs_reads_MB./dev/vda        30  230.295052   0.000000        1647756000  3736.503906         1647756840      0.000000       1647756000       0.000000        1647757740\nnode-5.checkoutservice2-0 container_fs_reads_merged./dev/vda1        30    0.000000   0.000000        1647756000     0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\nnode-5.checkoutservice2-0     container_memory_working_set_MB        30   33.265365  21.478516        1647756240    86.359375         1647756840     21.912109       1647756000      36.296875        1647757740\n node-5.currencyservice-0         container_cpu_usage_seconds        30    0.273275   0.176356        1647756240     0.341868         1647756900      0.203987       1647756000       0.287818        1647757740\n node-5.currencyservice-0         container_fs_reads./dev/vda        30    0.000000   0.000000        1647756000     0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\n node-5.currencyservice-0        container_fs_reads./dev/vda1        30    0.000000   0.000000        1647756000     0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\n node-5.currencyservice-0      container_fs_reads_MB./dev/vda        30    0.000000   0.000000        1647756000     0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\n node-5.currencyservice-0 container_fs_reads_merged./dev/vda1        30    0.000000   0.000000        1647756000     0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\n node-5.currencyservice-0     container_memory_working_set_MB        30   60.323633  59.828125        1647757080    60.785156         1647757740     60.453125       1647756000      60.785156        1647757740\n node-5.currencyservice-1         container_cpu_usage_seconds        30    0.282020   0.202324        1647756120     0.355165         1647756900      0.280872       1647756000       0.286038        1647757740\n node-5.currencyservice-1         container_fs_reads./dev/vda        30    0.000000   0.000000        1647756000     0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\n node-5.currencyservice-1        container_fs_reads./dev/vda1        30    0.000000   0.000000        1647756000     0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\n node-5.currencyservice-1      container_fs_reads_MB./dev/vda        30    0.000000   0.000000        1647756000     0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\n node-5.currencyservice-1 container_fs_reads_merged./dev/vda1        30    0.000000   0.000000        1647756000     0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\n node-5.currencyservice-1     container_memory_working_set_MB        30   61.842318  61.400391        1647756180    62.603516         1647756480     62.406250       1647756000      61.718750        1647757740\n node-5.currencyservice-2         container_cpu_usage_seconds        30    0.278665   0.197901        1647756240     0.345651         1647756900      0.268134       1647756000       0.306697        1647757740\n node-5.currencyservice-2         container_fs_reads./dev/vda        30    0.000000   0.000000        1647756000     0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\n node-5.currencyservice-2        container_fs_reads./dev/vda1        30    0.000000   0.000000        1647756000     0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\n node-5.currencyservice-2      container_fs_reads_MB./dev/vda        30    0.000000   0.000000        1647756000     0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\n node-5.currencyservice-2 container_fs_reads_merged./dev/vda1        30    0.000000   0.000000        1647756000     0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\n node-5.currencyservice-2     container_memory_working_set_MB        30   59.584766  59.158203        1647757020    59.978516         1647756120     59.775391       1647756000      59.822266        1647757740\n    node-5.emailservice-0         container_cpu_usage_seconds        30    0.035169   0.027951        1647756420     0.045052         1647756900      0.034767       1647756000       0.036402        1647757740\n    node-5.emailservice-0         container_fs_reads./dev/vda        30    0.000000   0.000000        1647756000     0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\n    node-5.emailservice-0        container_fs_reads./dev/vda1        30    0.000000   0.000000        1647756000     0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\n    node-5.emailservice-0      container_fs_reads_MB./dev/vda        30    0.000000   0.000000        1647756000     0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\n    node-5.emailservice-0 container_fs_reads_merged./dev/vda1        30    0.000000   0.000000        1647756000     0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\n    node-5.emailservice-0     container_memory_working_set_MB        30   54.664062  54.664062        1647756000    54.664062         1647756000     54.664062       1647756000      54.664062        1647757740\n    node-5.emailservice-1         container_cpu_usage_seconds        30    0.036606   0.025658        1647757140     0.045243         1647756780      0.038059       1647756000       0.044661        1647757740\n    node-5.emailservice-1         container_fs_reads./dev/vda        30    0.000000   0.000000        1647756000     0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\n    node-5.emailservice-1        container_fs_reads./dev/vda1        30    0.000000   0.000000        1647756000     0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\n    node-5.emailservice-1      container_fs_reads_MB./dev/vda        30    0.000000   0.000000        1647756000     0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\n    node-5.emailservice-1 container_fs_reads_merged./dev/vda1        30    0.000000   0.000000        1647756000     0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\n    node-5.emailservice-1     container_memory_working_set_MB        30   44.484375  44.484375        1647756000    44.484375         1647756000     44.484375       1647756000      44.484375        1647757740\n    node-5.emailservice-2         container_cpu_usage_seconds        30    0.035040   0.028170        1647756120     0.045522         1647756780      0.034876       1647756000       0.032959        1647757740\n    node-5.emailservice-2         container_fs_reads./dev/vda        30    0.000000   0.000000        1647756000     0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\n    node-5.emailservice-2        container_fs_reads./dev/vda1        30    0.000000   0.000000        1647756000     0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\n    node-5.emailservice-2      container_fs_reads_MB./dev/vda        30    0.000000   0.000000        1647756000     0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\n    node-5.emailservice-2 container_fs_reads_merged./dev/vda1        30    0.000000   0.000000        1647756000     0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\n    node-5.emailservice-2     container_memory_working_set_MB        30   44.695312  44.695312        1647756000    44.695312         1647756000     44.695312       1647756000      44.695312        1647757740\n   node-5.emailservice2-0         container_cpu_usage_seconds        30    0.027593   0.024216        1647756600     0.034328         1647756900      0.024337       1647756000       0.026832        1647757740\n   node-5.emailservice2-0         container_fs_reads./dev/vda        30    0.000000   0.000000        1647756000     0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\n   node-5.emailservice2-0        container_fs_reads./dev/vda1        30    0.000000   0.000000        1647756000     0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\n   node-5.emailservice2-0      container_fs_reads_MB./dev/vda        30    0.000000   0.000000        1647756000     0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\n   node-5.emailservice2-0 container_fs_reads_merged./dev/vda1        30    0.000000   0.000000        1647756000     0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\n   node-5.emailservice2-0     container_memory_working_set_MB        30   46.996615  46.992188        1647756000    47.000000         1647756780     46.992188       1647756000      47.000000        1647757740\n        node-5.frontend-0         container_cpu_usage_seconds        30    0.713498   0.473361        1647756120     0.864666         1647756900      0.760699       1647756000       0.679476        1647757740\n        node-5.frontend-0         container_fs_reads./dev/vda        30    0.000000   0.000000        1647756000     0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\n        node-5.frontend-0        container_fs_reads./dev/vda1        30    0.000000   0.000000        1647756000     0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\n        node-5.frontend-0      container_fs_reads_MB./dev/vda        30    0.000000   0.000000        1647756000     0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\n        node-5.frontend-0 container_fs_reads_merged./dev/vda1        30    0.000000   0.000000        1647756000     0.000000         1647756000      0.000000       1647756000       0.000000        1647757740\n        node-5.frontend-0     container_memory_working_set_MB        30   51.425651  51.154297        1647756780    51.714844         1647756060     51.599609       1647756000      51.642578        1647757740",
+      "tipo": "tool_result",
+      "tool_call_id": "toolu_01RpLwot5TZ6i56tKiBGmned"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "origine": "llm",
+      "parametri": {
+        "end_unix": 1647757800,
+        "kpi_name": "system.cpu.pct_usage|system.io.util|system.disk.pct_usage|system.mem.pct_usage",
+        "start_unix": 1647756000
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "toolu_01DQZcgDMoyQ3iGcH5UwGkWZ"
+    },
+    {
+      "nome": "tool_get_logs",
+      "origine": "llm",
+      "parametri": {
+        "cmdb_id": "adservice",
+        "end_unix": 1647757800,
+        "max_rows": 15,
+        "start_unix": 1647756000
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "toolu_01H2TMm6RpLgK3zPy7F8hnPn"
+    },
+    {
+      "nome": "tool_get_traces",
+      "origine": "llm",
+      "parametri": {
+        "end_unix": 1647756600,
+        "max_rows": 20,
+        "min_duration_ms": 5000,
+        "start_unix": 1647756000
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "toolu_01HBCX8FALieXsFprUHvGejQ"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "origine": "llm",
+      "risposta": "Cloudbed: cloudbed-2\\nIntervallo Unix: 1647756000 - 1647757800\\nNodo: Tutti\\nFiltro KPI: system.cpu.pct_usage|system.io.util|system.disk.pct_usage|system.mem.pct_usage\\nRecord analizzati: 720\\nGruppi trovati: 24\\nGruppi mostrati: 24\\n\\ncmdb_id              kpi_name  campioni     media  minimo  massimo  primo_timestamp  ultimo_timestamp\n node-1  system.cpu.pct_usage        30  9.610667    2.52    49.74       1647756000        1647757740\n node-1 system.disk.pct_usage        30 40.362333   40.35    40.38       1647756000        1647757740\n node-1        system.io.util        30  0.585000    0.15     1.20       1647756000        1647757740\n node-1  system.mem.pct_usage        30 73.520333   70.96    76.06       1647756000        1647757740\n node-2  system.cpu.pct_usage        30  4.343667    3.55     6.68       1647756000        1647757740\n node-2 system.disk.pct_usage        30 40.284333   40.27    40.30       1647756000        1647757740\n node-2        system.io.util        30  0.560000    0.10     0.90       1647756000        1647757740\n node-2  system.mem.pct_usage        30 57.683667   57.55    57.85       1647756000        1647757740\n node-3  system.cpu.pct_usage        30  3.570667    2.63     6.79       1647756000        1647757740\n node-3 system.disk.pct_usage        30 41.037667   41.02    41.05       1647756000        1647757740\n node-3        system.io.util        30  0.055000    0.00     0.35       1647756000        1647757740\n node-3  system.mem.pct_usage        30 55.830667   55.73    55.91       1647756000        1647757740\n node-4  system.cpu.pct_usage        30  3.944000    2.82     9.97       1647756000        1647757740\n node-4 system.disk.pct_usage        30 52.706333   52.69    52.73       1647756000        1647757740\n node-4        system.io.util        30  0.001667    0.00     0.05       1647756000        1647757740\n node-4  system.mem.pct_usage        30 53.409000   53.39    53.44       1647756000        1647757740\n node-5  system.cpu.pct_usage        30  8.410333    6.07    24.34       1647756000        1647757740\n node-5 system.disk.pct_usage        30  7.423000    7.37     7.80       1647756000        1647757740\n node-5        system.io.util        30  5.291667    0.00    50.00       1647756000        1647757740\n node-5  system.mem.pct_usage        30 25.406000   25.32    25.62       1647756000        1647757740\n node-6  system.cpu.pct_usage        30 12.637000   10.84    18.15       1647756000        1647757740\n node-6 system.disk.pct_usage        30 35.868667   35.31    40.58       1647756000        1647757740\n node-6        system.io.util        30 49.268333   48.80    49.55       1647756000        1647757740\n node-6  system.mem.pct_usage        30 31.788000   31.57    36.72       1647756000        1647757740",
+      "tipo": "tool_result",
+      "tool_call_id": "toolu_01DQZcgDMoyQ3iGcH5UwGkWZ"
+    },
+    {
+      "nome": "tool_get_logs",
+      "origine": "llm",
+      "risposta": "Intervallo Unix: 1647756000 - 1647757800\nTipo Log: service\nComponente: adservice\nFiltro: Nessuna\nRecord trovati: 37680\nRecord mostrati: 15\n\n              log_id  timestamp     cmdb_id                          log_name                                                                                                                                  value\nN8jppX8BmS57GQLkRSp7 1647756000 adservice-0 log_adservice-service_application                                                                        ar 20, 2022 6:00:00 AM io.grpc.internal.SerializingExecutor run\nO8jppX8BmS57GQLkRSqL 1647756000 adservice-0 log_adservice-service_application                                                                                 at hipstershop.AdService.access$400(AdService.java:64)\nOMjppX8BmS57GQLkRSp7 1647756000 adservice-0 log_adservice-service_application EVERE: Exception while executing runnable io.grpc.internal.ServerImpl$JumpToApplicationThreadServerStreamListener$1HalfClosed@303932c4\nOcjppX8BmS57GQLkRSqL 1647756000 adservice-0 log_adservice-service_application                                                                                                          ava.lang.NullPointerException\nOsjppX8BmS57GQLkRSqL 1647756000 adservice-0 log_adservice-service_application                                                                          at hipstershop.AdService.getAdsByCategory(AdService.java:186)\nP8jppX8BmS57GQLkRSqL 1647756000 adservice-0 log_adservice-service_application                                at io.grpc.PartialForwardingServerCallListener.onHalfClose(PartialForwardingServerCallListener.java:35)\nPMjppX8BmS57GQLkRSqL 1647756000 adservice-0 log_adservice-service_application                                                                      at hipstershop.AdService$AdServiceImpl.getAds(AdService.java:161)\nPcjppX8BmS57GQLkRSqL 1647756000 adservice-0 log_adservice-service_application                                                             at hipstershop.AdServiceGrpc$MethodHandlers.invoke(AdServiceGrpc.java:217)\nPsjppX8BmS57GQLkRSqL 1647756000 adservice-0 log_adservice-service_application                           at io.grpc.stub.ServerCalls$UnaryServerCallHandler$UnaryServerCallListener.onHalfClose(ServerCalls.java:172)\nQ8jppX8BmS57GQLkRSqL 1647756000 adservice-0 log_adservice-service_application                                        at io.grpc.internal.ServerCallImpl$ServerStreamListenerImpl.halfClosed(ServerCallImpl.java:331)\nQMjppX8BmS57GQLkRSqL 1647756000 adservice-0 log_adservice-service_application                                              at io.grpc.ForwardingServerCallListener.onHalfClose(ForwardingServerCallListener.java:23)\nQcjppX8BmS57GQLkRSqL 1647756000 adservice-0 log_adservice-service_application           at io.grpc.ForwardingServerCallListener$SimpleForwardingServerCallListener.onHalfClose(ForwardingServerCallListener.java:40)\nQsjppX8BmS57GQLkRSqL 1647756000 adservice-0 log_adservice-service_application                                                     at io.grpc.Contexts$ContextualizedServerCallListener.onHalfClose(Contexts.java:86)\nR8jppX8BmS57GQLkRSqL 1647756000 adservice-0 log_adservice-service_application                                                     at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149)\nRMjppX8BmS57GQLkRSqL 1647756000 adservice-0 log_adservice-service_application               at io.grpc.internal.ServerImpl$JumpToApplicationThreadServerStreamListener$1HalfClosed.runInContext(ServerImpl.java:817)",
+      "tipo": "tool_result",
+      "tool_call_id": "toolu_01H2TMm6RpLgK3zPy7F8hnPn"
+    },
+    {
+      "nome": "tool_get_traces",
+      "origine": "llm",
+      "risposta": "Nessuna traccia per cmdb_id=None e trace_id=None.",
+      "tipo": "tool_result",
+      "tool_call_id": "toolu_01HBCX8FALieXsFprUHvGejQ"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "origine": "llm",
+      "parametri": {
+        "cmdb_id": "node-6.*",
+        "end_unix": 1647757800,
+        "kpi_name": "container_cpu_usage_seconds|container_memory_working_set_MB",
+        "start_unix": 1647756000
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "toolu_01Ch1Aatydxr5cdttWXdQ8Mu"
+    },
+    {
+      "nome": "tool_get_traces",
+      "origine": "llm",
+      "parametri": {
+        "end_unix": 1647756600,
+        "max_rows": 20,
+        "min_duration_ms": 1000,
+        "start_unix": 1647756000
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "toolu_014RGRHopbv9mnUzMkhmkNMx"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "origine": "llm",
+      "risposta": "Nessun dato per cmdb_id=node-6.* e kpi_name=container_cpu_usage_seconds|container_memory_working_set_MB.",
+      "tipo": "tool_result",
+      "tool_call_id": "toolu_01Ch1Aatydxr5cdttWXdQ8Mu"
+    },
+    {
+      "nome": "tool_get_traces",
+      "origine": "llm",
+      "risposta": "Intervallo: 1647756000 - 1647756600\nComponente: Tutti\nTrace ID: Tutti\nDurata Minima (ms): 1000\nSpan trovati: 2842\nSpan mostrati: 20\n\n    timestamp     cmdb_id          span_id                         trace_id  duration                                        operation_name      parent_span status_code\n1647756397651 frontend2-0 15183b8bd58557a2 0e92eaff8e589c3325f0fba32c50aa62  1420.859                            hipstershop.Frontend/Recv.              NaN           0\n1647756397664 frontend2-0 20f9cafee619fb86 0e92eaff8e589c3325f0fba32c50aa62  1374.734 hipstershop.RecommendationService/ListRecommendations 15183b8bd58557a2           0\n1647756118711 frontend2-0 45da3d85784d5558 b7475b67e85e7f695ba4f360dc177b31  1353.211                            hipstershop.Frontend/Recv.              NaN           0\n1647756196468 frontend2-0 a6fe9e83efc844f0 3e984d12dd1e73a3091aebfcaf0bd41b  1346.938                            hipstershop.Frontend/Recv.              NaN           0\n1647756348454 frontend2-0 4cfc289504d36622 2322ce76d71a0baad76e32298a908ad1  1341.965                            hipstershop.Frontend/Recv.              NaN           0\n1647756097757 frontend2-0 87631e87a9ef3a1a 73a2717410c303517c593a69a4ea18c8  1340.667                            hipstershop.Frontend/Recv.              NaN           0\n1647756225470 frontend2-0 56b9f9519329aa7b 2a7353e9609086a43d3a06ef86559cfd  1337.153                            hipstershop.Frontend/Recv.              NaN           0\n1647756293582 frontend2-0 b0e6e2839e913c89 334e749f80d74d016023dd6fb77e9b9c  1335.485                            hipstershop.Frontend/Recv.              NaN           0\n1647756185133 frontend2-0 f9d8584897cbd931 160b40cd558fb07f7e0b219f7decf345  1333.924                            hipstershop.Frontend/Recv.              NaN           0\n1647756106099 frontend2-0 c90b6d4afeb98a0f 5050915014c8829d025e3d7b3e1e9901  1333.860                            hipstershop.Frontend/Recv.              NaN           0\n1647756364772 frontend2-0 705663e11d7629bf 169845afaa673c2a041f32a851ad16e5  1333.568                            hipstershop.Frontend/Recv.              NaN           0\n1647756250361 frontend2-0 542d339d24e1c0f7 4591b6e08b6f448efc6c235e88e4b8f2  1333.191                            hipstershop.Frontend/Recv.              NaN           0\n1647756231808 frontend2-0 37b96e153755eb31 ed75609f83c8c5a49e134ae4a00d6251  1333.124                            hipstershop.Frontend/Recv.              NaN           0\n1647756371107 frontend2-0 d682cf66ca3bd46a 05af899e12e56b8144fe1504c355cb54  1332.822                            hipstershop.Frontend/Recv.              NaN           0\n1647756388797 frontend2-0 68e6f72a06eca990 c0319ebef1d3aa92b0eb3fce7ae60d78  1332.427                            hipstershop.Frontend/Recv.              NaN           0\n1647756109479 frontend2-0 5e320a1958f9f149 eec5d5b2c54069aa2954a84e89b23042  1331.503                            hipstershop.Frontend/Recv.              NaN           0\n1647756088864 frontend2-0 f6835e2a052ddd14 5ed5367b0e01d5bba3a6309d2ca6d823  1329.170                            hipstershop.Frontend/Recv.              NaN           0\n1647756301761 frontend2-0 73f07802f9e8e469 2cd1c8a26a1e32166c7aaeabba792166  1328.970                            hipstershop.Frontend/Recv.              NaN           0\n1647756359739 frontend2-0 70e456ad292593da a08f921f52311686db15d67e80c3521e  1328.935                            hipstershop.Frontend/Recv.              NaN           0\n1647756280961 frontend2-0 66f48af4af2e35b6 3a7ba2448742537bdab32b210cd2f179  1327.980                            hipstershop.Frontend/Recv.              NaN           0",
+      "tipo": "tool_result",
+      "tool_call_id": "toolu_014RGRHopbv9mnUzMkhmkNMx"
+    },
+    {
+      "nome": "tool_get_traces",
+      "origine": "llm",
+      "parametri": {
+        "end_unix": 1647756600,
+        "start_unix": 1647756000,
+        "trace_id": "0e92eaff8e589c3325f0fba32c50aa62"
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "toolu_0127J22yWEVfXbhtGxEaJVxw"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "origine": "llm",
+      "parametri": {
+        "cmdb_id": "recommendationservice",
+        "end_unix": 1647757800,
+        "kpi_name": "container_cpu_usage_seconds|container_memory_working_set_MB|container_threads|container_network",
+        "start_unix": 1647756000
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "toolu_01SV1PNxLULrZazS3DbkRFmb"
+    },
+    {
+      "nome": "tool_get_traces",
+      "origine": "llm",
+      "risposta": "Intervallo: 1647756000 - 1647756600\nComponente: Tutti\nTrace ID: 0e92eaff8e589c3325f0fba32c50aa62\nDurata Minima (ms): Nessuna\nSpan trovati: 26\nSpan mostrati: 26\n\n    timestamp                  cmdb_id          span_id                         trace_id  duration                                          operation_name      parent_span status_code\n1647756397651              frontend2-0 15183b8bd58557a2 0e92eaff8e589c3325f0fba32c50aa62  1420.859                              hipstershop.Frontend/Recv.              NaN           0\n1647756397664              frontend2-0 20f9cafee619fb86 0e92eaff8e589c3325f0fba32c50aa62  1374.734   hipstershop.RecommendationService/ListRecommendations 15183b8bd58557a2           0\n1647756397665 recommendationservice2-0 8113bb1ec4132cd9 0e92eaff8e589c3325f0fba32c50aa62   584.792  /hipstershop.RecommendationService/ListRecommendations 20f9cafee619fb86           0\n1647756397665 recommendationservice2-0 f940410214c799db 0e92eaff8e589c3325f0fba32c50aa62   584.419         /hipstershop.ProductCatalogService/ListProducts 8113bb1ec4132cd9           0\n1647756399039              frontend2-0 bf6ba5199bee343e 0e92eaff8e589c3325f0fba32c50aa62     7.199            hipstershop.ProductCatalogService/GetProduct 15183b8bd58557a2           0\n1647756397651              frontend2-0 a37280ecb2b773ec 0e92eaff8e589c3325f0fba32c50aa62     6.218            hipstershop.ProductCatalogService/GetProduct 15183b8bd58557a2           0\n1647756399046              frontend2-0 d7f822bfebe73e80 0e92eaff8e589c3325f0fba32c50aa62     6.039            hipstershop.ProductCatalogService/GetProduct 15183b8bd58557a2           0\n1647756399052              frontend2-0 903bd30a7846d599 0e92eaff8e589c3325f0fba32c50aa62     5.705            hipstershop.ProductCatalogService/GetProduct 15183b8bd58557a2           0\n1647756399040 productcatalogservice2-0 e13080835d4bd9f7 0e92eaff8e589c3325f0fba32c50aa62     5.306            hipstershop.ProductCatalogService/GetProduct bf6ba5199bee343e           0\n1647756399058              frontend2-0 ea7887b9a6390fa3 0e92eaff8e589c3325f0fba32c50aa62     4.854            hipstershop.ProductCatalogService/GetProduct 15183b8bd58557a2           0\n1647756399063              frontend2-0 382581afe54bf138 0e92eaff8e589c3325f0fba32c50aa62     4.638            hipstershop.ProductCatalogService/GetProduct 15183b8bd58557a2           0\n1647756397652 productcatalogservice2-0 1e4d320a48800c83 0e92eaff8e589c3325f0fba32c50aa62     4.467            hipstershop.ProductCatalogService/GetProduct a37280ecb2b773ec           0\n1647756399047 productcatalogservice2-0 3288d1469b68102d 0e92eaff8e589c3325f0fba32c50aa62     4.013            hipstershop.ProductCatalogService/GetProduct d7f822bfebe73e80           0\n1647756399067              frontend2-0 292afdd1885ecf40 0e92eaff8e589c3325f0fba32c50aa62     3.848                            hipstershop.AdService/GetAds 15183b8bd58557a2           2\n1647756399053 productcatalogservice2-0 407eba79464e8b63 0e92eaff8e589c3325f0fba32c50aa62     3.798            hipstershop.ProductCatalogService/GetProduct 903bd30a7846d599           0\n1647756399058 productcatalogservice2-0 5419e8eca7a78406 0e92eaff8e589c3325f0fba32c50aa62     3.524            hipstershop.ProductCatalogService/GetProduct ea7887b9a6390fa3           0\n1647756399063 productcatalogservice2-0 1fd795e52e5f409c 0e92eaff8e589c3325f0fba32c50aa62     3.398            hipstershop.ProductCatalogService/GetProduct 382581afe54bf138           0\n1647756397659              frontend2-0 3f318b16d8d24577 0e92eaff8e589c3325f0fba32c50aa62     2.550                         hipstershop.CartService/GetCart 15183b8bd58557a2           0\n1647756397662              frontend2-0 b3161123320d1b3d 0e92eaff8e589c3325f0fba32c50aa62     2.315                     hipstershop.CurrencyService/Convert 15183b8bd58557a2           0\n1647756397657              frontend2-0 71c360120a8320a3 0e92eaff8e589c3325f0fba32c50aa62     2.074      hipstershop.CurrencyService/GetSupportedCurrencies 15183b8bd58557a2           0\n1647756397659       currencyservice2-0 9032bd9e386926a9 0e92eaff8e589c3325f0fba32c50aa62     0.126 grpc.hipstershop.CurrencyService/GetSupportedCurrencies 71c360120a8320a3           0\n1647756397664       currencyservice2-0 f9511343cd3bc900 0e92eaff8e589c3325f0fba32c50aa62     0.086                grpc.hipstershop.CurrencyService/Convert b3161123320d1b3d           0\n1647756398249  productcatalogservice-1 654f5ee5ff2b48f2 0e92eaff8e589c3325f0fba32c50aa62     0.026          hipstershop.ProductCatalogService/ListProducts f940410214c799db           0\n1647756399068             adservice2-0 e2098b5a872db971 0e92eaff8e589c3325f0fba32c50aa62     0.022                            hipstershop.adservice/getads 292afdd1885ecf40          OK\n1647756397660           cartservice2-0 3421d2565966e84f 0e92eaff8e589c3325f0fba32c50aa62     0.000                                                    HGET f35830a9de761d40          Ok\n1647756397660           cartservice2-0 f35830a9de761d40 0e92eaff8e589c3325f0fba32c50aa62     0.000                        /hipstershop.CartService/GetCart 3f318b16d8d24577         200",
+      "tipo": "tool_result",
+      "tool_call_id": "toolu_0127J22yWEVfXbhtGxEaJVxw"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "origine": "llm",
+      "risposta": "Nessun dato per cmdb_id=recommendationservice e kpi_name=container_cpu_usage_seconds|container_memory_working_set_MB|container_threads|container_network.",
+      "tipo": "tool_result",
+      "tool_call_id": "toolu_01SV1PNxLULrZazS3DbkRFmb"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "origine": "planner",
+      "parametri": {
+        "cmdb_id": "node-5.adservice-2",
+        "end_unix": 1647757800,
+        "start_unix": 1647756000
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "planner-check-0"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "origine": "planner",
+      "risposta": "Intervallo Unix (secondi): 1647756000 - 1647757800\nFiltro componente: node-5.adservice-2\nFiltro KPI: Nessuno\nRecord analizzati: 1800\nGruppi componente/KPI trovati: 60\nGruppi mostrati: 60\n\n           cmdb_id                                        kpi_name  campioni        media       minimo  timestamp_minimo      massimo  timestamp_massimo  primo_valore  primo_timestamp  ultimo_valore  ultimo_timestamp\nnode-5.adservice-2                       container_cpu_cfs_periods        30 1.102333e+02 9.100000e+01        1647756240 1.340000e+02         1647756840  1.050000e+02       1647756000   1.210000e+02        1647757740\nnode-5.adservice-2             container_cpu_cfs_throttled_periods        30 0.000000e+00 0.000000e+00        1647756000 0.000000e+00         1647756000  0.000000e+00       1647756000   0.000000e+00        1647757740\nnode-5.adservice-2             container_cpu_cfs_throttled_seconds        30 0.000000e+00 0.000000e+00        1647756000 0.000000e+00         1647756000  0.000000e+00       1647756000   0.000000e+00        1647757740\nnode-5.adservice-2                  container_cpu_load_average_10s        30 0.000000e+00 0.000000e+00        1647756000 0.000000e+00         1647756000  0.000000e+00       1647756000   0.000000e+00        1647757740\nnode-5.adservice-2                    container_cpu_system_seconds        30 1.566700e-02 1.000000e-02        1647756180 2.500000e-02         1647756840  1.500000e-02       1647756000   1.500000e-02        1647757740\nnode-5.adservice-2                     container_cpu_usage_seconds        30 6.885300e-02 5.722600e-02        1647756240 8.100100e-02         1647756840  6.324500e-02       1647756000   7.111000e-02        1647757740\nnode-5.adservice-2                      container_cpu_user_seconds        30 4.300000e-02 2.500000e-02        1647756240 5.500000e-02         1647756600  4.000000e-02       1647756000   5.500000e-02        1647757740\nnode-5.adservice-2                      container_file_descriptors        30 9.241667e+01 9.200000e+01        1647756300 9.300000e+01         1647756000  9.300000e+01       1647756000   9.200000e+01        1647757740\nnode-5.adservice-2                   container_fs_inodes./dev/vda1        30 0.000000e+00 0.000000e+00        1647756000 0.000000e+00         1647756000  0.000000e+00       1647756000   0.000000e+00        1647757740\nnode-5.adservice-2              container_fs_inodes_free./dev/vda1        30 0.000000e+00 0.000000e+00        1647756000 0.000000e+00         1647756000  0.000000e+00       1647756000   0.000000e+00        1647757740\nnode-5.adservice-2               container_fs_io_current./dev/vda1        30 0.000000e+00 0.000000e+00        1647756000 0.000000e+00         1647756000  0.000000e+00       1647756000   0.000000e+00        1647757740\nnode-5.adservice-2          container_fs_io_time_seconds./dev/vda1        30 0.000000e+00 0.000000e+00        1647756000 0.000000e+00         1647756000  0.000000e+00       1647756000   0.000000e+00        1647757740\nnode-5.adservice-2 container_fs_io_time_weighted_seconds./dev/vda1        30 0.000000e+00 0.000000e+00        1647756000 0.000000e+00         1647756000  0.000000e+00       1647756000   0.000000e+00        1647757740\nnode-5.adservice-2                 container_fs_limit_MB./dev/vda1        30 6.046307e+05 6.046307e+05        1647756000 6.046307e+05         1647756000  6.046307e+05       1647756000   6.046307e+05        1647757740\nnode-5.adservice-2             container_fs_read_seconds./dev/vda1        30 0.000000e+00 0.000000e+00        1647756000 0.000000e+00         1647756000  0.000000e+00       1647756000   0.000000e+00        1647757740\nnode-5.adservice-2                    container_fs_reads./dev/vda1        30 0.000000e+00 0.000000e+00        1647756000 0.000000e+00         1647756000  0.000000e+00       1647756000   0.000000e+00        1647757740\nnode-5.adservice-2             container_fs_reads_merged./dev/vda1        30 0.000000e+00 0.000000e+00        1647756000 0.000000e+00         1647756000  0.000000e+00       1647756000   0.000000e+00        1647757740\nnode-5.adservice-2             container_fs_sector_reads./dev/vda1        30 0.000000e+00 0.000000e+00        1647756000 0.000000e+00         1647756000  0.000000e+00       1647756000   0.000000e+00        1647757740\nnode-5.adservice-2            container_fs_sector_writes./dev/vda1        30 0.000000e+00 0.000000e+00        1647756000 0.000000e+00         1647756000  0.000000e+00       1647756000   0.000000e+00        1647757740\nnode-5.adservice-2                 container_fs_usage_MB./dev/vda1        30 1.054690e-01 1.054690e-01        1647756000 1.054690e-01         1647756000  1.054690e-01       1647756000   1.054690e-01        1647757740\nnode-5.adservice-2            container_fs_write_seconds./dev/vda1        30 0.000000e+00 0.000000e+00        1647756000 0.000000e+00         1647756000  0.000000e+00       1647756000   0.000000e+00        1647757740\nnode-5.adservice-2                   container_fs_writes./dev/vda1        30 0.000000e+00 0.000000e+00        1647756000 0.000000e+00         1647756000  0.000000e+00       1647756000   0.000000e+00        1647757740\nnode-5.adservice-2            container_fs_writes_merged./dev/vda1        30 0.000000e+00 0.000000e+00        1647756000 0.000000e+00         1647756000  0.000000e+00       1647756000   0.000000e+00        1647757740\nnode-5.adservice-2                             container_last_seen        30 1.647757e+09 1.647756e+09        1647756000 1.647758e+09         1647757740  1.647756e+09       1647756000   1.647758e+09        1647757740\nnode-5.adservice-2                          container_memory_cache        30 6.963200e+04 6.963200e+04        1647756000 6.963200e+04         1647756000  6.963200e+04       1647756000   6.963200e+04        1647757740\nnode-5.adservice-2                        container_memory_failcnt        30 0.000000e+00 0.000000e+00        1647756000 0.000000e+00         1647756000  0.000000e+00       1647756000   0.000000e+00        1647757740\nnode-5.adservice-2     container_memory_failures.container.pgfault        30 5.780000e+01 4.500000e+00        1647757080 4.790000e+02         1647756840  1.050000e+01       1647756000   1.000000e+01        1647757740\nnode-5.adservice-2  container_memory_failures.container.pgmajfault        30 0.000000e+00 0.000000e+00        1647756000 0.000000e+00         1647756000  0.000000e+00       1647756000   0.000000e+00        1647757740\nnode-5.adservice-2     container_memory_failures.hierarchy.pgfault        30 5.780000e+01 4.500000e+00        1647757080 4.790000e+02         1647756840  1.050000e+01       1647756000   1.000000e+01        1647757740\nnode-5.adservice-2  container_memory_failures.hierarchy.pgmajfault        30 0.000000e+00 0.000000e+00        1647756000 0.000000e+00         1647756000  0.000000e+00       1647756000   0.000000e+00        1647757740\nnode-5.adservice-2                    container_memory_mapped_file        30 3.276800e+04 3.276800e+04        1647756000 3.276800e+04         1647756000  3.276800e+04       1647756000   3.276800e+04        1647757740\nnode-5.adservice-2                   container_memory_max_usage_MB        30 1.342344e+02 1.342344e+02        1647756000 1.342344e+02         1647756000  1.342344e+02       1647756000   1.342344e+02        1647757740\nnode-5.adservice-2                            container_memory_rss        30 1.329594e+08 1.329193e+08        1647757200 1.330504e+08         1647756960  1.330115e+08       1647756000   1.329193e+08        1647757740\nnode-5.adservice-2                           container_memory_swap        30 0.000000e+00 0.000000e+00        1647756000 0.000000e+00         1647756000  0.000000e+00       1647756000   0.000000e+00        1647757740\nnode-5.adservice-2                       container_memory_usage_MB        30 1.338443e+02 1.338047e+02        1647757200 1.339453e+02         1647756960  1.339004e+02       1647756000   1.338047e+02        1647757740\nnode-5.adservice-2                 container_memory_working_set_MB        30 1.338404e+02 1.338008e+02        1647757200 1.339414e+02         1647756960  1.338965e+02       1647756000   1.338008e+02        1647757740\nnode-5.adservice-2               container_network_receive_MB.eth0        30 8.074800e-02 5.403100e-02        1647756180 5.969660e-01         1647757500  5.504400e-02       1647756000   7.072400e-02        1647757740\nnode-5.adservice-2           container_network_receive_errors.eth0        30 0.000000e+00 0.000000e+00        1647756000 0.000000e+00         1647756000  0.000000e+00       1647756000   0.000000e+00        1647757740\nnode-5.adservice-2          container_network_receive_packets.eth0        30 5.078000e+02 4.230000e+02        1647756360 5.690000e+02         1647757380  4.515000e+02       1647756000   5.630000e+02        1647757740\nnode-5.adservice-2  container_network_receive_packets_dropped.eth0        30 0.000000e+00 0.000000e+00        1647756000 0.000000e+00         1647756000  0.000000e+00       1647756000   0.000000e+00        1647757740\nnode-5.adservice-2              container_network_transmit_MB.eth0        30 5.521890e-01 5.187590e-01        1647756180 5.850040e-01         1647757740  5.283540e-01       1647756000   5.850040e-01        1647757740\nnode-5.adservice-2          container_network_transmit_errors.eth0        30 0.000000e+00 0.000000e+00        1647756000 0.000000e+00         1647756000  0.000000e+00       1647756000   0.000000e+00        1647757740\nnode-5.adservice-2         container_network_transmit_packets.eth0        30 3.656000e+02 3.105000e+02        1647756360 4.185000e+02         1647757740  3.200000e+02       1647756000   4.185000e+02        1647757740\nnode-5.adservice-2 container_network_transmit_packets_dropped.eth0        30 0.000000e+00 0.000000e+00        1647756000 0.000000e+00         1647756000  0.000000e+00       1647756000   0.000000e+00        1647757740\nnode-5.adservice-2                               container_sockets        30 7.416667e+00 7.000000e+00        1647756300 8.000000e+00         1647756000  8.000000e+00       1647756000   7.000000e+00        1647757740\nnode-5.adservice-2                       container_spec_cpu_period        30 1.000000e+05 1.000000e+05        1647756000 1.000000e+05         1647756000  1.000000e+05       1647756000   1.000000e+05        1647757740\nnode-5.adservice-2                        container_spec_cpu_quota        30 6.000000e+04 6.000000e+04        1647756000 6.000000e+04         1647756000  6.000000e+04       1647756000   6.000000e+04        1647757740\nnode-5.adservice-2                       container_spec_cpu_shares        30 4.090000e+02 4.090000e+02        1647756000 4.090000e+02         1647756000  4.090000e+02       1647756000   4.090000e+02        1647757740\nnode-5.adservice-2                  container_spec_memory_limit_MB        30 6.000000e+02 6.000000e+02        1647756000 6.000000e+02         1647756000  6.000000e+02       1647756000   6.000000e+02        1647757740\nnode-5.adservice-2      container_spec_memory_reservation_limit_MB        30 0.000000e+00 0.000000e+00        1647756000 0.000000e+00         1647756000  0.000000e+00       1647756000   0.000000e+00        1647757740\nnode-5.adservice-2             container_spec_memory_swap_limit_MB        30 6.000000e+02 6.000000e+02        1647756000 6.000000e+02         1647756000  6.000000e+02       1647756000   6.000000e+02        1647757740\nnode-5.adservice-2                    container_start_time_seconds        30 1.647523e+09 1.647523e+09        1647756000 1.647523e+09         1647756000  1.647523e+09       1647756000   1.647523e+09        1647757740\nnode-5.adservice-2                 container_tasks_state.iowaiting        30 0.000000e+00 0.000000e+00        1647756000 0.000000e+00         1647756000  0.000000e+00       1647756000   0.000000e+00        1647757740\nnode-5.adservice-2                   container_tasks_state.running        30 0.000000e+00 0.000000e+00        1647756000 0.000000e+00         1647756000  0.000000e+00       1647756000   0.000000e+00        1647757740\nnode-5.adservice-2                  container_tasks_state.sleeping        30 0.000000e+00 0.000000e+00        1647756000 0.000000e+00         1647756000  0.000000e+00       1647756000   0.000000e+00        1647757740\nnode-5.adservice-2                   container_tasks_state.stopped        30 0.000000e+00 0.000000e+00        1647756000 0.000000e+00         1647756000  0.000000e+00       1647756000   0.000000e+00        1647757740\nnode-5.adservice-2           container_tasks_state.uninterruptible        30 0.000000e+00 0.000000e+00        1647756000 0.000000e+00         1647756000  0.000000e+00       1647756000   0.000000e+00        1647757740\nnode-5.adservice-2                               container_threads        30 2.108333e+01 2.100000e+01        1647756060 2.200000e+01         1647756960  2.150000e+01       1647756000   2.100000e+01        1647757740\nnode-5.adservice-2                           container_threads_max        30 0.000000e+00 0.000000e+00        1647756000 0.000000e+00         1647756000  0.000000e+00       1647756000   0.000000e+00        1647757740\nnode-5.adservice-2           container_ulimits_soft.max_open_files        30 6.553600e+04 6.553600e+04        1647756000 6.553600e+04         1647756000  6.553600e+04       1647756000   6.553600e+04        1647757740",
+      "tipo": "tool_result",
+      "tool_call_id": "planner-check-0"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "origine": "planner",
+      "parametri": {
+        "cmdb_id": "node-5",
+        "end_unix": 1647757800,
+        "kpi_name": "system.cpu.pct_usage",
+        "start_unix": 1647756000
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "planner-check-1"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "origine": "planner",
+      "risposta": "Cloudbed: cloudbed-2\\nIntervallo Unix: 1647756000 - 1647757800\\nNodo: node-5\\nFiltro KPI: system.cpu.pct_usage\\nRecord analizzati: 30\\nGruppi trovati: 1\\nGruppi mostrati: 1\\n\\ncmdb_id             kpi_name  campioni    media  minimo  massimo  primo_timestamp  ultimo_timestamp\n node-5 system.cpu.pct_usage        30 8.410333    6.07    24.34       1647756000        1647757740",
+      "tipo": "tool_result",
+      "tool_call_id": "planner-check-1"
+    }
+  ],
+  "variant": "A1_8R_Planning",
+  "variant_scheme": "current",
+  "verification": {
+    "causa_verificata": false,
+    "nota": "Controlli deterministici pre-finalizzazione: nessuna verifica causale garantita.",
+    "piano": [
+      {
+        "arguments": {
+          "cmdb_id": "node-5.adservice-2",
+          "end_unix": 1647757800,
+          "start_unix": 1647756000
+        },
+        "candidate_index": 0,
+        "category": "container CPU load",
+        "component": "node-5.adservice-2",
+        "provenance": "regole_diagnostiche_v0.candidati_riportati[0]",
+        "rule_id": "R01",
+        "scope": "container",
+        "signal_interval_unix": [
+          1647756840,
+          1647756960
+        ],
+        "tool": "tool_get_container_metrics"
+      },
+      {
+        "arguments": {
+          "cmdb_id": "node-5",
+          "end_unix": 1647757800,
+          "kpi_name": "system.cpu.pct_usage",
+          "start_unix": 1647756000
+        },
+        "candidate_index": 11,
+        "category": "node CPU load",
+        "component": "node-5",
+        "provenance": "regole_diagnostiche_v0.candidati_riportati[11]",
+        "rule_id": "R07",
+        "scope": "node",
+        "signal_interval_unix": [
+          1647756780,
+          1647756900
+        ],
+        "tool": "tool_get_node_metrics"
+      }
+    ],
+    "risposte_tool_del_planner": 2,
+    "stato_piano": "proposte_non_eseguite",
+    "tool_chiamati_dal_planner": 2,
+    "versione": "pre_finalization_verification_v1"
+  }
+}

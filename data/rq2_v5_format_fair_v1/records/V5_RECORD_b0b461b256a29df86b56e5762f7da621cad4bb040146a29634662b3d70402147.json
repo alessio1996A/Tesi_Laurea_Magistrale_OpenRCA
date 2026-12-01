@@ -1,0 +1,94 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-1_q032",
+  "claim_sha256": "4b6cf5a13c8a5c3151572889d35ad344d5c44fffb58181bd68909af37094b47b",
+  "elapsed_seconds": 6.747,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T11:39:07Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_cause_probe_v0\",\"decision\":\"diagnosis\",\"predicted_fault_type\":\"container-level resource saturation in cartservice-0 (CPU throttling and memory pressure) causing request latency spike\",\"predicted_component\":\"cartservice-0 container (node-6.cartservice-0)\",\"confidence\":\"low\",\"evidence_ids\":[\"E005\",\"E002\",\"E006\",\"E001\"],\"alternatives\":[\"Downstream dependency latency (e.g., the cart state store) causing GetCart/AddItem calls to block, with the container's CPU and memory changes as a secondary effect\",\"Application-level stall such as garbage-collection pauses or lock contention inside the cartservice process, which would also raise memory and page-fault counters\",\"Node-6 host-level contention: E001 shows node-6 CPU, disk and ping as healthy, which argues against this but is not fully excluded because E001 is truncated\",\"Network or gRPC transport issue between frontend and cartservice, which the traces alone cannot distinguish from server-side slowness\"],\"limitations\":[\"The traces (E005) show GetCart and AddItem durations falling from about 18.9 s to about 1 s over roughly 18 s, all with status 200. This shows a latency spike, but not its cause.\",\"The container metrics (E002) show throttled periods peaking at 5 at 1647760080, and E006 shows RSS and pgfault peaks at the same timestamp. These are temporal coincidences, not a causal link; the peak values are not checked against container limits.\",\"The service logs (E004) show only the first and last 30 records of 26444 and contain no error or exception lines in the visible portion, so the failure mechanism cannot be confirmed from logs.\",\"E003 returned no logs for node-6 with no keyword filter, so there is no log evidence at the node level.\",\"Several observations are marked truncated, the middle of each was dropped by the bundler, and units_verified is false for all items, so magnitudes are not reliable.\",\"The original instruction says the failure cause is unknown, and no evidence directly ties the spike to a specific trigger such as a deploy, config change, or injected fault.\",\"The diagnosis is a low-confidence hypothesis about the component and fault class, not a verified root cause.\"]}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "fadb3712289e9a19297dee2a4daedfc9f3ee7d90dc6efac480952aa6b599dee4",
+    "text_sha256": "fadb3712289e9a19297dee2a4daedfc9f3ee7d90dc6efac480952aa6b599dee4",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1_8R_Planning",
+  "logical_model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "package_sha256": "e6ae05c975619548cb989f4e87ac040ca11f498609727b8f90093cb83e154ba0",
+    "parents": [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:haiku:A1_8R_Planning:D"
+    ],
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 6.606598,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 7214,
+            "output_token_details": {
+              "reasoning": 516
+            },
+            "output_tokens": 1251,
+            "total_tokens": 8465
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "system_prompt_sha256": "81a5800500b3fafc23af4b7643e79a3d206c3ca6c80f6924514001ec85dc2a42"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_cause_probe_v0\",\"decision\":\"diagnosis\",\"predicted_fault_type\":\"container-level resource saturation in cartservice-0 (CPU throttling and memory pressure) causing request latency spike\",\"predicted_component\":\"cartservice-0 container (node-6.cartservice-0)\",\"confidence\":\"low\",\"evidence_ids\":[\"E005\",\"E002\",\"E006\",\"E001\"],\"alternatives\":[\"Downstream dependency latency (e.g., the cart state store) causing GetCart/AddItem calls to block, with the container's CPU and memory changes as a secondary effect\",\"Application-level stall such as garbage-collection pauses or lock contention inside the cartservice process, which would also raise memory and page-fault counters\",\"Node-6 host-level contention: E001 shows node-6 CPU, disk and ping as healthy, which argues against this but is not fully excluded because E001 is truncated\",\"Network or gRPC transport issue between frontend and cartservice, which the traces alone cannot distinguish from server-side slowness\"],\"limitations\":[\"The traces (E005) show GetCart and AddItem durations falling from about 18.9 s to about 1 s over roughly 18 s, all with status 200. This shows a latency spike, but not its cause.\",\"The container metrics (E002) show throttled periods peaking at 5 at 1647760080, and E006 shows RSS and pgfault peaks at the same timestamp. These are temporal coincidences, not a causal link; the peak values are not checked against container limits.\",\"The service logs (E004) show only the first and last 30 records of 26444 and contain no error or exception lines in the visible portion, so the failure mechanism cannot be confirmed from logs.\",\"E003 returned no logs for node-6 with no keyword filter, so there is no log evidence at the node level.\",\"Several observations are marked truncated, the middle of each was dropped by the bundler, and units_verified is false for all items, so magnitudes are not reliable.\",\"The original instruction says the failure cause is unknown, and no evidence directly ties the spike to a specific trigger such as a deploy, config change, or injected fault.\",\"The diagnosis is a low-confidence hypothesis about the component and fault class, not a verified root cause.\"]}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 7214,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 1251,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:haiku:A1_8R_Planning:C",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "a2d543af2d31ecab9ddcaabae6c6ab9c0ee39123898a4f2180c96bf68da4ca30",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "C",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:haiku:A1_8R_Planning:C",
+  "started_at_utc": "2026-11-16T11:39:00Z",
+  "status": "RECORDED_COMPLETE"
+}

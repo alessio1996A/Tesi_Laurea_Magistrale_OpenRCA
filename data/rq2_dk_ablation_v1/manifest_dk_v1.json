@@ -1,0 +1,21 @@
+{
+  "K_no_cause_system_prompt_sha256": "7ffe92fab8e48230ef38e51ca8644b838a9f04788d8a7fa01c11401545446b63",
+  "ablation_version": "rq2_dk_ablation_v0",
+  "created_commit": "784277cc864eadf3ede7806f37f13af08979cfee",
+  "format_policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+  "format_version": "rq2_v5_response_normalization_v2",
+  "packages": {
+    "anthropic": "2.6.0",
+    "google-genai": "2.34.0",
+    "langchain-anthropic": "1.7.7",
+    "langchain-core": "1.7.1",
+    "langchain-google-genai": "4.4.2",
+    "langgraph": "1.2.18"
+  },
+  "plan_preview_sha256": "ddba5cd92795e92e196d69cd5cc13df85eec91e9c18913561356f268127deec7",
+  "protocol": "rq2_dk_ablation_matrix_v0",
+  "python": "3.13.18",
+  "retry_max_attempts": 2,
+  "retry_policy": "rq2_v5_one_transport_retry_v1",
+  "source_namespace": "data/rq2_v5_format_fair_v1"
+}

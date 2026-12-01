@@ -1,0 +1,95 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-2_q045",
+  "claim_sha256": "bff6153ddfbfd2359f41a9e046f7b7ecfd9c0035b91abc791a83305ed6ccb65c",
+  "elapsed_seconds": 8.56,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T12:58:11Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Unverified hypothesis: DNS resolution or network timeout on productcatalogservice's dependency path to the TiDB backend (basic-tidb-external.tidb-cluster), with frontend-http latency as a downstream symptom. Not confirmed; the probe's own confidence is medium and it names several competing alternatives.\",\"rule_name\":null,\"scope\":null,\"evidence_ids\":[\"E001\",\"E002\",\"E004\",\"E005\",\"E006\",\"E007\",\"E008\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Units are unverified for every observed KPI and service metric (units_verified=false in all evidence), so no threshold can be justified without inventing units.\",\"The window contains only two productcatalogservice-0 log records and five total 'i/o timeout' records (E007, E008), and their frequency relative to total traffic is unknown, so no count-based condition can be calibrated.\",\"The TiDB side (basic-tidb-external pods, database metrics, cluster DNS server logs) was not queried, so DNS and database causes cannot be separated.\",\"The keyword-based and cmdb_id-based queries for productcatalogservice returned no data (E004, E005), so no service-level container or log series is available to align with the service-metric degradation.\",\"Any candidate rule would rest on the unverified model cause probe, which is not ground truth.\"],\"counterexamples\":[\"productcatalogservice-grpc success-rate dip (E001, sr_media 96.39) could come from a cause other than DNS timeouts, such as backend slowness that does not produce resolver errors; the observed evidence does not exclude this.\",\"Sparse DNS i/o timeout warnings (E007, E008) may be incidental background noise rather than the cause of the latency spike; a high-latency window without such warnings would weaken the hypothesis.\",\"The frontend-http maximum response time (E001) may be caused by a different downstream service, so productcatalogservice alone is not established as the source.\",\"Node-5 TCP retransmission stayed flat (E002, system.tcp.retrans_pct 0.01), which weakly argues against node-level packet loss but does not rule out DNS-path issues on other nodes.\"],\"limitations\":[\"Only one window (1647820800 to 1647822600) was observed; no baseline or comparison window exists to show the fault is abnormal.\",\"Several tool outputs were truncated (E002, E003, E006, E009, E010, E011), so middle portions were not seen.\",\"Time alignment between the DNS timeout log timestamps (1647821918 to 1647821995) and the service-metric degradation was not demonstrated; the cause-effect link is inferred, not measured.\",\"E006 showed zero CFS throttling for productcatalogservice-0, which argues against CPU saturation, but other productcatalogservice pods (for example productcatalogservice-2) were not queried for container metrics.\",\"The probe's predicted component and fault type were produced by the model and have not been verified against the observations.\"],\"pseudocode\":null}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "79ddfa7da7f7ea45f01de92dc7827191c8366e2fdff459c60667638b5fa3aeb4",
+    "text_sha256": "79ddfa7da7f7ea45f01de92dc7827191c8366e2fdff459c60667638b5fa3aeb4",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1_8R_Planning",
+  "logical_model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "package_sha256": "78b1f25e0fc61bc66d17643f4494ed7dbb84af1917af40771ff14679aa28224b",
+    "parents": [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:haiku:A1_8R_Planning:C",
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:haiku:A1_8R_Planning:D"
+    ],
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 8.442744,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 11446,
+            "output_token_details": {
+              "reasoning": 739
+            },
+            "output_tokens": 1762,
+            "total_tokens": 13208
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "system_prompt_sha256": "0935e2b7232715b623bb174f0a059387659f8d9bc7939804c8a372d8aa27ba71"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Unverified hypothesis: DNS resolution or network timeout on productcatalogservice's dependency path to the TiDB backend (basic-tidb-external.tidb-cluster), with frontend-http latency as a downstream symptom. Not confirmed; the probe's own confidence is medium and it names several competing alternatives.\",\"rule_name\":null,\"scope\":null,\"evidence_ids\":[\"E001\",\"E002\",\"E004\",\"E005\",\"E006\",\"E007\",\"E008\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Units are unverified for every observed KPI and service metric (units_verified=false in all evidence), so no threshold can be justified without inventing units.\",\"The window contains only two productcatalogservice-0 log records and five total 'i/o timeout' records (E007, E008), and their frequency relative to total traffic is unknown, so no count-based condition can be calibrated.\",\"The TiDB side (basic-tidb-external pods, database metrics, cluster DNS server logs) was not queried, so DNS and database causes cannot be separated.\",\"The keyword-based and cmdb_id-based queries for productcatalogservice returned no data (E004, E005), so no service-level container or log series is available to align with the service-metric degradation.\",\"Any candidate rule would rest on the unverified model cause probe, which is not ground truth.\"],\"counterexamples\":[\"productcatalogservice-grpc success-rate dip (E001, sr_media 96.39) could come from a cause other than DNS timeouts, such as backend slowness that does not produce resolver errors; the observed evidence does not exclude this.\",\"Sparse DNS i/o timeout warnings (E007, E008) may be incidental background noise rather than the cause of the latency spike; a high-latency window without such warnings would weaken the hypothesis.\",\"The frontend-http maximum response time (E001) may be caused by a different downstream service, so productcatalogservice alone is not established as the source.\",\"Node-5 TCP retransmission stayed flat (E002, system.tcp.retrans_pct 0.01), which weakly argues against node-level packet loss but does not rule out DNS-path issues on other nodes.\"],\"limitations\":[\"Only one window (1647820800 to 1647822600) was observed; no baseline or comparison window exists to show the fault is abnormal.\",\"Several tool outputs were truncated (E002, E003, E006, E009, E010, E011), so middle portions were not seen.\",\"Time alignment between the DNS timeout log timestamps (1647821918 to 1647821995) and the service-metric degradation was not demonstrated; the cause-effect link is inferred, not measured.\",\"E006 showed zero CFS throttling for productcatalogservice-0, which argues against CPU saturation, but other productcatalogservice pods (for example productcatalogservice-2) were not queried for container metrics.\",\"The probe's predicted component and fault type were produced by the model and have not been verified against the observations.\"],\"pseudocode\":null}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 11446,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 1762,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:haiku:A1_8R_Planning:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "43a23424aef3e0571a1f93881e59e0a9f38214dc9620ec0f4652d5319917467a",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:haiku:A1_8R_Planning:K",
+  "started_at_utc": "2026-11-16T12:58:02Z",
+  "status": "RECORDED_COMPLETE"
+}

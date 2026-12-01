@@ -1,0 +1,94 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-2_q026",
+  "claim_sha256": "0030e1f9eddbec1a1967a98b16b9a9ee5312503155fee22c96c5f0e3f1d749f5",
+  "elapsed_seconds": 9.656,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-18T09:42:52Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\n  \"schema_version\": \"rq2_candidate_rule_v0\",\n  \"status\": \"insufficient_evidence\",\n  \"hypothesized_fault_type\": null,\n  \"rule_name\": null,\n  \"scope\": \"node-5.recommendationservice-0 (cloudbed-2), window 1647785400-1647786600. Observed only; not a verified diagnosis.\",\n  \"evidence_ids\": [\"E001\", \"E003\", \"E004\"],\n  \"required_signals\": [],\n  \"conditions\": [],\n  \"combination\": null,\n  \"abstain_when\": [\n    \"No fault-free baseline for the same component and KPIs is available, so no deviation threshold can be justified from the data.\",\n    \"Units are unverified (units_verified=false for all evidence), so no numeric threshold can be tied to a unit.\",\n    \"It is unclear whether container_fs_writes_MB and container_cpu_usage_seconds are cumulative counters or rates. A threshold on the raw value could be meaningless.\",\n    \"E001 is truncated in the middle, so many KPI groups (about 64 groups, only part shown) were not inspected.\",\n    \"Other components or services were not compared, so the pattern cannot be shown to be specific to recommendationservice-0.\"\n  ],\n  \"counterexamples\": [\n    \"Legitimate load or a batch job on recommendationservice-0 could cause the same simultaneous rise in CPU usage, fs writes and page cache without any fault.\",\n    \"If fs_writes and cpu_usage_seconds are monotonic cumulative counters, their rise to the last sample (1647786000) is expected and says nothing about a fault.\",\n    \"Node-level CPU (max 16.87) and io.w_s (max 279) show only modest changes, which argues against a node-wide resource fault. Nothing in the evidence rules out a benign workload change.\"\n  ],\n  \"limitations\": [\n    \"Observed pattern: for recommendationservice-0, cpu usage, fs writes and memory cache all reach their maxima at about 1647786000 (E003). CFS throttling and memory usage also peak around 1647786300-1647786480 (E001). This is correlation only, with no causal link and no onset time established.\",\n    \"The service-level metrics query (E002) returned nothing, so there is no request, latency or error evidence of impact.\",\n    \"The sampling interval is coarse (about 60-120 s), and E003 covers only a 360 s sub-window.\",\n    \"Any threshold would have to be invented. The only numbers available are the observed extremes from a single incident, with no normal-behaviour distribution.\",\n    \"No trace or log evidence is available.\"\n  ],\n  \"pseudocode\": null\n}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "ef84dc3f5c744550f7e739c172d0646f8689c0d2aeaff8441b65b224b3b7b012",
+    "text_sha256": "ef84dc3f5c744550f7e739c172d0646f8689c0d2aeaff8441b65b224b3b7b012",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1_8R",
+  "logical_model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_dk_ablation_matrix_v0",
+  "provenance": {
+    "package_sha256": "b5db950237c3d47399331c6f19fad0a4c2b01fb4bd9f208240be4bf6397017fb",
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 9.600869,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 3845,
+            "output_token_details": {
+              "reasoning": 346
+            },
+            "output_tokens": 1224,
+            "total_tokens": 5069
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "source_d_record_sha256": "33c3141e9e7028c6cf877cee37e5abc8e7f3269516c96a0ac43002ab82f05f82",
+    "source_namespace": "data/rq2_v5_format_fair_v1",
+    "system_prompt_sha256": "7ffe92fab8e48230ef38e51ca8644b838a9f04788d8a7fa01c11401545446b63",
+    "variant": "K_NO_CAUSE"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\n  \"schema_version\": \"rq2_candidate_rule_v0\",\n  \"status\": \"insufficient_evidence\",\n  \"hypothesized_fault_type\": null,\n  \"rule_name\": null,\n  \"scope\": \"node-5.recommendationservice-0 (cloudbed-2), window 1647785400-1647786600. Observed only; not a verified diagnosis.\",\n  \"evidence_ids\": [\"E001\", \"E003\", \"E004\"],\n  \"required_signals\": [],\n  \"conditions\": [],\n  \"combination\": null,\n  \"abstain_when\": [\n    \"No fault-free baseline for the same component and KPIs is available, so no deviation threshold can be justified from the data.\",\n    \"Units are unverified (units_verified=false for all evidence), so no numeric threshold can be tied to a unit.\",\n    \"It is unclear whether container_fs_writes_MB and container_cpu_usage_seconds are cumulative counters or rates. A threshold on the raw value could be meaningless.\",\n    \"E001 is truncated in the middle, so many KPI groups (about 64 groups, only part shown) were not inspected.\",\n    \"Other components or services were not compared, so the pattern cannot be shown to be specific to recommendationservice-0.\"\n  ],\n  \"counterexamples\": [\n    \"Legitimate load or a batch job on recommendationservice-0 could cause the same simultaneous rise in CPU usage, fs writes and page cache without any fault.\",\n    \"If fs_writes and cpu_usage_seconds are monotonic cumulative counters, their rise to the last sample (1647786000) is expected and says nothing about a fault.\",\n    \"Node-level CPU (max 16.87) and io.w_s (max 279) show only modest changes, which argues against a node-wide resource fault. Nothing in the evidence rules out a benign workload change.\"\n  ],\n  \"limitations\": [\n    \"Observed pattern: for recommendationservice-0, cpu usage, fs writes and memory cache all reach their maxima at about 1647786000 (E003). CFS throttling and memory usage also peak around 1647786300-1647786480 (E001). This is correlation only, with no causal link and no onset time established.\",\n    \"The service-level metrics query (E002) returned nothing, so there is no request, latency or error evidence of impact.\",\n    \"The sampling interval is coarse (about 60-120 s), and E003 covers only a 360 s sub-window.\",\n    \"Any threshold would have to be invented. The only numbers available are the observed extremes from a single incident, with no normal-behaviour distribution.\",\n    \"No trace or log evidence is available.\"\n  ],\n  \"pseudocode\": null\n}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 3845,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 1224,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:sonnet:A1_8R:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "99c93c8a9a01ec36e51f2b0576188bc75455915f31756c741718cb58f3eb2114",
+  "runner_version": "rq2_dk_ablation_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "784277cc864eadf3ede7806f37f13af08979cfee",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:sonnet:A1_8R:K",
+  "started_at_utc": "2026-11-18T09:42:43Z",
+  "status": "RECORDED_COMPLETE"
+}

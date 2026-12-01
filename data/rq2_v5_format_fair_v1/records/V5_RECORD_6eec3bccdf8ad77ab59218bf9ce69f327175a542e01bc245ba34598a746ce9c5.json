@@ -1,0 +1,355 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-2_q026",
+  "claim_sha256": "42dc7d356ec53ad1b3dc677141943600bb7112cda299590ad08c8648737cccac",
+  "elapsed_seconds": 56.066,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T12:15:38Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"1\": {\"root cause occurrence datetime\": \"2022-03-20 22:19:00\"}}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "05f3f7d0852ce4237675b406189c297d54418b642e8e7aeba10a7859a2e6ad19",
+    "text_sha256": "05f3f7d0852ce4237675b406189c297d54418b642e8e7aeba10a7859a2e6ad19",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1_PAVE",
+  "logical_model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "max_tool_rounds": 6,
+    "max_verification_checks": 2,
+    "output_contract_mode": "v2_enforce",
+    "recursion_limit": 30,
+    "retry": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "elapsed_seconds": 56.036,
+          "error_message_sha256": null,
+          "error_type": null,
+          "stage_meter": {
+            "cost_estimate_usd_not_invoice": "UNKNOWN",
+            "input_tokens_observed": 54785,
+            "observed_model_requests": 4,
+            "output_tokens_observed": 1422,
+            "schema": "rq2_v2_unified_stage_meter_v0",
+            "usage_complete": true,
+            "usd_hard_cap_guaranteed": false
+          },
+          "status": "RECORDED_COMPLETE"
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    }
+  },
+  "receipt": {
+    "artifact": {
+      "d_final_text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_d_final_text_meta_v0",
+        "text_blocks": 1
+      },
+      "diagnostic_run": {
+        "case_id": "cloudbed-2_q026",
+        "cloudbed": "cloudbed-2",
+        "error": null,
+        "evidence_sha256": "98f6c599c0154704c79e1aa102b7974bb2a2ddcd9735f69d485e1bd5a6d053a9",
+        "exploration_round_limit": 4,
+        "historical_variant": "A1_VERIFY_ST",
+        "json_status": "valid_json",
+        "max_tool_rounds": 6,
+        "max_verification_checks": 2,
+        "metrics": {
+          "duration_seconds": 42.88,
+          "end_to_end_seconds": 56.026,
+          "exploration_tool_rounds": 2,
+          "input_tokens": 54785,
+          "llm_calls": 4,
+          "output_tokens": 1422,
+          "preprocessing_seconds": 13.109,
+          "token_usage_complete": true,
+          "tool_calls": 6,
+          "tool_rounds": 4,
+          "total_tokens": 56207,
+          "verification_tool_calls": 2,
+          "verification_tool_results": 2,
+          "verification_tool_rounds": 2
+        },
+        "model": "claude-sonnet-5-5",
+        "model_provider": "anthropic",
+        "output_contract_mode": "v2_enforce",
+        "output_contract_v2": {
+          "chronological_order": null,
+          "contract": "openrca_v2_task_aware_v1",
+          "diagnosed_faults": 1,
+          "error": null,
+          "expected_faults": 1,
+          "extra_fields": [],
+          "required_fields": [
+            "root cause occurrence datetime"
+          ],
+          "task_index": "task_1",
+          "temporal_outliers": [],
+          "timestamp_in_window": true,
+          "valid": true
+        },
+        "prediction": "{\"1\": {\"root cause occurrence datetime\": \"2022-03-20 22:19:00\"}}",
+        "query_index": 26,
+        "raw_response": "{\"1\": {\"root cause occurrence datetime\": \"2022-03-20 22:19:00\"}}",
+        "structural_temporal_context": {
+          "candidati_omessi_dal_report_regole": 0,
+          "causa_verificata": false,
+          "famiglie_potenzialmente_confrontabili": [
+            "cpu",
+            "memory",
+            "read_io"
+          ],
+          "nota": "Associazioni lessicali nodo-container e ordine dei segnali; non rappresentano una topologia di servizi verificata, un percorso di propagazione o una prova causale. L'assenza di una coppia non esclude un guasto.",
+          "propagazione_verificata": false,
+          "relazioni": [
+            {
+              "container": "node-5.recommendationservice-0",
+              "delta_secondi_container_meno_nodo": 60,
+              "famiglia": "cpu",
+              "host": "node-5",
+              "ordine_osservato": "segnali_quasi_contemporanei",
+              "provenienza": [
+                "regole_diagnostiche_v0.candidati_riportati[8]",
+                "regole_diagnostiche_v0.candidati_riportati[0]"
+              ],
+              "regola_container": "R01",
+              "regola_nodo": "R07"
+            },
+            {
+              "container": "node-5.recommendationservice-1",
+              "delta_secondi_container_meno_nodo": 60,
+              "famiglia": "cpu",
+              "host": "node-5",
+              "ordine_osservato": "segnali_quasi_contemporanei",
+              "provenienza": [
+                "regole_diagnostiche_v0.candidati_riportati[8]",
+                "regole_diagnostiche_v0.candidati_riportati[1]"
+              ],
+              "regola_container": "R01",
+              "regola_nodo": "R07"
+            },
+            {
+              "container": "node-5.recommendationservice-2",
+              "delta_secondi_container_meno_nodo": 60,
+              "famiglia": "cpu",
+              "host": "node-5",
+              "ordine_osservato": "segnali_quasi_contemporanei",
+              "provenienza": [
+                "regole_diagnostiche_v0.candidati_riportati[8]",
+                "regole_diagnostiche_v0.candidati_riportati[2]"
+              ],
+              "regola_container": "R01",
+              "regola_nodo": "R07"
+            }
+          ],
+          "relazioni_omesse_per_budget": 0,
+          "stato": "relazioni_osservate",
+          "totale_relazioni": 3,
+          "versione": "structural_temporal_context_v1"
+        },
+        "structural_temporal_context_sha256": "66e91b2b15d97692710df24b7487ca3fb2a5bed8999d4d08968779b661c14826",
+        "system_prompt_sha256": "a4881d163ec88c3d34dd5cae39383987d3a13884dabeb9d6e3c0177c0255dc6b",
+        "task_index": "task_1",
+        "tool_trajectory": [
+          {
+            "nome": "tool_get_container_metrics",
+            "origine": "llm",
+            "parametri": {
+              "cmdb_id": "recommendationservice-0",
+              "end_unix": 1647786600,
+              "kpi_name": "cpu|threads|mem",
+              "start_unix": 1647784800
+            },
+            "tipo": "tool_call",
+            "tool_call_id": "toolu_01CbkpkohFmb6NykrWyXVTzr"
+          },
+          {
+            "nome": "tool_get_service_metrics",
+            "origine": "llm",
+            "parametri": {
+              "end_unix": 1647786600,
+              "service_name": "recommendationservice",
+              "start_unix": 1647784800
+            },
+            "tipo": "tool_call",
+            "tool_call_id": "toolu_01Ti74NBTctCZ784uBwsZ9wT"
+          },
+          {
+            "nome": "tool_get_container_metrics",
+            "origine": "llm",
+            "risposta": "Intervallo Unix (secondi): 1647784800 - 1647786600\nFiltro componente: recommendationservice-0\nFiltro KPI: cpu|threads|mem\nRecord analizzati: 810\nGruppi componente/KPI trovati: 27\nGruppi mostrati: 27\n\n                       cmdb_id                                       kpi_name  campioni        media       minimo  timestamp_minimo      massimo  timestamp_massimo  primo_valore  primo_timestamp  ultimo_valore  ultimo_timestamp\nnode-5.recommendationservice-0                      container_cpu_cfs_periods        30 2.200000e+02 7.650000e+01        1647784800 5.870000e+02         1647786300  7.650000e+01       1647784800   9.350000e+01        1647786540\nnode-5.recommendationservice-0            container_cpu_cfs_throttled_periods        30 3.363333e+01 0.000000e+00        1647784800 1.260000e+02         1647786300  0.000000e+00       1647784800   0.000000e+00        1647786540\nnode-5.recommendationservice-0            container_cpu_cfs_throttled_seconds        30 1.356811e+00 0.000000e+00        1647784800 1.302786e+01         1647786480  0.000000e+00       1647784800   0.000000e+00        1647786540\nnode-5.recommendationservice-0                 container_cpu_load_average_10s        30 0.000000e+00 0.000000e+00        1647784800 0.000000e+00         1647784800  0.000000e+00       1647784800   0.000000e+00        1647786540\nnode-5.recommendationservice-0                   container_cpu_system_seconds        30 2.289333e+00 5.000000e-03        1647786540 9.100000e+00         1647786300  1.000000e-02       1647784800   5.000000e-03        1647786540\nnode-5.recommendationservice-0                    container_cpu_usage_seconds        30 2.618719e+00 6.931500e-02        1647784800 9.864016e+00         1647786300  6.931500e-02       1647784800   8.887600e-02        1647786540\nnode-5.recommendationservice-0                     container_cpu_user_seconds        30 1.441670e-01 5.000000e-02        1647784800 1.835000e+00         1647786480  5.000000e-02       1647784800   7.000000e-02        1647786540\nnode-5.recommendationservice-0                         container_memory_cache        30 2.382247e+08 3.255910e+07        1647784800 8.239698e+08         1647786000  3.255910e+07       1647784800   5.501747e+07        1647786540\nnode-5.recommendationservice-0                       container_memory_failcnt        30 2.080138e+05 0.000000e+00        1647784800 1.047358e+06         1647786480  0.000000e+00       1647784800   1.047358e+06        1647786540\nnode-5.recommendationservice-0    container_memory_failures.container.pgfault        30 8.628600e+03 0.000000e+00        1647784800 1.067225e+05         1647786480  0.000000e+00       1647784800   0.000000e+00        1647786540\nnode-5.recommendationservice-0 container_memory_failures.container.pgmajfault        30 1.433333e+00 0.000000e+00        1647784800 9.500000e+00         1647786480  0.000000e+00       1647784800   0.000000e+00        1647786540\nnode-5.recommendationservice-0    container_memory_failures.hierarchy.pgfault        30 8.628600e+03 0.000000e+00        1647784800 1.067225e+05         1647786480  0.000000e+00       1647784800   0.000000e+00        1647786540\nnode-5.recommendationservice-0 container_memory_failures.hierarchy.pgmajfault        30 1.433333e+00 0.000000e+00        1647784800 9.500000e+00         1647786480  0.000000e+00       1647784800   0.000000e+00        1647786540\nnode-5.recommendationservice-0                   container_memory_mapped_file        30 1.024819e+07 1.024819e+07        1647784800 1.024819e+07         1647784800  1.024819e+07       1647784800   1.024819e+07        1647786540\nnode-5.recommendationservice-0                  container_memory_max_usage_MB        30 3.535339e+02 8.030078e+01        1647784800 9.000000e+02         1647786000  8.030078e+01       1647784800   9.000000e+02        1647786540\nnode-5.recommendationservice-0                           container_memory_rss        30 5.046634e+07 3.904307e+07        1647784800 8.217395e+07         1647786420  3.904307e+07       1647784800   3.904307e+07        1647786540\nnode-5.recommendationservice-0                          container_memory_swap        30 0.000000e+00 0.000000e+00        1647784800 0.000000e+00         1647784800  0.000000e+00       1647784800   0.000000e+00        1647786540\nnode-5.recommendationservice-0                      container_memory_usage_MB        30 2.953174e+02 8.008594e+01        1647784800 8.999941e+02         1647786300  8.008594e+01       1647784800   1.160469e+02        1647786540\nnode-5.recommendationservice-0                container_memory_working_set_MB        30 9.164128e+01 5.937109e+01        1647784800 1.705156e+02         1647786420  5.937109e+01       1647784800   1.160469e+02        1647786540\nnode-5.recommendationservice-0                      container_spec_cpu_period        30 1.000000e+05 1.000000e+05        1647784800 1.000000e+05         1647784800  1.000000e+05       1647784800   1.000000e+05        1647786540\nnode-5.recommendationservice-0                       container_spec_cpu_quota        30 4.000000e+04 4.000000e+04        1647784800 4.000000e+04         1647784800  4.000000e+04       1647784800   4.000000e+04        1647786540\nnode-5.recommendationservice-0                      container_spec_cpu_shares        30 2.040000e+02 2.040000e+02        1647784800 2.040000e+02         1647784800  2.040000e+02       1647784800   2.040000e+02        1647786540\nnode-5.recommendationservice-0                 container_spec_memory_limit_MB        30 9.000000e+02 9.000000e+02        1647784800 9.000000e+02         1647784800  9.000000e+02       1647784800   9.000000e+02        1647786540\nnode-5.recommendationservice-0     container_spec_memory_reservation_limit_MB        30 0.000000e+00 0.000000e+00        1647784800 0.000000e+00         1647784800  0.000000e+00       1647784800   0.000000e+00        1647786540\nnode-5.recommendationservice-0            container_spec_memory_swap_limit_MB        30 9.000000e+02 9.000000e+02        1647784800 9.000000e+02         1647784800  9.000000e+02       1647784800   9.000000e+02        1647786540\nnode-5.recommendationservice-0                              container_threads        30 2.061667e+01 1.700000e+01        1647784800 3.100000e+01         1647786240  1.700000e+01       1647784800   1.700000e+01        1647786540\nnode-5.recommendationservice-0                          container_threads_max        30 0.000000e+00 0.000000e+00        1647784800 0.000000e+00         1647784800  0.000000e+00       1647784800   0.000000e+00        1647786540",
+            "tipo": "tool_result",
+            "tool_call_id": "toolu_01CbkpkohFmb6NykrWyXVTzr"
+          },
+          {
+            "nome": "tool_get_service_metrics",
+            "origine": "llm",
+            "risposta": "Nessuna metrica trovata per il servizio recommendationservice.",
+            "tipo": "tool_result",
+            "tool_call_id": "toolu_01Ti74NBTctCZ784uBwsZ9wT"
+          },
+          {
+            "nome": "tool_get_container_metrics",
+            "origine": "llm",
+            "parametri": {
+              "cmdb_id": "node-5.recommendationservice-0",
+              "end_unix": 1647786060,
+              "kpi_name": "memory_usage_MB|memory_cache|cpu_usage_seconds",
+              "start_unix": 1647785700
+            },
+            "tipo": "tool_call",
+            "tool_call_id": "toolu_01P5T9qB9T1uygXBs2ofHqaE"
+          },
+          {
+            "nome": "tool_get_node_metrics",
+            "origine": "llm",
+            "parametri": {
+              "cmdb_id": "node-5",
+              "end_unix": 1647786120,
+              "kpi_name": "io.w_s|iowait|disk.used|mem.used",
+              "start_unix": 1647785700
+            },
+            "tipo": "tool_call",
+            "tool_call_id": "toolu_017QXhSFQoUypPddn1xEZFd4"
+          },
+          {
+            "nome": "tool_get_container_metrics",
+            "origine": "llm",
+            "risposta": "Intervallo Unix (secondi): 1647785700 - 1647786060\nFiltro componente: node-5.recommendationservice-0\nFiltro KPI: memory_usage_MB|memory_cache|cpu_usage_seconds\nRecord analizzati: 18\nGruppi componente/KPI trovati: 3\nGruppi mostrati: 3\n\n                       cmdb_id                    kpi_name  campioni        media       minimo  timestamp_minimo      massimo  timestamp_massimo  primo_valore  primo_timestamp  ultimo_valore  ultimo_timestamp\nnode-5.recommendationservice-0 container_cpu_usage_seconds         6 9.991880e-01 7.643200e-02        1647785820 5.551415e+00         1647786000  7.867400e-02       1647785700   5.551415e+00        1647786000\nnode-5.recommendationservice-0      container_memory_cache         6 1.644609e+08 3.255910e+07        1647785700 8.239698e+08         1647786000  3.255910e+07       1647785700   8.239698e+08        1647786000\nnode-5.recommendationservice-0   container_memory_usage_MB         6 2.167334e+02 8.009375e+01        1647785700 8.999316e+02         1647786000  8.009375e+01       1647785700   8.999316e+02        1647786000",
+            "tipo": "tool_result",
+            "tool_call_id": "toolu_01P5T9qB9T1uygXBs2ofHqaE"
+          },
+          {
+            "nome": "tool_get_node_metrics",
+            "origine": "llm",
+            "risposta": "Cloudbed: cloudbed-2\\nIntervallo Unix: 1647785700 - 1647786120\\nNodo: node-5\\nFiltro KPI: io.w_s|iowait|disk.used|mem.used\\nRecord analizzati: 28\\nGruppi trovati: 4\\nGruppi mostrati: 4\\n\\ncmdb_id          kpi_name  campioni        media     minimo     massimo  primo_timestamp  ultimo_timestamp\n node-5 system.cpu.iowait         7 2.310000e+00        0.0        8.38       1647785700        1647786060\n node-5  system.disk.used         7 4.631261e+07 44466504.0 53218016.00       1647785700        1647786060\n node-5     system.io.w_s         7 8.164286e+01        0.0      292.50       1647785700        1647786060\n node-5   system.mem.used         7 8.025286e+03     7981.0     8117.00       1647785700        1647786060",
+            "tipo": "tool_result",
+            "tool_call_id": "toolu_017QXhSFQoUypPddn1xEZFd4"
+          },
+          {
+            "nome": "tool_get_container_metrics",
+            "origine": "planner",
+            "parametri": {
+              "cmdb_id": "node-5.recommendationservice-0",
+              "end_unix": 1647786600,
+              "start_unix": 1647784800
+            },
+            "tipo": "tool_call",
+            "tool_call_id": "planner-check-0"
+          },
+          {
+            "nome": "tool_get_container_metrics",
+            "origine": "planner",
+            "risposta": "Intervallo Unix (secondi): 1647784800 - 1647786600\nFiltro componente: node-5.recommendationservice-0\nFiltro KPI: Nessuno\nRecord analizzati: 1920\nGruppi componente/KPI trovati: 64\nGruppi mostrati: 64\n\n                       cmdb_id                                        kpi_name  campioni        media       minimo  timestamp_minimo      massimo  timestamp_massimo  primo_valore  primo_timestamp  ultimo_valore  ultimo_timestamp\nnode-5.recommendationservice-0                       container_cpu_cfs_periods        30 2.200000e+02 7.650000e+01        1647784800 5.870000e+02         1647786300  7.650000e+01       1647784800   9.350000e+01        1647786540\nnode-5.recommendationservice-0             container_cpu_cfs_throttled_periods        30 3.363333e+01 0.000000e+00        1647784800 1.260000e+02         1647786300  0.000000e+00       1647784800   0.000000e+00        1647786540\nnode-5.recommendationservice-0             container_cpu_cfs_throttled_seconds        30 1.356811e+00 0.000000e+00        1647784800 1.302786e+01         1647786480  0.000000e+00       1647784800   0.000000e+00        1647786540\nnode-5.recommendationservice-0                  container_cpu_load_average_10s        30 0.000000e+00 0.000000e+00        1647784800 0.000000e+00         1647784800  0.000000e+00       1647784800   0.000000e+00        1647786540\nnode-5.recommendationservice-0                    container_cpu_system_seconds        30 2.289333e+00 5.000000e-03        1647786540 9.100000e+00         1647786300  1.000000e-02       1647784800   5.000000e-03        1647786540\nnode-5.recommendationservice-0                     container_cpu_usage_seconds        30 2.618719e+00 6.931500e-02        1647784800 9.864016e+00         1647786300  6.931500e-02       1647784800   8.887600e-02        1647786540\nnode-5.recommendationservice-0                      container_cpu_user_seconds        30 1.441670e-01 5.000000e-02        1647784800 1.835000e+00         1647786480  5.000000e-02       1647784800   7.000000e-02        1647786540\nnode-5.recommendationservice-0                      container_file_descriptors        30 1.453333e+01 1.000000e+01        1647784800 2.700000e+01         1647786000  1.000000e+01       1647784800   1.000000e+01        1647786540\nnode-5.recommendationservice-0                   container_fs_inodes./dev/vda1        30 6.666670e-01 0.000000e+00        1647784800 2.000000e+01         1647786000  0.000000e+00       1647784800   0.000000e+00        1647786540\nnode-5.recommendationservice-0              container_fs_inodes_free./dev/vda1        30 0.000000e+00 0.000000e+00        1647784800 0.000000e+00         1647784800  0.000000e+00       1647784800   0.000000e+00        1647786540\nnode-5.recommendationservice-0               container_fs_io_current./dev/vda1        30 0.000000e+00 0.000000e+00        1647784800 0.000000e+00         1647784800  0.000000e+00       1647784800   0.000000e+00        1647786540\nnode-5.recommendationservice-0          container_fs_io_time_seconds./dev/vda1        30 0.000000e+00 0.000000e+00        1647784800 0.000000e+00         1647784800  0.000000e+00       1647784800   0.000000e+00        1647786540\nnode-5.recommendationservice-0 container_fs_io_time_weighted_seconds./dev/vda1        30 0.000000e+00 0.000000e+00        1647784800 0.000000e+00         1647784800  0.000000e+00       1647784800   0.000000e+00        1647786540\nnode-5.recommendationservice-0                 container_fs_limit_MB./dev/vda1        30 6.046307e+05 6.046307e+05        1647784800 6.046307e+05         1647784800  6.046307e+05       1647784800   6.046307e+05        1647786540\nnode-5.recommendationservice-0             container_fs_read_seconds./dev/vda1        30 0.000000e+00 0.000000e+00        1647784800 0.000000e+00         1647784800  0.000000e+00       1647784800   0.000000e+00        1647786540\nnode-5.recommendationservice-0                     container_fs_reads./dev/vda        30 3.300000e+00 0.000000e+00        1647784800 1.650000e+01         1647786480  0.000000e+00       1647784800   0.000000e+00        1647786540\nnode-5.recommendationservice-0                    container_fs_reads./dev/vda1        30 0.000000e+00 0.000000e+00        1647784800 0.000000e+00         1647784800  0.000000e+00       1647784800   0.000000e+00        1647786540\nnode-5.recommendationservice-0                  container_fs_reads_MB./dev/vda        30 5.273400e-02 0.000000e+00        1647784800 2.500000e-01         1647786120  0.000000e+00       1647784800   0.000000e+00        1647786540\nnode-5.recommendationservice-0             container_fs_reads_merged./dev/vda1        30 0.000000e+00 0.000000e+00        1647784800 0.000000e+00         1647784800  0.000000e+00       1647784800   0.000000e+00        1647786540\nnode-5.recommendationservice-0             container_fs_sector_reads./dev/vda1        30 0.000000e+00 0.000000e+00        1647784800 0.000000e+00         1647784800  0.000000e+00       1647784800   0.000000e+00        1647786540\nnode-5.recommendationservice-0            container_fs_sector_writes./dev/vda1        30 0.000000e+00 0.000000e+00        1647784800 0.000000e+00         1647784800  0.000000e+00       1647784800   0.000000e+00        1647786540\nnode-5.recommendationservice-0                 container_fs_usage_MB./dev/vda1        30 5.293947e+02 8.202344e+01        1647784800 3.308719e+03         1647786240  8.202344e+01       1647784800   1.046250e+02        1647786540\nnode-5.recommendationservice-0            container_fs_write_seconds./dev/vda1        30 0.000000e+00 0.000000e+00        1647784800 0.000000e+00         1647784800  0.000000e+00       1647784800   0.000000e+00        1647786540\nnode-5.recommendationservice-0                    container_fs_writes./dev/vda        30 2.787400e+03 0.000000e+00        1647784800 1.115800e+04         1647786300  0.000000e+00       1647784800   0.000000e+00        1647786540\nnode-5.recommendationservice-0                   container_fs_writes./dev/vda1        30 0.000000e+00 0.000000e+00        1647784800 0.000000e+00         1647784800  0.000000e+00       1647784800   0.000000e+00        1647786540\nnode-5.recommendationservice-0                 container_fs_writes_MB./dev/vda        30 1.290906e+03 0.000000e+00        1647784800 5.164293e+03         1647786300  0.000000e+00       1647784800   0.000000e+00        1647786540\nnode-5.recommendationservice-0            container_fs_writes_merged./dev/vda1        30 0.000000e+00 0.000000e+00        1647784800 0.000000e+00         1647784800  0.000000e+00       1647784800   0.000000e+00        1647786540\nnode-5.recommendationservice-0                             container_last_seen        30 1.647786e+09 1.647785e+09        1647784800 1.647787e+09         1647786540  1.647785e+09       1647784800   1.647787e+09        1647786540\nnode-5.recommendationservice-0                          container_memory_cache        30 2.382247e+08 3.255910e+07        1647784800 8.239698e+08         1647786000  3.255910e+07       1647784800   5.501747e+07        1647786540\nnode-5.recommendationservice-0                        container_memory_failcnt        30 2.080138e+05 0.000000e+00        1647784800 1.047358e+06         1647786480  0.000000e+00       1647784800   1.047358e+06        1647786540\nnode-5.recommendationservice-0     container_memory_failures.container.pgfault        30 8.628600e+03 0.000000e+00        1647784800 1.067225e+05         1647786480  0.000000e+00       1647784800   0.000000e+00        1647786540\nnode-5.recommendationservice-0  container_memory_failures.container.pgmajfault        30 1.433333e+00 0.000000e+00        1647784800 9.500000e+00         1647786480  0.000000e+00       1647784800   0.000000e+00        1647786540\nnode-5.recommendationservice-0     container_memory_failures.hierarchy.pgfault        30 8.628600e+03 0.000000e+00        1647784800 1.067225e+05         1647786480  0.000000e+00       1647784800   0.000000e+00        1647786540\nnode-5.recommendationservice-0  container_memory_failures.hierarchy.pgmajfault        30 1.433333e+00 0.000000e+00        1647784800 9.500000e+00         1647786480  0.000000e+00       1647784800   0.000000e+00        1647786540\nnode-5.recommendationservice-0                    container_memory_mapped_file        30 1.024819e+07 1.024819e+07        1647784800 1.024819e+07         1647784800  1.024819e+07       1647784800   1.024819e+07        1647786540\nnode-5.recommendationservice-0                   container_memory_max_usage_MB        30 3.535339e+02 8.030078e+01        1647784800 9.000000e+02         1647786000  8.030078e+01       1647784800   9.000000e+02        1647786540\nnode-5.recommendationservice-0                            container_memory_rss        30 5.046634e+07 3.904307e+07        1647784800 8.217395e+07         1647786420  3.904307e+07       1647784800   3.904307e+07        1647786540\nnode-5.recommendationservice-0                           container_memory_swap        30 0.000000e+00 0.000000e+00        1647784800 0.000000e+00         1647784800  0.000000e+00       1647784800   0.000000e+00        1647786540\nnode-5.recommendationservice-0                       container_memory_usage_MB        30 2.953174e+02 8.008594e+01        1647784800 8.999941e+02         1647786300  8.008594e+01       1647784800   1.160469e+02        1647786540\nnode-5.recommendationservice-0                 container_memory_working_set_MB        30 9.164128e+01 5.937109e+01        1647784800 1.705156e+02         1647786420  5.937109e+01       1647784800   1.160469e+02        1647786540\nnode-5.recommendationservice-0               container_network_receive_MB.eth0        30 8.208600e-02 6.056500e-02        1647785640 1.009900e-01         1647785700  7.622100e-02       1647784800   8.848000e-02        1647786540\nnode-5.recommendationservice-0           container_network_receive_errors.eth0        30 0.000000e+00 0.000000e+00        1647784800 0.000000e+00         1647784800  0.000000e+00       1647784800   0.000000e+00        1647786540\nnode-5.recommendationservice-0          container_network_receive_packets.eth0        30 3.856667e+02 2.905000e+02        1647785760 4.555000e+02         1647785700  3.805000e+02       1647784800   3.985000e+02        1647786540\nnode-5.recommendationservice-0  container_network_receive_packets_dropped.eth0        30 0.000000e+00 0.000000e+00        1647784800 0.000000e+00         1647784800  0.000000e+00       1647784800   0.000000e+00        1647786540\nnode-5.recommendationservice-0              container_network_transmit_MB.eth0        30 4.945920e-01 4.719160e-01        1647785760 5.275800e-01         1647785880  4.897470e-01       1647784800   4.911310e-01        1647786540\nnode-5.recommendationservice-0          container_network_transmit_errors.eth0        30 0.000000e+00 0.000000e+00        1647784800 0.000000e+00         1647784800  0.000000e+00       1647784800   0.000000e+00        1647786540\nnode-5.recommendationservice-0         container_network_transmit_packets.eth0        30 3.016000e+02 2.245000e+02        1647785760 3.565000e+02         1647785700  2.920000e+02       1647784800   3.175000e+02        1647786540\nnode-5.recommendationservice-0 container_network_transmit_packets_dropped.eth0        30 0.000000e+00 0.000000e+00        1647784800 0.000000e+00         1647784800  0.000000e+00       1647784800   0.000000e+00        1647786540\nnode-5.recommendationservice-0                               container_sockets        30 4.000000e+00 4.000000e+00        1647784800 4.000000e+00         1647784800  4.000000e+00       1647784800   4.000000e+00        1647786540\nnode-5.recommendationservice-0                       container_spec_cpu_period        30 1.000000e+05 1.000000e+05        1647784800 1.000000e+05         1647784800  1.000000e+05       1647784800   1.000000e+05        1647786540\nnode-5.recommendationservice-0                        container_spec_cpu_quota        30 4.000000e+04 4.000000e+04        1647784800 4.000000e+04         1647784800  4.000000e+04       1647784800   4.000000e+04        1647786540\nnode-5.recommendationservice-0                       container_spec_cpu_shares        30 2.040000e+02 2.040000e+02        1647784800 2.040000e+02         1647784800  2.040000e+02       1647784800   2.040000e+02        1647786540\nnode-5.recommendationservice-0                  container_spec_memory_limit_MB        30 9.000000e+02 9.000000e+02        1647784800 9.000000e+02         1647784800  9.000000e+02       1647784800   9.000000e+02        1647786540\nnode-5.recommendationservice-0      container_spec_memory_reservation_limit_MB        30 0.000000e+00 0.000000e+00        1647784800 0.000000e+00         1647784800  0.000000e+00       1647784800   0.000000e+00        1647786540\nnode-5.recommendationservice-0             container_spec_memory_swap_limit_MB        30 9.000000e+02 9.000000e+02        1647784800 9.000000e+02         1647784800  9.000000e+02       1647784800   9.000000e+02        1647786540\nnode-5.recommendationservice-0                    container_start_time_seconds        30 1.647523e+09 1.647523e+09        1647784800 1.647523e+09         1647784800  1.647523e+09       1647784800   1.647523e+09        1647786540\nnode-5.recommendationservice-0                 container_tasks_state.iowaiting        30 0.000000e+00 0.000000e+00        1647784800 0.000000e+00         1647784800  0.000000e+00       1647784800   0.000000e+00        1647786540\nnode-5.recommendationservice-0                   container_tasks_state.running        30 0.000000e+00 0.000000e+00        1647784800 0.000000e+00         1647784800  0.000000e+00       1647784800   0.000000e+00        1647786540\nnode-5.recommendationservice-0                  container_tasks_state.sleeping        30 0.000000e+00 0.000000e+00        1647784800 0.000000e+00         1647784800  0.000000e+00       1647784800   0.000000e+00        1647786540\nnode-5.recommendationservice-0                   container_tasks_state.stopped        30 0.000000e+00 0.000000e+00        1647784800 0.000000e+00         1647784800  0.000000e+00       1647784800   0.000000e+00        1647786540\nnode-5.recommendationservice-0           container_tasks_state.uninterruptible        30 0.000000e+00 0.000000e+00        1647784800 0.000000e+00         1647784800  0.000000e+00       1647784800   0.000000e+00        1647786540\nnode-5.recommendationservice-0                               container_threads        30 2.061667e+01 1.700000e+01        1647784800 3.100000e+01         1647786240  1.700000e+01       1647784800   1.700000e+01        1647786540\nnode-5.recommendationservice-0                           container_threads_max        30 0.000000e+00 0.000000e+00        1647784800 0.000000e+00         1647784800  0.000000e+00       1647784800   0.000000e+00        1647786540\nnode-5.recommendationservice-0           container_ulimits_soft.max_open_files        30 6.553600e+04 6.553600e+04        1647784800 6.553600e+04         1647784800  6.553600e+04       1647784800   6.553600e+04        1647786540",
+            "tipo": "tool_result",
+            "tool_call_id": "planner-check-0"
+          },
+          {
+            "nome": "tool_get_node_metrics",
+            "origine": "planner",
+            "parametri": {
+              "cmdb_id": "node-5",
+              "end_unix": 1647786600,
+              "kpi_name": "system.cpu.pct_usage",
+              "start_unix": 1647784800
+            },
+            "tipo": "tool_call",
+            "tool_call_id": "planner-check-1"
+          },
+          {
+            "nome": "tool_get_node_metrics",
+            "origine": "planner",
+            "risposta": "Cloudbed: cloudbed-2\\nIntervallo Unix: 1647784800 - 1647786600\\nNodo: node-5\\nFiltro KPI: system.cpu.pct_usage\\nRecord analizzati: 30\\nGruppi trovati: 1\\nGruppi mostrati: 1\\n\\ncmdb_id             kpi_name  campioni    media  minimo  massimo  primo_timestamp  ultimo_timestamp\n node-5 system.cpu.pct_usage        30 9.445667    5.74    19.06       1647784800        1647786540",
+            "tipo": "tool_result",
+            "tool_call_id": "planner-check-1"
+          }
+        ],
+        "variant": "A1_PAVE",
+        "variant_scheme": "current",
+        "verification": {
+          "causa_verificata": false,
+          "nota": "Controlli deterministici pre-finalizzazione: nessuna verifica causale garantita.",
+          "piano": [
+            {
+              "arguments": {
+                "cmdb_id": "node-5.recommendationservice-0",
+                "end_unix": 1647786600,
+                "start_unix": 1647784800
+              },
+              "candidate_index": 0,
+              "category": "container CPU load",
+              "component": "node-5.recommendationservice-0",
+              "provenance": "regole_diagnostiche_v0.candidati_riportati[0]",
+              "rule_id": "R01",
+              "scope": "container",
+              "signal_interval_unix": [
+                1647786000,
+                1647786120
+              ],
+              "tool": "tool_get_container_metrics"
+            },
+            {
+              "arguments": {
+                "cmdb_id": "node-5",
+                "end_unix": 1647786600,
+                "kpi_name": "system.cpu.pct_usage",
+                "start_unix": 1647784800
+              },
+              "candidate_index": 8,
+              "category": "node CPU load",
+              "component": "node-5",
+              "provenance": "regole_diagnostiche_v0.candidati_riportati[8]",
+              "rule_id": "R07",
+              "scope": "node",
+              "signal_interval_unix": [
+                1647785940,
+                1647786060
+              ],
+              "tool": "tool_get_node_metrics"
+            }
+          ],
+          "risposte_tool_del_planner": 2,
+          "stato_piano": "proposte_non_eseguite",
+          "tool_chiamati_dal_planner": 2,
+          "versione": "pre_finalization_verification_v1"
+        }
+      },
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 54785,
+        "observed_model_requests": 4,
+        "output_tokens_observed": 1422,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:sonnet:A1_PAVE:D",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "ee88bc7cb06e012e3c0c26199c0a68908178a60b3e3f53ae454dc0fd40b9bd18",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "D",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:sonnet:A1_PAVE:D",
+  "started_at_utc": "2026-11-16T12:14:42Z",
+  "status": "RECORDED_COMPLETE"
+}

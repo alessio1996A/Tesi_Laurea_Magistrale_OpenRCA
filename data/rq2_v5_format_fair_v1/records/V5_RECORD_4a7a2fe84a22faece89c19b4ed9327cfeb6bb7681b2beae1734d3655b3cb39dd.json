@@ -1,0 +1,95 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-2_q045",
+  "claim_sha256": "1c83cd13271b345f0c03f2a6efcb03d3d1155ee15a3aba63d9628543059c9334",
+  "elapsed_seconds": 9.528,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T12:45:20Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Unconfirmed: possible CPU throttling or an application exception (NullPointerException in AdService.getAdsByCategory) on adservice. The observed data does not distinguish a fault from normal behaviour or benign noise.\",\"rule_name\":null,\"scope\":null,\"evidence_ids\":[\"E001\",\"E003\",\"E005\",\"E006\",\"E007\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Only cumulative counters are available (container_cpu_cfs_throttled_periods, container_cpu_cfs_throttled_seconds, container_cpu_usage_seconds) and no per-interval delta or healthy baseline exists.\",\"Logs are only a truncated sample (30 of 7680 records, all at about timestamp 1647820804), so the NullPointerException rate over the window is unknown.\",\"Both adservice replicas (E006, E007) show the same pattern, so a shared load or a benign cause cannot be separated from a fault.\",\"Units, timezone alignment with the stated 08:00-08:30 window, and the memory and network KPIs (hidden by truncation) have not been verified.\"],\"counterexamples\":[\"If adservice-0 and adservice-1 show the same throttling or NullPointerException pattern in a healthy period, the signal is normal and not a fault indicator.\",\"If the throttling increase is only the cumulative counter growing steadily, with no change in its per-interval delta, there is no anomaly.\",\"If the NullPointerException log burst is a one-off at the start of the window with no recurrence, it is not evidence of an ongoing fault.\",\"If the node-5 metrics (E005) are normal and other services show no degradation, the fault may lie elsewhere and adservice may only be incidental.\"],\"limitations\":[\"Counters are cumulative: first value 0 and last value 116 for throttled periods across the window. Without per-interval deltas or a baseline, a threshold would have to be invented, which is not allowed.\",\"The tool outputs are truncated, so many KPIs are not visible.\",\"The service-level metrics query (E002) and the aggregate container query (E004) returned no data.\",\"The model's cause probe has low confidence and is not ground truth.\",\"No traces or other-service metrics were examined, so propagation and a root cause outside adservice cannot be assessed.\",\"The NullPointerException may be a symptom rather than the cause.\",\"No actionable deterministic rule with observable signals and a falsifiable threshold can be specified from this evidence.\"],\"pseudocode\":null}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "3bb88345713dd6f6fa2fcdd5616e3bb82308061088a0faee9d45ddfd52f72155",
+    "text_sha256": "3bb88345713dd6f6fa2fcdd5616e3bb82308061088a0faee9d45ddfd52f72155",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1_8R_Planning",
+  "logical_model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "package_sha256": "13ca430a6b6b2719de81632cf6150fba03c3a94878446f5924809236d57dfb80",
+    "parents": [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:sonnet:A1_8R_Planning:C",
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:sonnet:A1_8R_Planning:D"
+    ],
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 9.420142,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 8240,
+            "output_token_details": {
+              "reasoning": 381
+            },
+            "output_tokens": 1240,
+            "total_tokens": 9480
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "system_prompt_sha256": "0935e2b7232715b623bb174f0a059387659f8d9bc7939804c8a372d8aa27ba71"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Unconfirmed: possible CPU throttling or an application exception (NullPointerException in AdService.getAdsByCategory) on adservice. The observed data does not distinguish a fault from normal behaviour or benign noise.\",\"rule_name\":null,\"scope\":null,\"evidence_ids\":[\"E001\",\"E003\",\"E005\",\"E006\",\"E007\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Only cumulative counters are available (container_cpu_cfs_throttled_periods, container_cpu_cfs_throttled_seconds, container_cpu_usage_seconds) and no per-interval delta or healthy baseline exists.\",\"Logs are only a truncated sample (30 of 7680 records, all at about timestamp 1647820804), so the NullPointerException rate over the window is unknown.\",\"Both adservice replicas (E006, E007) show the same pattern, so a shared load or a benign cause cannot be separated from a fault.\",\"Units, timezone alignment with the stated 08:00-08:30 window, and the memory and network KPIs (hidden by truncation) have not been verified.\"],\"counterexamples\":[\"If adservice-0 and adservice-1 show the same throttling or NullPointerException pattern in a healthy period, the signal is normal and not a fault indicator.\",\"If the throttling increase is only the cumulative counter growing steadily, with no change in its per-interval delta, there is no anomaly.\",\"If the NullPointerException log burst is a one-off at the start of the window with no recurrence, it is not evidence of an ongoing fault.\",\"If the node-5 metrics (E005) are normal and other services show no degradation, the fault may lie elsewhere and adservice may only be incidental.\"],\"limitations\":[\"Counters are cumulative: first value 0 and last value 116 for throttled periods across the window. Without per-interval deltas or a baseline, a threshold would have to be invented, which is not allowed.\",\"The tool outputs are truncated, so many KPIs are not visible.\",\"The service-level metrics query (E002) and the aggregate container query (E004) returned no data.\",\"The model's cause probe has low confidence and is not ground truth.\",\"No traces or other-service metrics were examined, so propagation and a root cause outside adservice cannot be assessed.\",\"The NullPointerException may be a symptom rather than the cause.\",\"No actionable deterministic rule with observable signals and a falsifiable threshold can be specified from this evidence.\"],\"pseudocode\":null}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 8240,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 1240,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:sonnet:A1_8R_Planning:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "9e6293e5b6b3a5bf06ce2a4de3bb9b7c5b78a47b1f8d98008dcce32e03b10190",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:sonnet:A1_8R_Planning:K",
+  "started_at_utc": "2026-11-16T12:45:10Z",
+  "status": "RECORDED_COMPLETE"
+}

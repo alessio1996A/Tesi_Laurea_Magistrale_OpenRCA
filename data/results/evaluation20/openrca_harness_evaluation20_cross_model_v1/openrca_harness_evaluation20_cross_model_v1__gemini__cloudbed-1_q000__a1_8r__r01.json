@@ -1,0 +1,154 @@
+{
+  "case_id": "cloudbed-1_q000",
+  "cloudbed": "cloudbed-1",
+  "error": null,
+  "evaluation20_provenance": {
+    "git_commit": "e4845e7fe9a399e10dd2db6f320dfeaeeddf3379",
+    "model_key": "gemini",
+    "model_name": "gemini-3.5-flash-lite",
+    "plan_sha256": "d390d7acd3db6931c48a64bcd35757ebadf7a7dbdb12b718c1154b45e8757342",
+    "provider": "google",
+    "provider_max_retries": 0,
+    "provider_versions": {
+      "google-genai": "2.34.0",
+      "langchain-core": "1.7.1",
+      "langchain-google-genai": "4.4.2",
+      "langgraph": "1.2.18"
+    },
+    "run_id": "openrca_harness_evaluation20_cross_model_v1__gemini__cloudbed-1_q000__a1_8r__r01"
+  },
+  "evidence_sha256": "c70276d30b05c88f328f2e530ee7778f421fd4f9fb26955860ad566c2f4e2d07",
+  "historical_variant": "A1",
+  "json_status": "valid_json",
+  "max_tool_rounds": 6,
+  "metrics": {
+    "duration_seconds": 80.05,
+    "end_to_end_seconds": 95.237,
+    "input_tokens": 53441,
+    "llm_calls": 7,
+    "output_tokens": 444,
+    "preprocessing_seconds": 15.144,
+    "token_usage_complete": true,
+    "tool_calls": 6,
+    "tool_rounds": 6,
+    "total_tokens": 53885
+  },
+  "model": "gemini-3.5-flash-lite",
+  "model_provider": "google",
+  "output_contract_mode": "v2_enforce",
+  "output_contract_v2": {
+    "chronological_order": null,
+    "contract": "openrca_v2_task_aware_v1",
+    "diagnosed_faults": 1,
+    "error": null,
+    "expected_faults": 1,
+    "extra_fields": [],
+    "required_fields": [
+      "root cause component",
+      "root cause reason"
+    ],
+    "task_index": "task_6",
+    "temporal_outliers": [],
+    "timestamp_in_window": null,
+    "valid": true
+  },
+  "prediction": "{\"1\": {\"root cause component\": \"node-6\", \"root cause reason\": \"system.cpu.iowait spike and resource exhaustion\"}}",
+  "query_index": 0,
+  "raw_response": "{\n  \"1\": {\n    \"root cause component\": \"node-6\",\n    \"root cause reason\": \"system.cpu.iowait spike and resource exhaustion\"\n  }\n}",
+  "system_prompt_sha256": "7bb588261853001afe1b0ac3c3ed834ab64c38f85046c2a6b353c0aed68a8a52",
+  "task_index": "task_6",
+  "tool_trajectory": [
+    {
+      "nome": "tool_get_logs",
+      "parametri": {
+        "end_unix": 1647739800,
+        "keyword": "error",
+        "log_type": "service",
+        "max_rows": 50,
+        "start_unix": 1647738000
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_logs",
+      "risposta": "Nessun log 'service' per cmdb_id=None e keyword='error'.",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_traces",
+      "parametri": {
+        "end_unix": 1647739800,
+        "max_rows": 20,
+        "min_duration_ms": 100,
+        "start_unix": 1647738000
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_traces",
+      "risposta": "Intervallo: 1647738000 - 1647739800\nComponente: Tutti\nTrace ID: Tutti\nDurata Minima (ms): 100\nSpan trovati: 77\nSpan mostrati: 20\n\n    timestamp                  cmdb_id          span_id                         trace_id  duration                               operation_name      parent_span status_code\n1647738892374               frontend-2 bfe6a0d725631e2a f1e5d93525d6184354cef0e2871143e1  8579.420                   hipstershop.Frontend/Recv.              NaN           0\n1647738892374               frontend-2 59899d3e41bd9b39 f1e5d93525d6184354cef0e2871143e1  8509.138       hipstershop.CheckoutService/PlaceOrder bfe6a0d725631e2a           0\n1647738892375        checkoutservice-0 479a053f480d47c7 f1e5d93525d6184354cef0e2871143e1  8506.577       hipstershop.CheckoutService/PlaceOrder 59899d3e41bd9b39           0\n1647738892379        checkoutservice-0 d597c5e5a65cf924 f1e5d93525d6184354cef0e2871143e1  8465.836 hipstershop.ProductCatalogService/GetProduct 479a053f480d47c7           0\n1647738892381  productcatalogservice-2 5ae556cc795d764b f1e5d93525d6184354cef0e2871143e1  8462.716 hipstershop.ProductCatalogService/GetProduct d597c5e5a65cf924           0\n1647738893480               frontend-1 ed15e22a6d0ec689 973283fafecc28d3a85dfd6e7a8c621d  7425.515                   hipstershop.Frontend/Recv.              NaN           0\n1647738893481               frontend-1 ad57d5eddce89f3b 973283fafecc28d3a85dfd6e7a8c621d  7365.293 hipstershop.ProductCatalogService/GetProduct ed15e22a6d0ec689           0\n1647738893482  productcatalogservice-2 2ad0f8ae1d984675 973283fafecc28d3a85dfd6e7a8c621d  7362.822 hipstershop.ProductCatalogService/GetProduct ad57d5eddce89f3b           0\n1647738893738               frontend-0 231649d05a7b8ef3 c17b2494cbd9839b2e9139b263ce5b08  7162.707                   hipstershop.Frontend/Recv.              NaN           0\n1647738893748               frontend-0 f305906ccfd402ee c17b2494cbd9839b2e9139b263ce5b08  7097.742 hipstershop.ProductCatalogService/GetProduct 231649d05a7b8ef3           0\n1647738893748  productcatalogservice-1 286b3cde9eaf999c c17b2494cbd9839b2e9139b263ce5b08  7095.367 hipstershop.ProductCatalogService/GetProduct f305906ccfd402ee           0\n1647738893905              frontend2-0 3cc72073b3ee1a84 0c72c3de1d02fc2e36d73b1c9e7673fc  6995.882                   hipstershop.Frontend/Recv.              NaN           0\n1647738893905              frontend2-0 7aefcbb35216dd7e 0c72c3de1d02fc2e36d73b1c9e7673fc  6940.055 hipstershop.ProductCatalogService/GetProduct 3cc72073b3ee1a84           0\n1647738893906 productcatalogservice2-0 44100f5f773fdb57 0c72c3de1d02fc2e36d73b1c9e7673fc  6937.836 hipstershop.ProductCatalogService/GetProduct 7aefcbb35216dd7e           0\n1647738894012               frontend-0 589e317a89ed0409 3f9d289bda91a396c3913c493117cbc0  6892.106                   hipstershop.Frontend/Recv.              NaN           0\n1647738894012               frontend-0 1064c647c2f7a3c9 3f9d289bda91a396c3913c493117cbc0  6832.089 hipstershop.ProductCatalogService/GetProduct 589e317a89ed0409           0\n1647738894014  productcatalogservice-2 9414a310bf82d7b7 3f9d289bda91a396c3913c493117cbc0  6829.733 hipstershop.ProductCatalogService/GetProduct 1064c647c2f7a3c9           0\n1647738894109               frontend-2 aba70f6039668fb5 7402264f24fc00587e639ceb3fb2596a  6795.798                   hipstershop.Frontend/Recv.              NaN           0\n1647738894109               frontend-2 0349380bbf4edc91 7402264f24fc00587e639ceb3fb2596a  6736.472 hipstershop.ProductCatalogService/GetProduct aba70f6039668fb5           0\n1647738894110  productcatalogservice-1 30bcf4c59d06016f 7402264f24fc00587e639ceb3fb2596a  6733.840 hipstershop.ProductCatalogService/GetProduct 0349380bbf4edc91           0",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "parametri": {
+        "end_unix": 1647739800,
+        "service_name": "checkoutservice2",
+        "start_unix": 1647738000
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "risposta": "Nessuna metrica trovata per il servizio checkoutservice2.",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "parametri": {
+        "cmdb_id": "node-6.shippingservice-1",
+        "end_unix": 1647739800,
+        "kpi_name": "container_memory_usage_MB",
+        "start_unix": 1647738000
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "risposta": "Intervallo Unix (secondi): 1647738000 - 1647739800\nFiltro componente: node-6.shippingservice-1\nFiltro KPI: container_memory_usage_MB\nRecord analizzati: 30\nGruppi componente/KPI trovati: 1\nGruppi mostrati: 1\n\n                 cmdb_id                  kpi_name  campioni    media    minimo  timestamp_minimo    massimo  timestamp_massimo  primo_valore  primo_timestamp  ultimo_valore  ultimo_timestamp\nnode-6.shippingservice-1 container_memory_usage_MB        30 59.08724 33.726562        1647738180 255.980469         1647738540     33.929688       1647738000      44.960938        1647739740",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "parametri": {
+        "cmdb_id": "node-6.shippingservice-1",
+        "end_unix": 1647739800,
+        "kpi_name": "container_memory_working_set_MB",
+        "start_unix": 1647738000
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "risposta": "Intervallo Unix (secondi): 1647738000 - 1647739800\nFiltro componente: node-6.shippingservice-1\nFiltro KPI: container_memory_working_set_MB\nRecord analizzati: 30\nGruppi componente/KPI trovati: 1\nGruppi mostrati: 1\n\n                 cmdb_id                        kpi_name  campioni     media    minimo  timestamp_minimo   massimo  timestamp_massimo  primo_valore  primo_timestamp  ultimo_valore  ultimo_timestamp\nnode-6.shippingservice-1 container_memory_working_set_MB        30 35.294336 24.292969        1647738180 46.462891         1647738600     24.496094       1647738000      39.183594        1647739740",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "parametri": {
+        "cmdb_id": "node-6",
+        "end_unix": 1647739800,
+        "kpi_name": "system.cpu.iowait",
+        "start_unix": 1647738000
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "risposta": "Cloudbed: cloudbed-1\\nIntervallo Unix: 1647738000 - 1647739800\\nNodo: node-6\\nFiltro KPI: system.cpu.iowait\\nRecord analizzati: 30\\nGruppi trovati: 1\\nGruppi mostrati: 1\\n\\ncmdb_id          kpi_name  campioni    media  minimo  massimo  primo_timestamp  ultimo_timestamp\n node-6 system.cpu.iowait        30 0.341333     0.0     3.97       1647738000        1647739740",
+      "tipo": "tool_result"
+    }
+  ],
+  "variant": "A1_8R",
+  "variant_scheme": "current"
+}

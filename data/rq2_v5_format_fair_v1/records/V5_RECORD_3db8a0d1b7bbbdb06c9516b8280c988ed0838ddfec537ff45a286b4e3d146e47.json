@@ -1,0 +1,95 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-1_q050",
+  "claim_sha256": "f39b5d71c89d34188c53a70f0710772cec9ae1e95bf909f0cc2655fa31d4a377",
+  "elapsed_seconds": 8.542,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T11:59:42Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Unconfirmed: possible transient CPU/user-load contention on node-6. Not established by the observations.\",\"rule_name\":null,\"scope\":\"cloudbed-1, node-6 host CPU/disk/iowait signals, 2022-03-21 10:00-10:30 window. Node-6 is the only node with an elevated CPU spike in the collected evidence; node-1 was not elevated.\",\"evidence_ids\":[\"E001\",\"E002\",\"E003\",\"E004\",\"E005\",\"E006\",\"E007\",\"E008\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Units are unverified (units_verified=false on every observation), so no absolute threshold can be justified.\",\"No threshold basis exists in the evidence; any numeric cutoff would be invented.\",\"The failure itself is not directly observed: all services show rr_media and sr_media of 100.0 (E003), so the rule has no failure-side signal to anchor to.\",\"Container metrics (E005) and service logs (E006) returned no data, so no error mechanism can be checked.\",\"Disk evidence conflicts: E001 shows a max of about 6.26e9 against a mean of about 4.02e9, while E004 shows disk flat near 3.67e9 in the later sub-window.\",\"Only 30 samples per KPI cover a partial failure window (E001, E008), and the CPU spike (max about 76 vs mean about 18) occurs in short bursts that may be noise.\",\"The causal link between node-6 load and frontend-http or checkoutservice-grpc latency is inferred from timing only (unverified_model_cause_probe, confidence low); no KPI connects them.\"],\"counterexamples\":[\"A node-6 CPU spike with no latency increase in frontend-http or checkoutservice-grpc would weaken the proposed link.\",\"Latency elevation in frontend-http or checkoutservice-grpc (E003 mrt_max about 74.6 and 71.8) with node-6 CPU flat would falsify a node-6 cause.\",\"Elevated checkoutservice or frontend latency coinciding with node-1 or other-node load (node-1 showed max CPU about 33.4 in E002) would point away from node-6.\",\"A disk-used spike that persists beyond the transient window (E001 max) would support a disk fault rather than CPU contention, contrary to the flat E004 readings.\"],\"limitations\":[\"The cause probe is self-generated and explicitly unverified (diagnosis_is_gt_verified=false); it cannot be used as ground truth.\",\"The bundle contains 8 observations, all from captured tool output; no identifiers, KPI names, or fault classes were verified by the bundler.\",\"E007 and E008 are planner re-checks of values already in E002 and E001; they add no independent evidence.\",\"The time coverage is partial: E004 and E005 use a narrower sub-window (1647828800-1647829400 and 1647828900-1647829200), and E005 returned no data.\",\"Node-level metrics alone cannot distinguish host contention from service-level or network causes, which the bundle does not measure.\",\"Without verified units and a labelled failure event, no deterministic rule with a falsifiable threshold can be specified from this evidence.\"],\"combination\":null,\"pseudocode\":null}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "f1e7a09b440dd32249ce562a239e6dd5829fddd5ae18c901276dd2cbd7a881bf",
+    "text_sha256": "f1e7a09b440dd32249ce562a239e6dd5829fddd5ae18c901276dd2cbd7a881bf",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1_8R_Planning",
+  "logical_model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "package_sha256": "7d172db04f6eb3d084733b056b4d0ca830efdebc7460d96d58e6982bcb9f6408",
+    "parents": [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:haiku:A1_8R_Planning:C",
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:haiku:A1_8R_Planning:D"
+    ],
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 8.480568,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "INVALID_OUTPUT",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 5320,
+            "output_token_details": {
+              "reasoning": 636
+            },
+            "output_tokens": 1737,
+            "total_tokens": 7057
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "system_prompt_sha256": "0935e2b7232715b623bb174f0a059387659f8d9bc7939804c8a372d8aa27ba71"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Unconfirmed: possible transient CPU/user-load contention on node-6. Not established by the observations.\",\"rule_name\":null,\"scope\":\"cloudbed-1, node-6 host CPU/disk/iowait signals, 2022-03-21 10:00-10:30 window. Node-6 is the only node with an elevated CPU spike in the collected evidence; node-1 was not elevated.\",\"evidence_ids\":[\"E001\",\"E002\",\"E003\",\"E004\",\"E005\",\"E006\",\"E007\",\"E008\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Units are unverified (units_verified=false on every observation), so no absolute threshold can be justified.\",\"No threshold basis exists in the evidence; any numeric cutoff would be invented.\",\"The failure itself is not directly observed: all services show rr_media and sr_media of 100.0 (E003), so the rule has no failure-side signal to anchor to.\",\"Container metrics (E005) and service logs (E006) returned no data, so no error mechanism can be checked.\",\"Disk evidence conflicts: E001 shows a max of about 6.26e9 against a mean of about 4.02e9, while E004 shows disk flat near 3.67e9 in the later sub-window.\",\"Only 30 samples per KPI cover a partial failure window (E001, E008), and the CPU spike (max about 76 vs mean about 18) occurs in short bursts that may be noise.\",\"The causal link between node-6 load and frontend-http or checkoutservice-grpc latency is inferred from timing only (unverified_model_cause_probe, confidence low); no KPI connects them.\"],\"counterexamples\":[\"A node-6 CPU spike with no latency increase in frontend-http or checkoutservice-grpc would weaken the proposed link.\",\"Latency elevation in frontend-http or checkoutservice-grpc (E003 mrt_max about 74.6 and 71.8) with node-6 CPU flat would falsify a node-6 cause.\",\"Elevated checkoutservice or frontend latency coinciding with node-1 or other-node load (node-1 showed max CPU about 33.4 in E002) would point away from node-6.\",\"A disk-used spike that persists beyond the transient window (E001 max) would support a disk fault rather than CPU contention, contrary to the flat E004 readings.\"],\"limitations\":[\"The cause probe is self-generated and explicitly unverified (diagnosis_is_gt_verified=false); it cannot be used as ground truth.\",\"The bundle contains 8 observations, all from captured tool output; no identifiers, KPI names, or fault classes were verified by the bundler.\",\"E007 and E008 are planner re-checks of values already in E002 and E001; they add no independent evidence.\",\"The time coverage is partial: E004 and E005 use a narrower sub-window (1647828800-1647829400 and 1647828900-1647829200), and E005 returned no data.\",\"Node-level metrics alone cannot distinguish host contention from service-level or network causes, which the bundle does not measure.\",\"Without verified units and a labelled failure event, no deterministic rule with a falsifiable threshold can be specified from this evidence.\"],\"combination\":null,\"pseudocode\":null}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 5320,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 1737,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:haiku:A1_8R_Planning:K",
+    "status": "INVALID_OUTPUT",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "b1495294da109a9169c49b53adad83308e5b9c0afbc24f66259f0bd8c0f5b6a8",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:haiku:A1_8R_Planning:K",
+  "started_at_utc": "2026-11-16T11:59:34Z",
+  "status": "INVALID_OUTPUT"
+}

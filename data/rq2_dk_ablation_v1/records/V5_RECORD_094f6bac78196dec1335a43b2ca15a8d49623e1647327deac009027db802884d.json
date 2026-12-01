@@ -1,0 +1,94 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-2_q045",
+  "claim_sha256": "230922fc748401f644db8eeb1679b6fe9b6449c7fe4ed119cba129ad95dd4295",
+  "elapsed_seconds": 10.543,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-18T09:45:36Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Unconfirmed: intermittent DNS lookup failure from productcatalogservice pods to basic-tidb-external.tidb-cluster, possibly propagating latency and errors to frontend and recommendation paths. Not established as a root cause.\",\"rule_name\":null,\"scope\":\"cloudbed-2, 2022-03-21 08:00 to 08:30 (Unix 1647820800 to 1647822600), services productcatalogservice-*, frontend-*, recommendationservice*, and node-1 as a host-level comparison point.\",\"evidence_ids\":[\"E001\",\"E004\",\"E006\",\"E007\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Any metric needed for a threshold has units_verified=false, as in every observation in this bundle, so no unit can be attached to a condition.\",\"No baseline or healthy-period reference exists in the bundle, so no threshold can be grounded in evidence.\",\"The DNS timeout log lines cannot be linked to a specific latency or error increase in the same window by a repeatable, time-aligned measurement.\",\"Required metrics (for example the service-level rr/sr/mrt aggregates in E001) are not returned with a verified unit and window definition.\",\"Log or trace observations are truncated in the middle (E002, E003, E006, E008), so the full series needed to confirm the pattern is missing.\"],\"counterexamples\":[\"DNS lookup timeouts appear in productcatalogservice logs while productcatalogservice GetProduct spans and proxy records still return status 200 with normal durations, which would weaken a direct causal link.\",\"node-1 host metrics (CPU usage about 4%, memory about 74%, disk about 40%) show no saturation, so a host-resource fault is not supported by this bundle.\",\"E005 returned no data for cmdb_id=productcatalogservice, so the absence of a service-level container series cannot be attributed to the fault.\",\"The high frontend and recommendation latency could be explained by other upstream calls (the recommendation-to-productcatalog ListProducts chain in E006) or by sampling of only the slowest spans (minimum duration filter of 1000 ms), not by DNS failure.\",\"The 30-row sampling limit may have hidden the periods without timeouts, so the observed log pattern may not be representative of the full window.\"],\"limitations\":[\"All eight observations have units_verified=false; no physical units or KPI semantics are verified.\",\"Four observations are truncated (E002, E003, E006, E008), so the bundle is incomplete.\",\"Detector observations (latency maxima, error-ratio aggregates, log lines) are not proven causes; they show temporal association at most.\",\"The trace sample is filtered to spans of at least 1000 ms and capped at 30 rows, so it is biased toward slow requests.\",\"The logs show DNS i/o timeouts only for productcatalogservice-0 and productcatalogservice-2 (in E004 and E007), without a comparable sample for productcatalogservice-1.\",\"The original instruction states that a failure occurred but does not define it, so the failure criterion itself is not established by the evidence.\",\"No baseline, prior window, or control period is available to separate the incident window from normal behaviour.\",\"Container-level CPU throttling seen for node-5.adservice-0 in E003 is not linked to the product catalog path and is treated only as an unexplained observation.\"],\"pseudocode\":null}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "c23faebedb4083b2414543da070cc2c6f61d07b41eec669020d0cd3b652d1f67",
+    "text_sha256": "c23faebedb4083b2414543da070cc2c6f61d07b41eec669020d0cd3b652d1f67",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1",
+  "logical_model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_dk_ablation_matrix_v0",
+  "provenance": {
+    "package_sha256": "e1e1d1fd2f24687ad7a5a5b925b046fc888308969decd26322a7639bd72d8b43",
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 10.463471,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 8705,
+            "output_token_details": {
+              "reasoning": 903
+            },
+            "output_tokens": 2056,
+            "total_tokens": 10761
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "source_d_record_sha256": "9c439bf51e3c6a7f16ca048f3f1b5479681a5f82d00ebc53cb3c1b93788643d5",
+    "source_namespace": "data/rq2_v5_format_fair_v1",
+    "system_prompt_sha256": "7ffe92fab8e48230ef38e51ca8644b838a9f04788d8a7fa01c11401545446b63",
+    "variant": "K_NO_CAUSE"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Unconfirmed: intermittent DNS lookup failure from productcatalogservice pods to basic-tidb-external.tidb-cluster, possibly propagating latency and errors to frontend and recommendation paths. Not established as a root cause.\",\"rule_name\":null,\"scope\":\"cloudbed-2, 2022-03-21 08:00 to 08:30 (Unix 1647820800 to 1647822600), services productcatalogservice-*, frontend-*, recommendationservice*, and node-1 as a host-level comparison point.\",\"evidence_ids\":[\"E001\",\"E004\",\"E006\",\"E007\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Any metric needed for a threshold has units_verified=false, as in every observation in this bundle, so no unit can be attached to a condition.\",\"No baseline or healthy-period reference exists in the bundle, so no threshold can be grounded in evidence.\",\"The DNS timeout log lines cannot be linked to a specific latency or error increase in the same window by a repeatable, time-aligned measurement.\",\"Required metrics (for example the service-level rr/sr/mrt aggregates in E001) are not returned with a verified unit and window definition.\",\"Log or trace observations are truncated in the middle (E002, E003, E006, E008), so the full series needed to confirm the pattern is missing.\"],\"counterexamples\":[\"DNS lookup timeouts appear in productcatalogservice logs while productcatalogservice GetProduct spans and proxy records still return status 200 with normal durations, which would weaken a direct causal link.\",\"node-1 host metrics (CPU usage about 4%, memory about 74%, disk about 40%) show no saturation, so a host-resource fault is not supported by this bundle.\",\"E005 returned no data for cmdb_id=productcatalogservice, so the absence of a service-level container series cannot be attributed to the fault.\",\"The high frontend and recommendation latency could be explained by other upstream calls (the recommendation-to-productcatalog ListProducts chain in E006) or by sampling of only the slowest spans (minimum duration filter of 1000 ms), not by DNS failure.\",\"The 30-row sampling limit may have hidden the periods without timeouts, so the observed log pattern may not be representative of the full window.\"],\"limitations\":[\"All eight observations have units_verified=false; no physical units or KPI semantics are verified.\",\"Four observations are truncated (E002, E003, E006, E008), so the bundle is incomplete.\",\"Detector observations (latency maxima, error-ratio aggregates, log lines) are not proven causes; they show temporal association at most.\",\"The trace sample is filtered to spans of at least 1000 ms and capped at 30 rows, so it is biased toward slow requests.\",\"The logs show DNS i/o timeouts only for productcatalogservice-0 and productcatalogservice-2 (in E004 and E007), without a comparable sample for productcatalogservice-1.\",\"The original instruction states that a failure occurred but does not define it, so the failure criterion itself is not established by the evidence.\",\"No baseline, prior window, or control period is available to separate the incident window from normal behaviour.\",\"Container-level CPU throttling seen for node-5.adservice-0 in E003 is not linked to the product catalog path and is treated only as an unexplained observation.\"],\"pseudocode\":null}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 8705,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 2056,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:haiku:A1:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "db94b14e7698f5cf474c8fd7d14deff9f97f163b0ba1f15bbb0cfb1c737560eb",
+  "runner_version": "rq2_dk_ablation_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "784277cc864eadf3ede7806f37f13af08979cfee",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:haiku:A1:K",
+  "started_at_utc": "2026-11-18T09:45:26Z",
+  "status": "RECORDED_COMPLETE"
+}

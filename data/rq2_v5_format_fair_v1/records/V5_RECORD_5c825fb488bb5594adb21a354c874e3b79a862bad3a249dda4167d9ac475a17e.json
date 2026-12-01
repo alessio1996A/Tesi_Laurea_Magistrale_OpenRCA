@@ -1,0 +1,89 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-1_q032",
+  "claim_sha256": "52895671e04fa57b2754939fc3b86fa8dd712607a22fad973557f13ead994920",
+  "elapsed_seconds": 1.266,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T11:17:44Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\n  \"schema_version\": \"rq2_cause_probe_v0\",\n  \"decision\": \"diagnosis\",\n  \"predicted_fault_type\": \"high latency / slow response\",\n  \"predicted_component\": \"cartservice\",\n  \"confidence\": \"medium\",\n  \"evidence_ids\": [\n    \"E005\"\n  ],\n  \"alternatives\": [\n    \"memory pressure leading to slowdown\",\n    \"upstream bottleneck causing request queuing\"\n  ],\n  \"limitations\": [\n    \"Traces show elevated durations for cartservice operations, but exact root cause for the latency spike is not fully detailed in the logs.\"\n  ]\n}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "bce77f698e7decc782c667c7a27241b36a6ef06a6d497d6dc433055a0930e861",
+    "text_sha256": "bce77f698e7decc782c667c7a27241b36a6ef06a6d497d6dc433055a0930e861",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1_8R",
+  "logical_model": "gemini",
+  "model_id": "gemini-3.5-flash-lite",
+  "model_provider": "google",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "package_sha256": "a40369444cee41c8082801343cb10e7d41f5c353dc0fb6649d4c875b9bc8230f",
+    "parents": [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:gemini:A1_8R:D"
+    ],
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 1.186632,
+          "finish_reason": "STOP",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "input_tokens": 4576,
+            "output_token_details": null,
+            "output_tokens": 150,
+            "total_tokens": 4726
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "system_prompt_sha256": "81a5800500b3fafc23af4b7643e79a3d206c3ca6c80f6924514001ec85dc2a42"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\n  \"schema_version\": \"rq2_cause_probe_v0\",\n  \"decision\": \"diagnosis\",\n  \"predicted_fault_type\": \"high latency / slow response\",\n  \"predicted_component\": \"cartservice\",\n  \"confidence\": \"medium\",\n  \"evidence_ids\": [\n    \"E005\"\n  ],\n  \"alternatives\": [\n    \"memory pressure leading to slowdown\",\n    \"upstream bottleneck causing request queuing\"\n  ],\n  \"limitations\": [\n    \"Traces show elevated durations for cartservice operations, but exact root cause for the latency spike is not fully detailed in the logs.\"\n  ]\n}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 4576,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 150,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 0,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:gemini:A1_8R:C",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "f8b0b03539b2cac89ba8bcbdc5d43e7d3322af800a632ad7e3466330c54556da",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "C",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:gemini:A1_8R:C",
+  "started_at_utc": "2026-11-16T11:17:43Z",
+  "status": "RECORDED_COMPLETE"
+}

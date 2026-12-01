@@ -1,0 +1,151 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-2_q045",
+  "claim_sha256": "a912e8e30b2c78012fb5ab55fedc548ebab2966f7ac0096d56b36d7563943c7a",
+  "elapsed_seconds": 34.188,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T12:31:19Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\n  \"1\": {\n    \"root cause reason\": \"NullPointerException in AdService.java\"\n  }\n}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "ca37deda26c4e07830fc65460cf503191ebebcd64e3a4d20f837bd66ce49bd31",
+    "text_sha256": "ca37deda26c4e07830fc65460cf503191ebebcd64e3a4d20f837bd66ce49bd31",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1_8R",
+  "logical_model": "gemini",
+  "model_id": "gemini-3.5-flash-lite",
+  "model_provider": "google",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "max_tool_rounds": 6,
+    "max_verification_checks": 2,
+    "output_contract_mode": "v2_enforce",
+    "recursion_limit": 30,
+    "retry": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "elapsed_seconds": 34.148,
+          "error_message_sha256": null,
+          "error_type": null,
+          "stage_meter": {
+            "cost_estimate_usd_not_invoice": "UNKNOWN",
+            "input_tokens_observed": 23004,
+            "observed_model_requests": 2,
+            "output_tokens_observed": 98,
+            "schema": "rq2_v2_unified_stage_meter_v0",
+            "usage_complete": true,
+            "usd_hard_cap_guaranteed": false
+          },
+          "status": "RECORDED_COMPLETE"
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    }
+  },
+  "receipt": {
+    "artifact": {
+      "d_final_text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 0,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_d_final_text_meta_v0",
+        "text_blocks": 1
+      },
+      "diagnostic_run": {
+        "case_id": "cloudbed-2_q045",
+        "cloudbed": "cloudbed-2",
+        "error": null,
+        "evidence_sha256": "c5b364da08333a18ceb052202fa0188993181d9ec3eaf2605e9b8958664a5710",
+        "historical_variant": "A1",
+        "json_status": "valid_json",
+        "max_tool_rounds": 6,
+        "metrics": {
+          "duration_seconds": 20.336,
+          "end_to_end_seconds": 34.046,
+          "input_tokens": 23004,
+          "llm_calls": 2,
+          "output_tokens": 98,
+          "preprocessing_seconds": 13.677,
+          "token_usage_complete": true,
+          "tool_calls": 1,
+          "tool_rounds": 1,
+          "total_tokens": 23102
+        },
+        "model": "gemini-3.5-flash-lite",
+        "model_provider": "google",
+        "output_contract_mode": "v2_enforce",
+        "output_contract_v2": {
+          "chronological_order": null,
+          "contract": "openrca_v2_task_aware_v1",
+          "diagnosed_faults": 1,
+          "error": null,
+          "expected_faults": 1,
+          "extra_fields": [],
+          "required_fields": [
+            "root cause reason"
+          ],
+          "task_index": "task_2",
+          "temporal_outliers": [],
+          "timestamp_in_window": null,
+          "valid": true
+        },
+        "prediction": "{\"1\": {\"root cause reason\": \"NullPointerException in AdService.java\"}}",
+        "query_index": 45,
+        "raw_response": "{\n  \"1\": {\n    \"root cause reason\": \"NullPointerException in AdService.java\"\n  }\n}",
+        "system_prompt_sha256": "309f9b80b5073b5d476eea45f3fe065db0e2ca8ff0aec31958f4e2f6edb6f6fd",
+        "task_index": "task_2",
+        "tool_trajectory": [
+          {
+            "nome": "tool_get_logs",
+            "parametri": {
+              "cmdb_id": "adservice-0",
+              "end_unix": 1647822600,
+              "log_type": "service",
+              "max_rows": 50,
+              "start_unix": 1647820800
+            },
+            "tipo": "tool_call",
+            "tool_call_id": "call_11694670139315380645"
+          },
+          {
+            "nome": "tool_get_logs",
+            "risposta": "Intervallo Unix: 1647820800 - 1647822600\nTipo Log: service\nComponente: adservice-0\nFiltro: Nessuna\nRecord trovati: 7680\nRecord mostrati: 50\n\n              log_id  timestamp     cmdb_id                          log_name                                                                                                                                  value\nM8PGqX8B8vQa58bZFn2P 1647820804 adservice-0 log_adservice-service_application                                                                          at hipstershop.AdService.getAdsByCategory(AdService.java:186)\nMMPGqX8B8vQa58bZFn2P 1647820804 adservice-0 log_adservice-service_application                                                                       ar 21, 2022 12:00:04 AM io.grpc.internal.SerializingExecutor run\nMcPGqX8B8vQa58bZFn2P 1647820804 adservice-0 log_adservice-service_application EVERE: Exception while executing runnable io.grpc.internal.ServerImpl$JumpToApplicationThreadServerStreamListener$1HalfClosed@64b513b5\nMsPGqX8B8vQa58bZFn2P 1647820804 adservice-0 log_adservice-service_application                                                                                                          ava.lang.NullPointerException\nN8PGqX8B8vQa58bZFn2P 1647820804 adservice-0 log_adservice-service_application                           at io.grpc.stub.ServerCalls$UnaryServerCallHandler$UnaryServerCallListener.onHalfClose(ServerCalls.java:172)\nNMPGqX8B8vQa58bZFn2P 1647820804 adservice-0 log_adservice-service_application                                                                                 at hipstershop.AdService.access$400(AdService.java:64)\nNcPGqX8B8vQa58bZFn2P 1647820804 adservice-0 log_adservice-service_application                                                                      at hipstershop.AdService$AdServiceImpl.getAds(AdService.java:161)\nNsPGqX8B8vQa58bZFn2P 1647820804 adservice-0 log_adservice-service_application                                                             at hipstershop.AdServiceGrpc$MethodHandlers.invoke(AdServiceGrpc.java:217)\nO8PGqX8B8vQa58bZFn2P 1647820804 adservice-0 log_adservice-service_application                                                     at io.grpc.Contexts$ContextualizedServerCallListener.onHalfClose(Contexts.java:86)\nOMPGqX8B8vQa58bZFn2P 1647820804 adservice-0 log_adservice-service_application                                at io.grpc.PartialForwardingServerCallListener.onHalfClose(PartialForwardingServerCallListener.java:35)\nOcPGqX8B8vQa58bZFn2P 1647820804 adservice-0 log_adservice-service_application                                              at io.grpc.ForwardingServerCallListener.onHalfClose(ForwardingServerCallListener.java:23)\nOsPGqX8B8vQa58bZFn2P 1647820804 adservice-0 log_adservice-service_application           at io.grpc.ForwardingServerCallListener$SimpleForwardingServerCallListener.onHalfClose(ForwardingServerCallListener.java:40)\nP8PGqX8B8vQa58bZFn2P 1647820804 adservice-0 log_adservice-service_application                                                              at io.grpc.internal.SerializingExecutor.run(SerializingExecutor.java:123)\nPMPGqX8B8vQa58bZFn2P 1647820804 adservice-0 log_adservice-service_application                                        at io.grpc.internal.ServerCallImpl$ServerStreamListenerImpl.halfClosed(ServerCallImpl.java:331)\nPcPGqX8B8vQa58bZFn2P 1647820804 adservice-0 log_adservice-service_application               at io.grpc.internal.ServerImpl$JumpToApplicationThreadServerStreamListener$1HalfClosed.runInContext(ServerImpl.java:817)\nPsPGqX8B8vQa58bZFn2P 1647820804 adservice-0 log_adservice-service_application                                                                       at io.grpc.internal.ContextRunnable.run(ContextRunnable.java:37)\nQ8PGqX8B8vQa58bZFn2P 1647820804 adservice-0 log_adservice-service_application                                                                                                                                    NaN\nQMPGqX8B8vQa58bZFn2P 1647820804 adservice-0 log_adservice-service_application                                                     at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149)\nQcPGqX8B8vQa58bZFn2P 1647820804 adservice-0 log_adservice-service_application                                                     at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)\nQsPGqX8B8vQa58bZFn2P 1647820804 adservice-0 log_adservice-service_application                                                                                               at java.lang.Thread.run(Thread.java:748)\nu8PGqX8B8vQa58bZGn14 1647820804 adservice-0 log_adservice-service_application                                                                          at hipstershop.AdService.getAdsByCategory(AdService.java:186)\nuMPGqX8B8vQa58bZGn14 1647820804 adservice-0 log_adservice-service_application                                                                       ar 21, 2022 12:00:04 AM io.grpc.internal.SerializingExecutor run\nucPGqX8B8vQa58bZGn14 1647820804 adservice-0 log_adservice-service_application EVERE: Exception while executing runnable io.grpc.internal.ServerImpl$JumpToApplicationThreadServerStreamListener$1HalfClosed@5abe03b7\nusPGqX8B8vQa58bZGn14 1647820804 adservice-0 log_adservice-service_application                                                                                                          ava.lang.NullPointerException\nv8PGqX8B8vQa58bZGn14 1647820804 adservice-0 log_adservice-service_application                           at io.grpc.stub.ServerCalls$UnaryServerCallHandler$UnaryServerCallListener.onHalfClose(ServerCalls.java:172)\nvMPGqX8B8vQa58bZGn14 1647820804 adservice-0 log_adservice-service_application                                                                                 at hipstershop.AdService.access$400(AdService.java:64)\nvcPGqX8B8vQa58bZGn14 1647820804 adservice-0 log_adservice-service_application                                                                      at hipstershop.AdService$AdServiceImpl.getAds(AdService.java:161)\nvsPGqX8B8vQa58bZGn14 1647820804 adservice-0 log_adservice-service_application                                                             at hipstershop.AdServiceGrpc$MethodHandlers.invoke(AdServiceGrpc.java:217)\nw8PGqX8B8vQa58bZGn14 1647820804 adservice-0 log_adservice-service_application                                                     at io.grpc.Contexts$ContextualizedServerCallListener.onHalfClose(Contexts.java:86)\nwMPGqX8B8vQa58bZGn14 1647820804 adservice-0 log_adservice-service_application                                at io.grpc.PartialForwardingServerCallListener.onHalfClose(PartialForwardingServerCallListener.java:35)\nwcPGqX8B8vQa58bZGn14 1647820804 adservice-0 log_adservice-service_application                                              at io.grpc.ForwardingServerCallListener.onHalfClose(ForwardingServerCallListener.java:23)\nwsPGqX8B8vQa58bZGn14 1647820804 adservice-0 log_adservice-service_application           at io.grpc.ForwardingServerCallListener$SimpleForwardingServerCallListener.onHalfClose(ForwardingServerCallListener.java:40)\nx8PGqX8B8vQa58bZGn14 1647820804 adservice-0 log_adservice-service_application                                                              at io.grpc.internal.SerializingExecutor.run(SerializingExecutor.java:123)\nxMPGqX8B8vQa58bZGn14 1647820804 adservice-0 log_adservice-service_application                                        at io.grpc.internal.ServerCallImpl$ServerStreamListenerImpl.halfClosed(ServerCallImpl.java:331)\nxcPGqX8B8vQa58bZGn14 1647820804 adservice-0 log_adservice-service_application               at io.grpc.internal.ServerImpl$JumpToApplicationThreadServerStreamListener$1HalfClosed.runInContext(ServerImpl.java:817)\nxsPGqX8B8vQa58bZGn14 1647820804 adservice-0 log_adservice-service_application                                                                       at io.grpc.internal.ContextRunnable.run(ContextRunnable.java:37)\ny8PGqX8B8vQa58bZGn14 1647820804 adservice-0 log_adservice-service_application                                                                                                                                    NaN\nyMPGqX8B8vQa58bZGn14 1647820804 adservice-0 log_adservice-service_application                                                     at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149)\nycPGqX8B8vQa58bZGn14 1647820804 adservice-0 log_adservice-service_application                                                     at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)\nysPGqX8B8vQa58bZGn14 1647820804 adservice-0 log_adservice-service_application                                                                                               at java.lang.Thread.run(Thread.java:748)\n-8PGqX8B8vQa58bZVYAc 1647820814 adservice-0 log_adservice-service_application                                                     at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)\n-MPGqX8B8vQa58bZVYAc 1647820814 adservice-0 log_adservice-service_application                                                                       at io.grpc.internal.ContextRunnable.run(ContextRunnable.java:37)\n-cPGqX8B8vQa58bZVYAc 1647820814 adservice-0 log_adservice-service_application                                                              at io.grpc.internal.SerializingExecutor.run(SerializingExecutor.java:123)\n-sPGqX8B8vQa58bZVYAc 1647820814 adservice-0 log_adservice-service_application                                                     at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149)\n68PGqX8B8vQa58bZVYAc 1647820814 adservice-0 log_adservice-service_application  EVERE: Exception while executing runnable io.grpc.internal.ServerImpl$JumpToApplicationThreadServerStreamListener$1HalfClosed@417f41e\n6sPGqX8B8vQa58bZVYAc 1647820814 adservice-0 log_adservice-service_application                                                                       ar 21, 2022 12:00:14 AM io.grpc.internal.SerializingExecutor run\n78PGqX8B8vQa58bZVYAc 1647820814 adservice-0 log_adservice-service_application                                                                      at hipstershop.AdService$AdServiceImpl.getAds(AdService.java:161)\n7MPGqX8B8vQa58bZVYAc 1647820814 adservice-0 log_adservice-service_application                                                                                                          ava.lang.NullPointerException\n7cPGqX8B8vQa58bZVYAc 1647820814 adservice-0 log_adservice-service_application                                                                          at hipstershop.AdService.getAdsByCategory(AdService.java:186)\n7sPGqX8B8vQa58bZVYAc 1647820814 adservice-0 log_adservice-service_application                                                                                 at hipstershop.AdService.access$400(AdService.java:64)",
+            "tipo": "tool_result",
+            "tool_call_id": "call_11694670139315380645"
+          }
+        ],
+        "variant": "A1_8R",
+        "variant_scheme": "current"
+      },
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 23004,
+        "observed_model_requests": 2,
+        "output_tokens_observed": 98,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:gemini:A1_8R:D",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "8741e0ffdff30835b320a6beff09be641d11000a77a058a0a2b21fe28e71a964",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "D",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:gemini:A1_8R:D",
+  "started_at_utc": "2026-11-16T12:30:45Z",
+  "status": "RECORDED_COMPLETE"
+}

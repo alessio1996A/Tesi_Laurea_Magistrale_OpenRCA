@@ -1,0 +1,95 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-1_q032",
+  "claim_sha256": "ef4f24038c92c8d69016a691cb8f48506c0ba7e349a3def67ec866c3be86aeae",
+  "elapsed_seconds": 14.68,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T11:32:56Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"candidate\",\"hypothesized_fault_type\":\"Latency degradation or request stall in cartservice-0 (CartService gRPC handling), with the stall's cause unidentified. Low confidence. This is a symptom-level hypothesis, not a confirmed root cause.\",\"rule_name\":\"cartservice-0 slow-span detector (symptom-level, exploratory)\",\"scope\":\"Single component cartservice-0, CartService gRPC spans, on cloudbed-1, for the window 1647759600-1647761400 Unix seconds. Not validated for other components or time ranges.\",\"evidence_ids\":[\"E001\",\"E005\",\"E007\",\"E010\",\"E011\"],\"required_signals\":[{\"metric\":\"cartservice-0 trace span duration\",\"unit\":\"ms\",\"aggregation\":\"max\",\"window_seconds\":1800}],\"conditions\":[{\"metric\":\"cartservice-0 trace span duration\",\"operator\":\">=\",\"threshold\":1000,\"unit\":\"ms\",\"aggregation\":\"max\",\"window_seconds\":1800}],\"combination\":\"all\",\"abstain_when\":[\"Span duration unit is not confirmed. E010 labels the threshold as ms in its header, but units_verified is false for every observation.\",\"The trace query is truncated or the span sample is incomplete, as in E010's truncated output for the middle rows.\",\"No cartservice-0 spans are returned for the window, which would leave the metric undefined.\",\"The window has no matching gRPC operation names (e.g., /hipstershop.CartService/*), so the span population is unclear.\",\"Competing high-latency evidence from other components (e.g., checkoutservice-grpc max 2713.75 in E001) is present and has not been separated from cartservice-0 spans. In that case, do not attribute the slowdown to cartservice-0 from this rule alone.\"],\"counterexamples\":[\"A high cartservice-0 span duration may come from a downstream dependency or network delay, not from a stall inside cartservice-0. The rule cannot distinguish these.\",\"E007 shows container_cpu_cfs_throttled_periods and throttled_seconds with small averages (0.32 and 0.057) and timing not aligned with the span peak. A CPU-throttling explanation is not supported by this rule.\",\"A long-duration span could be a single outlier rather than a sustained stall. The rule uses only max and does not check persistence or the draining pattern seen in E010.\",\"E001 reports cartservice-grpc rr_media of 99.98993, which means some failures occurred but no error logs were found (E006, E011). This failure is not explained by the latency rule, and the rule would not flag it.\",\"Other components (checkoutservice-grpc, frontend-http) also show high max latency in E001, so latency alone does not isolate cartservice-0.\"],\"limitations\":[\"Only one 30-minute window was observed. No baseline or other fault windows were checked, so the threshold of 1000 ms is taken from the E010 query filter (min_duration_ms=1000) and is not a validated boundary.\",\"E010 contains 19 spans after filtering, and its durations fall about 1 s per second from roughly 18.9 s to 1.2 s. This pattern suggests a queued backlog draining after a stall, but it does not identify the stall's cause. The rule does not model the drain pattern.\",\"Units are not verified in any observation. The metric name 'cartservice-0 trace span duration' is taken from the observed duration column, not from a verified metric catalog.\",\"E004, E005, E007, E008 and E009 are truncated in the middle, so full time series are unavailable.\",\"E002 and E003 returned query-scope errors, so container and node metrics for most components are missing.\",\"E006 and E011 found no service log entries for error or warn, so no log-level fault signature is available.\",\"The cause probe is low confidence and was not ground-truth verified (diagnosis_is_gt_verified is false). This rule is an exploratory detector only and has not been tested for false positives or false negatives.\"],\"pseudocode\":\"For window [1647759600, 1647761400] (1800 s):\\n  spans = trace spans where cmdb_id == 'cartservice-0' and operation_name starts with '/hipstershop.CartService/' (note: confirm units in ms first)\\n  m = max(spans.duration)\\n  if m >= 1000 ms: flag 'cartservice-0 slow span' as a candidate symptom (do not treat as root cause)\\n  else: no flag\\nCombination: single condition, so 'all' is equivalent to that condition.\\nAbstain if units unverified, trace sample truncated, no spans returned, or unrelated components dominate latency without separation.\"}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "5821a17328cc8489ec4225fdf4a1ac002449755f3069abd6c3f7d91f87fd6783",
+    "text_sha256": "5821a17328cc8489ec4225fdf4a1ac002449755f3069abd6c3f7d91f87fd6783",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A0",
+  "logical_model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "package_sha256": "b1a2ff18665efeeb0cfc8912032b0c991c9015cd237c7c2c0d527990f4563bed",
+    "parents": [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:haiku:A0:C",
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:haiku:A0:D"
+    ],
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 14.592733,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 10725,
+            "output_token_details": {
+              "reasoning": 1543
+            },
+            "output_tokens": 3071,
+            "total_tokens": 13796
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "system_prompt_sha256": "0935e2b7232715b623bb174f0a059387659f8d9bc7939804c8a372d8aa27ba71"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"candidate\",\"hypothesized_fault_type\":\"Latency degradation or request stall in cartservice-0 (CartService gRPC handling), with the stall's cause unidentified. Low confidence. This is a symptom-level hypothesis, not a confirmed root cause.\",\"rule_name\":\"cartservice-0 slow-span detector (symptom-level, exploratory)\",\"scope\":\"Single component cartservice-0, CartService gRPC spans, on cloudbed-1, for the window 1647759600-1647761400 Unix seconds. Not validated for other components or time ranges.\",\"evidence_ids\":[\"E001\",\"E005\",\"E007\",\"E010\",\"E011\"],\"required_signals\":[{\"metric\":\"cartservice-0 trace span duration\",\"unit\":\"ms\",\"aggregation\":\"max\",\"window_seconds\":1800}],\"conditions\":[{\"metric\":\"cartservice-0 trace span duration\",\"operator\":\">=\",\"threshold\":1000,\"unit\":\"ms\",\"aggregation\":\"max\",\"window_seconds\":1800}],\"combination\":\"all\",\"abstain_when\":[\"Span duration unit is not confirmed. E010 labels the threshold as ms in its header, but units_verified is false for every observation.\",\"The trace query is truncated or the span sample is incomplete, as in E010's truncated output for the middle rows.\",\"No cartservice-0 spans are returned for the window, which would leave the metric undefined.\",\"The window has no matching gRPC operation names (e.g., /hipstershop.CartService/*), so the span population is unclear.\",\"Competing high-latency evidence from other components (e.g., checkoutservice-grpc max 2713.75 in E001) is present and has not been separated from cartservice-0 spans. In that case, do not attribute the slowdown to cartservice-0 from this rule alone.\"],\"counterexamples\":[\"A high cartservice-0 span duration may come from a downstream dependency or network delay, not from a stall inside cartservice-0. The rule cannot distinguish these.\",\"E007 shows container_cpu_cfs_throttled_periods and throttled_seconds with small averages (0.32 and 0.057) and timing not aligned with the span peak. A CPU-throttling explanation is not supported by this rule.\",\"A long-duration span could be a single outlier rather than a sustained stall. The rule uses only max and does not check persistence or the draining pattern seen in E010.\",\"E001 reports cartservice-grpc rr_media of 99.98993, which means some failures occurred but no error logs were found (E006, E011). This failure is not explained by the latency rule, and the rule would not flag it.\",\"Other components (checkoutservice-grpc, frontend-http) also show high max latency in E001, so latency alone does not isolate cartservice-0.\"],\"limitations\":[\"Only one 30-minute window was observed. No baseline or other fault windows were checked, so the threshold of 1000 ms is taken from the E010 query filter (min_duration_ms=1000) and is not a validated boundary.\",\"E010 contains 19 spans after filtering, and its durations fall about 1 s per second from roughly 18.9 s to 1.2 s. This pattern suggests a queued backlog draining after a stall, but it does not identify the stall's cause. The rule does not model the drain pattern.\",\"Units are not verified in any observation. The metric name 'cartservice-0 trace span duration' is taken from the observed duration column, not from a verified metric catalog.\",\"E004, E005, E007, E008 and E009 are truncated in the middle, so full time series are unavailable.\",\"E002 and E003 returned query-scope errors, so container and node metrics for most components are missing.\",\"E006 and E011 found no service log entries for error or warn, so no log-level fault signature is available.\",\"The cause probe is low confidence and was not ground-truth verified (diagnosis_is_gt_verified is false). This rule is an exploratory detector only and has not been tested for false positives or false negatives.\"],\"pseudocode\":\"For window [1647759600, 1647761400] (1800 s):\\n  spans = trace spans where cmdb_id == 'cartservice-0' and operation_name starts with '/hipstershop.CartService/' (note: confirm units in ms first)\\n  m = max(spans.duration)\\n  if m >= 1000 ms: flag 'cartservice-0 slow span' as a candidate symptom (do not treat as root cause)\\n  else: no flag\\nCombination: single condition, so 'all' is equivalent to that condition.\\nAbstain if units unverified, trace sample truncated, no spans returned, or unrelated components dominate latency without separation.\"}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 10725,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 3071,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:haiku:A0:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "d864a5cde46a1209578b578d3ce765334e6d9d7490cd32b63f9594c50a566675",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:haiku:A0:K",
+  "started_at_utc": "2026-11-16T11:32:41Z",
+  "status": "RECORDED_COMPLETE"
+}

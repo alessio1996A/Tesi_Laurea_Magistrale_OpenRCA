@@ -1,0 +1,219 @@
+{
+  "annotations": [
+    "Il documento di congelamento (prima versione) e il registro citavano il commit di codice 2474886a551044565b062806a12a6ff9730b3299; il freeze effettivamente eseguito il 16 novembre registra invece 88e46580c38dd89cbfae8076ba0752776c1c12b5, commit successivo che isola il modulo L1 dal lato ground truth e aggiunge l'hash dei sorgenti congelati. Vale il commit registrato nel freeze. freeze.json non e' stato modificato.",
+    "Le regole candidate, i risultati L1, il commit di discovery ddb2ca4 e i parametri non cambiano."
+  ],
+  "created_utc": "2026-11-16T15:53:26Z",
+  "decisions_format": "File create-only `l2a_decisions.json` con corpo e SHA-256 del corpo. Per ogni regola e gruppo: decisione (positive/negative/abstain/error), popolazione, componenti esclusi con KPI mancanti, componenti che scattano e primo istante di scatto (unix), celle vere/false/sconosciute, copertura di popolazione; `decisions_sha256` = SHA-256 della mappa gruppo -> decisione. L2b verifica tutti gli hash PRIMA di leggere la ground truth.",
+  "expected_group_count": 10,
+  "freeze_code_commit": "88e46580c38dd89cbfae8076ba0752776c1c12b5",
+  "freeze_file_sha256": "c926472819d0182032f84bbe19204174bda18817d7c7716ed4a0bcb223f8a12c",
+  "freeze_sha256": "38d23b4c8b4369fafd4e145107e21260403b9ba4601e361031cd533b2fd8ea78",
+  "group_definition": "Componenti connesse delle finestre semiaperte [start, end) dei casi sigillati, nello stesso cloudbed, con sovrapposizione stretta (start_a < end_b e start_b < end_a), identica a v2_case_window_audit._overlap usata dall'audit pre-registrato: due finestre che si toccano solo in un estremo restano gruppi distinti; finestra del gruppo = unione; id W01.. ordinati per cloudbed, inizio, primo case_id. Il numero deve coincidere con test_window_groups del release.",
+  "groups": [
+    {
+      "case_ids": [
+        "cloudbed-1_q014",
+        "cloudbed-1_q030"
+      ],
+      "cloudbed": "cloudbed-1",
+      "end_unix": 1647768600,
+      "group_id": "W01",
+      "start_unix": 1647766800
+    },
+    {
+      "case_ids": [
+        "cloudbed-1_q021"
+      ],
+      "cloudbed": "cloudbed-1",
+      "end_unix": 1647783000,
+      "group_id": "W02",
+      "start_unix": 1647781200
+    },
+    {
+      "case_ids": [
+        "cloudbed-1_q059"
+      ],
+      "cloudbed": "cloudbed-1",
+      "end_unix": 1647849600,
+      "group_id": "W03",
+      "start_unix": 1647847800
+    },
+    {
+      "case_ids": [
+        "cloudbed-2_q014"
+      ],
+      "cloudbed": "cloudbed-2",
+      "end_unix": 1647759600,
+      "group_id": "W04",
+      "start_unix": 1647757800
+    },
+    {
+      "case_ids": [
+        "cloudbed-2_q021"
+      ],
+      "cloudbed": "cloudbed-2",
+      "end_unix": 1647775800,
+      "group_id": "W05",
+      "start_unix": 1647774000
+    },
+    {
+      "case_ids": [
+        "cloudbed-2_q077"
+      ],
+      "cloudbed": "cloudbed-2",
+      "end_unix": 1647806400,
+      "group_id": "W06",
+      "start_unix": 1647804600
+    },
+    {
+      "case_ids": [
+        "cloudbed-2_q040"
+      ],
+      "cloudbed": "cloudbed-2",
+      "end_unix": 1647810000,
+      "group_id": "W07",
+      "start_unix": 1647808200
+    },
+    {
+      "case_ids": [
+        "cloudbed-2_q041"
+      ],
+      "cloudbed": "cloudbed-2",
+      "end_unix": 1647811800,
+      "group_id": "W08",
+      "start_unix": 1647810000
+    },
+    {
+      "case_ids": [
+        "cloudbed-2_q058"
+      ],
+      "cloudbed": "cloudbed-2",
+      "end_unix": 1647844200,
+      "group_id": "W09",
+      "start_unix": 1647842400
+    },
+    {
+      "case_ids": [
+        "cloudbed-2_q076"
+      ],
+      "cloudbed": "cloudbed-2",
+      "end_unix": 1647847800,
+      "group_id": "W10",
+      "start_unix": 1647846000
+    }
+  ],
+  "groups_sha256": "d03c0920b6b373cfda9d5311962420debef4f43ef7e0e8f8ba4b878104de1ed2",
+  "handling": {
+    "abstain_or_error": "astensione o errore su un positivo o su un negativo: nessuna conclusione, riportato nella copertura; sui positivi impedisce VERIFICATA_OPERATIVAMENTE",
+    "negative_scope": "un negativo vale solo per i componenti osservabili, non per l'intero livello",
+    "no_complete_positive": "nessun positivo completo e valutabile: NON_VALUTABILE",
+    "reference_component_not_observable": "positivo con componente di riferimento fuori dalla popolazione: NON_VALUTABILE, fuori dai denominatori, contato e nominato a parte; non e' un falso negativo",
+    "reference_incomplete": "un gruppo con una classe non riconosciuta nella ground truth ha reference_complete=false: fuori dai denominatori di TP, FP, TN, FN, contato come non valutabile"
+  },
+  "l1_admitted_to_l2": [
+    "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:sonnet:A1_8R_Planning:K"
+  ],
+  "l1_report_sha256": "7ee1bbb2dca015162e48a652c4d557bb80b017df93f486cae9dca2152c7abd4f",
+  "l2_code_commit": "c5dafb5425122eb942946d8ad7b2423cd36124ab",
+  "l2_sources_sha256": {
+    "rq2_k_l2_execute.py": "1b79ed35068b12b906371e7950badd3926be6e7ad03f86859303fa04c7d371e4",
+    "rq2_k_l2_scoring.py": "6287f51abf0dbbec1d19d2eb3f7094063a542fdfc5f717a6eea40c19d7eec388"
+  },
+  "loaders_sha256": {
+    "agent/tools.py": "ec677c2f26d36109df3a6c614f5903333ddaa1b9e13e8c2cce844e5de464fab0",
+    "evaluation/ood_class_inventory.py": "548b9fdcdb87f00a9c5bf917c17e0abbde08b97b5732c26d632903f761a55d81",
+    "evaluation/ood_holdout_preflight.py": "10d4f328e530753c1b6b2805bf3ed6302e7291b1be148620c2cbdd848bd515d7",
+    "evaluation/rq2_k_catalog.py": "c11d8b96f7210f6249ab9e8760d653e7442f14c2250263e48e3b08f2bc38e11f",
+    "evaluation/rq2_k_l1_preflight.py": "673ab046419f8866665c83b383c22f41a072efdbb1d89a7a92b6ea3d07953e46",
+    "evaluation/rq2_k_l1_protocol.py": "8de0ab363bad887512e6cd2811045210f709b569ad8e714092114306f7991065",
+    "evaluation/rq2_k_rule_evaluation.py": "43b1dd98379ff49a50ccabada609b2e05ae4193a57bad03f4a5828fd2acda5de",
+    "evaluation/rq2_k_rule_executor.py": "ed105d707dabb91f700409565fb55f075fa474fb0b712129a3d5798c1c3df1d8",
+    "evaluation/rq2_rule_group_scorer.py": "c66c921d6b7e9d7274a2cedd2f7092976818b44cd3b08755c344b044648a6020",
+    "evaluation/v2_case_window_audit.py": "ebddc1312543e5b8eb8847c1c4267549681b895dbad93e82b4685abc501b68f0"
+  },
+  "manifest_sha256": "5fabd40123aaa8bb614bb812f2994c776967b9b04ec3bfe477f89c1dde614d13",
+  "parameters": {
+    "grid_seconds": 60,
+    "group_decision": "positive se almeno una cella e' vera; negative solo se nessuna cella e' vera e nessuna e' sconosciuta nella popolazione; abstain altrimenti",
+    "h_note": "convenzione operativa uguale per tutte le regole, pari a 1 e 5 passi di campionamento (60 s); NON e' una tolleranza certificata dallo scorer Microsoft",
+    "h_pre_seconds": 60,
+    "h_seconds": 300,
+    "l1": {
+      "cases": [
+        "cloudbed-1_q032",
+        "cloudbed-1_q050",
+        "cloudbed-2_q026",
+        "cloudbed-2_q045"
+      ],
+      "pass_criteria": {
+        "components_total_matches_catalog": true,
+        "executes_without_error": true,
+        "history_files_present": true,
+        "min_evaluable_fraction": 0.95,
+        "population_nonempty_in_every_case": true
+      },
+      "uses_ground_truth": false
+    },
+    "l2": {
+      "claim": "caso di studio di verifica operativa preliminare su una sola candidata; nessuna affermazione di generalizzazione",
+      "interval": "Clopper-Pearson 95% (esatto)",
+      "negative_coverage_min_exploratory": 0.6666666666666666,
+      "negatives_scope": "un TN vale solo per i componenti osservabili, non per l'intero livello",
+      "reference_component_not_observable": "il positivo e' NON_VALUTABILE: fuori dai denominatori di TP/FN, contato e nominato a parte",
+      "reported_with": "numero di regole provate (rules_tested) = tutte le candidate",
+      "target_class": "quella della tabella semantica congelata; nessuna regola senza classe",
+      "unit": "temporal_window_group",
+      "verdict_gate": "VERIFICATA_OPERATIVAMENTE solo con 0 FN, 0 FP, ogni positivo valutabile rilevato E localizzato (componente di riferimento tra quelli che scattano, primo scatto in [t_gt - H_pre, t_gt + H]) e copertura dei negativi ammissibili >= soglia esplorativa; altrimenti NON_VERIFICATA (prova contraria) o NON_VALUTABILE (lacuna)"
+    },
+    "l3": "non rivendicato",
+    "population": "componenti del livello con almeno un campione finito per OGNI KPI della regola nella finestra di gruppo; gli esclusi sono tutti contati e nominati; la copertura e' popolazione/totale; un negativo vale solo per la popolazione",
+    "unknown_logic": "Kleene a tre valori: una lacuna non e' mai trasformata in falso",
+    "windows": "finestre causali (t - w, t], estremo sinistro escluso; storia caricata da start - max(window_seconds) della regola"
+  },
+  "parameters_sha256": "7875e28f6075eb6e6b1ff3b29f963a06b38dbbc933bfe453fb54041f656a5ce0",
+  "population_policy": "Popolazione osservabile: componenti del livello con almeno un campione finito per ogni KPI della regola nella finestra del gruppo; gli esclusi sono contati e nominati; un negativo vale solo per la popolazione.",
+  "procedure": "L2a (questo modulo): esecuzione della regola sui gruppi, senza GT, decisioni sigillate con hash. L2b (rq2_k_l2_scoring, processo separato): lettura della ground truth, riferimenti per gruppo e chiamata a evaluate_rule con i parametri del freeze. Nessun parametro, regola o soglia puo' cambiare dopo L2a.",
+  "protocol_version": "rq2_k_l2a_v1",
+  "release_sha256": "a35c02f830a3c5f97424e0cbf8653eda6cfa674b9c8c34d95d04627e1dba8c52",
+  "rules": [
+    {
+      "caveats": [
+        "Rileva un RIAVVIO OSSERVABILE del container; non dimostra di per se' la causa della terminazione del processo."
+      ],
+      "rule_name": "container_start_time_advance_restart_detector",
+      "rule_sha256": "0900114090720e58891885ef3e811d17e12036190862d3c7fba64233886fa822",
+      "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:sonnet:A1_8R_Planning:K",
+      "target_fault_type": "container process termination"
+    }
+  ],
+  "rules_sha256": "20ea620f55710435cb8b32800e5638e6aa3b6cc1ba6a0152a6fc9ceec09c5be9",
+  "rules_tested": 8,
+  "schema": "rq2_k_l2_addendum_v1",
+  "sealed_case_ids": [
+    "cloudbed-1_q014",
+    "cloudbed-1_q021",
+    "cloudbed-1_q030",
+    "cloudbed-1_q059",
+    "cloudbed-2_q014",
+    "cloudbed-2_q021",
+    "cloudbed-2_q040",
+    "cloudbed-2_q041",
+    "cloudbed-2_q058",
+    "cloudbed-2_q076",
+    "cloudbed-2_q077"
+  ],
+  "sealed_case_ids_sha256": "7aa757dea5e4b3bc3013427c49c7966992a839d430a56dac402a4974d8201dac",
+  "sha256_of_body_without_this_field": "337238327c3c9f880e85774018875c99149dc09959ef641597bcb2562ac189b1",
+  "statement": "Addendum scritto PRIMA di leggere la telemetria e la ground truth dei sigillati, dopo la lettura del report L1 reale. Il perimetro e' un caso di studio preliminare su una sola regola, senza generalizzazione.",
+  "window_source": {
+    "columns_read": [
+      "case_id",
+      "cloudbed",
+      "start_unix",
+      "end_unix"
+    ],
+    "file": "data/processed/benchmark_inputs_market.csv (manifest GT-free)",
+    "sha256": "5fabd40123aaa8bb614bb812f2994c776967b9b04ec3bfe477f89c1dde614d13"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-1_q032",
+  "claim_sha256": "2d42a63991f9c0670b88236254c40c3c24a94331b79fc32d0b6a9c7be18dc27d",
+  "elapsed_seconds": 9.864,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T11:24:29Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Possible container CPU saturation/throttling on node-6.cartservice-0. This is only the model's unverified low-confidence probe and is not established.\",\"rule_name\":null,\"scope\":null,\"evidence_ids\":[\"E001\",\"E002\",\"E003\",\"E005\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"No baseline or normal-period data exists for cartservice-0 CPU, throttling or latency, so any threshold would be invented.\",\"Metric units are unverified (units_verified=false) and the KPI semantics are not confirmed, e.g. whether container_cpu_cfs_throttled_seconds is cumulative or a rate.\",\"The visible evidence is truncated in the middle, so the full KPI sets and the remaining slow spans cannot be checked.\",\"Slow spans appear on other paths (checkoutservice PaymentService/Charge at about 26 s, starting at 1647759840) before the cartservice-0 CPU peak, so a cartservice-specific rule would not cover the observed slowness.\"],\"counterexamples\":[\"The 26 s PaymentService/Charge span at 1647759840 predates the cartservice-0 CPU/throttle peak at about 1647760080 and is not explained by it.\",\"The cartservice-grpc mrt_max is about 747 ms (E003), while spans show 15-19 s durations on cartservice-0 (E005). This contradicts the CPU-stall explanation or points to a measurement mismatch.\",\"The cartservice-0 CPU peak (1.297 vs mean 0.42) and throttling (max 5 throttled periods of about 175-270 per window) are modest, and could be normal variation without a fault.\",\"Node-6 CPU peaks at only about 16.5%, with stable memory and disk, which argues against a node-level cause and gives no support for a threshold rule.\"],\"limitations\":[\"Single incident and a single 30-minute window, with no per-minute correlation between cartservice-0 metrics and slow spans.\",\"The timing coincidence (peak at 1647760080, slow spans at 1647760109-1647760113) is the only link between the CPU metrics and the latency, and it is not causal evidence.\",\"The cause probe is unverified and may be wrong. Network delay, a paymentservice/checkout slowdown or an application-level stall in cartservice remain plausible alternatives.\",\"No error logs or failing status codes were seen in the visible portion, and no units were verified.\",\"Thresholds cannot be derived from the evidence without inventing values, so no deterministic rule is specified.\"],\"pseudocode\":null}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "0c61edf6d8c2058f855b8f3ba7d5b7795709bf57eb267cfc7ec9f6fde66d06b4",
+    "text_sha256": "0c61edf6d8c2058f855b8f3ba7d5b7795709bf57eb267cfc7ec9f6fde66d06b4",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1",
+  "logical_model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "package_sha256": "3e70caf7fd3435284319369db4cb31d3e815faf9518c3cdcb8dfd8ea320c17a7",
+    "parents": [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:sonnet:A1:C",
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:sonnet:A1:D"
+    ],
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 9.66017,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 8609,
+            "output_token_details": {
+              "reasoning": 385
+            },
+            "output_tokens": 1275,
+            "total_tokens": 9884
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "system_prompt_sha256": "0935e2b7232715b623bb174f0a059387659f8d9bc7939804c8a372d8aa27ba71"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Possible container CPU saturation/throttling on node-6.cartservice-0. This is only the model's unverified low-confidence probe and is not established.\",\"rule_name\":null,\"scope\":null,\"evidence_ids\":[\"E001\",\"E002\",\"E003\",\"E005\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"No baseline or normal-period data exists for cartservice-0 CPU, throttling or latency, so any threshold would be invented.\",\"Metric units are unverified (units_verified=false) and the KPI semantics are not confirmed, e.g. whether container_cpu_cfs_throttled_seconds is cumulative or a rate.\",\"The visible evidence is truncated in the middle, so the full KPI sets and the remaining slow spans cannot be checked.\",\"Slow spans appear on other paths (checkoutservice PaymentService/Charge at about 26 s, starting at 1647759840) before the cartservice-0 CPU peak, so a cartservice-specific rule would not cover the observed slowness.\"],\"counterexamples\":[\"The 26 s PaymentService/Charge span at 1647759840 predates the cartservice-0 CPU/throttle peak at about 1647760080 and is not explained by it.\",\"The cartservice-grpc mrt_max is about 747 ms (E003), while spans show 15-19 s durations on cartservice-0 (E005). This contradicts the CPU-stall explanation or points to a measurement mismatch.\",\"The cartservice-0 CPU peak (1.297 vs mean 0.42) and throttling (max 5 throttled periods of about 175-270 per window) are modest, and could be normal variation without a fault.\",\"Node-6 CPU peaks at only about 16.5%, with stable memory and disk, which argues against a node-level cause and gives no support for a threshold rule.\"],\"limitations\":[\"Single incident and a single 30-minute window, with no per-minute correlation between cartservice-0 metrics and slow spans.\",\"The timing coincidence (peak at 1647760080, slow spans at 1647760109-1647760113) is the only link between the CPU metrics and the latency, and it is not causal evidence.\",\"The cause probe is unverified and may be wrong. Network delay, a paymentservice/checkout slowdown or an application-level stall in cartservice remain plausible alternatives.\",\"No error logs or failing status codes were seen in the visible portion, and no units were verified.\",\"Thresholds cannot be derived from the evidence without inventing values, so no deterministic rule is specified.\"],\"pseudocode\":null}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 8609,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 1275,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:sonnet:A1:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "072ef196679033532ecac21bf7ab06529f0fffa3f703c191941531a2a7cc2777",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:sonnet:A1:K",
+  "started_at_utc": "2026-11-16T11:24:19Z",
+  "status": "RECORDED_COMPLETE"
+}

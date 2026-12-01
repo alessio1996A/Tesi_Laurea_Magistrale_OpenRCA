@@ -1,0 +1,95 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-1_q050",
+  "claim_sha256": "09cc4a3122dfa51379b829a4cc08abbb067eb3bd7a1707302524c4863013b441",
+  "elapsed_seconds": 8.274,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T11:57:32Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":null,\"rule_name\":null,\"scope\":\"cloudbed-1, window 1647828000-1647829800 (Unix seconds), components node-6, node-6.currencyservice-0, productcatalogservice-0, and frontend-to-productcatalogservice trace spans\",\"evidence_ids\":[\"E001\",\"E002\",\"E003\",\"E004\",\"E005\",\"E006\",\"E007\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Units for trace span duration, CPU percentage, and container metrics are not verified, so no threshold can be stated in a defensible unit.\",\"No baseline or reference window is available, so a deviation from normal behavior cannot be computed.\",\"The observations are truncated in the middle (E001, E002, E006), so KPIs in the omitted portion cannot be checked.\",\"Log evidence is empty for node-6 (E003) and productcatalogservice-0 (E007), so no error-level corroboration exists.\",\"Trace latency (E005) does not identify which hop or resource is responsible for the slow GetProduct spans.\",\"The failure window stated in the task (10:00-10:30) is not confirmed to align with the observed Unix range.\",\"The model's own cause probe (rq2_cause_probe_v0) abstained with low confidence and predicted no component or fault type.\"],\"counterexamples\":[\"Node-6 CPU peaks at about 76 (E001) without sustained saturation, so a CPU-based rule would fire on a transient spike that the probe judged not to be a fault.\",\"currencyservice-0 container metrics (E002) show no CPU throttling or memory anomaly, which argues against that component being the cause.\",\"Slow frontend-to-productcatalogservice spans (E005) could be caused by a dependency or network issue outside the observed components, which a rule scoped to these components would miss.\",\"A workload or traffic surge could raise span latency with no resource fault present, as the probe's alternatives note.\"],\"limitations\":[\"Only one observation window is available, with 30 samples per series, so there is no sustained-duration or baseline comparison.\",\"Tool observations are data, not confirmed causal diagnoses, and no fault class is established by the evidence.\",\"E004 reports disk and memory values with no units, and E001 reports disk byte values that were not unit-verified.\",\"Trace evidence is filtered to spans of at least 1000 ms, which biases the sample toward slow spans and cannot show the normal latency distribution.\",\"The evidence supports only a correlation between slow GetProduct spans and a time window; it does not establish which hop, pod, or resource caused the latency.\",\"Any threshold written now would be invented, which the rule constraints prohibit. A candidate rule requires a verified unit and a baseline before a threshold can be set.\"],\"pseudocode\":null}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "95fbf2509a9e6e715eba3eef6b6baf7614c0ed12f22514fe4aa9a20653c8560a",
+    "text_sha256": "95fbf2509a9e6e715eba3eef6b6baf7614c0ed12f22514fe4aa9a20653c8560a",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1",
+  "logical_model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "package_sha256": "a2776d8d33ddf80c199cf23a60b8b71e4e19d3ecb2836749af4709261a1ef3f3",
+    "parents": [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:haiku:A1:C",
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:haiku:A1:D"
+    ],
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 8.12563,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 8402,
+            "output_token_details": {
+              "reasoning": 653
+            },
+            "output_tokens": 1599,
+            "total_tokens": 10001
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "system_prompt_sha256": "0935e2b7232715b623bb174f0a059387659f8d9bc7939804c8a372d8aa27ba71"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":null,\"rule_name\":null,\"scope\":\"cloudbed-1, window 1647828000-1647829800 (Unix seconds), components node-6, node-6.currencyservice-0, productcatalogservice-0, and frontend-to-productcatalogservice trace spans\",\"evidence_ids\":[\"E001\",\"E002\",\"E003\",\"E004\",\"E005\",\"E006\",\"E007\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Units for trace span duration, CPU percentage, and container metrics are not verified, so no threshold can be stated in a defensible unit.\",\"No baseline or reference window is available, so a deviation from normal behavior cannot be computed.\",\"The observations are truncated in the middle (E001, E002, E006), so KPIs in the omitted portion cannot be checked.\",\"Log evidence is empty for node-6 (E003) and productcatalogservice-0 (E007), so no error-level corroboration exists.\",\"Trace latency (E005) does not identify which hop or resource is responsible for the slow GetProduct spans.\",\"The failure window stated in the task (10:00-10:30) is not confirmed to align with the observed Unix range.\",\"The model's own cause probe (rq2_cause_probe_v0) abstained with low confidence and predicted no component or fault type.\"],\"counterexamples\":[\"Node-6 CPU peaks at about 76 (E001) without sustained saturation, so a CPU-based rule would fire on a transient spike that the probe judged not to be a fault.\",\"currencyservice-0 container metrics (E002) show no CPU throttling or memory anomaly, which argues against that component being the cause.\",\"Slow frontend-to-productcatalogservice spans (E005) could be caused by a dependency or network issue outside the observed components, which a rule scoped to these components would miss.\",\"A workload or traffic surge could raise span latency with no resource fault present, as the probe's alternatives note.\"],\"limitations\":[\"Only one observation window is available, with 30 samples per series, so there is no sustained-duration or baseline comparison.\",\"Tool observations are data, not confirmed causal diagnoses, and no fault class is established by the evidence.\",\"E004 reports disk and memory values with no units, and E001 reports disk byte values that were not unit-verified.\",\"Trace evidence is filtered to spans of at least 1000 ms, which biases the sample toward slow spans and cannot show the normal latency distribution.\",\"The evidence supports only a correlation between slow GetProduct spans and a time window; it does not establish which hop, pod, or resource caused the latency.\",\"Any threshold written now would be invented, which the rule constraints prohibit. A candidate rule requires a verified unit and a baseline before a threshold can be set.\"],\"pseudocode\":null}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 8402,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 1599,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:haiku:A1:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "0289e783c27943172e35f58230356ede343d54ef08655643d42573c1b0b0f60e",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:haiku:A1:K",
+  "started_at_utc": "2026-11-16T11:57:24Z",
+  "status": "RECORDED_COMPLETE"
+}

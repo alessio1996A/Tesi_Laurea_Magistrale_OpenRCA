@@ -1,0 +1,231 @@
+{
+  "case_id": "cloudbed-1_q003",
+  "cloudbed": "cloudbed-1",
+  "error": null,
+  "evaluation20_provenance": {
+    "git_commit": "e4845e7fe9a399e10dd2db6f320dfeaeeddf3379",
+    "model_key": "haiku",
+    "model_name": "claude-haiku-5-5",
+    "plan_sha256": "d390d7acd3db6931c48a64bcd35757ebadf7a7dbdb12b718c1154b45e8757342",
+    "provider": "anthropic",
+    "provider_max_retries": 0,
+    "provider_versions": {
+      "anthropic": "2.6.0",
+      "langchain-anthropic": "1.7.7",
+      "langchain-core": "1.7.1",
+      "langgraph": "1.2.18"
+    },
+    "run_id": "openrca_harness_evaluation20_cross_model_v1__haiku__cloudbed-1_q003__a1_pave__r01"
+  },
+  "evidence_sha256": "996200dd77b8ff3915f3c821ac49663440b84b9f613d396eab759c75136dd9b2",
+  "exploration_round_limit": 4,
+  "historical_variant": "A1_VERIFY_ST",
+  "json_status": "valid_json",
+  "max_tool_rounds": 6,
+  "max_verification_checks": 2,
+  "metrics": {
+    "duration_seconds": 74.598,
+    "end_to_end_seconds": 87.726,
+    "exploration_tool_rounds": 3,
+    "input_tokens": 53826,
+    "llm_calls": 5,
+    "output_tokens": 3321,
+    "preprocessing_seconds": 13.081,
+    "token_usage_complete": true,
+    "tool_calls": 7,
+    "tool_rounds": 3,
+    "total_tokens": 57147,
+    "verification_tool_calls": 0,
+    "verification_tool_results": 0,
+    "verification_tool_rounds": 0
+  },
+  "model": "claude-haiku-5-5",
+  "model_provider": "anthropic",
+  "output_contract_mode": "v2_enforce",
+  "output_contract_v2": {
+    "chronological_order": null,
+    "contract": "openrca_v2_task_aware_v1",
+    "diagnosed_faults": 1,
+    "error": null,
+    "expected_faults": 1,
+    "extra_fields": [],
+    "required_fields": [
+      "root cause component",
+      "root cause reason"
+    ],
+    "task_index": "task_6",
+    "temporal_outliers": [],
+    "timestamp_in_window": null,
+    "valid": true
+  },
+  "prediction": "{\"1\": {\"root cause component\": \"node-1\", \"root cause reason\": \"node memory consumption: sustained host memory usage increase (system.mem.pct_usage rose from a baseline median of about 55.7% to a maximum of about 75.9%, with 3 consecutive samples above the threshold)\"}}",
+  "query_index": 3,
+  "raw_response": "{\n  \"1\": {\n    \"root cause component\": \"node-1\",\n    \"root cause reason\": \"node memory consumption: sustained host memory usage increase (system.mem.pct_usage rose from a baseline median of about 55.7% to a maximum of about 75.9%, with 3 consecutive samples above the threshold)\"\n  }\n}",
+  "structural_temporal_context": {
+    "candidati_omessi_dal_report_regole": 0,
+    "causa_verificata": false,
+    "famiglie_potenzialmente_confrontabili": [
+      "cpu",
+      "memory",
+      "read_io"
+    ],
+    "nota": "Associazioni lessicali nodo-container e ordine dei segnali; non rappresentano una topologia di servizi verificata, un percorso di propagazione o una prova causale. L'assenza di una coppia non esclude un guasto.",
+    "propagazione_verificata": false,
+    "relazioni": [],
+    "relazioni_omesse_per_budget": 0,
+    "stato": "nessuna_relazione_osservata",
+    "totale_relazioni": 0,
+    "versione": "structural_temporal_context_v1"
+  },
+  "structural_temporal_context_sha256": "9d0f283f7729746810dffa6f261f3e22e8dbacb246c27186683522a550116fb9",
+  "system_prompt_sha256": "7bb588261853001afe1b0ac3c3ed834ab64c38f85046c2a6b353c0aed68a8a52",
+  "task_index": "task_6",
+  "tool_trajectory": [
+    {
+      "nome": "tool_get_node_metrics",
+      "origine": "llm",
+      "parametri": {
+        "cmdb_id": "node-1",
+        "end_unix": 1647745200,
+        "max_rows": 50,
+        "start_unix": 1647743400
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "toolu_01UZ1avDUC5cp7eKwmjkXEHt"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "origine": "llm",
+      "parametri": {
+        "cmdb_id": "node-3",
+        "end_unix": 1647745200,
+        "kpi_name": "system.io.await|system.io.w_await",
+        "max_rows": 50,
+        "start_unix": 1647743400
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "toolu_01ECr8DHdQXrxMsdFuyh6Eaj"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "origine": "llm",
+      "parametri": {
+        "end_unix": 1647745200,
+        "max_rows": 50,
+        "start_unix": 1647743400
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "toolu_01XS6iBydm71mqDLaHAEPB1C"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "origine": "llm",
+      "risposta": "Cloudbed: cloudbed-1\\nIntervallo Unix: 1647743400 - 1647745200\\nNodo: node-1\\nFiltro KPI: Nessuno\\nRecord analizzati: 1692\\nGruppi trovati: 58\\nGruppi mostrati: 50\\n\\ncmdb_id                      kpi_name  campioni        media       minimo      massimo  primo_timestamp  ultimo_timestamp\n node-1             system.cpu.iowait        30 1.819667e+00 8.000000e-02 3.212000e+01       1647743400        1647745140\n node-1          system.cpu.pct_usage        30 2.453000e+01 5.180000e+00 4.964000e+01       1647743400        1647745140\n node-1             system.cpu.system        30 2.347333e+00 1.370000e+00 5.650000e+00       1647743400        1647745140\n node-1               system.cpu.user        30 2.036367e+01 2.730000e+00 3.222000e+01       1647743400        1647745140\n node-1              system.disk.free        30 3.146210e+09 3.142670e+09 3.149118e+09       1647743400        1647745140\n node-1         system.disk.pct_usage        30 4.656733e+01 4.656000e+01 4.658000e+01       1647743400        1647745140\n node-1          system.disk.readonly        30 0.000000e+00 0.000000e+00 0.000000e+00       1647743400        1647745140\n node-1             system.disk.total        30 1.406688e+10 1.406688e+10 1.406688e+10       1647743400        1647745140\n node-1              system.disk.used        30 1.090798e+10 1.090508e+10 1.091152e+10       1647743400        1647745140\n node-1         system.fs.inodes.free        30 1.158485e+10 1.157038e+10 1.159646e+10       1647743400        1647745140\n node-1       system.fs.inodes.in_use        30 4.100000e-01 4.100000e-01 4.100000e-01       1647743400        1647745140\n node-1        system.fs.inodes.total        30 1.158833e+10 1.157386e+10 1.159994e+10       1647743400        1647745140\n node-1         system.fs.inodes.used        30 3.486186e+06 3.485866e+06 3.486686e+06       1647743400        1647745140\n node-1            system.io.avg_q_sz        30 5.533300e-02 0.000000e+00 7.600000e-01       1647743400        1647745140\n node-1               system.io.await        30 4.410000e-01 2.400000e-01 2.120000e+00       1647743400        1647745140\n node-1             system.io.r_await        30 1.946670e-01 0.000000e+00 1.000000e+00       1647743400        1647745140\n node-1                 system.io.r_s        30 1.090000e+01 0.000000e+00 2.045000e+02       1647743400        1647745140\n node-1               system.io.rkb_s        30 2.727333e+02 0.000000e+00 5.026000e+03       1647743400        1647745140\n node-1               system.io.svctm        30 2.703330e-01 5.000000e-02 4.000000e-01       1647743400        1647745140\n node-1                system.io.util        30 1.538333e+00 4.000000e-01 7.350000e+00       1647743400        1647745140\n node-1             system.io.w_await        30 4.260000e-01 0.000000e+00 2.120000e+00       1647743400        1647745140\n node-1                 system.io.w_s        30 3.308333e+01 0.000000e+00 2.370000e+02       1647743400        1647745140\n node-1                 system.load.1        30 4.352000e+00 7.800000e-01 1.040000e+01       1647743400        1647745140\n node-1                system.load.15        30 2.993667e+00 1.470000e+00 4.580000e+00       1647743400        1647745140\n node-1                 system.load.5        30 3.771333e+00 9.900000e-01 6.610000e+00       1647743400        1647745140\n node-1               system.mem.free        30 4.664167e+03 2.946000e+03 1.602200e+04       1647743400        1647745140\n node-1          system.mem.pct_usage        30 5.969600e+01 2.337000e+01 7.593000e+01       1647743400        1647745140\n node-1    system.mem.real.pct_useage        30 7.374467e+01 2.183000e+01 8.080000e+01       1647743400        1647745140\n node-1          system.mem.real.used         6 2.435917e+04 1.738400e+04 2.585800e+04       1647743580        1647745080\n node-1              system.mem.total        30 3.211700e+04 3.211700e+04 3.211700e+04       1647743400        1647745140\n node-1             system.mem.usable         6 1.213617e+04 7.732000e+03 1.748000e+04       1647743580        1647745080\n node-1               system.mem.used        30 1.917267e+04 7.507000e+03 2.438500e+04       1647743400        1647745140\n node-1         system.net.bytes_rcvd        30 2.029947e+06 6.646131e+05 1.383469e+07       1647743400        1647745140\n node-1         system.net.bytes_sent        30 1.075413e+06 3.861743e+05 1.997852e+06       1647743400        1647745140\n node-1   system.net.packets_in.count        30 1.577894e+03 6.339300e+02 9.538640e+03       1647743400        1647745140\n node-1   system.net.packets_in.error        30 0.000000e+00 0.000000e+00 0.000000e+00       1647743400        1647745140\n node-1  system.net.packets_out.count        30 5.543500e+02 3.965200e+02 1.471780e+03       1647743400        1647745140\n node-1  system.net.packets_out.error        30 0.000000e+00 0.000000e+00 0.000000e+00       1647743400        1647745140\n node-1        system.net.tcp.in_segs        30 2.289081e+03 7.952400e+02 1.643161e+04       1647743400        1647745140\n node-1       system.net.tcp.out_segs        30 5.837069e+03 2.969750e+03 1.140403e+04       1647743400        1647745140\n node-1   system.net.tcp.retrans_segs        30 2.666700e-02 0.000000e+00 4.100000e-01       1647743400        1647745140\n node-1   system.net.udp.in_datagrams        30 7.497030e+02 5.671200e+02 9.750500e+02       1647743400        1647745140\n node-1      system.net.udp.in_errors        30 0.000000e+00 0.000000e+00 0.000000e+00       1647743400        1647745140\n node-1  system.net.udp.out_datagrams        30 1.007000e+00 9.700000e-01 1.110000e+00       1647743400        1647745140\n node-1 system.net.udp.rcv_buf_errors        30 0.000000e+00 0.000000e+00 0.000000e+00       1647743400        1647745140\n node-1 system.net.udp.snd_buf_errors        30 0.000000e+00 0.000000e+00 0.000000e+00       1647743400        1647745140\n node-1      system.os.nofile.current        30 2.598400e+03 2.496000e+03 2.720000e+03       1647743400        1647745140\n node-1          system.os.nofile.max        30 6.553600e+06 6.553600e+06 6.553600e+06       1647743400        1647745140\n node-1     system.os.nofile.used_pct        30 3.986700e-02 3.800000e-02 4.200000e-02       1647743400        1647745140\n node-1     system.process.zombie.num        30 1.000000e-01 0.000000e+00 1.000000e+00       1647743400        1647745140",
+      "tipo": "tool_result",
+      "tool_call_id": "toolu_01UZ1avDUC5cp7eKwmjkXEHt"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "origine": "llm",
+      "risposta": "Cloudbed: cloudbed-1\\nIntervallo Unix: 1647743400 - 1647745200\\nNodo: node-3\\nFiltro KPI: system.io.await|system.io.w_await\\nRecord analizzati: 60\\nGruppi trovati: 2\\nGruppi mostrati: 2\\n\\ncmdb_id          kpi_name  campioni  media  minimo  massimo  primo_timestamp  ultimo_timestamp\n node-3   system.io.await        30  0.436     0.0     0.92       1647743400        1647745140\n node-3 system.io.w_await        30  0.436     0.0     0.92       1647743400        1647745140",
+      "tipo": "tool_result",
+      "tool_call_id": "toolu_01ECr8DHdQXrxMsdFuyh6Eaj"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "origine": "llm",
+      "risposta": "Intervallo Unix: 1647743400 - 1647745200\nServizi trovati: 11\nServizi mostrati: 11\n\n                   service  campioni  rr_media  sr_media  mrt_media   mrt_max\n            adservice-grpc        30     100.0     100.0   2.504390  2.663547\n            adservice-http        30     100.0     100.0   8.766111  8.972917\n          cartservice-grpc        30     100.0     100.0   1.123711  1.727103\n      checkoutservice-grpc        30     100.0     100.0  52.334160 62.884615\n      currencyservice-grpc        30     100.0     100.0   0.663002  0.830233\n         emailservice-grpc        30     100.0     100.0   1.051410  1.225000\n             frontend-http        30     100.0     100.0  48.235512 50.519253\n       paymentservice-grpc        30     100.0     100.0   1.056281  1.260000\nproductcatalogservice-grpc        30     100.0     100.0   4.160734  4.283276\nrecommendationservice-grpc        30     100.0     100.0   3.372393  3.473790\n      shippingservice-grpc        30     100.0     100.0   0.022306  0.069231",
+      "tipo": "tool_result",
+      "tool_call_id": "toolu_01XS6iBydm71mqDLaHAEPB1C"
+    },
+    {
+      "nome": "tool_get_traces",
+      "origine": "llm",
+      "parametri": {
+        "end_unix": 1647745200,
+        "max_rows": 30,
+        "min_duration_ms": 5000,
+        "start_unix": 1647743400
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "toolu_017Ef5vEf3TxAnbkSMwWZEEq"
+    },
+    {
+      "nome": "tool_get_logs",
+      "origine": "llm",
+      "parametri": {
+        "end_unix": 1647745200,
+        "keyword": "error",
+        "max_rows": 30,
+        "start_unix": 1647743400
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "toolu_0191XMuGxfxhKTdmwP3Q3UrY"
+    },
+    {
+      "nome": "tool_get_traces",
+      "origine": "llm",
+      "risposta": "Nessuna traccia per cmdb_id=None e trace_id=None.",
+      "tipo": "tool_result",
+      "tool_call_id": "toolu_017Ef5vEf3TxAnbkSMwWZEEq"
+    },
+    {
+      "nome": "tool_get_logs",
+      "origine": "llm",
+      "risposta": "Nessun log 'service' per cmdb_id=None e keyword='error'.",
+      "tipo": "tool_result",
+      "tool_call_id": "toolu_0191XMuGxfxhKTdmwP3Q3UrY"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "origine": "llm",
+      "parametri": {
+        "cmdb_id": "checkoutservice",
+        "end_unix": 1647745200,
+        "kpi_name": "container_cpu_usage_seconds|container_memory_working_set_MB",
+        "max_rows": 40,
+        "start_unix": 1647743400
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "toolu_0177vXa6FZahktQYdFbqLzkg"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "origine": "llm",
+      "parametri": {
+        "cmdb_id": "node-5",
+        "end_unix": 1647745200,
+        "kpi_name": "system.load.1|system.cpu.iowait",
+        "max_rows": 40,
+        "start_unix": 1647743400
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "toolu_01XUnVu7sBGnafUqRUVeoKqB"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "origine": "llm",
+      "risposta": "Nessun dato per cmdb_id=checkoutservice e kpi_name=container_cpu_usage_seconds|container_memory_working_set_MB.",
+      "tipo": "tool_result",
+      "tool_call_id": "toolu_0177vXa6FZahktQYdFbqLzkg"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "origine": "llm",
+      "risposta": "Cloudbed: cloudbed-1\\nIntervallo Unix: 1647743400 - 1647745200\\nNodo: node-5\\nFiltro KPI: system.load.1|system.cpu.iowait\\nRecord analizzati: 90\\nGruppi trovati: 3\\nGruppi mostrati: 3\\n\\ncmdb_id          kpi_name  campioni    media  minimo  massimo  primo_timestamp  ultimo_timestamp\n node-5 system.cpu.iowait        30 0.004667    0.00     0.04       1647743400        1647745140\n node-5     system.load.1        30 0.677000    0.11     2.16       1647743400        1647745140\n node-5    system.load.15        30 0.687667    0.57     0.96       1647743400        1647745140",
+      "tipo": "tool_result",
+      "tool_call_id": "toolu_01XUnVu7sBGnafUqRUVeoKqB"
+    }
+  ],
+  "variant": "A1_PAVE",
+  "variant_scheme": "current",
+  "verification": {
+    "causa_verificata": false,
+    "nota": "Controlli deterministici pre-finalizzazione: nessuna verifica causale garantita.",
+    "piano": [],
+    "risposte_tool_del_planner": 0,
+    "stato_piano": "proposte_non_eseguite",
+    "tool_chiamati_dal_planner": 0,
+    "versione": "pre_finalization_verification_v1"
+  }
+}

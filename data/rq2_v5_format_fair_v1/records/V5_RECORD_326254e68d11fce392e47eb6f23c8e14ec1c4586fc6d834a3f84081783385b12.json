@@ -1,0 +1,301 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-1_q050",
+  "claim_sha256": "f8be1314a2e61ae6c6cff4f73c6edee49b55f5766ce5a39fd0805e6648e5bc71",
+  "elapsed_seconds": 31.374,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T11:44:48Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\n  \"1\": {\n    \"root cause occurrence datetime\": \"2022-03-21 10:29:20\",\n    \"root cause component\": \"node-6\",\n    \"root cause reason\": \"node CPU load\"\n  }\n}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "efe430f0fea2625865570e97308e4fa02f2b08642496522befe9c58984c414e5",
+    "text_sha256": "efe430f0fea2625865570e97308e4fa02f2b08642496522befe9c58984c414e5",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1_PAVE",
+  "logical_model": "gemini",
+  "model_id": "gemini-3.5-flash-lite",
+  "model_provider": "google",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "max_tool_rounds": 6,
+    "max_verification_checks": 2,
+    "output_contract_mode": "v2_enforce",
+    "recursion_limit": 30,
+    "retry": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "elapsed_seconds": 31.345,
+          "error_message_sha256": null,
+          "error_type": null,
+          "stage_meter": {
+            "cost_estimate_usd_not_invoice": "UNKNOWN",
+            "input_tokens_observed": 41051,
+            "observed_model_requests": 5,
+            "output_tokens_observed": 252,
+            "schema": "rq2_v2_unified_stage_meter_v0",
+            "usage_complete": true,
+            "usd_hard_cap_guaranteed": false
+          },
+          "status": "RECORDED_COMPLETE"
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    }
+  },
+  "receipt": {
+    "artifact": {
+      "d_final_text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 0,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_d_final_text_meta_v0",
+        "text_blocks": 1
+      },
+      "diagnostic_run": {
+        "case_id": "cloudbed-1_q050",
+        "cloudbed": "cloudbed-1",
+        "error": null,
+        "evidence_sha256": "d3f1c0bd4809ca4b144408910b9eba9ba3626da84c3fc8991f6715f6f95db2b0",
+        "exploration_round_limit": 4,
+        "historical_variant": "A1_VERIFY_ST",
+        "json_status": "valid_json",
+        "max_tool_rounds": 6,
+        "max_verification_checks": 2,
+        "metrics": {
+          "duration_seconds": 17.675,
+          "end_to_end_seconds": 31.189,
+          "exploration_tool_rounds": 3,
+          "input_tokens": 41051,
+          "llm_calls": 5,
+          "output_tokens": 252,
+          "preprocessing_seconds": 13.471,
+          "token_usage_complete": true,
+          "tool_calls": 5,
+          "tool_rounds": 5,
+          "total_tokens": 41303,
+          "verification_tool_calls": 2,
+          "verification_tool_results": 2,
+          "verification_tool_rounds": 2
+        },
+        "model": "gemini-3.5-flash-lite",
+        "model_provider": "google",
+        "output_contract_mode": "v2_enforce",
+        "output_contract_v2": {
+          "chronological_order": null,
+          "contract": "openrca_v2_task_aware_v1",
+          "diagnosed_faults": 1,
+          "error": null,
+          "expected_faults": 1,
+          "extra_fields": [
+            "root cause component",
+            "root cause occurrence datetime"
+          ],
+          "required_fields": [
+            "root cause reason"
+          ],
+          "task_index": "task_2",
+          "temporal_outliers": [],
+          "timestamp_in_window": true,
+          "valid": true
+        },
+        "prediction": "{\"1\": {\"root cause occurrence datetime\": \"2022-03-21 10:29:20\", \"root cause component\": \"node-6\", \"root cause reason\": \"node CPU load\"}}",
+        "query_index": 50,
+        "raw_response": "{\n  \"1\": {\n    \"root cause occurrence datetime\": \"2022-03-21 10:29:20\",\n    \"root cause component\": \"node-6\",\n    \"root cause reason\": \"node CPU load\"\n  }\n}",
+        "structural_temporal_context": {
+          "candidati_omessi_dal_report_regole": 0,
+          "causa_verificata": false,
+          "famiglie_potenzialmente_confrontabili": [
+            "cpu",
+            "memory",
+            "read_io"
+          ],
+          "nota": "Associazioni lessicali nodo-container e ordine dei segnali; non rappresentano una topologia di servizi verificata, un percorso di propagazione o una prova causale. L'assenza di una coppia non esclude un guasto.",
+          "propagazione_verificata": false,
+          "relazioni": [],
+          "relazioni_omesse_per_budget": 0,
+          "stato": "nessuna_relazione_osservata",
+          "totale_relazioni": 0,
+          "versione": "structural_temporal_context_v1"
+        },
+        "structural_temporal_context_sha256": "9d0f283f7729746810dffa6f261f3e22e8dbacb246c27186683522a550116fb9",
+        "system_prompt_sha256": "309f9b80b5073b5d476eea45f3fe065db0e2ca8ff0aec31958f4e2f6edb6f6fd",
+        "task_index": "task_2",
+        "tool_trajectory": [
+          {
+            "nome": "tool_get_logs",
+            "origine": "llm",
+            "parametri": {
+              "end_unix": 1647829800,
+              "log_type": "service",
+              "max_rows": 50,
+              "start_unix": 1647828000
+            },
+            "tipo": "tool_call",
+            "tool_call_id": "call_7994474729137530903"
+          },
+          {
+            "nome": "tool_get_logs",
+            "origine": "llm",
+            "risposta": "Intervallo Unix: 1647828000 - 1647829800\nTipo Log: service\nComponente: Tutti\nFiltro: Nessuna\nRecord trovati: 138808\nRecord mostrati: 50\n\n              log_id  timestamp                 cmdb_id                                      log_name                                                                                                                                  value\n-64zqn8BDiVcQfZw4g7Q 1647828000           cartservice-2           log_cartservice-service_application                                                              [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[1]\nA64zqn8BDiVcQfZw4g_Q 1647828000           cartservice-2           log_cartservice-service_application                                                                                       Request finished in 0.777ms 200 application/grpc\nAK4zqn8BDiVcQfZw4g_Q 1647828000           cartservice-2           log_cartservice-service_application                                                       [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]\nAa4zqn8BDiVcQfZw4g_Q 1647828000           cartservice-2           log_cartservice-service_application                                                                            Executed endpoint 'gRPC - /hipstershop.CartService/GetCart'\nAq4zqn8BDiVcQfZw4g_Q 1647828000           cartservice-2           log_cartservice-service_application                                                              [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[2]\nDq4zqn8BDiVcQfZw4g_h 1647828000 recommendationservice-0 log_recommendationservice-service_application severity: INFO, message: [Recv ListRecommendations] product_ids=['66VCHSJNUP', 'OLJCESPC7Z', '9SIQT8TOJO', 'LS4PSXUNUM', '1YMWWN1N4O']\nE64zqn8BDiVcQfZw4g_h 1647828000           cartservice-1           log_cartservice-service_application                                                       [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]\nEa4zqn8BDiVcQfZw4g_h 1647828000           cartservice-1           log_cartservice-service_application                                                              [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[1]\nEq4zqn8BDiVcQfZw4g_h 1647828000           cartservice-1           log_cartservice-service_application                                 Request starting HTTP/2 POST http://cartservice:7070/hipstershop.CartService/GetCart application/grpc \nF64zqn8BDiVcQfZw4g_h 1647828000           cartservice-1           log_cartservice-service_application                                                                            Executed endpoint 'gRPC - /hipstershop.CartService/GetCart'\nFK4zqn8BDiVcQfZw4g_h 1647828000           cartservice-1           log_cartservice-service_application                                                                           Executing endpoint 'gRPC - /hipstershop.CartService/GetCart'\nFa4zqn8BDiVcQfZw4g_h 1647828000           cartservice-1           log_cartservice-service_application                                                                    etCartAsync called with userId=1b473035-44c5-4b08-aa08-d88e467bf7e7\nFq4zqn8BDiVcQfZw4g_h 1647828000           cartservice-1           log_cartservice-service_application                                                       [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]\nG64zqn8BDiVcQfZw4g_h 1647828000       currencyservice-1       log_currencyservice-service_application                                                                                 severity: info, message: conversion request successful\nGK4zqn8BDiVcQfZw4g_h 1647828000           cartservice-1           log_cartservice-service_application                                                              [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[2]\nGa4zqn8BDiVcQfZw4g_h 1647828000           cartservice-1           log_cartservice-service_application                                                                                      Request finished in 0.7545ms 200 application/grpc\nGq4zqn8BDiVcQfZw4g_h 1647828000       currencyservice-1       log_currencyservice-service_application                                                                                   severity: info, message: received conversion request\nH64zqn8BDiVcQfZw4g_h 1647828000              frontend-0              log_frontend-service_application                                                                                         severity: debug, message: serving product page\nHK4zqn8BDiVcQfZw4g_h 1647828000       currencyservice-1       log_currencyservice-service_application                                                                               severity: info, message: Getting supported currencies...\nHa4zqn8BDiVcQfZw4g_h 1647828000       currencyservice-0       log_currencyservice-service_application                                                                               severity: info, message: Getting supported currencies...\nHq4zqn8BDiVcQfZw4g_h 1647828000              frontend-0              log_frontend-service_application                                                                                              severity: debug, message: request started\nIK4zqn8BDiVcQfZw4g_h 1647828000              frontend-0              log_frontend-service_application                                                                                             severity: debug, message: request complete\nIa4zqn8BDiVcQfZw4g_h 1647828000       currencyservice-2       log_currencyservice-service_application                                                                                   severity: info, message: received conversion request\nIq4zqn8BDiVcQfZw4g_h 1647828000       currencyservice-2       log_currencyservice-service_application                                                                                 severity: info, message: conversion request successful\n_64zqn8BDiVcQfZw4g7Q 1647828000           cartservice-2           log_cartservice-service_application                                                                    etCartAsync called with userId=7d3d4edb-ce43-4cfd-8508-30f335231521\n_K4zqn8BDiVcQfZw4g7Q 1647828000           cartservice-2           log_cartservice-service_application                                 Request starting HTTP/2 POST http://cartservice:7070/hipstershop.CartService/GetCart application/grpc \n_a4zqn8BDiVcQfZw4g7Q 1647828000           cartservice-2           log_cartservice-service_application                                                       [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]\n_q4zqn8BDiVcQfZw4g7Q 1647828000           cartservice-2           log_cartservice-service_application                                                                           Executing endpoint 'gRPC - /hipstershop.CartService/GetCart'\na64zqn8BDiVcQfZw5w9- 1647828000              frontend-2              log_frontend-service_application                                                                                             severity: debug, message: request complete\naa4zqn8BDiVcQfZw5w9- 1647828000              frontend-2              log_frontend-service_application                                                                                              severity: debug, message: request started\naq4zqn8BDiVcQfZw5w9- 1647828000              frontend-2              log_frontend-service_application                                                                                         severity: debug, message: serving product page\npq4zqn8BDiVcQfZw6w97 1647828000 recommendationservice-1 log_recommendationservice-service_application severity: INFO, message: [Recv ListRecommendations] product_ids=['LS4PSXUNUM', 'OLJCESPC7Z', '66VCHSJNUP', '2ZYFJ3GM2N', '6E92ZMYYFZ']\n-64zqn8BDiVcQfZw7w96 1647828001           cartservice-2           log_cartservice-service_application                                                              [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[1]\n-K4zqn8BDiVcQfZw7w96 1647828001           cartservice-2           log_cartservice-service_application                                                                            Executed endpoint 'gRPC - /hipstershop.CartService/GetCart'\n-a4zqn8BDiVcQfZw7w96 1647828001           cartservice-2           log_cartservice-service_application                                                              [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[2]\n-q4zqn8BDiVcQfZw7w96 1647828001           cartservice-2           log_cartservice-service_application                                                                                      Request finished in 0.8045ms 200 application/grpc\n864zqn8BDiVcQfZw7w96 1647828001           cartservice-2           log_cartservice-service_application                                 Request starting HTTP/2 POST http://cartservice:7070/hipstershop.CartService/GetCart application/grpc \n8q4zqn8BDiVcQfZw7w96 1647828001           cartservice-2           log_cartservice-service_application                                                              [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[1]\n964zqn8BDiVcQfZw7w96 1647828001           cartservice-2           log_cartservice-service_application                                                       [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]\n9K4zqn8BDiVcQfZw7w96 1647828001           cartservice-2           log_cartservice-service_application                                                       [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]\n9a4zqn8BDiVcQfZw7w96 1647828001           cartservice-2           log_cartservice-service_application                                                                           Executing endpoint 'gRPC - /hipstershop.CartService/GetCart'\n9q4zqn8BDiVcQfZw7w96 1647828001           cartservice-2           log_cartservice-service_application                                                                    etCartAsync called with userId=7feda300-1d94-43d5-92ae-5ecceaa30aa1\nA64zqn8BDiVcQfZw7xB6 1647828001           cartservice-2           log_cartservice-service_application                                                                                       Request finished in 1.028ms 200 application/grpc\nAK4zqn8BDiVcQfZw7xB6 1647828001           cartservice-2           log_cartservice-service_application                                                       [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]\nAa4zqn8BDiVcQfZw7xB6 1647828001           cartservice-2           log_cartservice-service_application                                                                            Executed endpoint 'gRPC - /hipstershop.CartService/GetCart'\nAq4zqn8BDiVcQfZw7xB6 1647828001           cartservice-2           log_cartservice-service_application                                                              [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[2]\nI64zqn8BDiVcQfZw4g_h 1647828001       currencyservice-2       log_currencyservice-service_application                                                                               severity: info, message: Getting supported currencies...\n_64zqn8BDiVcQfZw7w96 1647828001           cartservice-2           log_cartservice-service_application                                                                    etCartAsync called with userId=d378fc46-7929-47a9-9739-6c7238d43e60\n_K4zqn8BDiVcQfZw7w96 1647828001           cartservice-2           log_cartservice-service_application                                 Request starting HTTP/2 POST http://cartservice:7070/hipstershop.CartService/GetCart application/grpc \n_a4zqn8BDiVcQfZw7w96 1647828001           cartservice-2           log_cartservice-service_application                                                       [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]",
+            "tipo": "tool_result",
+            "tool_call_id": "call_7994474729137530903"
+          },
+          {
+            "nome": "tool_get_node_metrics",
+            "origine": "llm",
+            "parametri": {
+              "end_unix": 1647829800,
+              "kpi_name": "system.cpu.pct_usage",
+              "max_rows": 20,
+              "start_unix": 1647828000
+            },
+            "tipo": "tool_call",
+            "tool_call_id": "call_7872785553269439186"
+          },
+          {
+            "nome": "tool_get_node_metrics",
+            "origine": "llm",
+            "risposta": "Cloudbed: cloudbed-1\\nIntervallo Unix: 1647828000 - 1647829800\\nNodo: Tutti\\nFiltro KPI: system.cpu.pct_usage\\nRecord analizzati: 180\\nGruppi trovati: 6\\nGruppi mostrati: 6\\n\\ncmdb_id             kpi_name  campioni     media  minimo  massimo  primo_timestamp  ultimo_timestamp\n node-1 system.cpu.pct_usage        30 12.748000    3.38    33.36       1647828000        1647829740\n node-2 system.cpu.pct_usage        30  5.304333    2.46    13.62       1647828000        1647829740\n node-3 system.cpu.pct_usage        30  3.998667    2.77    19.01       1647828000        1647829740\n node-4 system.cpu.pct_usage        30  4.793000    2.44    11.06       1647828000        1647829740\n node-5 system.cpu.pct_usage        30  6.704667    5.84     9.24       1647828000        1647829740\n node-6 system.cpu.pct_usage        30 18.374000    8.54    76.18       1647828000        1647829740",
+            "tipo": "tool_result",
+            "tool_call_id": "call_7872785553269439186"
+          },
+          {
+            "nome": "tool_get_service_metrics",
+            "origine": "llm",
+            "parametri": {
+              "end_unix": 1647829800,
+              "max_rows": 20,
+              "start_unix": 1647828000
+            },
+            "tipo": "tool_call",
+            "tool_call_id": "call_3888109656752967235"
+          },
+          {
+            "nome": "tool_get_service_metrics",
+            "origine": "llm",
+            "risposta": "Intervallo Unix: 1647828000 - 1647829800\nServizi trovati: 11\nServizi mostrati: 11\n\n                   service  campioni  rr_media  sr_media  mrt_media   mrt_max\n            adservice-grpc        30     100.0     100.0   2.802692  3.130714\n            adservice-http        30     100.0     100.0   9.716389 10.343750\n          cartservice-grpc        30     100.0     100.0   1.107489  1.435567\n      checkoutservice-grpc        30     100.0     100.0  54.905270 71.833333\n      currencyservice-grpc        30     100.0     100.0   0.718303  0.904010\n         emailservice-grpc        30     100.0     100.0   1.068394  1.322727\n             frontend-http        30     100.0     100.0  50.113415 74.607854\n       paymentservice-grpc        30     100.0     100.0   1.057817  1.400000\nproductcatalogservice-grpc        30     100.0     100.0   4.426384  6.908419\nrecommendationservice-grpc        30     100.0     100.0   3.478481  3.740952\n      shippingservice-grpc        30     100.0     100.0   0.023341  0.071264",
+            "tipo": "tool_result",
+            "tool_call_id": "call_3888109656752967235"
+          },
+          {
+            "nome": "tool_get_node_metrics",
+            "origine": "planner",
+            "parametri": {
+              "cmdb_id": "node-1",
+              "end_unix": 1647829800,
+              "kpi_name": "system.cpu.pct_usage",
+              "start_unix": 1647828000
+            },
+            "tipo": "tool_call",
+            "tool_call_id": "planner-check-0"
+          },
+          {
+            "nome": "tool_get_node_metrics",
+            "origine": "planner",
+            "risposta": "Cloudbed: cloudbed-1\\nIntervallo Unix: 1647828000 - 1647829800\\nNodo: node-1\\nFiltro KPI: system.cpu.pct_usage\\nRecord analizzati: 30\\nGruppi trovati: 1\\nGruppi mostrati: 1\\n\\ncmdb_id             kpi_name  campioni  media  minimo  massimo  primo_timestamp  ultimo_timestamp\n node-1 system.cpu.pct_usage        30 12.748    3.38    33.36       1647828000        1647829740",
+            "tipo": "tool_result",
+            "tool_call_id": "planner-check-0"
+          },
+          {
+            "nome": "tool_get_node_metrics",
+            "origine": "planner",
+            "parametri": {
+              "cmdb_id": "node-6",
+              "end_unix": 1647829800,
+              "kpi_name": "system.cpu.pct_usage",
+              "start_unix": 1647828000
+            },
+            "tipo": "tool_call",
+            "tool_call_id": "planner-check-1"
+          },
+          {
+            "nome": "tool_get_node_metrics",
+            "origine": "planner",
+            "risposta": "Cloudbed: cloudbed-1\\nIntervallo Unix: 1647828000 - 1647829800\\nNodo: node-6\\nFiltro KPI: system.cpu.pct_usage\\nRecord analizzati: 30\\nGruppi trovati: 1\\nGruppi mostrati: 1\\n\\ncmdb_id             kpi_name  campioni  media  minimo  massimo  primo_timestamp  ultimo_timestamp\n node-6 system.cpu.pct_usage        30 18.374    8.54    76.18       1647828000        1647829740",
+            "tipo": "tool_result",
+            "tool_call_id": "planner-check-1"
+          }
+        ],
+        "variant": "A1_PAVE",
+        "variant_scheme": "current",
+        "verification": {
+          "causa_verificata": false,
+          "nota": "Controlli deterministici pre-finalizzazione: nessuna verifica causale garantita.",
+          "piano": [
+            {
+              "arguments": {
+                "cmdb_id": "node-1",
+                "end_unix": 1647829800,
+                "kpi_name": "system.cpu.pct_usage",
+                "start_unix": 1647828000
+              },
+              "candidate_index": 0,
+              "category": "node CPU load",
+              "component": "node-1",
+              "provenance": "regole_diagnostiche_v0.candidati_riportati[0]",
+              "rule_id": "R07",
+              "scope": "node",
+              "signal_interval_unix": [
+                1647829200,
+                1647829320
+              ],
+              "tool": "tool_get_node_metrics"
+            },
+            {
+              "arguments": {
+                "cmdb_id": "node-6",
+                "end_unix": 1647829800,
+                "kpi_name": "system.cpu.pct_usage",
+                "start_unix": 1647828000
+              },
+              "candidate_index": 1,
+              "category": "node CPU load",
+              "component": "node-6",
+              "provenance": "regole_diagnostiche_v0.candidati_riportati[1]",
+              "rule_id": "R07",
+              "scope": "node",
+              "signal_interval_unix": [
+                1647828960,
+                1647829080
+              ],
+              "tool": "tool_get_node_metrics"
+            }
+          ],
+          "risposte_tool_del_planner": 2,
+          "stato_piano": "proposte_non_eseguite",
+          "tool_chiamati_dal_planner": 2,
+          "versione": "pre_finalization_verification_v1"
+        }
+      },
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 41051,
+        "observed_model_requests": 5,
+        "output_tokens_observed": 252,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:gemini:A1_PAVE:D",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "7969a337771cd55f559c0e74b8fa1433043b44607a47e20c668888396c349ad2",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "D",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:gemini:A1_PAVE:D",
+  "started_at_utc": "2026-11-16T11:44:16Z",
+  "status": "RECORDED_COMPLETE"
+}

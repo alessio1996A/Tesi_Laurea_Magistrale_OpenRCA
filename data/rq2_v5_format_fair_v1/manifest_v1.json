@@ -1,0 +1,26 @@
+{
+  "C_system_prompt_sha256": "81a5800500b3fafc23af4b7643e79a3d206c3ca6c80f6924514001ec85dc2a42",
+  "K_system_prompt_sha256": "0935e2b7232715b623bb174f0a059387659f8d9bc7939804c8a372d8aa27ba71",
+  "created_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "d_budgets": {
+    "max_tool_rounds": 6,
+    "max_verification_checks": 2,
+    "recursion_limit": 30
+  },
+  "format_policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+  "format_version": "rq2_v5_response_normalization_v2",
+  "packages": {
+    "anthropic": "2.6.0",
+    "google-genai": "2.34.0",
+    "langchain-anthropic": "1.7.7",
+    "langchain-core": "1.7.1",
+    "langchain-google-genai": "4.4.2",
+    "langgraph": "1.2.18"
+  },
+  "plan_preview_sha256": "ddba5cd92795e92e196d69cd5cc13df85eec91e9c18913561356f268127deec7",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "python": "3.13.18",
+  "retry_max_attempts": 2,
+  "retry_policy": "rq2_v5_one_transport_retry_v1",
+  "runner_version": "rq2_v5_matrix_runner_v0"
+}

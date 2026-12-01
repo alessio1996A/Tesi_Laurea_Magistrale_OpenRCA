@@ -1,0 +1,90 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-2_q026",
+  "claim_sha256": "91b06b4c781c568852b17b1886023771d176c34d8585d5a3da2380ec0964993c",
+  "elapsed_seconds": 9.456,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T12:03:13Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\n  \"schema_version\": \"rq2_candidate_rule_v0\",\n  \"status\": \"insufficient_evidence\",\n  \"hypothesized_fault_type\": null,\n  \"rule_name\": null,\n  \"scope\": null,\n  \"evidence_ids\": [\n    \"E001\",\n    \"E002\",\n    \"E003\",\n    \"E004\",\n    \"E005\",\n    \"E006\"\n  ],\n  \"required_signals\": [],\n  \"conditions\": [],\n  \"combination\": null,\n  \"abstain_when\": [\n    \"Service metrics show standard success rates and request rates without anomalous indicators pointing to a specific root cause.\",\n    \"Log queries filtered by error keywords returned no matches, and node/container metric queries failed due to missing cmdb_id parameters.\"\n  ],\n  \"counterexamples\": [],\n  \"limitations\": [\n    \"Lack of verified physical units, metric names, or explicit error logs makes it impossible to define a reliable quantitative threshold.\",\n    \"Container and node metric queries lacked required scoping parameters (cmdb_id), resulting in query rejections or empty datasets.\"\n  ],\n  \"pseudocode\": null\n}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "f148fc4626dd65030f02e128caa0bf39dd75f4ea1882e1d5f191d412d4f1022e",
+    "text_sha256": "f148fc4626dd65030f02e128caa0bf39dd75f4ea1882e1d5f191d412d4f1022e",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A0",
+  "logical_model": "gemini",
+  "model_id": "gemini-3.5-flash-lite",
+  "model_provider": "google",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "package_sha256": "a9ec2a88d7f09ae52e90f6442d2d543f0d9f644dc5e36a021c8a13fcd6f3d0bc",
+    "parents": [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:gemini:A0:C",
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:gemini:A0:D"
+    ],
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 9.395036,
+          "finish_reason": "STOP",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "input_tokens": 3278,
+            "output_token_details": null,
+            "output_tokens": 281,
+            "total_tokens": 3559
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "system_prompt_sha256": "0935e2b7232715b623bb174f0a059387659f8d9bc7939804c8a372d8aa27ba71"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\n  \"schema_version\": \"rq2_candidate_rule_v0\",\n  \"status\": \"insufficient_evidence\",\n  \"hypothesized_fault_type\": null,\n  \"rule_name\": null,\n  \"scope\": null,\n  \"evidence_ids\": [\n    \"E001\",\n    \"E002\",\n    \"E003\",\n    \"E004\",\n    \"E005\",\n    \"E006\"\n  ],\n  \"required_signals\": [],\n  \"conditions\": [],\n  \"combination\": null,\n  \"abstain_when\": [\n    \"Service metrics show standard success rates and request rates without anomalous indicators pointing to a specific root cause.\",\n    \"Log queries filtered by error keywords returned no matches, and node/container metric queries failed due to missing cmdb_id parameters.\"\n  ],\n  \"counterexamples\": [],\n  \"limitations\": [\n    \"Lack of verified physical units, metric names, or explicit error logs makes it impossible to define a reliable quantitative threshold.\",\n    \"Container and node metric queries lacked required scoping parameters (cmdb_id), resulting in query rejections or empty datasets.\"\n  ],\n  \"pseudocode\": null\n}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 3278,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 281,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 0,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:gemini:A0:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "2f5ba56be539ae210c62916514104c4204f6c71ec88599b3998b1569c9f5ff89",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:gemini:A0:K",
+  "started_at_utc": "2026-11-16T12:03:04Z",
+  "status": "RECORDED_COMPLETE"
+}

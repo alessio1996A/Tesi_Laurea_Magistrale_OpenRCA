@@ -1,0 +1,94 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-2_q045",
+  "claim_sha256": "bc2defe0d7c486897a2719048c337c99bf08eee1344575325188c9787ad3bf9a",
+  "elapsed_seconds": 11.103,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-18T09:45:58Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Unverified hypothesis: DNS or upstream resolution timeouts for basic-tidb-external.tidb-cluster affecting productcatalogservice pods, possibly propagating to frontend and product-related latency. Not confirmed as a root cause.\",\"rule_name\":null,\"scope\":\"cloudbed-2, window 1647820800-1647822600 (2022-03-21 08:00-08:30 UTC), services productcatalogservice-0/-2, frontend-http, and node-5 workloads\",\"evidence_ids\":[\"E001\",\"E002\",\"E003\",\"E004\",\"E005\",\"E006\",\"E007\",\"E008\",\"E009\",\"E010\",\"E011\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Any metric or log signal used for a rule has units_verified=false and no verified unit is available, which applies to every observation in this bundle.\",\"The rule would need thresholds that are not derived from a verified baseline or a stated, justified reference; no such threshold is supported by the evidence.\",\"Container or node metrics for productcatalogservice-0 or -2 are truncated in the observation and the relevant KPI rows are not visible (E002, E006 truncated).\",\"The 'i/o timeout' log match count is taken from a sampled query (max_rows limits) and cannot be shown to be complete for the window.\",\"The DNS timeout logs are not confirmed to be the cause of the latency or error-rate rise rather than a co-occurring event.\"],\"counterexamples\":[\"E004 and E005 returned no data for the keyword 'productcatalog' and for cmdb_id 'productcatalogservice', so the productcatalogservice log and container signal naming is inconsistent and a name-based rule could miss the affected pods.\",\"E006 shows productcatalogservice-0 container_cpu_cfs_throttled_periods and container_cpu_cfs_throttled_seconds at 0 for the whole window, so CPU throttling does not explain the timeouts there.\",\"E001 shows shippingservice, emailservice, cartservice and paymentservice with near-zero response time and 100% success, so latency is not uniform across all services.\",\"E007 and E008 show only 2 productcatalogservice-0 DNS timeout records and 5 total across productcatalogservice-0/-2 in the window, which may be too sparse to explain a 97% success rate at frontend-http or a 96.39% success rate at productcatalogservice-grpc.\",\"E009 proxy logs for productcatalogservice-1 show successful GetProduct calls with 200 responses in the sampled rows, so the failure is not present on every productcatalog request.\"],\"limitations\":[\"All tool observations have units_verified=false, so no metric can be assigned a verified unit (E001 mrt_max, sr_media, rr_media and E006/E010/E011 KPIs).\",\"The bundle contains a single 1800-second window, with no baseline window for comparison, so no delta or threshold can be justified.\",\"Several observations are truncated (E002, E003, E006, E009, E010, E011), so relevant rows may be missing.\",\"E001 reports service-level aggregates without a clear per-request definition for rr, sr or mrt, so the meaning of the success metrics is not fully defined.\",\"E003 and E009 contain sampled rows (max_rows 50 and 30) out of 43520 and 63287 records, so log-based counts are sampled, not exhaustive.\",\"The bundle is marked diagnosis_is_gt_verified=false, and the original instruction states that the root cause is unknown; no causal conclusion is supported.\",\"No rule can be specified with verified units, a justified threshold and a complete signal set, so the candidate status is not justified.\"],\"pseudocode\":null}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "1ac32bbf1316f0c2e22f4973a89b95e2f41858b7abddc3b7ed71a2a5b6ae1d28",
+    "text_sha256": "1ac32bbf1316f0c2e22f4973a89b95e2f41858b7abddc3b7ed71a2a5b6ae1d28",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1_8R_Planning",
+  "logical_model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_dk_ablation_matrix_v0",
+  "provenance": {
+    "package_sha256": "1a0f22cdeab1115ddeed17f133aeaa25303c28c4bb685b6033fef8e1caf421f7",
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 10.98736,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 10607,
+            "output_token_details": {
+              "reasoning": 927
+            },
+            "output_tokens": 2178,
+            "total_tokens": 12785
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "source_d_record_sha256": "d4ab106170b2948b79641708b4163bbdd01e75de0f71dede139a0fa2be4131a8",
+    "source_namespace": "data/rq2_v5_format_fair_v1",
+    "system_prompt_sha256": "7ffe92fab8e48230ef38e51ca8644b838a9f04788d8a7fa01c11401545446b63",
+    "variant": "K_NO_CAUSE"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Unverified hypothesis: DNS or upstream resolution timeouts for basic-tidb-external.tidb-cluster affecting productcatalogservice pods, possibly propagating to frontend and product-related latency. Not confirmed as a root cause.\",\"rule_name\":null,\"scope\":\"cloudbed-2, window 1647820800-1647822600 (2022-03-21 08:00-08:30 UTC), services productcatalogservice-0/-2, frontend-http, and node-5 workloads\",\"evidence_ids\":[\"E001\",\"E002\",\"E003\",\"E004\",\"E005\",\"E006\",\"E007\",\"E008\",\"E009\",\"E010\",\"E011\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Any metric or log signal used for a rule has units_verified=false and no verified unit is available, which applies to every observation in this bundle.\",\"The rule would need thresholds that are not derived from a verified baseline or a stated, justified reference; no such threshold is supported by the evidence.\",\"Container or node metrics for productcatalogservice-0 or -2 are truncated in the observation and the relevant KPI rows are not visible (E002, E006 truncated).\",\"The 'i/o timeout' log match count is taken from a sampled query (max_rows limits) and cannot be shown to be complete for the window.\",\"The DNS timeout logs are not confirmed to be the cause of the latency or error-rate rise rather than a co-occurring event.\"],\"counterexamples\":[\"E004 and E005 returned no data for the keyword 'productcatalog' and for cmdb_id 'productcatalogservice', so the productcatalogservice log and container signal naming is inconsistent and a name-based rule could miss the affected pods.\",\"E006 shows productcatalogservice-0 container_cpu_cfs_throttled_periods and container_cpu_cfs_throttled_seconds at 0 for the whole window, so CPU throttling does not explain the timeouts there.\",\"E001 shows shippingservice, emailservice, cartservice and paymentservice with near-zero response time and 100% success, so latency is not uniform across all services.\",\"E007 and E008 show only 2 productcatalogservice-0 DNS timeout records and 5 total across productcatalogservice-0/-2 in the window, which may be too sparse to explain a 97% success rate at frontend-http or a 96.39% success rate at productcatalogservice-grpc.\",\"E009 proxy logs for productcatalogservice-1 show successful GetProduct calls with 200 responses in the sampled rows, so the failure is not present on every productcatalog request.\"],\"limitations\":[\"All tool observations have units_verified=false, so no metric can be assigned a verified unit (E001 mrt_max, sr_media, rr_media and E006/E010/E011 KPIs).\",\"The bundle contains a single 1800-second window, with no baseline window for comparison, so no delta or threshold can be justified.\",\"Several observations are truncated (E002, E003, E006, E009, E010, E011), so relevant rows may be missing.\",\"E001 reports service-level aggregates without a clear per-request definition for rr, sr or mrt, so the meaning of the success metrics is not fully defined.\",\"E003 and E009 contain sampled rows (max_rows 50 and 30) out of 43520 and 63287 records, so log-based counts are sampled, not exhaustive.\",\"The bundle is marked diagnosis_is_gt_verified=false, and the original instruction states that the root cause is unknown; no causal conclusion is supported.\",\"No rule can be specified with verified units, a justified threshold and a complete signal set, so the candidate status is not justified.\"],\"pseudocode\":null}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 10607,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 2178,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:haiku:A1_8R_Planning:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "f16232b0336dfa55f35904af72882b2a56e92e69b7294d870ab5fb807df655ca",
+  "runner_version": "rq2_dk_ablation_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "784277cc864eadf3ede7806f37f13af08979cfee",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:haiku:A1_8R_Planning:K",
+  "started_at_utc": "2026-11-18T09:45:46Z",
+  "status": "RECORDED_COMPLETE"
+}

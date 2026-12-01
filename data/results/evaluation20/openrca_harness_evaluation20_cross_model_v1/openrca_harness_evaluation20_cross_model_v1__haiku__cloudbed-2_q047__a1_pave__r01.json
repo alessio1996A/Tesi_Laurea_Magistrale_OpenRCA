@@ -1,0 +1,228 @@
+{
+  "case_id": "cloudbed-2_q047",
+  "cloudbed": "cloudbed-2",
+  "error": null,
+  "evaluation20_provenance": {
+    "git_commit": "e4845e7fe9a399e10dd2db6f320dfeaeeddf3379",
+    "model_key": "haiku",
+    "model_name": "claude-haiku-5-5",
+    "plan_sha256": "d390d7acd3db6931c48a64bcd35757ebadf7a7dbdb12b718c1154b45e8757342",
+    "provider": "anthropic",
+    "provider_max_retries": 0,
+    "provider_versions": {
+      "anthropic": "2.6.0",
+      "langchain-anthropic": "1.7.7",
+      "langchain-core": "1.7.1",
+      "langgraph": "1.2.18"
+    },
+    "run_id": "openrca_harness_evaluation20_cross_model_v1__haiku__cloudbed-2_q047__a1_pave__r01"
+  },
+  "evidence_sha256": "5af9965dd12941bc21e0b41e58b275628f943f0ab169c8a0e7443ef1d61502fc",
+  "exploration_round_limit": 4,
+  "historical_variant": "A1_VERIFY_ST",
+  "json_status": "invalid_v2_task_output: OutputContractError: JSON non analizzabile",
+  "max_tool_rounds": 6,
+  "max_verification_checks": 2,
+  "metrics": {
+    "duration_seconds": 46.87,
+    "end_to_end_seconds": 60.306,
+    "exploration_tool_rounds": 1,
+    "input_tokens": 33536,
+    "llm_calls": 3,
+    "output_tokens": 2820,
+    "preprocessing_seconds": 13.394,
+    "token_usage_complete": true,
+    "tool_calls": 5,
+    "tool_rounds": 3,
+    "total_tokens": 36356,
+    "verification_tool_calls": 2,
+    "verification_tool_results": 2,
+    "verification_tool_rounds": 2
+  },
+  "model": "claude-haiku-5-5",
+  "model_provider": "anthropic",
+  "output_contract_mode": "v2_enforce",
+  "output_contract_v2": {
+    "chronological_order": null,
+    "contract": "openrca_v2_task_aware_v1",
+    "diagnosed_faults": null,
+    "error": "OutputContractError: JSON non analizzabile",
+    "expected_faults": 1,
+    "extra_fields": [],
+    "required_fields": [
+      "root cause reason"
+    ],
+    "task_index": "task_2",
+    "temporal_outliers": [],
+    "timestamp_in_window": null,
+    "valid": false
+  },
+  "prediction": null,
+  "query_index": 47,
+  "raw_response": "```json\n{\n  \"1\": {\n    \"root cause occurrence datetime\": \"2022-03-21 09:54:00\",\n    \"root cause component\": \"node-5\",\n    \"root cause reason\": \"Disk write I/O saturation on node-5: system.io.w_s spike to 76 with system.io.w_await up to 3.55 during a short window (about 09:54 to 09:56 Asia/Shanghai)\"\n  }\n}\n```",
+  "structural_temporal_context": {
+    "candidati_omessi_dal_report_regole": 0,
+    "causa_verificata": false,
+    "famiglie_potenzialmente_confrontabili": [
+      "cpu",
+      "memory",
+      "read_io"
+    ],
+    "nota": "Associazioni lessicali nodo-container e ordine dei segnali; non rappresentano una topologia di servizi verificata, un percorso di propagazione o una prova causale. L'assenza di una coppia non esclude un guasto.",
+    "propagazione_verificata": false,
+    "relazioni": [],
+    "relazioni_omesse_per_budget": 0,
+    "stato": "nessuna_relazione_osservata",
+    "totale_relazioni": 0,
+    "versione": "structural_temporal_context_v1"
+  },
+  "structural_temporal_context_sha256": "9d0f283f7729746810dffa6f261f3e22e8dbacb246c27186683522a550116fb9",
+  "system_prompt_sha256": "309f9b80b5073b5d476eea45f3fe065db0e2ca8ff0aec31958f4e2f6edb6f6fd",
+  "task_index": "task_2",
+  "tool_trajectory": [
+    {
+      "nome": "tool_get_node_metrics",
+      "origine": "llm",
+      "parametri": {
+        "cmdb_id": "node-5",
+        "end_unix": 1647828000,
+        "kpi_name": "system.io.w_s|system.io.w_await|system.mem.pct_usage|system.load.5",
+        "max_rows": 100,
+        "start_unix": 1647826200
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "toolu_011itmXNEjKZDM1QYHd3if1T"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "origine": "llm",
+      "parametri": {
+        "cmdb_id": "node-5.shippingservice-1",
+        "end_unix": 1647828000,
+        "max_rows": 100,
+        "start_unix": 1647826200
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "toolu_01NBBXTFjPcjH3cFSHgZJx3o"
+    },
+    {
+      "nome": "tool_get_logs",
+      "origine": "llm",
+      "parametri": {
+        "cmdb_id": "node-5",
+        "end_unix": 1647828000,
+        "max_rows": 30,
+        "start_unix": 1647826200
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "toolu_01224nHB6ELYMxb3XnWUMswp"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "origine": "llm",
+      "risposta": "Cloudbed: cloudbed-2\\nIntervallo Unix: 1647826200 - 1647828000\\nNodo: node-5\\nFiltro KPI: system.io.w_s|system.io.w_await|system.mem.pct_usage|system.load.5\\nRecord analizzati: 120\\nGruppi trovati: 4\\nGruppi mostrati: 4\\n\\ncmdb_id             kpi_name  campioni     media  minimo  massimo  primo_timestamp  ultimo_timestamp\n node-5    system.io.w_await        30  0.687333    0.00     3.55       1647826200        1647827940\n node-5        system.io.w_s        30  8.666667    0.00    76.00       1647826200        1647827940\n node-5        system.load.5        30  0.404000    0.27     0.71       1647826200        1647827940\n node-5 system.mem.pct_usage        30 25.525333   25.38    26.14       1647826200        1647827940",
+      "tipo": "tool_result",
+      "tool_call_id": "toolu_011itmXNEjKZDM1QYHd3if1T"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "origine": "llm",
+      "risposta": "Intervallo Unix (secondi): 1647826200 - 1647828000\nFiltro componente: node-5.shippingservice-1\nFiltro KPI: Nessuno\nRecord analizzati: 1920\nGruppi componente/KPI trovati: 64\nGruppi mostrati: 64\n\n                 cmdb_id                                        kpi_name  campioni        media       minimo  timestamp_minimo      massimo  timestamp_massimo  primo_valore  primo_timestamp  ultimo_valore  ultimo_timestamp\nnode-5.shippingservice-1                       container_cpu_cfs_periods        30 3.480000e+01 1.200000e+01        1647827520 1.250000e+02         1647826320  1.400000e+01       1647826200   2.850000e+01        1647827940\nnode-5.shippingservice-1             container_cpu_cfs_throttled_periods        30 2.600000e+00 0.000000e+00        1647826200 2.750000e+01         1647826500  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.shippingservice-1             container_cpu_cfs_throttled_seconds        30 4.962380e-01 0.000000e+00        1647826200 5.559261e+00         1647826560  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.shippingservice-1                  container_cpu_load_average_10s        30 0.000000e+00 0.000000e+00        1647826200 0.000000e+00         1647826200  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.shippingservice-1                    container_cpu_system_seconds        30 2.766700e-02 0.000000e+00        1647826200 1.800000e-01         1647826500  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.shippingservice-1                     container_cpu_usage_seconds        30 1.366960e-01 1.064400e-02        1647826200 1.174755e+00         1647826500  1.064400e-02       1647826200   1.684600e-02        1647827940\nnode-5.shippingservice-1                      container_cpu_user_seconds        30 1.053330e-01 0.000000e+00        1647826200 9.900000e-01         1647826500  0.000000e+00       1647826200   1.000000e-02        1647827940\nnode-5.shippingservice-1                      container_file_descriptors        30 1.133333e+01 1.000000e+01        1647826200 2.000000e+01         1647826320  1.000000e+01       1647826200   1.000000e+01        1647827940\nnode-5.shippingservice-1                   container_fs_inodes./dev/vda1        30 3.333300e-02 0.000000e+00        1647826200 5.000000e-01         1647826260  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.shippingservice-1              container_fs_inodes_free./dev/vda1        30 0.000000e+00 0.000000e+00        1647826200 0.000000e+00         1647826200  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.shippingservice-1               container_fs_io_current./dev/vda1        30 0.000000e+00 0.000000e+00        1647826200 0.000000e+00         1647826200  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.shippingservice-1          container_fs_io_time_seconds./dev/vda1        30 0.000000e+00 0.000000e+00        1647826200 0.000000e+00         1647826200  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.shippingservice-1 container_fs_io_time_weighted_seconds./dev/vda1        30 0.000000e+00 0.000000e+00        1647826200 0.000000e+00         1647826200  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.shippingservice-1                 container_fs_limit_MB./dev/vda1        30 6.046307e+05 6.046307e+05        1647826200 6.046307e+05         1647826200  6.046307e+05       1647826200   6.046307e+05        1647827940\nnode-5.shippingservice-1             container_fs_read_seconds./dev/vda1        30 0.000000e+00 0.000000e+00        1647826200 0.000000e+00         1647826200  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.shippingservice-1                     container_fs_reads./dev/vda        30 3.133333e+01 0.000000e+00        1647826200 2.615000e+02         1647826380  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.shippingservice-1                    container_fs_reads./dev/vda1        30 0.000000e+00 0.000000e+00        1647826200 0.000000e+00         1647826200  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.shippingservice-1                  container_fs_reads_MB./dev/vda        30 1.245703e+00 0.000000e+00        1647826200 1.222461e+01         1647826500  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.shippingservice-1             container_fs_reads_merged./dev/vda1        30 0.000000e+00 0.000000e+00        1647826200 0.000000e+00         1647826200  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.shippingservice-1             container_fs_sector_reads./dev/vda1        30 0.000000e+00 0.000000e+00        1647826200 0.000000e+00         1647826200  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.shippingservice-1            container_fs_sector_writes./dev/vda1        30 0.000000e+00 0.000000e+00        1647826200 0.000000e+00         1647826200  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.shippingservice-1                 container_fs_usage_MB./dev/vda1        30 6.775872e+01 6.389062e+01        1647826200 6.803906e+01         1647827940  6.389062e+01       1647826200   6.803906e+01        1647827940\nnode-5.shippingservice-1            container_fs_write_seconds./dev/vda1        30 0.000000e+00 0.000000e+00        1647826200 0.000000e+00         1647826200  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.shippingservice-1                    container_fs_writes./dev/vda        30 3.333330e-01 0.000000e+00        1647826200 3.500000e+00         1647826260  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.shippingservice-1                   container_fs_writes./dev/vda1        30 0.000000e+00 0.000000e+00        1647826200 0.000000e+00         1647826200  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.shippingservice-1                 container_fs_writes_MB./dev/vda        30 3.776000e-03 0.000000e+00        1647826200 4.296900e-02         1647826260  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.shippingservice-1            container_fs_writes_merged./dev/vda1        30 0.000000e+00 0.000000e+00        1647826200 0.000000e+00         1647826200  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.shippingservice-1                             container_last_seen        30 1.647827e+09 1.647826e+09        1647826200 1.647828e+09         1647827940  1.647826e+09       1647826200   1.647828e+09        1647827940\nnode-5.shippingservice-1                          container_memory_cache        30 2.119632e+07 6.328320e+05        1647826440 2.408448e+07         1647826560  1.773158e+07       1647826200   2.408448e+07        1647827940\nnode-5.shippingservice-1                        container_memory_failcnt        30 2.624667e+06 2.620801e+06        1647826200 2.625075e+06         1647826560  2.620801e+06       1647826200   2.625075e+06        1647827940\nnode-5.shippingservice-1     container_memory_failures.container.pgfault        30 6.766883e+03 5.500000e+00        1647826860 5.093050e+04         1647826500  2.950000e+01       1647826200   3.100000e+01        1647827940\nnode-5.shippingservice-1  container_memory_failures.container.pgmajfault        30 4.900000e+00 0.000000e+00        1647826200 5.700000e+01         1647826380  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.shippingservice-1     container_memory_failures.hierarchy.pgfault        30 6.766883e+03 5.500000e+00        1647826860 5.093050e+04         1647826500  2.950000e+01       1647826200   3.100000e+01        1647827940\nnode-5.shippingservice-1  container_memory_failures.hierarchy.pgmajfault        30 4.900000e+00 0.000000e+00        1647826200 5.700000e+01         1647826380  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.shippingservice-1                    container_memory_mapped_file        30 2.868565e+05 0.000000e+00        1647826560 2.326528e+06         1647826200  2.326528e+06       1647826200   0.000000e+00        1647827940\nnode-5.shippingservice-1                   container_memory_max_usage_MB        30 2.560000e+02 2.560000e+02        1647826200 2.560000e+02         1647826200  2.560000e+02       1647826200   2.560000e+02        1647827940\nnode-5.shippingservice-1                            container_memory_rss        30 4.579826e+07 1.383629e+07        1647826920 2.560901e+08         1647826440  1.423360e+07       1647826200   1.439334e+07        1647827940\nnode-5.shippingservice-1                           container_memory_swap        30 0.000000e+00 0.000000e+00        1647826200 0.000000e+00         1647826200  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.shippingservice-1                       container_memory_usage_MB        30 7.474928e+01 4.091016e+01        1647826200 2.557676e+02         1647826440  4.091016e+01       1647826200   4.755859e+01        1647827940\nnode-5.shippingservice-1                 container_memory_working_set_MB        30 7.406172e+01 3.239844e+01        1647826200 2.554707e+02         1647826440  3.239844e+01       1647826200   4.755859e+01        1647827940\nnode-5.shippingservice-1               container_network_receive_MB.eth0        30 4.766400e-02 2.204700e-02        1647827400 5.627640e-01         1647827460  3.092900e-02       1647826200   3.265600e-02        1647827940\nnode-5.shippingservice-1           container_network_receive_errors.eth0        30 0.000000e+00 0.000000e+00        1647826200 0.000000e+00         1647826200  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.shippingservice-1          container_network_receive_packets.eth0        30 2.997667e+02 2.335000e+02        1647826560 4.320000e+02         1647827460  3.090000e+02       1647826200   2.920000e+02        1647827940\nnode-5.shippingservice-1  container_network_receive_packets_dropped.eth0        30 0.000000e+00 0.000000e+00        1647826200 0.000000e+00         1647826200  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.shippingservice-1              container_network_transmit_MB.eth0        30 4.593460e-01 3.393670e-01        1647827040 5.770110e-01         1647826800  4.719440e-01       1647826200   3.864060e-01        1647827940\nnode-5.shippingservice-1          container_network_transmit_errors.eth0        30 0.000000e+00 0.000000e+00        1647826200 0.000000e+00         1647826200  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.shippingservice-1         container_network_transmit_packets.eth0        30 2.089500e+02 1.600000e+02        1647826560 3.305000e+02         1647827460  2.290000e+02       1647826200   2.205000e+02        1647827940\nnode-5.shippingservice-1 container_network_transmit_packets_dropped.eth0        30 0.000000e+00 0.000000e+00        1647826200 0.000000e+00         1647826200  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.shippingservice-1                               container_sockets        30 4.000000e+00 4.000000e+00        1647826200 4.000000e+00         1647826200  4.000000e+00       1647826200   4.000000e+00        1647827940\nnode-5.shippingservice-1                       container_spec_cpu_period        30 1.000000e+05 1.000000e+05        1647826200 1.000000e+05         1647826200  1.000000e+05       1647826200   1.000000e+05        1647827940\nnode-5.shippingservice-1                        container_spec_cpu_quota        30 4.000000e+04 4.000000e+04        1647826200 4.000000e+04         1647826200  4.000000e+04       1647826200   4.000000e+04        1647827940\nnode-5.shippingservice-1                       container_spec_cpu_shares        30 2.040000e+02 2.040000e+02        1647826200 2.040000e+02         1647826200  2.040000e+02       1647826200   2.040000e+02        1647827940\nnode-5.shippingservice-1                  container_spec_memory_limit_MB        30 2.560000e+02 2.560000e+02        1647826200 2.560000e+02         1647826200  2.560000e+02       1647826200   2.560000e+02        1647827940\nnode-5.shippingservice-1      container_spec_memory_reservation_limit_MB        30 0.000000e+00 0.000000e+00        1647826200 0.000000e+00         1647826200  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.shippingservice-1             container_spec_memory_swap_limit_MB        30 2.560000e+02 2.560000e+02        1647826200 2.560000e+02         1647826200  2.560000e+02       1647826200   2.560000e+02        1647827940\nnode-5.shippingservice-1                    container_start_time_seconds        30 1.647523e+09 1.647523e+09        1647826200 1.647523e+09         1647826200  1.647523e+09       1647826200   1.647523e+09        1647827940\nnode-5.shippingservice-1                 container_tasks_state.iowaiting        30 0.000000e+00 0.000000e+00        1647826200 0.000000e+00         1647826200  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.shippingservice-1                   container_tasks_state.running        30 0.000000e+00 0.000000e+00        1647826200 0.000000e+00         1647826200  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.shippingservice-1                  container_tasks_state.sleeping        30 0.000000e+00 0.000000e+00        1647826200 0.000000e+00         1647826200  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.shippingservice-1                   container_tasks_state.stopped        30 0.000000e+00 0.000000e+00        1647826200 0.000000e+00         1647826200  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.shippingservice-1           container_tasks_state.uninterruptible        30 0.000000e+00 0.000000e+00        1647826200 0.000000e+00         1647826200  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.shippingservice-1                               container_threads        30 2.180000e+01 2.000000e+01        1647826200 3.400000e+01         1647826440  2.000000e+01       1647826200   2.000000e+01        1647827940\nnode-5.shippingservice-1                           container_threads_max        30 0.000000e+00 0.000000e+00        1647826200 0.000000e+00         1647826200  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.shippingservice-1           container_ulimits_soft.max_open_files        30 6.553600e+04 6.553600e+04        1647826200 6.553600e+04         1647826200  6.553600e+04       1647826200   6.553600e+04        1647827940",
+      "tipo": "tool_result",
+      "tool_call_id": "toolu_01NBBXTFjPcjH3cFSHgZJx3o"
+    },
+    {
+      "nome": "tool_get_logs",
+      "origine": "llm",
+      "risposta": "Nessun log 'service' per cmdb_id=node-5 e keyword='None'.",
+      "tipo": "tool_result",
+      "tool_call_id": "toolu_01224nHB6ELYMxb3XnWUMswp"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "origine": "planner",
+      "parametri": {
+        "cmdb_id": "node-5.currencyservice-0",
+        "end_unix": 1647828000,
+        "start_unix": 1647826200
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "planner-check-0"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "origine": "planner",
+      "risposta": "Intervallo Unix (secondi): 1647826200 - 1647828000\nFiltro componente: node-5.currencyservice-0\nFiltro KPI: Nessuno\nRecord analizzati: 1920\nGruppi componente/KPI trovati: 64\nGruppi mostrati: 64\n\n                 cmdb_id                                        kpi_name  campioni        media       minimo  timestamp_minimo      massimo  timestamp_massimo  primo_valore  primo_timestamp  ultimo_valore  ultimo_timestamp\nnode-5.currencyservice-0                       container_cpu_cfs_periods        30 1.350167e+02 1.105000e+02        1647826200 1.720000e+02         1647827340  1.105000e+02       1647826200   1.570000e+02        1647827940\nnode-5.currencyservice-0             container_cpu_cfs_throttled_periods        30 0.000000e+00 0.000000e+00        1647826200 0.000000e+00         1647826200  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.currencyservice-0             container_cpu_cfs_throttled_seconds        30 0.000000e+00 0.000000e+00        1647826200 0.000000e+00         1647826200  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.currencyservice-0                  container_cpu_load_average_10s        30 0.000000e+00 0.000000e+00        1647826200 0.000000e+00         1647826200  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.currencyservice-0                    container_cpu_system_seconds        30 2.450000e-02 1.500000e-02        1647827160 4.000000e-02         1647827340  1.500000e-02       1647826200   3.000000e-02        1647827940\nnode-5.currencyservice-0                     container_cpu_usage_seconds        30 1.423020e-01 1.063130e-01        1647826500 1.815980e-01         1647827340  1.068730e-01       1647826200   1.709640e-01        1647827940\nnode-5.currencyservice-0                      container_cpu_user_seconds        30 1.141670e-01 8.000000e-02        1647826500 1.450000e-01         1647826800  9.000000e-02       1647826200   1.250000e-01        1647827940\nnode-5.currencyservice-0                      container_file_descriptors        30 2.100000e+01 2.100000e+01        1647826200 2.100000e+01         1647826200  2.100000e+01       1647826200   2.100000e+01        1647827940\nnode-5.currencyservice-0                   container_fs_inodes./dev/vda1        30 0.000000e+00 0.000000e+00        1647826200 0.000000e+00         1647826200  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.currencyservice-0              container_fs_inodes_free./dev/vda1        30 0.000000e+00 0.000000e+00        1647826200 0.000000e+00         1647826200  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.currencyservice-0               container_fs_io_current./dev/vda1        30 0.000000e+00 0.000000e+00        1647826200 0.000000e+00         1647826200  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.currencyservice-0          container_fs_io_time_seconds./dev/vda1        30 0.000000e+00 0.000000e+00        1647826200 0.000000e+00         1647826200  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.currencyservice-0 container_fs_io_time_weighted_seconds./dev/vda1        30 0.000000e+00 0.000000e+00        1647826200 0.000000e+00         1647826200  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.currencyservice-0                 container_fs_limit_MB./dev/vda1        30 6.046307e+05 6.046307e+05        1647826200 6.046307e+05         1647826200  6.046307e+05       1647826200   6.046307e+05        1647827940\nnode-5.currencyservice-0             container_fs_read_seconds./dev/vda1        30 0.000000e+00 0.000000e+00        1647826200 0.000000e+00         1647826200  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.currencyservice-0                     container_fs_reads./dev/vda        30 0.000000e+00 0.000000e+00        1647826200 0.000000e+00         1647826200  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.currencyservice-0                    container_fs_reads./dev/vda1        30 0.000000e+00 0.000000e+00        1647826200 0.000000e+00         1647826200  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.currencyservice-0                  container_fs_reads_MB./dev/vda        30 0.000000e+00 0.000000e+00        1647826200 0.000000e+00         1647826200  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.currencyservice-0             container_fs_reads_merged./dev/vda1        30 0.000000e+00 0.000000e+00        1647826200 0.000000e+00         1647826200  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.currencyservice-0             container_fs_sector_reads./dev/vda1        30 0.000000e+00 0.000000e+00        1647826200 0.000000e+00         1647826200  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.currencyservice-0            container_fs_sector_writes./dev/vda1        30 0.000000e+00 0.000000e+00        1647826200 0.000000e+00         1647826200  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.currencyservice-0                 container_fs_usage_MB./dev/vda1        30 8.795846e+01 7.018359e+01        1647826860 1.178672e+02         1647826800  1.172695e+02       1647826200   7.150000e+01        1647827940\nnode-5.currencyservice-0            container_fs_write_seconds./dev/vda1        30 0.000000e+00 0.000000e+00        1647826200 0.000000e+00         1647826200  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.currencyservice-0                    container_fs_writes./dev/vda        30 0.000000e+00 0.000000e+00        1647826200 0.000000e+00         1647826200  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.currencyservice-0                   container_fs_writes./dev/vda1        30 0.000000e+00 0.000000e+00        1647826200 0.000000e+00         1647826200  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.currencyservice-0                 container_fs_writes_MB./dev/vda        30 0.000000e+00 0.000000e+00        1647826200 0.000000e+00         1647826200  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.currencyservice-0            container_fs_writes_merged./dev/vda1        30 0.000000e+00 0.000000e+00        1647826200 0.000000e+00         1647826200  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.currencyservice-0                             container_last_seen        30 1.647827e+09 1.647826e+09        1647826200 1.647828e+09         1647827940  1.647826e+09       1647826200   1.647828e+09        1647827940\nnode-5.currencyservice-0                          container_memory_cache        30 1.633075e+07 1.633075e+07        1647826200 1.633075e+07         1647826200  1.633075e+07       1647826200   1.633075e+07        1647827940\nnode-5.currencyservice-0                        container_memory_failcnt        30 9.628125e+06 9.628125e+06        1647826200 9.628125e+06         1647826200  9.628125e+06       1647826200   9.628125e+06        1647827940\nnode-5.currencyservice-0     container_memory_failures.container.pgfault        30 1.436783e+03 1.053500e+03        1647826200 2.019500e+03         1647826800  1.053500e+03       1647826200   1.674000e+03        1647827940\nnode-5.currencyservice-0  container_memory_failures.container.pgmajfault        30 0.000000e+00 0.000000e+00        1647826200 0.000000e+00         1647826200  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.currencyservice-0     container_memory_failures.hierarchy.pgfault        30 1.436783e+03 1.053500e+03        1647826200 2.019500e+03         1647826800  1.053500e+03       1647826200   1.674000e+03        1647827940\nnode-5.currencyservice-0  container_memory_failures.hierarchy.pgmajfault        30 0.000000e+00 0.000000e+00        1647826200 0.000000e+00         1647826200  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.currencyservice-0                    container_memory_mapped_file        30 1.228800e+05 1.228800e+05        1647826200 1.228800e+05         1647826200  1.228800e+05       1647826200   1.228800e+05        1647827940\nnode-5.currencyservice-0                   container_memory_max_usage_MB        30 2.560078e+02 2.560078e+02        1647826200 2.560078e+02         1647826200  2.560078e+02       1647826200   2.560078e+02        1647827940\nnode-5.currencyservice-0                            container_memory_rss        30 3.156937e+07 3.120742e+07        1647827340 3.223757e+07         1647827880  3.172352e+07       1647826200   3.166003e+07        1647827940\nnode-5.currencyservice-0                           container_memory_swap        30 0.000000e+00 0.000000e+00        1647826200 0.000000e+00         1647826200  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.currencyservice-0                       container_memory_usage_MB        30 5.824831e+01 5.788281e+01        1647827340 5.891016e+01         1647827880  5.842383e+01       1647826200   5.836523e+01        1647827940\nnode-5.currencyservice-0                 container_memory_working_set_MB        30 5.058425e+01 5.021875e+01        1647827340 5.124609e+01         1647827880  5.075977e+01       1647826200   5.070117e+01        1647827940\nnode-5.currencyservice-0               container_network_receive_MB.eth0        30 1.087510e-01 7.653800e-02        1647826560 3.728900e-01         1647827580  8.291100e-02       1647826200   1.007670e-01        1647827940\nnode-5.currencyservice-0           container_network_receive_errors.eth0        30 0.000000e+00 0.000000e+00        1647826200 0.000000e+00         1647826200  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.currencyservice-0          container_network_receive_packets.eth0        30 5.468333e+02 4.720000e+02        1647826260 6.835000e+02         1647827580  5.220000e+02       1647826200   5.755000e+02        1647827940\nnode-5.currencyservice-0  container_network_receive_packets_dropped.eth0        30 0.000000e+00 0.000000e+00        1647826200 0.000000e+00         1647826200  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.currencyservice-0              container_network_transmit_MB.eth0        30 5.468210e-01 4.983240e-01        1647826560 6.208450e-01         1647827580  5.124550e-01       1647826200   6.063770e-01        1647827940\nnode-5.currencyservice-0          container_network_transmit_errors.eth0        30 0.000000e+00 0.000000e+00        1647826200 0.000000e+00         1647826200  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.currencyservice-0         container_network_transmit_packets.eth0        30 4.934833e+02 4.175000e+02        1647826560 6.240000e+02         1647827580  4.570000e+02       1647826200   5.525000e+02        1647827940\nnode-5.currencyservice-0 container_network_transmit_packets_dropped.eth0        30 0.000000e+00 0.000000e+00        1647826200 0.000000e+00         1647826200  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.currencyservice-0                               container_sockets        30 3.000000e+00 3.000000e+00        1647826200 3.000000e+00         1647826200  3.000000e+00       1647826200   3.000000e+00        1647827940\nnode-5.currencyservice-0                       container_spec_cpu_period        30 1.000000e+05 1.000000e+05        1647826200 1.000000e+05         1647826200  1.000000e+05       1647826200   1.000000e+05        1647827940\nnode-5.currencyservice-0                        container_spec_cpu_quota        30 4.000000e+04 4.000000e+04        1647826200 4.000000e+04         1647826200  4.000000e+04       1647826200   4.000000e+04        1647827940\nnode-5.currencyservice-0                       container_spec_cpu_shares        30 2.040000e+02 2.040000e+02        1647826200 2.040000e+02         1647826200  2.040000e+02       1647826200   2.040000e+02        1647827940\nnode-5.currencyservice-0                  container_spec_memory_limit_MB        30 2.560000e+02 2.560000e+02        1647826200 2.560000e+02         1647826200  2.560000e+02       1647826200   2.560000e+02        1647827940\nnode-5.currencyservice-0      container_spec_memory_reservation_limit_MB        30 0.000000e+00 0.000000e+00        1647826200 0.000000e+00         1647826200  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.currencyservice-0             container_spec_memory_swap_limit_MB        30 2.560000e+02 2.560000e+02        1647826200 2.560000e+02         1647826200  2.560000e+02       1647826200   2.560000e+02        1647827940\nnode-5.currencyservice-0                    container_start_time_seconds        30 1.647523e+09 1.647523e+09        1647826200 1.647523e+09         1647826200  1.647523e+09       1647826200   1.647523e+09        1647827940\nnode-5.currencyservice-0                 container_tasks_state.iowaiting        30 0.000000e+00 0.000000e+00        1647826200 0.000000e+00         1647826200  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.currencyservice-0                   container_tasks_state.running        30 0.000000e+00 0.000000e+00        1647826200 0.000000e+00         1647826200  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.currencyservice-0                  container_tasks_state.sleeping        30 0.000000e+00 0.000000e+00        1647826200 0.000000e+00         1647826200  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.currencyservice-0                   container_tasks_state.stopped        30 0.000000e+00 0.000000e+00        1647826200 0.000000e+00         1647826200  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.currencyservice-0           container_tasks_state.uninterruptible        30 0.000000e+00 0.000000e+00        1647826200 0.000000e+00         1647826200  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.currencyservice-0                               container_threads        30 1.200000e+01 1.200000e+01        1647826200 1.200000e+01         1647826200  1.200000e+01       1647826200   1.200000e+01        1647827940\nnode-5.currencyservice-0                           container_threads_max        30 0.000000e+00 0.000000e+00        1647826200 0.000000e+00         1647826200  0.000000e+00       1647826200   0.000000e+00        1647827940\nnode-5.currencyservice-0           container_ulimits_soft.max_open_files        30 6.553600e+04 6.553600e+04        1647826200 6.553600e+04         1647826200  6.553600e+04       1647826200   6.553600e+04        1647827940",
+      "tipo": "tool_result",
+      "tool_call_id": "planner-check-0"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "origine": "planner",
+      "parametri": {
+        "cmdb_id": "node-5",
+        "end_unix": 1647828000,
+        "kpi_name": "system.io.w_s",
+        "start_unix": 1647826200
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "planner-check-1"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "origine": "planner",
+      "risposta": "Cloudbed: cloudbed-2\\nIntervallo Unix: 1647826200 - 1647828000\\nNodo: node-5\\nFiltro KPI: system.io.w_s\\nRecord analizzati: 30\\nGruppi trovati: 1\\nGruppi mostrati: 1\\n\\ncmdb_id      kpi_name  campioni    media  minimo  massimo  primo_timestamp  ultimo_timestamp\n node-5 system.io.w_s        30 8.666667     0.0     76.0       1647826200        1647827940",
+      "tipo": "tool_result",
+      "tool_call_id": "planner-check-1"
+    }
+  ],
+  "variant": "A1_PAVE",
+  "variant_scheme": "current",
+  "verification": {
+    "causa_verificata": false,
+    "nota": "Controlli deterministici pre-finalizzazione: nessuna verifica causale garantita.",
+    "piano": [
+      {
+        "arguments": {
+          "cmdb_id": "node-5.currencyservice-0",
+          "end_unix": 1647828000,
+          "start_unix": 1647826200
+        },
+        "candidate_index": 0,
+        "category": "container CPU load",
+        "component": "node-5.currencyservice-0",
+        "provenance": "regole_diagnostiche_v0.candidati_riportati[0]",
+        "rule_id": "R01",
+        "scope": "container",
+        "signal_interval_unix": [
+          1647827580,
+          1647827700
+        ],
+        "tool": "tool_get_container_metrics"
+      },
+      {
+        "arguments": {
+          "cmdb_id": "node-5",
+          "end_unix": 1647828000,
+          "kpi_name": "system.io.w_s",
+          "start_unix": 1647826200
+        },
+        "candidate_index": 4,
+        "category": "node disk write I/O consumption",
+        "component": "node-5",
+        "provenance": "regole_diagnostiche_v0.candidati_riportati[4]",
+        "rule_id": "R10",
+        "scope": "node",
+        "signal_interval_unix": [
+          1647827640,
+          1647827760
+        ],
+        "tool": "tool_get_node_metrics"
+      }
+    ],
+    "risposte_tool_del_planner": 2,
+    "stato_piano": "proposte_non_eseguite",
+    "tool_chiamati_dal_planner": 2,
+    "versione": "pre_finalization_verification_v1"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-1_q032",
+  "claim_sha256": "c3068c818ced0c4a1b616e3d09e8d6c78be8a49cdda242d609ad50c0a92b799a",
+  "elapsed_seconds": 13.855,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T11:28:43Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\n  \"schema_version\": \"rq2_candidate_rule_v0\",\n  \"status\": \"candidate\",\n  \"hypothesized_fault_type\": \"Container restart / process termination of cartservice-0 (unverified; inferred only from a change in container_start_time_seconds)\",\n  \"rule_name\": \"container_start_time_advance_restart_detector\",\n  \"scope\": \"Per container, exploratory. Derived from node-6.cartservice-0 in cloudbed-1, window 1647759600-1647760200. Detects a restart only and does not attribute it as the root cause of the incident.\",\n  \"evidence_ids\": [\"E009\", \"E002\", \"E003\"],\n  \"required_signals\": [\n    {\n      \"metric\": \"container_start_time_seconds\",\n      \"unit\": \"seconds\",\n      \"aggregation\": \"delta\",\n      \"window_seconds\": 600\n    }\n  ],\n  \"conditions\": [\n    {\n      \"metric\": \"container_start_time_seconds\",\n      \"operator\": \">\",\n      \"threshold\": 0,\n      \"unit\": \"seconds\",\n      \"aggregation\": \"delta\",\n      \"window_seconds\": 600\n    }\n  ],\n  \"combination\": \"all\",\n  \"abstain_when\": [\n    \"container_start_time_seconds has fewer than 2 samples in the window, so delta cannot be computed\",\n    \"The observation is truncated or missing for the target container\",\n    \"A planned deployment, rollout or scaling event is known for the container in the window\",\n    \"The metric unit or epoch semantics cannot be confirmed (units_verified is false in the bundle)\"\n  ],\n  \"counterexamples\": [\n    \"container_start_time_seconds advances but no user-facing degradation follows. In this incident cartservice-grpc had rr 99.98993% and mrt_max about 747 ms, so the restart does not explain the larger checkoutservice latency.\",\n    \"Checkoutservice/PlaceOrder and PaymentService/Charge latency spikes (up to about 26 s) occur while no container_start_time_seconds change is seen on the involved containers. The rule would not fire, and the spikes would be unexplained.\",\n    \"A restart is confirmed but an OOM or kill log shows an unrelated trigger, which would falsify the fault-type label.\",\n    \"The delta is nonzero due to metric label or series re-identification rather than a real restart.\"\n  ],\n  \"limitations\": [\n    \"Evidence is indirect: the start-time min and max come from truncated, aggregated tables (E009), not a raw time series. The change appears to occur around timestamp 1647760080, but this is ambiguous.\",\n    \"Units are not verified; 'seconds' is taken only from the metric name.\",\n    \"No direct kill, OOM or termination log was observed (E010 shows only normal request logs).\",\n    \"The threshold of 0 means any advance counts; it is not a calibrated value.\",\n    \"The largest observed latency (checkoutservice and Charge path, E003, E005, E011) is not explained by this rule while paymentservice-0 spans stay under 1 ms (E006).\",\n    \"The cause probe is unverified and low-confidence, so this rule may detect a benign or unrelated event.\"\n  ],\n  \"pseudocode\": \"for each container c: s = container_start_time_seconds samples for c over the last 600 s; if count(s) < 2: abstain; delta = last(s) - first(s); if delta > 0: flag c as 'restart suspected' (hypothesis only; check for planned rollout and correlate with service-level latency before attributing a cause).\"\n}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "2abde19f649f510ec8aea3f1939371a780ae4eb1c599a954ef981ea7f1c93aac",
+    "text_sha256": "2abde19f649f510ec8aea3f1939371a780ae4eb1c599a954ef981ea7f1c93aac",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1_8R_Planning",
+  "logical_model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "package_sha256": "e5e2e5bebf5006970c9a9d6560354831d242e1d5a6564356fdf169475016186e",
+    "parents": [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:sonnet:A1_8R_Planning:C",
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:sonnet:A1_8R_Planning:D"
+    ],
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 13.763256,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 12744,
+            "output_token_details": {
+              "reasoning": 597
+            },
+            "output_tokens": 1757,
+            "total_tokens": 14501
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "system_prompt_sha256": "0935e2b7232715b623bb174f0a059387659f8d9bc7939804c8a372d8aa27ba71"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\n  \"schema_version\": \"rq2_candidate_rule_v0\",\n  \"status\": \"candidate\",\n  \"hypothesized_fault_type\": \"Container restart / process termination of cartservice-0 (unverified; inferred only from a change in container_start_time_seconds)\",\n  \"rule_name\": \"container_start_time_advance_restart_detector\",\n  \"scope\": \"Per container, exploratory. Derived from node-6.cartservice-0 in cloudbed-1, window 1647759600-1647760200. Detects a restart only and does not attribute it as the root cause of the incident.\",\n  \"evidence_ids\": [\"E009\", \"E002\", \"E003\"],\n  \"required_signals\": [\n    {\n      \"metric\": \"container_start_time_seconds\",\n      \"unit\": \"seconds\",\n      \"aggregation\": \"delta\",\n      \"window_seconds\": 600\n    }\n  ],\n  \"conditions\": [\n    {\n      \"metric\": \"container_start_time_seconds\",\n      \"operator\": \">\",\n      \"threshold\": 0,\n      \"unit\": \"seconds\",\n      \"aggregation\": \"delta\",\n      \"window_seconds\": 600\n    }\n  ],\n  \"combination\": \"all\",\n  \"abstain_when\": [\n    \"container_start_time_seconds has fewer than 2 samples in the window, so delta cannot be computed\",\n    \"The observation is truncated or missing for the target container\",\n    \"A planned deployment, rollout or scaling event is known for the container in the window\",\n    \"The metric unit or epoch semantics cannot be confirmed (units_verified is false in the bundle)\"\n  ],\n  \"counterexamples\": [\n    \"container_start_time_seconds advances but no user-facing degradation follows. In this incident cartservice-grpc had rr 99.98993% and mrt_max about 747 ms, so the restart does not explain the larger checkoutservice latency.\",\n    \"Checkoutservice/PlaceOrder and PaymentService/Charge latency spikes (up to about 26 s) occur while no container_start_time_seconds change is seen on the involved containers. The rule would not fire, and the spikes would be unexplained.\",\n    \"A restart is confirmed but an OOM or kill log shows an unrelated trigger, which would falsify the fault-type label.\",\n    \"The delta is nonzero due to metric label or series re-identification rather than a real restart.\"\n  ],\n  \"limitations\": [\n    \"Evidence is indirect: the start-time min and max come from truncated, aggregated tables (E009), not a raw time series. The change appears to occur around timestamp 1647760080, but this is ambiguous.\",\n    \"Units are not verified; 'seconds' is taken only from the metric name.\",\n    \"No direct kill, OOM or termination log was observed (E010 shows only normal request logs).\",\n    \"The threshold of 0 means any advance counts; it is not a calibrated value.\",\n    \"The largest observed latency (checkoutservice and Charge path, E003, E005, E011) is not explained by this rule while paymentservice-0 spans stay under 1 ms (E006).\",\n    \"The cause probe is unverified and low-confidence, so this rule may detect a benign or unrelated event.\"\n  ],\n  \"pseudocode\": \"for each container c: s = container_start_time_seconds samples for c over the last 600 s; if count(s) < 2: abstain; delta = last(s) - first(s); if delta > 0: flag c as 'restart suspected' (hypothesis only; check for planned rollout and correlate with service-level latency before attributing a cause).\"\n}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 12744,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 1757,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:sonnet:A1_8R_Planning:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "9b164179076c707b1201cdbc8a3cd02aa7ee332ef569ebd564b8faf2421f54e7",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:sonnet:A1_8R_Planning:K",
+  "started_at_utc": "2026-11-16T11:28:29Z",
+  "status": "RECORDED_COMPLETE"
+}

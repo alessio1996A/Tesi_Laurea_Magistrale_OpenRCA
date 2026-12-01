@@ -1,0 +1,177 @@
+{
+  "case_id": "cloudbed-1_q026",
+  "cloudbed": "cloudbed-1",
+  "error": null,
+  "evaluation20_provenance": {
+    "git_commit": "e4845e7fe9a399e10dd2db6f320dfeaeeddf3379",
+    "model_key": "sonnet",
+    "model_name": "claude-sonnet-5-5",
+    "plan_sha256": "d390d7acd3db6931c48a64bcd35757ebadf7a7dbdb12b718c1154b45e8757342",
+    "provider": "anthropic",
+    "provider_max_retries": 0,
+    "provider_versions": {
+      "anthropic": "2.6.0",
+      "langchain-anthropic": "1.7.7",
+      "langchain-core": "1.7.1",
+      "langgraph": "1.2.18"
+    },
+    "run_id": "openrca_harness_evaluation20_cross_model_v1__sonnet__cloudbed-1_q026__a0__r01"
+  },
+  "evidence_sha256": null,
+  "historical_variant": "A0",
+  "json_status": "invalid_v2_task_output: OutputContractError: JSON non analizzabile",
+  "max_tool_rounds": 6,
+  "metrics": {
+    "duration_seconds": 81.95,
+    "end_to_end_seconds": 81.995,
+    "input_tokens": 29619,
+    "llm_calls": 4,
+    "output_tokens": 1425,
+    "preprocessing_seconds": 0.0,
+    "token_usage_complete": true,
+    "tool_calls": 8,
+    "tool_rounds": 3,
+    "total_tokens": 31044
+  },
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "output_contract_mode": "v2_enforce",
+  "output_contract_v2": {
+    "chronological_order": null,
+    "contract": "openrca_v2_task_aware_v1",
+    "diagnosed_faults": null,
+    "error": "OutputContractError: JSON non analizzabile",
+    "expected_faults": 1,
+    "extra_fields": [],
+    "required_fields": [
+      "root cause occurrence datetime",
+      "root cause component",
+      "root cause reason"
+    ],
+    "task_index": "task_7",
+    "temporal_outliers": [],
+    "timestamp_in_window": null,
+    "valid": false
+  },
+  "prediction": null,
+  "query_index": 26,
+  "raw_response": "```json\n{\n  \"1\": {\n    \"root cause occurrence datetime\": \"2022-03-20 23:30:00\",\n    \"root cause component\": \"productcatalogservice-0\",\n    \"root cause reason\": \"container CPU exhaustion (CPU stress) on productcatalogservice-0, causing heavy CFS CPU throttling\"\n  }\n}\n```",
+  "system_prompt_sha256": "8262174d570649dd418e53387f31669b64c2aa498618306751ac7b3be6499321",
+  "task_index": "task_7",
+  "tool_trajectory": [
+    {
+      "nome": "tool_get_service_metrics",
+      "parametri": {
+        "end_unix": 1647792000,
+        "start_unix": 1647790200
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "parametri": {
+        "end_unix": 1647792000,
+        "start_unix": 1647790200
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "parametri": {
+        "end_unix": 1647792000,
+        "start_unix": 1647790200
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "risposta": "Intervallo Unix: 1647790200 - 1647792000\nServizi trovati: 11\nServizi mostrati: 11\n\n                   service  campioni  rr_media  sr_media  mrt_media     mrt_max\n            adservice-grpc        30     100.0     100.0   2.681359    3.214130\n            adservice-http        30     100.0     100.0   8.909306    9.264583\n          cartservice-grpc        30     100.0     100.0   1.146985    1.667204\n      checkoutservice-grpc        30     100.0     100.0 435.245198 3100.000000\n      currencyservice-grpc        30     100.0     100.0   0.759504    1.313489\n         emailservice-grpc        30     100.0     100.0   1.102506    1.621429\n             frontend-http        30     100.0     100.0 810.139730 3365.213333\n       paymentservice-grpc        30     100.0     100.0   1.060500    1.575000\nproductcatalogservice-grpc        30     100.0     100.0 143.660014  614.816430\nrecommendationservice-grpc        30     100.0     100.0  36.704464  146.263636\n      shippingservice-grpc        30     100.0     100.0   0.119281    0.442857",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "risposta": "Query troppo ampia. Specificare almeno cmdb_id oppure kpi_name.",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "risposta": "Specificare almeno cmdb_id oppure kpi_name.",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "parametri": {
+        "end_unix": 1647792000,
+        "service_name": "productcatalogservice-grpc",
+        "start_unix": 1647790200
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "parametri": {
+        "cmdb_id": "productcatalogservice-0",
+        "end_unix": 1647792000,
+        "kpi_name": "cpu_usage|memory_usage|fs_|threads|net.*packet",
+        "start_unix": 1647790200
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_traces",
+      "parametri": {
+        "end_unix": 1647792000,
+        "min_duration_ms": 1000,
+        "start_unix": 1647790200
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "risposta": "Intervallo Unix: 1647790200 - 1647792000\nServizio: productcatalogservice-grpc\nCampioni trovati: 30\nCampioni restituiti: 30\n\n                   service  timestamp    rr    sr        mrt  count\nproductcatalogservice-grpc 1647790200 100.0 100.0   6.431791    659\nproductcatalogservice-grpc 1647790260 100.0 100.0 213.407523    545\nproductcatalogservice-grpc 1647790320 100.0 100.0 250.888095    546\nproductcatalogservice-grpc 1647790380 100.0 100.0 475.214914    466\nproductcatalogservice-grpc 1647790440 100.0 100.0 465.603720    457\nproductcatalogservice-grpc 1647790500 100.0 100.0 520.908273    417\nproductcatalogservice-grpc 1647790560 100.0 100.0 600.321635    416\nproductcatalogservice-grpc 1647790620 100.0 100.0 614.816430    423\nproductcatalogservice-grpc 1647790680 100.0 100.0 580.489614    414\nproductcatalogservice-grpc 1647790740 100.0 100.0 388.195299    468\nproductcatalogservice-grpc 1647790800 100.0 100.0 111.076657    679\nproductcatalogservice-grpc 1647790860 100.0 100.0   4.255344    655\nproductcatalogservice-grpc 1647790920 100.0 100.0   4.286364    682\nproductcatalogservice-grpc 1647790980 100.0 100.0   4.369891    641\nproductcatalogservice-grpc 1647791040 100.0 100.0   4.447099    655\nproductcatalogservice-grpc 1647791100 100.0 100.0   4.207397    703\nproductcatalogservice-grpc 1647791160 100.0 100.0   4.344130    690\nproductcatalogservice-grpc 1647791220 100.0 100.0   4.381463    704\nproductcatalogservice-grpc 1647791280 100.0 100.0   4.392319    703\nproductcatalogservice-grpc 1647791340 100.0 100.0   4.319635    713\nproductcatalogservice-grpc 1647791400 100.0 100.0   4.190569    668\nproductcatalogservice-grpc 1647791460 100.0 100.0   4.355411    693\nproductcatalogservice-grpc 1647791520 100.0 100.0   4.416000    650\nproductcatalogservice-grpc 1647791580 100.0 100.0   4.334868    684\nproductcatalogservice-grpc 1647791640 100.0 100.0   4.215309    712\nproductcatalogservice-grpc 1647791700 100.0 100.0   4.464497    745\nproductcatalogservice-grpc 1647791760 100.0 100.0   4.235650    669\nproductcatalogservice-grpc 1647791820 100.0 100.0   4.432878    695\nproductcatalogservice-grpc 1647791880 100.0 100.0   4.407612    716\nproductcatalogservice-grpc 1647791940 100.0 100.0   4.390041    738",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "risposta": "Intervallo Unix (secondi): 1647790200 - 1647792000\nFiltro componente: productcatalogservice-0\nFiltro KPI: cpu_usage|memory_usage|fs_|threads|net.*packet\nRecord analizzati: 900\nGruppi componente/KPI trovati: 30\nGruppi mostrati: 30\n\n                       cmdb_id                                        kpi_name  campioni         media        minimo  timestamp_minimo       massimo  timestamp_massimo  primo_valore  primo_timestamp  ultimo_valore  ultimo_timestamp\nnode-6.productcatalogservice-0                       container_cpu_cfs_periods        30    290.966667    125.000000        1647791700    701.500000         1647790440    301.500000       1647790200     179.000000        1647791940\nnode-6.productcatalogservice-0             container_cpu_cfs_throttled_periods        30    172.166667      0.000000        1647790860    701.500000         1647790440    161.000000       1647790200       0.000000        1647791940\nnode-6.productcatalogservice-0             container_cpu_cfs_throttled_seconds        30    228.978297      0.000000        1647790860    956.507138         1647790440    173.865170       1647790200       0.000000        1647791940\nnode-6.productcatalogservice-0                     container_cpu_usage_seconds        30      7.138047      0.289692        1647790860     28.054213         1647790440      7.024817       1647790200       0.374095        1647791940\nnode-6.productcatalogservice-0                   container_fs_inodes./dev/vda1        30      0.033333      0.000000        1647790200      1.000000         1647790260      0.000000       1647790200       0.000000        1647791940\nnode-6.productcatalogservice-0              container_fs_inodes_free./dev/vda1        30      0.000000      0.000000        1647790200      0.000000         1647790200      0.000000       1647790200       0.000000        1647791940\nnode-6.productcatalogservice-0               container_fs_io_current./dev/vda1        30      0.000000      0.000000        1647790200      0.000000         1647790200      0.000000       1647790200       0.000000        1647791940\nnode-6.productcatalogservice-0          container_fs_io_time_seconds./dev/vda1        30      0.000000      0.000000        1647790200      0.000000         1647790200      0.000000       1647790200       0.000000        1647791940\nnode-6.productcatalogservice-0 container_fs_io_time_weighted_seconds./dev/vda1        30      0.000000      0.000000        1647790200      0.000000         1647790200      0.000000       1647790200       0.000000        1647791940\nnode-6.productcatalogservice-0                 container_fs_limit_MB./dev/vda1        30 604630.738281 604630.738281        1647790200 604630.738281         1647790200 604630.738281       1647790200  604630.738281        1647791940\nnode-6.productcatalogservice-0             container_fs_read_seconds./dev/vda1        30      0.000000      0.000000        1647790200      0.000000         1647790200      0.000000       1647790200       0.000000        1647791940\nnode-6.productcatalogservice-0                     container_fs_reads./dev/vda        30     23.466667      0.000000        1647790260    633.000000         1647790200    633.000000       1647790200       0.000000        1647791940\nnode-6.productcatalogservice-0                    container_fs_reads./dev/vda1        30      0.000000      0.000000        1647790200      0.000000         1647790200      0.000000       1647790200       0.000000        1647791940\nnode-6.productcatalogservice-0                  container_fs_reads_MB./dev/vda        30      0.432682      0.000000        1647790260     12.273438         1647790200     12.273438       1647790200       0.000000        1647791940\nnode-6.productcatalogservice-0             container_fs_reads_merged./dev/vda1        30      0.000000      0.000000        1647790200      0.000000         1647790200      0.000000       1647790200       0.000000        1647791940\nnode-6.productcatalogservice-0             container_fs_sector_reads./dev/vda1        30      0.000000      0.000000        1647790200      0.000000         1647790200      0.000000       1647790200       0.000000        1647791940\nnode-6.productcatalogservice-0            container_fs_sector_writes./dev/vda1        30      0.000000      0.000000        1647790200      0.000000         1647790200      0.000000       1647790200       0.000000        1647791940\nnode-6.productcatalogservice-0                 container_fs_usage_MB./dev/vda1        30     27.833854     25.167969        1647790200     27.925781         1647790260     25.167969       1647790200      27.925781        1647791940\nnode-6.productcatalogservice-0            container_fs_write_seconds./dev/vda1        30      0.000000      0.000000        1647790200      0.000000         1647790200      0.000000       1647790200       0.000000        1647791940\nnode-6.productcatalogservice-0                    container_fs_writes./dev/vda        30      0.366667      0.000000        1647790260      8.000000         1647790200      8.000000       1647790200       0.000000        1647791940\nnode-6.productcatalogservice-0                   container_fs_writes./dev/vda1        30      0.000000      0.000000        1647790200      0.000000         1647790200      0.000000       1647790200       0.000000        1647791940\nnode-6.productcatalogservice-0                 container_fs_writes_MB./dev/vda        30      0.003776      0.000000        1647790260      0.085938         1647790200      0.085938       1647790200       0.000000        1647791940\nnode-6.productcatalogservice-0            container_fs_writes_merged./dev/vda1        30      0.000000      0.000000        1647790200      0.000000         1647790200      0.000000       1647790200       0.000000        1647791940\nnode-6.productcatalogservice-0                       container_memory_usage_MB        30     55.269076     51.453125        1647790740     64.027344         1647790620     62.414062       1647790200      51.851562        1647791940\nnode-6.productcatalogservice-0          container_network_receive_packets.eth0        30   2259.766667   1381.500000        1647790500   2908.500000         1647791820   2070.500000       1647790200    2722.500000        1647791940\nnode-6.productcatalogservice-0  container_network_receive_packets_dropped.eth0        30      0.000000      0.000000        1647790200      0.000000         1647790200      0.000000       1647790200       0.000000        1647791940\nnode-6.productcatalogservice-0         container_network_transmit_packets.eth0        30   2208.416667   1375.500000        1647790500   2837.000000         1647791820   2018.000000       1647790200    2652.000000        1647791940\nnode-6.productcatalogservice-0 container_network_transmit_packets_dropped.eth0        30      0.000000      0.000000        1647790200      0.000000         1647790200      0.000000       1647790200       0.000000        1647791940\nnode-6.productcatalogservice-0                               container_threads        30     40.866667     33.000000        1647790740     61.000000         1647790260     59.500000       1647790200      33.000000        1647791940\nnode-6.productcatalogservice-0                           container_threads_max        30      0.000000      0.000000        1647790200      0.000000         1647790200      0.000000       1647790200       0.000000        1647791940",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_traces",
+      "risposta": "Intervallo: 1647790200 - 1647792000\nComponente: Tutti\nTrace ID: Tutti\nDurata Minima (ms): 1000\nSpan trovati: 969\nSpan mostrati: 30\n\n    timestamp     cmdb_id          span_id                         trace_id  duration             operation_name parent_span status_code\n1647790771725 frontend2-0 3c7cc2d0887b732d b7399952a69615bcad6b22b7411a24c8 10498.547 hipstershop.Frontend/Recv.         NaN           0\n1647790623830 frontend2-0 b6e94a84c6a8007d 0ebc6a5abdb67a356fe2e6dffbe04efb 10101.716 hipstershop.Frontend/Recv.         NaN           0\n1647790663650 frontend2-0 7d4f47b665b4be2b 684d7d7c382e238f5e97e160822bc903  9183.127 hipstershop.Frontend/Recv.         NaN           0\n1647790563332 frontend2-0 cb57cd86676e069d d56d42e9c775d4dd3d6cee22900932d6  8700.132 hipstershop.Frontend/Recv.         NaN           0\n1647790564133 frontend2-0 323cc679ff4c3cff aeca5bdecce20f232762a5c35b4951c3  8202.812 hipstershop.Frontend/Recv.         NaN           0\n1647790614632 frontend2-0 7fec1144d07f12f7 317fae67e497850541444e273fa0310d  8196.331 hipstershop.Frontend/Recv.         NaN           0\n1647790563732 frontend2-0 68921f86c8168541 9ee8ec79f238167a483c9860f124f4e1  8100.829 hipstershop.Frontend/Recv.         NaN           0\n1647790693436 frontend2-0 07b763d49c2b21f4 5927a9e9104ae8497cd12900ad3cca01  8005.593 hipstershop.Frontend/Recv.         NaN           0\n1647790664631 frontend2-0 506dccc026f8af49 064321c8d22d90d37a35d238968aed47  8001.487 hipstershop.Frontend/Recv.         NaN           0\n1647790615147 frontend2-0 ed19dd0e5cfe199a 990aabea021dcf774f730862ae656a43  7982.656 hipstershop.Frontend/Recv.         NaN           0\n1647790523542 frontend2-0 cafb0a6e4c28e05c 1c4070250fae1359b289743fc9189f54  7889.644 hipstershop.Frontend/Recv.         NaN           0\n1647790600834 frontend2-0 41389b96bdbe4a52 c5742ef363c753fb525ff7300bf871a5  7796.946 hipstershop.Frontend/Recv.         NaN           0\n1647790519234 frontend2-0 df79c677fd9ec613 111680fe82df597b2a8af8238bc9eb60  7796.040 hipstershop.Frontend/Recv.         NaN           0\n1647790625833 frontend2-0 23041f27a9db4f71 163b6b6eec3b2ca73443237318a50c20  7596.591 hipstershop.Frontend/Recv.         NaN           0\n1647790669933 frontend2-0 9b9f821a27b0ca70 d3839431561bf283389f92043f4a1d01  7398.196 hipstershop.Frontend/Recv.         NaN           0\n1647790551734 frontend2-0 f61c1bdd15cf25ac 9f07bf6d6510cc35d18dd587b22e19ac  7397.126 hipstershop.Frontend/Recv.         NaN           0\n1647790514538 frontend2-0 3e17aea9a1bc85c8 e6d51643d78c93e0643c7b2e994c3633  7396.955 hipstershop.Frontend/Recv.         NaN           0\n1647790538633 frontend2-0 82468ec1108e8198 41a6244cd9944fd769852a3c8523ac54  7100.073 hipstershop.Frontend/Recv.         NaN           0\n1647790586733 frontend2-0 9e386e55846f544f 27cdc280d55d67c5a6a72ed174793566  7099.863 hipstershop.Frontend/Recv.         NaN           0\n1647790627130 frontend2-0 0718d9b3a4885d9f bf87780f1d6cf4e005304b33b6966c8f  6998.566 hipstershop.Frontend/Recv.         NaN           0\n1647790578834 frontend2-0 b86fd5bd38827d5b d6fbfacdfc8abfdeee04605f2fc4f088  6996.405 hipstershop.Frontend/Recv.         NaN           0\n1647790645434 frontend2-0 f0aa5a6636d19c9c 11515bace180ca039e960fa18c4bebd9  6898.675 hipstershop.Frontend/Recv.         NaN           0\n1647790723533 frontend2-0 d80f327093f8bf87 6c6d5a00a9a7bf80ca7ab5484d8f7a60  6898.666 hipstershop.Frontend/Recv.         NaN           0\n1647790576834 frontend2-0 7a950f75ff07c7c6 7b0067dd0c1bccc59073ae19a5d78c74  6897.391 hipstershop.Frontend/Recv.         NaN           0\n1647790591736 frontend2-0 2ada5ae732f53f26 46831c53d26dc170642e547460082231  6794.535 hipstershop.Frontend/Recv.         NaN           0\n1647790439552 frontend2-0 24fa8f5bdff1258b 7d93e3f5517919f46580252279a72737  6678.034 hipstershop.Frontend/Recv.         NaN           0\n1647790686333 frontend2-0 123c45f2d027a27e b5c00fdfe5281a4764597da3e36155d0  6598.935 hipstershop.Frontend/Recv.         NaN           0\n1647790575337 frontend2-0 28435767c01c6a23 07ffaefe18faadf673015dbbbdeef387  6397.810 hipstershop.Frontend/Recv.         NaN           0\n1647790655554 frontend2-0 3341825be7b63bac 7a66a49bcb931d952bcf137414506b0c  6377.954 hipstershop.Frontend/Recv.         NaN           0\n1647790553032 frontend2-0 3e454183206440b4 706e203a1489133dfa8b5911bfcaf011  6298.618 hipstershop.Frontend/Recv.         NaN           0",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "parametri": {
+        "cmdb_id": "productcatalogservice-1|productcatalogservice-2|productcatalogservice",
+        "end_unix": 1647792000,
+        "kpi_name": "container_cpu_usage_seconds|container_cpu_cfs_throttled_seconds",
+        "start_unix": 1647790200
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "parametri": {
+        "cmdb_id": "productcatalogservice-0",
+        "end_unix": 1647790500,
+        "kpi_name": "container_cpu_usage_seconds",
+        "start_unix": 1647790200
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "risposta": "Nessun dato per cmdb_id=productcatalogservice-1|productcatalogservice-2|productcatalogservice e kpi_name=container_cpu_usage_seconds|container_cpu_cfs_throttled_seconds.",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "risposta": "Intervallo Unix (secondi): 1647790200 - 1647790500\nFiltro componente: productcatalogservice-0\nFiltro KPI: container_cpu_usage_seconds\nRecord analizzati: 5\nGruppi componente/KPI trovati: 1\nGruppi mostrati: 1\n\n                       cmdb_id                    kpi_name  campioni     media   minimo  timestamp_minimo   massimo  timestamp_massimo  primo_valore  primo_timestamp  ultimo_valore  ultimo_timestamp\nnode-6.productcatalogservice-0 container_cpu_usage_seconds         5 20.939697 7.024817        1647790200 28.054213         1647790440      7.024817       1647790200      28.054213        1647790440",
+      "tipo": "tool_result"
+    }
+  ],
+  "variant": "A0",
+  "variant_scheme": "current"
+}

@@ -1,0 +1,95 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-1_q032",
+  "claim_sha256": "a966e3234b68b725b1687454f3e63de87f450171d080a2c1f794982b3020643d",
+  "elapsed_seconds": 10.637,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T11:25:38Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Possible transient CPU throttling on node-6.cartservice-0, unconfirmed. Not enough evidence to specify a rule.\",\"rule_name\":null,\"scope\":\"cartservice-0 container on node-6, cloudbed-1, window 1647759600-1647761400 (single discovery incident)\",\"evidence_ids\":[\"E001\",\"E002\",\"E003\",\"E004\",\"E005\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"No baseline or healthy-period data exists for the same KPIs, so a threshold would have to be fitted to this one incident's own maxima, which would be invented.\",\"Units are unverified for every observation (units_verified=false), so no numeric threshold can be tied to a unit.\",\"Four of five observations are truncated in the middle, so many KPIs are not visible, including memory and network metrics for cartservice-0.\",\"Only window-level summaries (mean, min, max) are available, not time series, so the ordering and duration of the CPU and latency spikes cannot be established.\"],\"counterexamples\":[\"checkoutservice-grpc has a larger mrt_max (about 2714) than cartservice-grpc (about 747) in E003. The latency anomaly could originate in checkoutservice or elsewhere, so a cartservice CPU rule would misattribute it.\",\"Throttled-seconds and CPU-usage maxima for cartservice-0 coincide at 1647760080 (E002), but the magnitudes are modest (CPU usage about 1.30 vs a mean of about 0.42; throttled seconds about 0.88). Similar bursts in healthy periods would falsify a CPU-throttling rule, and no healthy-period data is available to check.\",\"cartservice-0 logs (E004) show only routine info entries and no errors, which does not corroborate a CPU fault.\",\"Other containers on node-6, such as shippingservice2-0, show their own late-window CPU and memory increases (E005). These suggest node-level or shared effects rather than a cartservice-specific fault.\"],\"limitations\":[\"The cause probe has low confidence and is not ground-truth verified.\",\"Evidence is correlational and comes from one incident window, so it does not support generalization.\",\"The node-6 disk used/total max-versus-mean ranges (E001) are an unresolved alternative and are not localized in time.\",\"A rule would need baselines from other windows or components, verified units, and time-resolved series before thresholds could be set without invention.\"],\"pseudocode\":null}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "8d1f57c33cd0784583190084975c44ce5495b60651c1f96676072d573b67758a",
+    "text_sha256": "8d1f57c33cd0784583190084975c44ce5495b60651c1f96676072d573b67758a",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1_8R",
+  "logical_model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "package_sha256": "b6ac8f7e94672749fa807932265a2f64bf7a6bc08f44873315e8380af51dcf79",
+    "parents": [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:sonnet:A1_8R:C",
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:sonnet:A1_8R:D"
+    ],
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 10.486053,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 7323,
+            "output_token_details": {
+              "reasoning": 513
+            },
+            "output_tokens": 1363,
+            "total_tokens": 8686
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "system_prompt_sha256": "0935e2b7232715b623bb174f0a059387659f8d9bc7939804c8a372d8aa27ba71"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Possible transient CPU throttling on node-6.cartservice-0, unconfirmed. Not enough evidence to specify a rule.\",\"rule_name\":null,\"scope\":\"cartservice-0 container on node-6, cloudbed-1, window 1647759600-1647761400 (single discovery incident)\",\"evidence_ids\":[\"E001\",\"E002\",\"E003\",\"E004\",\"E005\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"No baseline or healthy-period data exists for the same KPIs, so a threshold would have to be fitted to this one incident's own maxima, which would be invented.\",\"Units are unverified for every observation (units_verified=false), so no numeric threshold can be tied to a unit.\",\"Four of five observations are truncated in the middle, so many KPIs are not visible, including memory and network metrics for cartservice-0.\",\"Only window-level summaries (mean, min, max) are available, not time series, so the ordering and duration of the CPU and latency spikes cannot be established.\"],\"counterexamples\":[\"checkoutservice-grpc has a larger mrt_max (about 2714) than cartservice-grpc (about 747) in E003. The latency anomaly could originate in checkoutservice or elsewhere, so a cartservice CPU rule would misattribute it.\",\"Throttled-seconds and CPU-usage maxima for cartservice-0 coincide at 1647760080 (E002), but the magnitudes are modest (CPU usage about 1.30 vs a mean of about 0.42; throttled seconds about 0.88). Similar bursts in healthy periods would falsify a CPU-throttling rule, and no healthy-period data is available to check.\",\"cartservice-0 logs (E004) show only routine info entries and no errors, which does not corroborate a CPU fault.\",\"Other containers on node-6, such as shippingservice2-0, show their own late-window CPU and memory increases (E005). These suggest node-level or shared effects rather than a cartservice-specific fault.\"],\"limitations\":[\"The cause probe has low confidence and is not ground-truth verified.\",\"Evidence is correlational and comes from one incident window, so it does not support generalization.\",\"The node-6 disk used/total max-versus-mean ranges (E001) are an unresolved alternative and are not localized in time.\",\"A rule would need baselines from other windows or components, verified units, and time-resolved series before thresholds could be set without invention.\"],\"pseudocode\":null}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 7323,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 1363,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:sonnet:A1_8R:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "8e4d3cedcaeef98f56e5098089684ff0b57978af1ee09641d6c678609fce29f2",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:sonnet:A1_8R:K",
+  "started_at_utc": "2026-11-16T11:25:27Z",
+  "status": "RECORDED_COMPLETE"
+}

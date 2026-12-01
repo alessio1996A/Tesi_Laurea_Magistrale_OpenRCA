@@ -1,0 +1,94 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-1_q032",
+  "claim_sha256": "49d76e3b8f2140e613df554d85befda8cf4a2c915bc8cf024e150d527e70d32b",
+  "elapsed_seconds": 17.44,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-18T09:39:12Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"candidate\",\"hypothesized_fault_type\":\"Possible container restart of node-6.cartservice-0, inferred only from a change in the container start-time KPI. This is an observation, not a verified cause.\",\"rule_name\":\"cartservice_container_start_time_changed\",\"scope\":\"Container node-6.cartservice-0 (cartservice-0) in cloudbed-1. Exploratory, from a single incident window (1647759600-1647761400).\",\"evidence_ids\":[\"E009\",\"E002\",\"E003\"],\"required_signals\":[{\"metric\":\"container_start_time_seconds\",\"unit\":\"unverified (values look like Unix epoch seconds)\",\"aggregation\":\"delta\",\"window_seconds\":600}],\"conditions\":[{\"metric\":\"container_start_time_seconds\",\"operator\":\">\",\"threshold\":0,\"unit\":\"unverified (values look like Unix epoch seconds)\",\"aggregation\":\"delta\",\"window_seconds\":600}],\"combination\":\"all\",\"abstain_when\":[\"container_start_time_seconds samples are missing or fewer than 2 in the 600 s window\",\"the metric unit or semantics cannot be confirmed as a start timestamp\",\"a planned deployment or restart is known for this component in the window\",\"the observation is truncated so the first and last values cannot be compared\"],\"counterexamples\":[\"container_start_time_seconds increases on cartservice-0 during a healthy period with no user-visible degradation (a benign or planned restart).\",\"The start time is unchanged (delta == 0) while cartservice or checkoutservice latency and errors still degrade, so a restart is not required for the failure.\",\"Other containers (for example checkoutservice or paymentservice) also show start-time changes with no failure, so the signal is not specific.\",\"The restart is shown to occur after the degradation began, so it is a consequence rather than a cause.\"],\"limitations\":[\"E009 shows the start-time min about 1.647687e9 and max about 1.647760e9 within 600 s. Units are unverified and the tool output is a summary, not raw series.\",\"The container CPU and memory observations (CPU usage max about 1.297, memory min about 44 and max about 239) are consistent with a restart but do not prove one.\",\"Large checkoutservice latency (E011 mrt up to 2713 ms; E005 PaymentService/Charge spans up to about 26 s) is not explained by this rule. Spans on paymentservice-0 itself were sub-millisecond (E006).\",\"E002 and E008 were truncated. Cartservice rr and sr were only slightly below 100 (99.98993, E003).\",\"No baseline from normal periods or other incidents is available, and the incident-level root cause is unknown.\",\"A threshold of delta > 0 only detects any change in the start time, with no validated magnitude.\"],\"pseudocode\":\"Each evaluation: take container_start_time_seconds for node-6.cartservice-0 over the last 600 s. If fewer than 2 samples, or the unit or semantics is unconfirmed, or a planned restart is known, abstain. Otherwise compute delta = last - first. If delta > 0, flag a possible container restart as a candidate signal for correlation with checkoutservice and cartservice latency. Do not treat the flag as a confirmed cause.\"}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "52dfdca659f986f1d1fe8cd110b61a0a57282fe81457775d7e1d60c328d43982",
+    "text_sha256": "52dfdca659f986f1d1fe8cd110b61a0a57282fe81457775d7e1d60c328d43982",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1_8R_Planning",
+  "logical_model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_dk_ablation_matrix_v0",
+  "provenance": {
+    "package_sha256": "fc6be598d53da87d791a6462684985bb4397151aaf0b5cea93812345808e8874",
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 17.347695,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 12114,
+            "output_token_details": {
+              "reasoning": 1055
+            },
+            "output_tokens": 2126,
+            "total_tokens": 14240
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "source_d_record_sha256": "6d5e8db8a9a4588b5069e0e78060e3b0aa80198f5e03f869b27745fc042bebcc",
+    "source_namespace": "data/rq2_v5_format_fair_v1",
+    "system_prompt_sha256": "7ffe92fab8e48230ef38e51ca8644b838a9f04788d8a7fa01c11401545446b63",
+    "variant": "K_NO_CAUSE"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"candidate\",\"hypothesized_fault_type\":\"Possible container restart of node-6.cartservice-0, inferred only from a change in the container start-time KPI. This is an observation, not a verified cause.\",\"rule_name\":\"cartservice_container_start_time_changed\",\"scope\":\"Container node-6.cartservice-0 (cartservice-0) in cloudbed-1. Exploratory, from a single incident window (1647759600-1647761400).\",\"evidence_ids\":[\"E009\",\"E002\",\"E003\"],\"required_signals\":[{\"metric\":\"container_start_time_seconds\",\"unit\":\"unverified (values look like Unix epoch seconds)\",\"aggregation\":\"delta\",\"window_seconds\":600}],\"conditions\":[{\"metric\":\"container_start_time_seconds\",\"operator\":\">\",\"threshold\":0,\"unit\":\"unverified (values look like Unix epoch seconds)\",\"aggregation\":\"delta\",\"window_seconds\":600}],\"combination\":\"all\",\"abstain_when\":[\"container_start_time_seconds samples are missing or fewer than 2 in the 600 s window\",\"the metric unit or semantics cannot be confirmed as a start timestamp\",\"a planned deployment or restart is known for this component in the window\",\"the observation is truncated so the first and last values cannot be compared\"],\"counterexamples\":[\"container_start_time_seconds increases on cartservice-0 during a healthy period with no user-visible degradation (a benign or planned restart).\",\"The start time is unchanged (delta == 0) while cartservice or checkoutservice latency and errors still degrade, so a restart is not required for the failure.\",\"Other containers (for example checkoutservice or paymentservice) also show start-time changes with no failure, so the signal is not specific.\",\"The restart is shown to occur after the degradation began, so it is a consequence rather than a cause.\"],\"limitations\":[\"E009 shows the start-time min about 1.647687e9 and max about 1.647760e9 within 600 s. Units are unverified and the tool output is a summary, not raw series.\",\"The container CPU and memory observations (CPU usage max about 1.297, memory min about 44 and max about 239) are consistent with a restart but do not prove one.\",\"Large checkoutservice latency (E011 mrt up to 2713 ms; E005 PaymentService/Charge spans up to about 26 s) is not explained by this rule. Spans on paymentservice-0 itself were sub-millisecond (E006).\",\"E002 and E008 were truncated. Cartservice rr and sr were only slightly below 100 (99.98993, E003).\",\"No baseline from normal periods or other incidents is available, and the incident-level root cause is unknown.\",\"A threshold of delta > 0 only detects any change in the start time, with no validated magnitude.\"],\"pseudocode\":\"Each evaluation: take container_start_time_seconds for node-6.cartservice-0 over the last 600 s. If fewer than 2 samples, or the unit or semantics is unconfirmed, or a planned restart is known, abstain. Otherwise compute delta = last - first. If delta > 0, flag a possible container restart as a candidate signal for correlation with checkoutservice and cartservice latency. Do not treat the flag as a confirmed cause.\"}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 12114,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 2126,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:sonnet:A1_8R_Planning:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "fe63a45cf891dafbb89257125cdd5f040584c0798e7e5835709b5f1180c2176a",
+  "runner_version": "rq2_dk_ablation_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "784277cc864eadf3ede7806f37f13af08979cfee",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:sonnet:A1_8R_Planning:K",
+  "started_at_utc": "2026-11-18T09:38:55Z",
+  "status": "RECORDED_COMPLETE"
+}

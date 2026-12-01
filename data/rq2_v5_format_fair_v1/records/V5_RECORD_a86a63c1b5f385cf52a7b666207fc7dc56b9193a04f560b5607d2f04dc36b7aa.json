@@ -1,0 +1,95 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-2_q045",
+  "claim_sha256": "0272a380c5b6090cf13f7d056deed85cc96b26cb3d3bd47531ff3b2b1cdca154",
+  "elapsed_seconds": 8.904,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T12:49:14Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Unverified hypothesis: productcatalogservice connectivity or query failure on its path to the TiDB/MySQL backend (basic-tidb-external.tidb-cluster), with DNS lookup timeouts via 168.254.20.10 as a possible contributor. Not confirmed by any captured metric.\",\"rule_name\":null,\"scope\":null,\"evidence_ids\":[\"E001\",\"E005\",\"E006\",\"E007\",\"E009\",\"E010\",\"E011\",\"E012\",\"E013\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Units for service metrics (rr_media, sr_media, mrt_media, mrt_max in E001) are unverified (units_verified=false), so no calibrated threshold can be specified.\",\"No metric, unit, aggregation and window can be tied to the DNS resolver (168.254.20.10), the TiDB backend, or the network path, because no such metrics were captured (E002 and E003 returned query-scope errors only).\",\"Log evidence is sparse (4 to 6 records per query) and does not establish outage start time or duration.\",\"Container CPU and throttling observations for productcatalogservice-1 and -2 (E005, E006) do not show a CPU-exhaustion pattern, so a resource-based rule would not be justified without further evidence.\",\"The diagnosis probe is explicitly unverified (diagnosis_is_gt_verified=false), and its predicted fault is an inference from log text, not a directly observed cause.\"],\"counterexamples\":[\"DNS i/o timeouts and 'bad connection' log lines could appear without productcatalogservice latency or success-rate degradation, so log text alone would not discriminate the rule.\",\"productcatalogservice-grpc success-rate and max-latency degradation (E001) could be caused by frontend or recommendationservice latency paths, which the probe lists as an alternative and which the evidence does not exclude.\",\"A TiDB-side overload could produce the same 'unexpected EOF' and 'bad connection' lines without any DNS fault, as the probe's own alternatives note.\",\"Connection-pool exhaustion in productcatalogservice could produce the same logs with healthy DNS and TiDB, so DNS-based conditions would give false attribution.\"],\"limitations\":[\"E004 traces are truncated mid-body, so the full error distribution across services is not confirmed.\",\"E008 and E014 node metrics are truncated and show no clear node-level fault, so node coverage is incomplete.\",\"No DNS resolver, TiDB backend, or network-path metrics were captured, so the backend-side and DNS-side causes cannot be confirmed or ruled out.\",\"Service metric magnitudes (E001) are not calibrated because units were not verified; no threshold can be stated without inventing units.\",\"The mapping from the logged hostname to the actual fault location is inferred, not directly observed.\",\"The unverified cause probe (decision 'diagnosis', confidence 'medium') is treated as a hypothesis only and is not ground truth.\",\"Observation text in E008 contains literal escaped newlines, indicating formatting noise in the captured data.\"],\"pseudocode\":null}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "d53d55d1b43639c8e32aa44f1b75655e19f27e87e85f51c31eca33a1652f5303",
+    "text_sha256": "d53d55d1b43639c8e32aa44f1b75655e19f27e87e85f51c31eca33a1652f5303",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A0",
+  "logical_model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "package_sha256": "aa7332ccc2bb18b5d0303c3b3e5ccde9c11d04237cd0a7ef686f11d906e9e7b8",
+    "parents": [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:haiku:A0:C",
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:haiku:A0:D"
+    ],
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 8.796609,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 12625,
+            "output_token_details": {
+              "reasoning": 862
+            },
+            "output_tokens": 1928,
+            "total_tokens": 14553
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "system_prompt_sha256": "0935e2b7232715b623bb174f0a059387659f8d9bc7939804c8a372d8aa27ba71"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Unverified hypothesis: productcatalogservice connectivity or query failure on its path to the TiDB/MySQL backend (basic-tidb-external.tidb-cluster), with DNS lookup timeouts via 168.254.20.10 as a possible contributor. Not confirmed by any captured metric.\",\"rule_name\":null,\"scope\":null,\"evidence_ids\":[\"E001\",\"E005\",\"E006\",\"E007\",\"E009\",\"E010\",\"E011\",\"E012\",\"E013\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Units for service metrics (rr_media, sr_media, mrt_media, mrt_max in E001) are unverified (units_verified=false), so no calibrated threshold can be specified.\",\"No metric, unit, aggregation and window can be tied to the DNS resolver (168.254.20.10), the TiDB backend, or the network path, because no such metrics were captured (E002 and E003 returned query-scope errors only).\",\"Log evidence is sparse (4 to 6 records per query) and does not establish outage start time or duration.\",\"Container CPU and throttling observations for productcatalogservice-1 and -2 (E005, E006) do not show a CPU-exhaustion pattern, so a resource-based rule would not be justified without further evidence.\",\"The diagnosis probe is explicitly unverified (diagnosis_is_gt_verified=false), and its predicted fault is an inference from log text, not a directly observed cause.\"],\"counterexamples\":[\"DNS i/o timeouts and 'bad connection' log lines could appear without productcatalogservice latency or success-rate degradation, so log text alone would not discriminate the rule.\",\"productcatalogservice-grpc success-rate and max-latency degradation (E001) could be caused by frontend or recommendationservice latency paths, which the probe lists as an alternative and which the evidence does not exclude.\",\"A TiDB-side overload could produce the same 'unexpected EOF' and 'bad connection' lines without any DNS fault, as the probe's own alternatives note.\",\"Connection-pool exhaustion in productcatalogservice could produce the same logs with healthy DNS and TiDB, so DNS-based conditions would give false attribution.\"],\"limitations\":[\"E004 traces are truncated mid-body, so the full error distribution across services is not confirmed.\",\"E008 and E014 node metrics are truncated and show no clear node-level fault, so node coverage is incomplete.\",\"No DNS resolver, TiDB backend, or network-path metrics were captured, so the backend-side and DNS-side causes cannot be confirmed or ruled out.\",\"Service metric magnitudes (E001) are not calibrated because units were not verified; no threshold can be stated without inventing units.\",\"The mapping from the logged hostname to the actual fault location is inferred, not directly observed.\",\"The unverified cause probe (decision 'diagnosis', confidence 'medium') is treated as a hypothesis only and is not ground truth.\",\"Observation text in E008 contains literal escaped newlines, indicating formatting noise in the captured data.\"],\"pseudocode\":null}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 12625,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 1928,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:haiku:A0:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "b60b46b8c1264bdf80eb0b55bbe8bb0c88964218ec12a9f820d1f6572be66cd0",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:haiku:A0:K",
+  "started_at_utc": "2026-11-16T12:49:06Z",
+  "status": "RECORDED_COMPLETE"
+}

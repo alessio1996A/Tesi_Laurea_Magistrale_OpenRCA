@@ -1,0 +1,95 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-2_q045",
+  "claim_sha256": "4690697c6e76395f34adebfb59401b865c898b1df98b1a5d75d4674a6915ebe9",
+  "elapsed_seconds": 12.752,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T12:36:35Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Unconfirmed: possible DNS resolution or network failure between productcatalogservice and its TiDB backend. The evidence does not discriminate this from a database or cluster DNS fault.\",\"rule_name\":null,\"scope\":\"productcatalogservice pods (-1, -2) and downstream callers (frontend, recommendationservice) in cloudbed-2, window 1647820800-1647822600\",\"evidence_ids\":[\"E001\",\"E005\",\"E009\",\"E012\",\"E013\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"The only available signal is a log text pattern (DNS lookup i/o timeout, mysql unexpected EOF) with no verified metric name, unit or baseline from which to derive a threshold.\",\"Service-level success rate (sr_media) and response time (mrt_media) are anomalous for several services, including adservice-grpc, frontend-http, productcatalogservice-grpc and recommendationservice-grpc. Without a causal ordering this cannot be attributed to one fault.\",\"The visible container and node metrics for productcatalogservice-1 and node-5 (CPU, memory, network errors and drops, threads) show no discriminating anomaly. The relevant rows are truncated or empty (E004 and E010 returned no data).\",\"Units are unverified for all tool outputs.\"],\"counterexamples\":[\"If the same DNS i/o timeout and EOF log patterns appear in productcatalogservice during healthy periods, they are not a fault signature.\",\"If the TiDB backend or kube-dns (168.254.20.10) is shown unhealthy while network counters on the pods stay clean, a pod-level network fault is falsified.\",\"If the lookup timeouts appear only after the latency spike (the 60000 ms frontend spans and 154979 ms GetProduct spans in E009), they are a symptom, not a cause.\",\"If adservice-grpc's sr_media drop (82.5) occurs without any productcatalogservice errors, a single shared DNS or network cause is not supported.\"],\"limitations\":[\"Eight of the 14 observations are truncated in the middle, so the evidence is partial.\",\"The error logs are confined to a short span (about 1647821906-1647821995). Their start and end relative to the fault window are unknown.\",\"The proxy log sample (E007) shows envoy connections to TiDB but no failure details.\",\"Network error and dropped-packet counters visible in E011 and E012 are all zero, which does not support a packet-loss fault at the container level.\",\"The model's cause probe has low confidence and its alternatives are not distinguishable with the available data.\",\"Any threshold would have to be invented, which is not permitted.\"],\"pseudocode\":null}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "01706ae986e797776208320f39ff7e7d589622a832294cf2da8d0dcddcc9358c",
+    "text_sha256": "01706ae986e797776208320f39ff7e7d589622a832294cf2da8d0dcddcc9358c",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A0",
+  "logical_model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "package_sha256": "1b2ad79fe5d0e0cf93b8af63a1004e9606499a69dfb2a9633633a1e4d9fdb1b3",
+    "parents": [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:sonnet:A0:C",
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:sonnet:A0:D"
+    ],
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 12.451465,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 10971,
+            "output_token_details": {
+              "reasoning": 588
+            },
+            "output_tokens": 1507,
+            "total_tokens": 12478
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "system_prompt_sha256": "0935e2b7232715b623bb174f0a059387659f8d9bc7939804c8a372d8aa27ba71"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Unconfirmed: possible DNS resolution or network failure between productcatalogservice and its TiDB backend. The evidence does not discriminate this from a database or cluster DNS fault.\",\"rule_name\":null,\"scope\":\"productcatalogservice pods (-1, -2) and downstream callers (frontend, recommendationservice) in cloudbed-2, window 1647820800-1647822600\",\"evidence_ids\":[\"E001\",\"E005\",\"E009\",\"E012\",\"E013\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"The only available signal is a log text pattern (DNS lookup i/o timeout, mysql unexpected EOF) with no verified metric name, unit or baseline from which to derive a threshold.\",\"Service-level success rate (sr_media) and response time (mrt_media) are anomalous for several services, including adservice-grpc, frontend-http, productcatalogservice-grpc and recommendationservice-grpc. Without a causal ordering this cannot be attributed to one fault.\",\"The visible container and node metrics for productcatalogservice-1 and node-5 (CPU, memory, network errors and drops, threads) show no discriminating anomaly. The relevant rows are truncated or empty (E004 and E010 returned no data).\",\"Units are unverified for all tool outputs.\"],\"counterexamples\":[\"If the same DNS i/o timeout and EOF log patterns appear in productcatalogservice during healthy periods, they are not a fault signature.\",\"If the TiDB backend or kube-dns (168.254.20.10) is shown unhealthy while network counters on the pods stay clean, a pod-level network fault is falsified.\",\"If the lookup timeouts appear only after the latency spike (the 60000 ms frontend spans and 154979 ms GetProduct spans in E009), they are a symptom, not a cause.\",\"If adservice-grpc's sr_media drop (82.5) occurs without any productcatalogservice errors, a single shared DNS or network cause is not supported.\"],\"limitations\":[\"Eight of the 14 observations are truncated in the middle, so the evidence is partial.\",\"The error logs are confined to a short span (about 1647821906-1647821995). Their start and end relative to the fault window are unknown.\",\"The proxy log sample (E007) shows envoy connections to TiDB but no failure details.\",\"Network error and dropped-packet counters visible in E011 and E012 are all zero, which does not support a packet-loss fault at the container level.\",\"The model's cause probe has low confidence and its alternatives are not distinguishable with the available data.\",\"Any threshold would have to be invented, which is not permitted.\"],\"pseudocode\":null}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 10971,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 1507,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:sonnet:A0:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "3db047308fa37b9d7cf3eb1db639edba9f4a2e2917b76c9d8956c7c9ffa74eee",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:sonnet:A0:K",
+  "started_at_utc": "2026-11-16T12:36:22Z",
+  "status": "RECORDED_COMPLETE"
+}

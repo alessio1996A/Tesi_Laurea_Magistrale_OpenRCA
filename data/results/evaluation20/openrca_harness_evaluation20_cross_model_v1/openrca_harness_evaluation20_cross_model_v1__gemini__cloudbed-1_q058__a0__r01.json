@@ -1,0 +1,152 @@
+{
+  "case_id": "cloudbed-1_q058",
+  "cloudbed": "cloudbed-1",
+  "error": null,
+  "evaluation20_provenance": {
+    "git_commit": "e4845e7fe9a399e10dd2db6f320dfeaeeddf3379",
+    "model_key": "gemini",
+    "model_name": "gemini-3.5-flash-lite",
+    "plan_sha256": "d390d7acd3db6931c48a64bcd35757ebadf7a7dbdb12b718c1154b45e8757342",
+    "provider": "google",
+    "provider_max_retries": 0,
+    "provider_versions": {
+      "google-genai": "2.34.0",
+      "langchain-core": "1.7.1",
+      "langchain-google-genai": "4.4.2",
+      "langgraph": "1.2.18"
+    },
+    "run_id": "openrca_harness_evaluation20_cross_model_v1__gemini__cloudbed-1_q058__a0__r01"
+  },
+  "evidence_sha256": null,
+  "historical_variant": "A0",
+  "json_status": "valid_json",
+  "max_tool_rounds": 6,
+  "metrics": {
+    "duration_seconds": 145.557,
+    "end_to_end_seconds": 145.601,
+    "input_tokens": 35864,
+    "llm_calls": 7,
+    "output_tokens": 424,
+    "preprocessing_seconds": 0.0,
+    "token_usage_complete": true,
+    "tool_calls": 6,
+    "tool_rounds": 6,
+    "total_tokens": 36288
+  },
+  "model": "gemini-3.5-flash-lite",
+  "model_provider": "google",
+  "output_contract_mode": "v2_enforce",
+  "output_contract_v2": {
+    "chronological_order": null,
+    "contract": "openrca_v2_task_aware_v1",
+    "diagnosed_faults": 1,
+    "error": null,
+    "expected_faults": 1,
+    "extra_fields": [],
+    "required_fields": [
+      "root cause occurrence datetime"
+    ],
+    "task_index": "task_1",
+    "temporal_outliers": [],
+    "timestamp_in_window": true,
+    "valid": true
+  },
+  "prediction": "{\"1\": {\"root cause occurrence datetime\": \"2022-03-21 15:00:00\"}}",
+  "query_index": 58,
+  "raw_response": "{\n  \"1\": {\n    \"root cause occurrence datetime\": \"2022-03-21 15:00:00\"\n  }\n}",
+  "system_prompt_sha256": "a4881d163ec88c3d34dd5cae39383987d3a13884dabeb9d6e3c0177c0255dc6b",
+  "task_index": "task_1",
+  "tool_trajectory": [
+    {
+      "nome": "tool_get_service_metrics",
+      "parametri": {
+        "end_unix": 1647847800,
+        "start_unix": 1647846000
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "risposta": "Intervallo Unix: 1647846000 - 1647847800\nServizi trovati: 11\nServizi mostrati: 11\n\n                   service  campioni  rr_media   sr_media  mrt_media     mrt_max\n            adservice-grpc        30 100.00000 100.000000   2.642002    3.500813\n            adservice-http        30 100.00000 100.000000   9.156389   10.325000\n          cartservice-grpc        30  99.96347  99.963470   3.011384   54.766283\n      checkoutservice-grpc        30 100.00000 100.000000  69.350341  214.750000\n      currencyservice-grpc        30 100.00000 100.000000   0.684382    0.777032\n         emailservice-grpc        30 100.00000 100.000000   1.130558    3.073684\n             frontend-http        30 100.00000 100.000000 130.327049 2121.123630\n       paymentservice-grpc        30 100.00000 100.000000   1.059415    1.225000\nproductcatalogservice-grpc        30 100.00000  99.995220   4.249460    4.634354\nrecommendationservice-grpc        30 100.00000  99.918699   3.431626    3.531985\n      shippingservice-grpc        30 100.00000 100.000000   0.016070    0.067757",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_traces",
+      "parametri": {
+        "end_unix": 1647847800,
+        "max_rows": 20,
+        "min_duration_ms": 500,
+        "start_unix": 1647846000
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_traces",
+      "risposta": "Intervallo: 1647846000 - 1647847800\nComponente: Tutti\nTrace ID: Tutti\nDurata Minima (ms): 500\nSpan trovati: 74\nSpan mostrati: 20\n\n    timestamp     cmdb_id          span_id                         trace_id  duration                                        operation_name      parent_span status_code\n1647846522834 frontend2-0 86cd5ca445517eb2 3da15ff2a9d86b9246d6ab1a0b795794 60000.883                            hipstershop.Frontend/Recv.              NaN          13\n1647846522733 frontend2-0 b349e865712b5c6e 31da89c440a369cb1a030265034c7a7f 60000.438                            hipstershop.Frontend/Recv.              NaN          13\n1647846523438 frontend2-0 3c30394c5861b9a1 8aca5012c8628e7f9415d6ad6a825c9e 60000.372                            hipstershop.Frontend/Recv.              NaN          13\n1647846522273 frontend2-0 a91aee7875ae72b9 def060e485f49b6418b72d9ab7b48477 60000.353                            hipstershop.Frontend/Recv.              NaN          13\n1647846529868 frontend2-0 45aa6521ac1cfcd4 d969489bc128a82dec14564ef1ded5d2 60000.268                            hipstershop.Frontend/Recv.              NaN          13\n1647846527132 frontend2-0 da85322ec5a19ac6 8daf76ed890c09b3788f1f03b8128e49 60000.252                            hipstershop.Frontend/Recv.              NaN          13\n1647846526547 frontend2-0 cc739ebf4170c32d b4f3d046d46f43f0962a44733009d9ae 60000.213                            hipstershop.Frontend/Recv.              NaN          13\n1647846524941 frontend2-0 bb0cdd1e1bf728f5 9d3b2a3546071b52c217b5fa3cd5d914 60000.196                            hipstershop.Frontend/Recv.              NaN          13\n1647846526303 frontend2-0 8ad7dbe81d6f47d7 f480f8b8515c388d1809973cfc5ad8de 60000.182                            hipstershop.Frontend/Recv.              NaN          13\n1647846529868 frontend2-0 c73be92a141bb567 d969489bc128a82dec14564ef1ded5d2 59999.898          hipstershop.ProductCatalogService/GetProduct 45aa6521ac1cfcd4           1\n1647846529343 frontend2-0 68c5c4ef32320133 276392327e50e7a17d8f732d7ab01e09 59999.825                            hipstershop.Frontend/Recv.              NaN          13\n1647846529343 frontend2-0 8992acf065c96f3a 276392327e50e7a17d8f732d7ab01e09 59999.121          hipstershop.ProductCatalogService/GetProduct 68c5c4ef32320133           1\n1647846522324 frontend2-0 3ccd432de6d9f161 def060e485f49b6418b72d9ab7b48477 59949.100 hipstershop.RecommendationService/ListRecommendations a91aee7875ae72b9           1\n1647846591350 frontend2-0 61f00229b7602cd5 d99a4eafe9b0aba28c907d104a6b7ca7 56923.204                            hipstershop.Frontend/Recv.              NaN          13\n1647846594680 frontend2-0 d3eee06313b32012 d99a4eafe9b0aba28c907d104a6b7ca7 53593.445        hipstershop.ProductCatalogService/ListProducts 61f00229b7602cd5           1\n1647846598839 frontend2-0 138c58b1bff87fde e2f7515b6e745837f649356777ba329e 52896.372                            hipstershop.Frontend/Recv.              NaN          13\n1647846598839 frontend2-0 f766bd9dd60bcaa2 e2f7515b6e745837f649356777ba329e 52895.736          hipstershop.ProductCatalogService/GetProduct 138c58b1bff87fde           1\n1647846539964 frontend2-0 981073709112398e f480f8b8515c388d1809973cfc5ad8de 46338.935 hipstershop.RecommendationService/ListRecommendations 8ad7dbe81d6f47d7           1\n1647846539964 frontend2-0 9243c4236818c2ec 9d3b2a3546071b52c217b5fa3cd5d914 44977.058 hipstershop.RecommendationService/ListRecommendations bb0cdd1e1bf728f5           1\n1647846543736 frontend2-0 996cc8a763d72e0f 8daf76ed890c09b3788f1f03b8128e49 43395.667 hipstershop.RecommendationService/ListRecommendations da85322ec5a19ac6           1",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_traces",
+      "parametri": {
+        "end_unix": 1647847800,
+        "max_rows": 10,
+        "min_duration_ms": 50000,
+        "start_unix": 1647846000,
+        "trace_id": "3da15ff2a9d86b9246d6ab1a0b795794"
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_traces",
+      "risposta": "Intervallo: 1647846000 - 1647847800\nComponente: Tutti\nTrace ID: 3da15ff2a9d86b9246d6ab1a0b795794\nDurata Minima (ms): 50000\nSpan trovati: 1\nSpan mostrati: 1\n\n    timestamp     cmdb_id          span_id                         trace_id  duration             operation_name parent_span status_code\n1647846522834 frontend2-0 86cd5ca445517eb2 3da15ff2a9d86b9246d6ab1a0b795794 60000.883 hipstershop.Frontend/Recv.         NaN          13",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_traces",
+      "parametri": {
+        "end_unix": 1647846525,
+        "max_rows": 10,
+        "min_duration_ms": 1000,
+        "start_unix": 1647846000
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_traces",
+      "risposta": "Intervallo: 1647846000 - 1647846525\nComponente: Tutti\nTrace ID: Tutti\nDurata Minima (ms): 1000\nSpan trovati: 13\nSpan mostrati: 10\n\n    timestamp     cmdb_id          span_id                         trace_id  duration                                        operation_name      parent_span status_code\n1647846522834 frontend2-0 86cd5ca445517eb2 3da15ff2a9d86b9246d6ab1a0b795794 60000.883                            hipstershop.Frontend/Recv.              NaN          13\n1647846522733 frontend2-0 b349e865712b5c6e 31da89c440a369cb1a030265034c7a7f 60000.438                            hipstershop.Frontend/Recv.              NaN          13\n1647846523438 frontend2-0 3c30394c5861b9a1 8aca5012c8628e7f9415d6ad6a825c9e 60000.372                            hipstershop.Frontend/Recv.              NaN          13\n1647846522273 frontend2-0 a91aee7875ae72b9 def060e485f49b6418b72d9ab7b48477 60000.353                            hipstershop.Frontend/Recv.              NaN          13\n1647846524941 frontend2-0 bb0cdd1e1bf728f5 9d3b2a3546071b52c217b5fa3cd5d914 60000.196                            hipstershop.Frontend/Recv.              NaN          13\n1647846522324 frontend2-0 3ccd432de6d9f161 def060e485f49b6418b72d9ab7b48477 59949.100 hipstershop.RecommendationService/ListRecommendations a91aee7875ae72b9           1\n1647846523486 frontend2-0 b274a8d0d9bdbfee 31da89c440a369cb1a030265034c7a7f 13146.151    hipstershop.CurrencyService/GetSupportedCurrencies b349e865712b5c6e           0\n1647846523486 frontend2-0 08f8c24399fdff53 3da15ff2a9d86b9246d6ab1a0b795794 13145.877    hipstershop.CurrencyService/GetSupportedCurrencies 86cd5ca445517eb2           0\n1647846524325 frontend2-0 4a7ea3d11bd1c339 8aca5012c8628e7f9415d6ad6a825c9e 12515.847    hipstershop.CurrencyService/GetSupportedCurrencies 3c30394c5861b9a1           0\n1647846524941 frontend2-0 bab01e90e1d4c770 9d3b2a3546071b52c217b5fa3cd5d914 11903.011    hipstershop.CurrencyService/GetSupportedCurrencies bb0cdd1e1bf728f5           0",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_logs",
+      "parametri": {
+        "end_unix": 1647846600,
+        "log_type": "service",
+        "max_rows": 50,
+        "start_unix": 1647846000
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_logs",
+      "risposta": "Intervallo Unix: 1647846000 - 1647846600\nTipo Log: service\nComponente: Tutti\nFiltro: Nessuna\nRecord trovati: 48466\nRecord mostrati: 50\n\n              log_id  timestamp                 cmdb_id                                      log_name                                                                                                                                  value\nGPJGq38BDiVcQfZwkn9I 1647846000       currencyservice-0       log_currencyservice-service_application                                                                               severity: info, message: Getting supported currencies...\nG_JGq38BDiVcQfZwkn9I 1647846000       currencyservice-1       log_currencyservice-service_application                                                                                 severity: info, message: conversion request successful\nGfJGq38BDiVcQfZwkn9I 1647846000       currencyservice-1       log_currencyservice-service_application                                                                                   severity: info, message: received conversion request\nGvJGq38BDiVcQfZwkn9I 1647846000       currencyservice-0       log_currencyservice-service_application                                                                                   severity: info, message: received conversion request\nHPJGq38BDiVcQfZwjn1g 1647846000       currencyservice-2       log_currencyservice-service_application                                                                               severity: info, message: Getting supported currencies...\nHPJGq38BDiVcQfZwkn9I 1647846000       currencyservice-0       log_currencyservice-service_application                                                                                 severity: info, message: conversion request successful\nH_JGq38BDiVcQfZwjn1g 1647846000           cartservice-0           log_cartservice-service_application                                                       [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]\nH_JGq38BDiVcQfZwkn9I 1647846000       currencyservice-0       log_currencyservice-service_application                                                                                   severity: info, message: received conversion request\nHfJGq38BDiVcQfZwjn1g 1647846000           cartservice-0           log_cartservice-service_application                                                              [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[1]\nHfJGq38BDiVcQfZwkn9I 1647846000       currencyservice-1       log_currencyservice-service_application                                                                                   severity: info, message: received conversion request\nHvJGq38BDiVcQfZwjn1g 1647846000           cartservice-0           log_cartservice-service_application                                 Request starting HTTP/2 POST http://cartservice:7070/hipstershop.CartService/AddItem application/grpc \nHvJGq38BDiVcQfZwkn9I 1647846000       currencyservice-0       log_currencyservice-service_application                                                                               severity: info, message: Getting supported currencies...\nIPJGq38BDiVcQfZwjn1g 1647846000           cartservice-0           log_cartservice-service_application                                                                           Executing endpoint 'gRPC - /hipstershop.CartService/AddItem'\nIPJGq38BDiVcQfZwkn9I 1647846000       currencyservice-0       log_currencyservice-service_application                                                                                 severity: info, message: conversion request successful\nI_JGq38BDiVcQfZwjn1g 1647846000           cartservice-0           log_cartservice-service_application                                                                            Executed endpoint 'gRPC - /hipstershop.CartService/AddItem'\nI_JGq38BDiVcQfZwkn9I 1647846000       currencyservice-1       log_currencyservice-service_application                                                                                   severity: info, message: received conversion request\nIfJGq38BDiVcQfZwjn1g 1647846000           cartservice-0           log_cartservice-service_application                                  ddItemAsync called with userId=0a6ee3d4-6b35-4d1a-bc62-0cce14e69919, productId=6E92ZMYYFZ, quantity=2\nIfJGq38BDiVcQfZwkn9I 1647846000       currencyservice-1       log_currencyservice-service_application                                                                                 severity: info, message: conversion request successful\nIvJGq38BDiVcQfZwjn1g 1647846000           cartservice-0           log_cartservice-service_application                                                       [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]\nJPJGq38BDiVcQfZwjn1g 1647846000           cartservice-0           log_cartservice-service_application                                                              [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[2]\nJfJGq38BDiVcQfZwjn1g 1647846000           cartservice-0           log_cartservice-service_application                                                                                      Request finished in 1.1146ms 200 application/grpc\nJfJGq38BDiVcQfZwkn9I 1647846000       currencyservice-1       log_currencyservice-service_application                                                                                 severity: info, message: conversion request successful\nK_JGq38BDiVcQfZwkn9I 1647846000       currencyservice-2       log_currencyservice-service_application                                                                                 severity: info, message: conversion request successful\nKfJGq38BDiVcQfZwkn9I 1647846000       currencyservice-2       log_currencyservice-service_application                                                                               severity: info, message: Getting supported currencies...\nKvJGq38BDiVcQfZwkn9I 1647846000       currencyservice-2       log_currencyservice-service_application                                                                                   severity: info, message: received conversion request\nL_JGq38BDiVcQfZwjn1g 1647846000           cartservice-2           log_cartservice-service_application                                                              [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[1]\nMPJGq38BDiVcQfZwjn1g 1647846000           cartservice-2           log_cartservice-service_application                                 Request starting HTTP/2 POST http://cartservice:7070/hipstershop.CartService/GetCart application/grpc \nM_JGq38BDiVcQfZwjn1g 1647846000           cartservice-2           log_cartservice-service_application                                                                    etCartAsync called with userId=4f5968d5-6008-4bc8-885e-a348ee446d90\nMfJGq38BDiVcQfZwjn1g 1647846000           cartservice-2           log_cartservice-service_application                                                       [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]\nMvJGq38BDiVcQfZwjn1g 1647846000           cartservice-2           log_cartservice-service_application                                                                           Executing endpoint 'gRPC - /hipstershop.CartService/GetCart'\nNPJGq38BDiVcQfZwjn1g 1647846000           cartservice-2           log_cartservice-service_application                                                       [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]\nN_JGq38BDiVcQfZwjn1g 1647846000           cartservice-2           log_cartservice-service_application                                                                                      Request finished in 0.8115ms 200 application/grpc\nN_JGq38BDiVcQfZwkn9I 1647846000           cartservice-0           log_cartservice-service_application                                                              [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[1]\nNfJGq38BDiVcQfZwjn1g 1647846000           cartservice-2           log_cartservice-service_application                                                                            Executed endpoint 'gRPC - /hipstershop.CartService/GetCart'\nNvJGq38BDiVcQfZwjn1g 1647846000           cartservice-2           log_cartservice-service_application                                                              [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[2]\nOPJGq38BDiVcQfZwjn1g 1647846000 recommendationservice-0 log_recommendationservice-service_application severity: INFO, message: [Recv ListRecommendations] product_ids=['9SIQT8TOJO', '1YMWWN1N4O', 'L9ECAV7KIM', '2ZYFJ3GM2N', '0PUK6V6EV0']\nOPJGq38BDiVcQfZwkn9I 1647846000           cartservice-0           log_cartservice-service_application                                 Request starting HTTP/2 POST http://cartservice:7070/hipstershop.CartService/GetCart application/grpc \nO_JGq38BDiVcQfZwjn1g 1647846000              frontend-0              log_frontend-service_application                                                                                              severity: debug, message: request started\nO_JGq38BDiVcQfZwkn9I 1647846000           cartservice-0           log_cartservice-service_application                                                                    etCartAsync called with userId=6d0f2367-8bd8-4828-a5f6-0bca42dc19d2\nOfJGq38BDiVcQfZwjn1g 1647846000              frontend-0              log_frontend-service_application                                                                                              severity: debug, message: request started\nOfJGq38BDiVcQfZwkn9I 1647846000           cartservice-0           log_cartservice-service_application                                                       [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]\nOvJGq38BDiVcQfZwjn1g 1647846000              frontend-0              log_frontend-service_application                                                                                         severity: debug, message: serving product page\nOvJGq38BDiVcQfZwkn9I 1647846000           cartservice-0           log_cartservice-service_application                                                                           Executing endpoint 'gRPC - /hipstershop.CartService/GetCart'\nPPJGq38BDiVcQfZwjn1g 1647846000              frontend-0              log_frontend-service_application                                                                                               severity: debug, message: adding to cart\nPPJGq38BDiVcQfZwkn9I 1647846000           cartservice-0           log_cartservice-service_application                                                       [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]\nP_JGq38BDiVcQfZwjn1g 1647846000              frontend-0              log_frontend-service_application                                                                                               severity: debug, message: view user cart\nP_JGq38BDiVcQfZwkn9I 1647846000           cartservice-0           log_cartservice-service_application                                                                                      Request finished in 0.8289ms 200 application/grpc\nPfJGq38BDiVcQfZwjn1g 1647846000              frontend-0              log_frontend-service_application                                                                                             severity: debug, message: request complete\nPfJGq38BDiVcQfZwkn9I 1647846000           cartservice-0           log_cartservice-service_application                                                                            Executed endpoint 'gRPC - /hipstershop.CartService/GetCart'\nPvJGq38BDiVcQfZwjn1g 1647846000              frontend-0              log_frontend-service_application                                                                                              severity: debug, message: request started",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "parametri": {
+        "end_unix": 1647847800,
+        "kpi_name": ".*cpu.*|.*load.*",
+        "max_rows": 20,
+        "start_unix": 1647846000
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "risposta": "Cloudbed: cloudbed-1\\nIntervallo Unix: 1647846000 - 1647847800\\nNodo: Tutti\\nFiltro KPI: .*cpu.*|.*load.*\\nRecord analizzati: 1260\\nGruppi trovati: 42\\nGruppi mostrati: 20\\n\\ncmdb_id             kpi_name  campioni     media  minimo  massimo  primo_timestamp  ultimo_timestamp\n node-1    system.cpu.iowait        30  0.456000    0.19     1.13       1647846000        1647847740\n node-1 system.cpu.pct_usage        30 25.953000   12.43    31.35       1647846000        1647847740\n node-1    system.cpu.system        30  2.548000    1.64     5.82       1647846000        1647847740\n node-1      system.cpu.user        30 22.950000    9.69    28.30       1647846000        1647847740\n node-1        system.load.1        30  4.260000    1.70     8.32       1647846000        1647847740\n node-1       system.load.15        30  3.784333    3.11     4.36       1647846000        1647847740\n node-1        system.load.5        30  4.220000    3.24     5.27       1647846000        1647847740\n node-2    system.cpu.iowait        30  2.423667    0.61     5.45       1647846000        1647847740\n node-2 system.cpu.pct_usage        30  5.834333    2.52    17.16       1647846000        1647847740\n node-2    system.cpu.system        30  1.052333    0.83     1.45       1647846000        1647847740\n node-2      system.cpu.user        30  2.358667    0.90    13.30       1647846000        1647847740\n node-2        system.load.1        30  0.847000    0.25     2.23       1647846000        1647847740\n node-2       system.load.15        30  0.904000    0.72     1.05       1647846000        1647847740\n node-2        system.load.5        30  0.894000    0.50     1.33       1647846000        1647847740\n node-3    system.cpu.iowait        30  0.849667    0.54     1.17       1647846000        1647847740\n node-3 system.cpu.pct_usage        30  3.816000    2.75     7.92       1647846000        1647847740\n node-3    system.cpu.system        30  0.977333    0.69     1.44       1647846000        1647847740\n node-3      system.cpu.user        30  1.985333    1.35     5.76       1647846000        1647847740\n node-3        system.load.1        30  1.337333    0.46     2.72       1647846000        1647847740\n node-3       system.load.15        30  1.220000    1.04     1.40       1647846000        1647847740",
+      "tipo": "tool_result"
+    }
+  ],
+  "variant": "A0",
+  "variant_scheme": "current"
+}

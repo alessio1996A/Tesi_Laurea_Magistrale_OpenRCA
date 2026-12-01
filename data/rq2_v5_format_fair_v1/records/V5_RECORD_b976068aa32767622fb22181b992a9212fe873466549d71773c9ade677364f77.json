@@ -1,0 +1,95 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-1_q032",
+  "claim_sha256": "bb9a65abe42a0aa0ce3270f8f7c8332f22c3b6f11b3bc5f50eb2fbffcd059707",
+  "elapsed_seconds": 13.119,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T11:22:45Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Possible memory pressure on cartservice-0, with memory near the 256 MB limit before a sharp drop. This is unverified and could instead be a restart, OOM-kill, GC, or CPU-related effect.\",\"rule_name\":null,\"scope\":null,\"evidence_ids\":[\"E008\",\"E010\",\"E012\",\"E011\",\"E006\",\"E001\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"No baseline (normal-period) distribution is available for container_memory_usage_MB, container_cpu_usage_seconds or throttling on cartservice-0 or its peers, so no threshold can be grounded in non-faulty behaviour.\",\"Units are unverified (units_verified=false) and 5 of 12 tool outputs are truncated, so a threshold cannot be stated with a trustworthy unit.\",\"No restart, OOM-kill or container-lifecycle signal was observed, so memory pressure cannot be separated from restart or GC.\",\"The observed memory drop and the CPU, throttle and thread peaks coincide at one timestamp (1647760080), and duplicated or odd samples are suspected.\"],\"counterexamples\":[\"Memory near 237-238 MB for cartservice-0 early in the window (E012) may be that service's normal steady state. Without a baseline, a rule on it could fire constantly.\",\"The drop to about 44-53 MB (E010) is consistent with a normal restart or GC, not necessarily a fault.\",\"Long 15-27 s spans appear on frontend, checkoutservice and cartservice (E006), so cartservice may be a victim of upstream or downstream latency rather than the cause.\",\"CPU throttled periods peaked at only 5, and CPU usage peaked at 1.297 against a quota of 60000 (E008, E010). Units are unverified and this does not clearly show saturation.\",\"The only cartservice-0 span of at least 200 ms before 1647760110 was a single AddItem span of 18890 (E011), too little to characterize a pattern.\"],\"limitations\":[\"The model's cause probe is low-confidence and not ground truth.\",\"The evidence is correlational: a single component, a single 30-minute window, and no comparison against a healthy period.\",\"The error log search returned nothing and the cartservice-0 logs shown are routine info lines (E007, E009), so there is no log corroboration.\",\"Node-level and full container metrics were truncated (E004, E005), so other components were not ruled out.\",\"Any threshold taken from the observed values (for example memory about 237-238 MB or 256 MB limit ratios) would be fitted to this single incident rather than derived from a baseline, which would be an invented threshold.\"],\"pseudocode\":null}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "b58951fd9c70683bb57d7888315740bd8cd0aef5dad9a893f213c4d16e883343",
+    "text_sha256": "b58951fd9c70683bb57d7888315740bd8cd0aef5dad9a893f213c4d16e883343",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A0",
+  "logical_model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "package_sha256": "999360dbb861b0235d13f9904a0a3c34bf09e66ebda5b04229a7e19b3ce65603",
+    "parents": [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:sonnet:A0:C",
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:sonnet:A0:D"
+    ],
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 12.882163,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 10644,
+            "output_token_details": {
+              "reasoning": 703
+            },
+            "output_tokens": 1624,
+            "total_tokens": 12268
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "system_prompt_sha256": "0935e2b7232715b623bb174f0a059387659f8d9bc7939804c8a372d8aa27ba71"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Possible memory pressure on cartservice-0, with memory near the 256 MB limit before a sharp drop. This is unverified and could instead be a restart, OOM-kill, GC, or CPU-related effect.\",\"rule_name\":null,\"scope\":null,\"evidence_ids\":[\"E008\",\"E010\",\"E012\",\"E011\",\"E006\",\"E001\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"No baseline (normal-period) distribution is available for container_memory_usage_MB, container_cpu_usage_seconds or throttling on cartservice-0 or its peers, so no threshold can be grounded in non-faulty behaviour.\",\"Units are unverified (units_verified=false) and 5 of 12 tool outputs are truncated, so a threshold cannot be stated with a trustworthy unit.\",\"No restart, OOM-kill or container-lifecycle signal was observed, so memory pressure cannot be separated from restart or GC.\",\"The observed memory drop and the CPU, throttle and thread peaks coincide at one timestamp (1647760080), and duplicated or odd samples are suspected.\"],\"counterexamples\":[\"Memory near 237-238 MB for cartservice-0 early in the window (E012) may be that service's normal steady state. Without a baseline, a rule on it could fire constantly.\",\"The drop to about 44-53 MB (E010) is consistent with a normal restart or GC, not necessarily a fault.\",\"Long 15-27 s spans appear on frontend, checkoutservice and cartservice (E006), so cartservice may be a victim of upstream or downstream latency rather than the cause.\",\"CPU throttled periods peaked at only 5, and CPU usage peaked at 1.297 against a quota of 60000 (E008, E010). Units are unverified and this does not clearly show saturation.\",\"The only cartservice-0 span of at least 200 ms before 1647760110 was a single AddItem span of 18890 (E011), too little to characterize a pattern.\"],\"limitations\":[\"The model's cause probe is low-confidence and not ground truth.\",\"The evidence is correlational: a single component, a single 30-minute window, and no comparison against a healthy period.\",\"The error log search returned nothing and the cartservice-0 logs shown are routine info lines (E007, E009), so there is no log corroboration.\",\"Node-level and full container metrics were truncated (E004, E005), so other components were not ruled out.\",\"Any threshold taken from the observed values (for example memory about 237-238 MB or 256 MB limit ratios) would be fitted to this single incident rather than derived from a baseline, which would be an invented threshold.\"],\"pseudocode\":null}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 10644,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 1624,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:sonnet:A0:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "314be426fcec4c6c2e23dc9e2ac67213dca902b2fbe8d5443920a1cf40c01839",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:sonnet:A0:K",
+  "started_at_utc": "2026-11-16T11:22:31Z",
+  "status": "RECORDED_COMPLETE"
+}

@@ -1,0 +1,94 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-1_q050",
+  "claim_sha256": "420547c445a86d680bba800ba1f0930cea556e683bb3bac6003b50b6ae1640b4",
+  "elapsed_seconds": 10.775,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-18T09:42:01Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":null,\"rule_name\":null,\"scope\":\"cloudbed-1, window 1647828000-1647829800 (Unix seconds); frontend to productcatalogservice request path and node-6 / productcatalogservice-0 placement, as observed in E001-E007\",\"evidence_ids\":[\"E001\",\"E002\",\"E003\",\"E004\",\"E005\",\"E006\",\"E007\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"No candidate rule is specified. The observations show elevated latency on the frontend and productcatalogservice path (E003 frontend-http mrt_media about 50.1 and checkoutservice-grpc about 54.9; E005 spans of about 1000 to 1527 ms on GetProduct calls to productcatalogservice-0/1/2), but they do not establish a fault class or a causal mechanism.\",\"The units of every metric and trace field are unverified (units_verified=false in all evidence, and the trace duration unit is only implied by a filter label in E005). A threshold cannot be set without inventing units, which the rule forbids.\",\"No container-level metrics exist for node-6 (E004 returned no data for cmdb_id=node-6). The productcatalogservice-0 container metrics (E007) show zero cfs_throttled_periods and zero cfs_throttled_seconds, which argues against CPU throttling as the explanation, but the data is truncated and covers only a single pod.\",\"No service-level error signal is present: rr_media and sr_media are 100.0 for all services in E003, so latency is not accompanied by failures in the observed window.\",\"No logs were found for productcatalogservice-0 (E006), so log evidence cannot confirm or exclude a cause.\",\"node-6 and node-1 differ in several host metrics (E001 vs E002: system.cpu.iowait max 5.88 vs 11.75, system.cpu.pct_usage max 76.18 vs 33.36, system.tcp.retrans_pct 0.01 vs 0.00). The bundle does not show that any of these differences is linked to the latency path, and the cloudbed-1 failure is not described in the observations.\",\"The evidence bundle records the diagnosis as not verified (diagnosis_is_gt_verified=false), and the original instruction states that the failure reason is unknown.\"],\"counterexamples\":[\"Elevated frontend and productcatalogservice latency with no node-6 host saturation would falsify a node-6 resource-contention hypothesis. The observations already include this case: node-1 is less loaded, and productcatalogservice-0 shows no CFS throttling.\",\"Zero CFS throttling for productcatalogservice-0 (E007) falsifies a CPU-quota throttling hypothesis for that pod in this window, but not for other pods that were not sampled.\",\"Trace spans show latency concentrated in the GetProduct child spans (E005), while parent Frontend/Recv spans have similar durations. This may indicate a downstream cause, but it does not identify one.\",\"The success ratios of 100.0 (E003) argue against an outage-style failure, which would be expected to show reduced success rates. The described failure may therefore be a latency degradation, but this is not confirmed.\"],\"limitations\":[\"Every observation was truncated or sampled (truncated=true for E001, E002, E007; E005 limited to 10 spans with min_duration_ms=1000), so absence of signals is not proof of absence.\",\"Only 7 tool observations were captured; no metrics were collected for productcatalogservice-1/2, the other frontend pods, or any pod on node-6 beyond what E001 covered.\",\"Metric units (including the millisecond-versus-second interpretation of trace duration) and KPI definitions are not verified, so no threshold or deterministic condition can be stated without inventing values.\",\"The observed windows are 30 samples over 30 minutes; the cloudbed-1 failure window (10:00 to 10:30 on March 21, 2022) matches the requested time range but is not independently confirmed as the failure period.\",\"Statements about node-level and pod-level causes are discovery-level observations only and are not proven root causes.\"],\"pseudocode\":null}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "a8ab1183a0526890e46f996937d010331e1456a7ee4cf2a37b8ce2692be8fef9",
+    "text_sha256": "a8ab1183a0526890e46f996937d010331e1456a7ee4cf2a37b8ce2692be8fef9",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1_PAVE",
+  "logical_model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_dk_ablation_matrix_v0",
+  "provenance": {
+    "package_sha256": "14e6a6e937b945ce78d9116ab69098089c6def614cbc374bb2473c6f1e2f4d2c",
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 10.701629,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 7102,
+            "output_token_details": {
+              "reasoning": 799
+            },
+            "output_tokens": 2193,
+            "total_tokens": 9295
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "source_d_record_sha256": "7dc6cc42a543940e714a93ee334daa7e582414a3f20d9fe727dc9b4b037df0ea",
+    "source_namespace": "data/rq2_v5_format_fair_v1",
+    "system_prompt_sha256": "7ffe92fab8e48230ef38e51ca8644b838a9f04788d8a7fa01c11401545446b63",
+    "variant": "K_NO_CAUSE"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":null,\"rule_name\":null,\"scope\":\"cloudbed-1, window 1647828000-1647829800 (Unix seconds); frontend to productcatalogservice request path and node-6 / productcatalogservice-0 placement, as observed in E001-E007\",\"evidence_ids\":[\"E001\",\"E002\",\"E003\",\"E004\",\"E005\",\"E006\",\"E007\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"No candidate rule is specified. The observations show elevated latency on the frontend and productcatalogservice path (E003 frontend-http mrt_media about 50.1 and checkoutservice-grpc about 54.9; E005 spans of about 1000 to 1527 ms on GetProduct calls to productcatalogservice-0/1/2), but they do not establish a fault class or a causal mechanism.\",\"The units of every metric and trace field are unverified (units_verified=false in all evidence, and the trace duration unit is only implied by a filter label in E005). A threshold cannot be set without inventing units, which the rule forbids.\",\"No container-level metrics exist for node-6 (E004 returned no data for cmdb_id=node-6). The productcatalogservice-0 container metrics (E007) show zero cfs_throttled_periods and zero cfs_throttled_seconds, which argues against CPU throttling as the explanation, but the data is truncated and covers only a single pod.\",\"No service-level error signal is present: rr_media and sr_media are 100.0 for all services in E003, so latency is not accompanied by failures in the observed window.\",\"No logs were found for productcatalogservice-0 (E006), so log evidence cannot confirm or exclude a cause.\",\"node-6 and node-1 differ in several host metrics (E001 vs E002: system.cpu.iowait max 5.88 vs 11.75, system.cpu.pct_usage max 76.18 vs 33.36, system.tcp.retrans_pct 0.01 vs 0.00). The bundle does not show that any of these differences is linked to the latency path, and the cloudbed-1 failure is not described in the observations.\",\"The evidence bundle records the diagnosis as not verified (diagnosis_is_gt_verified=false), and the original instruction states that the failure reason is unknown.\"],\"counterexamples\":[\"Elevated frontend and productcatalogservice latency with no node-6 host saturation would falsify a node-6 resource-contention hypothesis. The observations already include this case: node-1 is less loaded, and productcatalogservice-0 shows no CFS throttling.\",\"Zero CFS throttling for productcatalogservice-0 (E007) falsifies a CPU-quota throttling hypothesis for that pod in this window, but not for other pods that were not sampled.\",\"Trace spans show latency concentrated in the GetProduct child spans (E005), while parent Frontend/Recv spans have similar durations. This may indicate a downstream cause, but it does not identify one.\",\"The success ratios of 100.0 (E003) argue against an outage-style failure, which would be expected to show reduced success rates. The described failure may therefore be a latency degradation, but this is not confirmed.\"],\"limitations\":[\"Every observation was truncated or sampled (truncated=true for E001, E002, E007; E005 limited to 10 spans with min_duration_ms=1000), so absence of signals is not proof of absence.\",\"Only 7 tool observations were captured; no metrics were collected for productcatalogservice-1/2, the other frontend pods, or any pod on node-6 beyond what E001 covered.\",\"Metric units (including the millisecond-versus-second interpretation of trace duration) and KPI definitions are not verified, so no threshold or deterministic condition can be stated without inventing values.\",\"The observed windows are 30 samples over 30 minutes; the cloudbed-1 failure window (10:00 to 10:30 on March 21, 2022) matches the requested time range but is not independently confirmed as the failure period.\",\"Statements about node-level and pod-level causes are discovery-level observations only and are not proven root causes.\"],\"pseudocode\":null}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 7102,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 2193,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:haiku:A1_PAVE:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "bb5eaecb97530a88da25398cb16bf3dd8eb5c25f98d1205d709395ce3dbbf8ab",
+  "runner_version": "rq2_dk_ablation_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "784277cc864eadf3ede7806f37f13af08979cfee",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:haiku:A1_PAVE:K",
+  "started_at_utc": "2026-11-18T09:41:50Z",
+  "status": "RECORDED_COMPLETE"
+}

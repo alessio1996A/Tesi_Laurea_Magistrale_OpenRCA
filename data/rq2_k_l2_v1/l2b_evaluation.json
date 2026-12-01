@@ -1,0 +1,205 @@
+{
+  "addendum_sha256": "337238327c3c9f880e85774018875c99149dc09959ef641597bcb2562ac189b1",
+  "claim": "caso di studio di verifica operativa preliminare su una sola candidata; nessuna affermazione di generalizzazione",
+  "freeze_sha256": "38d23b4c8b4369fafd4e145107e21260403b9ba4601e361031cd533b2fd8ea78",
+  "groups": [
+    {
+      "cases": 2,
+      "fault_types": [
+        "container process termination",
+        "node CPU spike"
+      ],
+      "group_id": "W01",
+      "reference_complete": true
+    },
+    {
+      "cases": 1,
+      "fault_types": [
+        "container packet loss"
+      ],
+      "group_id": "W02",
+      "reference_complete": true
+    },
+    {
+      "cases": 1,
+      "fault_types": [
+        "container packet loss"
+      ],
+      "group_id": "W03",
+      "reference_complete": true
+    },
+    {
+      "cases": 1,
+      "fault_types": [
+        "container write I/O load"
+      ],
+      "group_id": "W04",
+      "reference_complete": true
+    },
+    {
+      "cases": 1,
+      "fault_types": [
+        "node CPU spike"
+      ],
+      "group_id": "W05",
+      "reference_complete": true
+    },
+    {
+      "cases": 1,
+      "fault_types": [
+        "container process termination"
+      ],
+      "group_id": "W06",
+      "reference_complete": true
+    },
+    {
+      "cases": 1,
+      "fault_types": [
+        "container packet loss"
+      ],
+      "group_id": "W07",
+      "reference_complete": true
+    },
+    {
+      "cases": 1,
+      "fault_types": [
+        "container write I/O load"
+      ],
+      "group_id": "W08",
+      "reference_complete": true
+    },
+    {
+      "cases": 1,
+      "fault_types": [
+        "container packet loss"
+      ],
+      "group_id": "W09",
+      "reference_complete": true
+    },
+    {
+      "cases": 1,
+      "fault_types": [
+        "container process termination"
+      ],
+      "group_id": "W10",
+      "reference_complete": true
+    }
+  ],
+  "l2_code_commit": "c5dafb5425122eb942946d8ad7b2423cd36124ab",
+  "l2a_sha256": "2f418969b57f42a87439057f42784d95b2702be8b06ad28b41dc552aa2281be1",
+  "protocol_version": "rq2_k_l2b_v1",
+  "results": [
+    {
+      "caveats": [
+        "Rileva un RIAVVIO OSSERVABILE del container; non dimostra di per se' la causa della terminazione del processo."
+      ],
+      "decisions_sha256": "0115f025f01bbd03ee0cfebd9347265f0e588a54da46ec08767bf4a09ee7cc11",
+      "evaluation": {
+        "caveat": "Verdetto SUL CAMPIONE osservato; nessuna generalizzazione. Un negativo vale per i soli componenti osservabili (popolazione), non per l'intero livello; i positivi con riferimento non osservabile sono NON_VALUTABILI e riportati a parte. Con molte regole in prova un esito perfetto puo' essere casuale: riportare rules_tested.",
+        "counts": {
+          "abstain_negative": 0,
+          "abstain_positive": 0,
+          "complete_negative_groups": 7,
+          "complete_positive_groups": 0,
+          "error_negative": 0,
+          "error_positive": 0,
+          "fn": 0,
+          "fp": 2,
+          "multi_fault_groups": 1,
+          "positive_groups_reference_not_observable": 3,
+          "reference_unscorable_groups": 0,
+          "tn": 5,
+          "tp": 0
+        },
+        "coverage": {
+          "abstain_negative": 0,
+          "abstain_positive": 0,
+          "error_negative": 0,
+          "error_positive": 0,
+          "negative_threshold_exploratory": 0.6666666666666666,
+          "negatives": 1.0,
+          "positives": null,
+          "unscorable_groups": 0
+        },
+        "detection": {
+          "fn": 0,
+          "interval95_localized_over_positives": [
+            null,
+            null
+          ],
+          "positives_complete": 0,
+          "tp": 0,
+          "tp_localized": 0
+        },
+        "evaluation_version": "rq2_k_rule_evaluation_v2",
+        "false_positives": {
+          "fp": 2,
+          "interval95": [
+            0.036692566176085545,
+            0.7095791362626573
+          ],
+          "negatives_complete": 7
+        },
+        "localization_by_group": {},
+        "parameters": {
+          "h_pre_seconds": 60,
+          "h_seconds": 300
+        },
+        "population": {
+          "negative_groups_coverage_min": 0.9523809523809523,
+          "positive_groups_coverage_min": null
+        },
+        "positives_not_observable": {
+          "count": 3,
+          "evaluable_positive_fraction": 0.0,
+          "groups": {
+            "W01": [
+              "paymentservice"
+            ],
+            "W06": [
+              "recommendationservice-1"
+            ],
+            "W10": [
+              "paymentservice"
+            ]
+          }
+        },
+        "reasons": [
+          "false_positive"
+        ],
+        "rules_tested": 8,
+        "target_fault_type": "container process termination",
+        "verdict": "NON_VERIFICATA"
+      },
+      "reference_component_status": {
+        "W01": {
+          "paymentservice": "assente_dalla_telemetria_del_livello"
+        },
+        "W06": {
+          "recommendationservice-1": "assente_dalla_telemetria_del_livello"
+        },
+        "W10": {
+          "paymentservice": "assente_dalla_telemetria_del_livello"
+        }
+      },
+      "rule_name": "container_start_time_advance_restart_detector",
+      "rule_sha256": "0900114090720e58891885ef3e811d17e12036190862d3c7fba64233886fa822",
+      "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:sonnet:A1_8R_Planning:K",
+      "target_fault_type": "container process termination"
+    }
+  ],
+  "rules_tested": 8,
+  "schema": "rq2_k_l2b_evaluation_v1",
+  "sha256_of_body_without_this_field": "a32f170701802d65268f8e27d7dd9cd680aa4ab140895b9f590957d2728000d3",
+  "source_csv_sha256": {
+    "cloudbed-1": {
+      "query": "3512ba2d72648f251e7e01733f079c492a4ff573de557a0223ea538bd9c06742",
+      "record": "6246b65915ecaa948037875a149a3d50afdc730371c8b4e3785799995d589324"
+    },
+    "cloudbed-2": {
+      "query": "140300e5edfe287a60944dedeaed08291c298bcc672a070a0630b2835f5a5aee",
+      "record": "b12d8c91518cf31e10fdce3ce2e6d38fe259013b73ed9460635022afc12f6162"
+    }
+  },
+  "uses_ground_truth": true
+}

@@ -1,0 +1,156 @@
+{
+  "case_id": "cloudbed-1_q062",
+  "cloudbed": "cloudbed-1",
+  "error": "GoogleAPIError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+  "evaluation20_provenance": {
+    "git_commit": "e4845e7fe9a399e10dd2db6f320dfeaeeddf3379",
+    "model_key": "gemini",
+    "model_name": "gemini-3.5-flash-lite",
+    "plan_sha256": "d390d7acd3db6931c48a64bcd35757ebadf7a7dbdb12b718c1154b45e8757342",
+    "provider": "google",
+    "provider_max_retries": 0,
+    "provider_versions": {
+      "google-genai": "2.34.0",
+      "langchain-core": "1.7.1",
+      "langchain-google-genai": "4.4.2",
+      "langgraph": "1.2.18"
+    },
+    "run_id": "openrca_harness_evaluation20_cross_model_v1__gemini__cloudbed-1_q062__a1__r01"
+  },
+  "evidence_sha256": "16524b2b2143a63315364189d001e81c5edc242eebd23a80777958157a8c098f",
+  "historical_variant": "A1_V2",
+  "json_status": "invalid_v2_task_output: OutputContractError: Risposta vuota o non testuale",
+  "max_tool_rounds": 6,
+  "metrics": {
+    "duration_seconds": 187.511,
+    "end_to_end_seconds": 201.342,
+    "input_tokens": 29388,
+    "llm_calls": 6,
+    "output_tokens": 305,
+    "preprocessing_seconds": 13.783,
+    "token_usage_complete": false,
+    "tool_calls": 6,
+    "tool_rounds": 6,
+    "total_tokens": 29693
+  },
+  "model": "gemini-3.5-flash-lite",
+  "model_provider": "google",
+  "output_contract_mode": "v2_enforce",
+  "output_contract_v2": {
+    "chronological_order": null,
+    "contract": "openrca_v2_task_aware_v1",
+    "diagnosed_faults": null,
+    "error": "OutputContractError: Risposta vuota o non testuale",
+    "expected_faults": 1,
+    "extra_fields": [],
+    "required_fields": [
+      "root cause occurrence datetime"
+    ],
+    "task_index": "task_1",
+    "temporal_outliers": [],
+    "timestamp_in_window": null,
+    "valid": false
+  },
+  "prediction": null,
+  "query_index": 62,
+  "raw_response": null,
+  "system_prompt_sha256": "a4881d163ec88c3d34dd5cae39383987d3a13884dabeb9d6e3c0177c0255dc6b",
+  "task_index": "task_1",
+  "tool_trajectory": [
+    {
+      "nome": "tool_get_node_metrics",
+      "parametri": {
+        "cmdb_id": "node-3",
+        "end_unix": 1647865800,
+        "kpi_name": ".*io.*",
+        "max_rows": 50,
+        "start_unix": 1647864000
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "risposta": "Cloudbed: cloudbed-1\\nIntervallo Unix: 1647864000 - 1647865800\\nNodo: node-3\\nFiltro KPI: .*io.*\\nRecord analizzati: 300\\nGruppi trovati: 10\\nGruppi mostrati: 10\\n\\ncmdb_id           kpi_name  campioni     media  minimo  massimo  primo_timestamp  ultimo_timestamp\n node-3  system.cpu.iowait        30  2.849667    0.42    17.89       1647864000        1647865740\n node-3 system.io.avg_q_sz        30  7.328000    0.00    58.58       1647864000        1647865740\n node-3    system.io.await        30 16.622667    0.00   162.94       1647864000        1647865740\n node-3  system.io.r_await        30  3.890667    0.00    46.22       1647864000        1647865740\n node-3      system.io.r_s        30  0.283333    0.00     4.50       1647864000        1647865740\n node-3    system.io.rkb_s        30  2.666667    0.00    44.00       1647864000        1647865740\n node-3    system.io.svctm        30  0.387000    0.00     1.19       1647864000        1647865740\n node-3     system.io.util        30  6.661667    0.00    48.30       1647864000        1647865740\n node-3  system.io.w_await        30 16.719333    0.00   163.71       1647864000        1647865740\n node-3      system.io.w_s        30 39.583333    0.00   264.50       1647864000        1647865740",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "parametri": {
+        "cmdb_id": "node-3",
+        "end_unix": 1647865800,
+        "kpi_name": "system.cpu.iowait",
+        "max_rows": 50,
+        "start_unix": 1647865500
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "risposta": "Cloudbed: cloudbed-1\\nIntervallo Unix: 1647865500 - 1647865800\\nNodo: node-3\\nFiltro KPI: system.cpu.iowait\\nRecord analizzati: 5\\nGruppi trovati: 1\\nGruppi mostrati: 1\\n\\ncmdb_id          kpi_name  campioni  media  minimo  massimo  primo_timestamp  ultimo_timestamp\n node-3 system.cpu.iowait         5 13.168    0.71    17.89       1647865500        1647865740",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_logs",
+      "parametri": {
+        "cmdb_id": "node-3",
+        "end_unix": 1647865800,
+        "log_type": "service",
+        "max_rows": 50,
+        "start_unix": 1647865500
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_logs",
+      "risposta": "Nessun log 'service' per cmdb_id=node-3 e keyword='None'.",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_logs",
+      "parametri": {
+        "cmdb_id": "node-3",
+        "end_unix": 1647865800,
+        "log_type": "proxy",
+        "max_rows": 50,
+        "start_unix": 1647865500
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_logs",
+      "risposta": "Nessun log 'proxy' per cmdb_id=node-3 e keyword='None'.",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_traces",
+      "parametri": {
+        "cmdb_id": "node-3",
+        "end_unix": 1647865800,
+        "max_rows": 50,
+        "start_unix": 1647865500
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_traces",
+      "risposta": "Nessuna traccia per cmdb_id=node-3 e trace_id=None.",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "parametri": {
+        "end_unix": 1647865800,
+        "max_rows": 50,
+        "start_unix": 1647864000
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "risposta": "Intervallo Unix: 1647864000 - 1647865800\nServizi trovati: 11\nServizi mostrati: 11\n\n                   service  campioni  rr_media   sr_media  mrt_media     mrt_max\n            adservice-grpc        30     100.0 100.000000   2.764189    3.182319\n            adservice-http        30     100.0 100.000000   9.631042   13.383333\n          cartservice-grpc        30     100.0 100.000000   1.154430    1.631325\n      checkoutservice-grpc        30     100.0  99.824561 454.965372 5416.131579\n      currencyservice-grpc        30     100.0 100.000000   0.580000    0.782221\n         emailservice-grpc        30     100.0 100.000000   1.156964    3.068750\n             frontend-http        30     100.0 100.000000 193.683063 1793.537600\n       paymentservice-grpc        30     100.0 100.000000   1.449788    4.686111\nproductcatalogservice-grpc        30     100.0 100.000000   4.503780    4.918978\nrecommendationservice-grpc        30     100.0 100.000000   3.527905    3.717219\n      shippingservice-grpc        30     100.0  98.899159   0.031892    0.108276",
+      "tipo": "tool_result"
+    }
+  ],
+  "variant": "A1",
+  "variant_scheme": "current"
+}

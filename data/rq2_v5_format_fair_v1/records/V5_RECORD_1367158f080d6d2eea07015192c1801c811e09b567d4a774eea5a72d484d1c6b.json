@@ -1,0 +1,225 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-1_q050",
+  "claim_sha256": "f6cabd0d18b6bec34590f60ef31723e2171cfb6ecedf28ab92abd0eab5221ebb",
+  "elapsed_seconds": 17.286,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T11:44:13Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\n  \"1\": {\n    \"root cause reason\": \"node CPU load spike\"\n  }\n}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "3e3259eb4cf70fb6a464af0290703d22b1a93f8b89b0fe125659904e2aff0690",
+    "text_sha256": "3e3259eb4cf70fb6a464af0290703d22b1a93f8b89b0fe125659904e2aff0690",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1_8R_Planning",
+  "logical_model": "gemini",
+  "model_id": "gemini-3.5-flash-lite",
+  "model_provider": "google",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "max_tool_rounds": 6,
+    "max_verification_checks": 2,
+    "output_contract_mode": "v2_enforce",
+    "recursion_limit": 30,
+    "retry": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "elapsed_seconds": 17.238,
+          "error_message_sha256": null,
+          "error_type": null,
+          "stage_meter": {
+            "cost_estimate_usd_not_invoice": "UNKNOWN",
+            "input_tokens_observed": 10450,
+            "observed_model_requests": 2,
+            "output_tokens_observed": 49,
+            "schema": "rq2_v2_unified_stage_meter_v0",
+            "usage_complete": true,
+            "usd_hard_cap_guaranteed": false
+          },
+          "status": "RECORDED_COMPLETE"
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    }
+  },
+  "receipt": {
+    "artifact": {
+      "d_final_text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 0,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_d_final_text_meta_v0",
+        "text_blocks": 1
+      },
+      "diagnostic_run": {
+        "case_id": "cloudbed-1_q050",
+        "cloudbed": "cloudbed-1",
+        "error": null,
+        "evidence_sha256": "d3f1c0bd4809ca4b144408910b9eba9ba3626da84c3fc8991f6715f6f95db2b0",
+        "exploration_round_limit": 4,
+        "historical_variant": "A1_VERIFY",
+        "json_status": "valid_json",
+        "max_tool_rounds": 6,
+        "max_verification_checks": 2,
+        "metrics": {
+          "duration_seconds": 2.96,
+          "end_to_end_seconds": 17.138,
+          "exploration_tool_rounds": 0,
+          "input_tokens": 10450,
+          "llm_calls": 2,
+          "output_tokens": 49,
+          "preprocessing_seconds": 14.137,
+          "token_usage_complete": true,
+          "tool_calls": 2,
+          "tool_rounds": 2,
+          "total_tokens": 10499,
+          "verification_tool_calls": 2,
+          "verification_tool_results": 2,
+          "verification_tool_rounds": 2
+        },
+        "model": "gemini-3.5-flash-lite",
+        "model_provider": "google",
+        "output_contract_mode": "v2_enforce",
+        "output_contract_v2": {
+          "chronological_order": null,
+          "contract": "openrca_v2_task_aware_v1",
+          "diagnosed_faults": 1,
+          "error": null,
+          "expected_faults": 1,
+          "extra_fields": [],
+          "required_fields": [
+            "root cause reason"
+          ],
+          "task_index": "task_2",
+          "temporal_outliers": [],
+          "timestamp_in_window": null,
+          "valid": true
+        },
+        "prediction": "{\"1\": {\"root cause reason\": \"node CPU load spike\"}}",
+        "query_index": 50,
+        "raw_response": "{\n  \"1\": {\n    \"root cause reason\": \"node CPU load spike\"\n  }\n}",
+        "system_prompt_sha256": "309f9b80b5073b5d476eea45f3fe065db0e2ca8ff0aec31958f4e2f6edb6f6fd",
+        "task_index": "task_2",
+        "tool_trajectory": [
+          {
+            "nome": "tool_get_node_metrics",
+            "origine": "planner",
+            "parametri": {
+              "cmdb_id": "node-1",
+              "end_unix": 1647829800,
+              "kpi_name": "system.cpu.pct_usage",
+              "start_unix": 1647828000
+            },
+            "tipo": "tool_call",
+            "tool_call_id": "planner-check-0"
+          },
+          {
+            "nome": "tool_get_node_metrics",
+            "origine": "planner",
+            "risposta": "Cloudbed: cloudbed-1\\nIntervallo Unix: 1647828000 - 1647829800\\nNodo: node-1\\nFiltro KPI: system.cpu.pct_usage\\nRecord analizzati: 30\\nGruppi trovati: 1\\nGruppi mostrati: 1\\n\\ncmdb_id             kpi_name  campioni  media  minimo  massimo  primo_timestamp  ultimo_timestamp\n node-1 system.cpu.pct_usage        30 12.748    3.38    33.36       1647828000        1647829740",
+            "tipo": "tool_result",
+            "tool_call_id": "planner-check-0"
+          },
+          {
+            "nome": "tool_get_node_metrics",
+            "origine": "planner",
+            "parametri": {
+              "cmdb_id": "node-6",
+              "end_unix": 1647829800,
+              "kpi_name": "system.cpu.pct_usage",
+              "start_unix": 1647828000
+            },
+            "tipo": "tool_call",
+            "tool_call_id": "planner-check-1"
+          },
+          {
+            "nome": "tool_get_node_metrics",
+            "origine": "planner",
+            "risposta": "Cloudbed: cloudbed-1\\nIntervallo Unix: 1647828000 - 1647829800\\nNodo: node-6\\nFiltro KPI: system.cpu.pct_usage\\nRecord analizzati: 30\\nGruppi trovati: 1\\nGruppi mostrati: 1\\n\\ncmdb_id             kpi_name  campioni  media  minimo  massimo  primo_timestamp  ultimo_timestamp\n node-6 system.cpu.pct_usage        30 18.374    8.54    76.18       1647828000        1647829740",
+            "tipo": "tool_result",
+            "tool_call_id": "planner-check-1"
+          }
+        ],
+        "variant": "A1_8R_Planning",
+        "variant_scheme": "current",
+        "verification": {
+          "causa_verificata": false,
+          "nota": "Controlli deterministici pre-finalizzazione: nessuna verifica causale garantita.",
+          "piano": [
+            {
+              "arguments": {
+                "cmdb_id": "node-1",
+                "end_unix": 1647829800,
+                "kpi_name": "system.cpu.pct_usage",
+                "start_unix": 1647828000
+              },
+              "candidate_index": 0,
+              "category": "node CPU load",
+              "component": "node-1",
+              "provenance": "regole_diagnostiche_v0.candidati_riportati[0]",
+              "rule_id": "R07",
+              "scope": "node",
+              "signal_interval_unix": [
+                1647829200,
+                1647829320
+              ],
+              "tool": "tool_get_node_metrics"
+            },
+            {
+              "arguments": {
+                "cmdb_id": "node-6",
+                "end_unix": 1647829800,
+                "kpi_name": "system.cpu.pct_usage",
+                "start_unix": 1647828000
+              },
+              "candidate_index": 1,
+              "category": "node CPU load",
+              "component": "node-6",
+              "provenance": "regole_diagnostiche_v0.candidati_riportati[1]",
+              "rule_id": "R07",
+              "scope": "node",
+              "signal_interval_unix": [
+                1647828960,
+                1647829080
+              ],
+              "tool": "tool_get_node_metrics"
+            }
+          ],
+          "risposte_tool_del_planner": 2,
+          "stato_piano": "proposte_non_eseguite",
+          "tool_chiamati_dal_planner": 2,
+          "versione": "pre_finalization_verification_v1"
+        }
+      },
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 10450,
+        "observed_model_requests": 2,
+        "output_tokens_observed": 49,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:gemini:A1_8R_Planning:D",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "71b4afb05d18ee72d8ea276f37884355cad58e4b60e7b51c18de21be7c277a7b",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "D",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:gemini:A1_8R_Planning:D",
+  "started_at_utc": "2026-11-16T11:43:56Z",
+  "status": "RECORDED_COMPLETE"
+}

@@ -1,0 +1,95 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-1_q032",
+  "claim_sha256": "a2451efc3338ac22444b66a05a5fbc6a6204e785c68f2e83c64c21532cd26a76",
+  "elapsed_seconds": 8.541,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T11:39:16Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Unverified, low-confidence hypothesis: container-level resource pressure in cartservice-0 (CPU throttling and memory pressure) associated with a GetCart/AddItem latency spike. Not a confirmed root cause.\",\"rule_name\":null,\"scope\":\"cartservice-0 container on node-6 (cloudbed-1), window 1647759600-1647761400 (Unix seconds). Single observed failure episode.\",\"evidence_ids\":[\"E001\",\"E002\",\"E005\",\"E006\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Units for the container CPU, throttling, memory RSS, memory usage and pgfault metrics are not verified (units_verified is false for every observation), so no unit-bearing signal can be specified without inventing units.\",\"No baseline or calibration window is available from the evidence, so no threshold can be justified without inventing it.\",\"The cause probe is low confidence and its own limitations state that the throttling and memory peaks are temporal coincidences, not a causal link.\",\"The trace evidence shows the latency spike but not its cause; the spike cannot be attributed to container resource saturation from these observations alone.\",\"Logs for cartservice-0 show only the first and last 30 of 26444 records, with no error or exception lines visible; E003 returned no node-level logs.\",\"Key observations (E001, E002, E004, E005) are truncated in the middle, so the peak values and timing cannot be confirmed as representative.\"],\"counterexamples\":[\"Downstream dependency latency (for example the cart state store) could block GetCart/AddItem calls, producing the same trace-duration decline with CPU and memory changes as secondary effects; the traces cannot distinguish this from in-container saturation.\",\"An application-level stall such as GC pauses or lock contention inside cartservice could raise memory and pgfault counters without CPU throttling being the cause.\",\"A gRPC transport or frontend-to-cartservice network issue could produce the same status-200 latency spike without any container resource saturation.\",\"Node-6 host metrics in E001 are healthy (ping.can_connect mean 1.0, cpu.pct_usage mean about 10.3), which argues against a host-level cause but does not exclude a container-level one.\",\"Throttled_periods peaked at 5 and RSS and pgfault peaked at the same timestamp, but a coincident peak alone does not establish that these peaks caused the latency rise.\"],\"limitations\":[\"Tool outputs are untrusted observations, not confirmed causal diagnoses, and no ground truth is verified.\",\"The cause probe is marked low confidence, and its alternative explanations (dependency latency, application stall, transport issue, host contention) are not excluded by the evidence.\",\"No KPI units are verified, so magnitudes such as RSS, usage_MB and cfs counters cannot be compared against thresholds with confidence.\",\"No container limit values are present in the evidence, so throttling and memory peaks cannot be checked against saturation points.\",\"Log and trace samples are partial (first/last records and truncated middles), so absence of errors in the visible portion does not prove absence of errors.\",\"Any future candidate rule would need verified units, a baseline window from the same component, and a test that separates container saturation from dependency or transport latency before it could be deployed or evaluated.\"],\"pseudocode\":null}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "4b934c618bfe666ce8a10d0013e3f68daa34f96283ff841c83080b5355c3e46b",
+    "text_sha256": "4b934c618bfe666ce8a10d0013e3f68daa34f96283ff841c83080b5355c3e46b",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1_8R_Planning",
+  "logical_model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "package_sha256": "55daba0b9a76cbc96c6ab10d6e07cbbbdf71298d01c298f67e7e0b67d190392b",
+    "parents": [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:haiku:A1_8R_Planning:C",
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:haiku:A1_8R_Planning:D"
+    ],
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 8.468194,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 8191,
+            "output_token_details": {
+              "reasoning": 569
+            },
+            "output_tokens": 1700,
+            "total_tokens": 9891
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "system_prompt_sha256": "0935e2b7232715b623bb174f0a059387659f8d9bc7939804c8a372d8aa27ba71"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Unverified, low-confidence hypothesis: container-level resource pressure in cartservice-0 (CPU throttling and memory pressure) associated with a GetCart/AddItem latency spike. Not a confirmed root cause.\",\"rule_name\":null,\"scope\":\"cartservice-0 container on node-6 (cloudbed-1), window 1647759600-1647761400 (Unix seconds). Single observed failure episode.\",\"evidence_ids\":[\"E001\",\"E002\",\"E005\",\"E006\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Units for the container CPU, throttling, memory RSS, memory usage and pgfault metrics are not verified (units_verified is false for every observation), so no unit-bearing signal can be specified without inventing units.\",\"No baseline or calibration window is available from the evidence, so no threshold can be justified without inventing it.\",\"The cause probe is low confidence and its own limitations state that the throttling and memory peaks are temporal coincidences, not a causal link.\",\"The trace evidence shows the latency spike but not its cause; the spike cannot be attributed to container resource saturation from these observations alone.\",\"Logs for cartservice-0 show only the first and last 30 of 26444 records, with no error or exception lines visible; E003 returned no node-level logs.\",\"Key observations (E001, E002, E004, E005) are truncated in the middle, so the peak values and timing cannot be confirmed as representative.\"],\"counterexamples\":[\"Downstream dependency latency (for example the cart state store) could block GetCart/AddItem calls, producing the same trace-duration decline with CPU and memory changes as secondary effects; the traces cannot distinguish this from in-container saturation.\",\"An application-level stall such as GC pauses or lock contention inside cartservice could raise memory and pgfault counters without CPU throttling being the cause.\",\"A gRPC transport or frontend-to-cartservice network issue could produce the same status-200 latency spike without any container resource saturation.\",\"Node-6 host metrics in E001 are healthy (ping.can_connect mean 1.0, cpu.pct_usage mean about 10.3), which argues against a host-level cause but does not exclude a container-level one.\",\"Throttled_periods peaked at 5 and RSS and pgfault peaked at the same timestamp, but a coincident peak alone does not establish that these peaks caused the latency rise.\"],\"limitations\":[\"Tool outputs are untrusted observations, not confirmed causal diagnoses, and no ground truth is verified.\",\"The cause probe is marked low confidence, and its alternative explanations (dependency latency, application stall, transport issue, host contention) are not excluded by the evidence.\",\"No KPI units are verified, so magnitudes such as RSS, usage_MB and cfs counters cannot be compared against thresholds with confidence.\",\"No container limit values are present in the evidence, so throttling and memory peaks cannot be checked against saturation points.\",\"Log and trace samples are partial (first/last records and truncated middles), so absence of errors in the visible portion does not prove absence of errors.\",\"Any future candidate rule would need verified units, a baseline window from the same component, and a test that separates container saturation from dependency or transport latency before it could be deployed or evaluated.\"],\"pseudocode\":null}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 8191,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 1700,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:haiku:A1_8R_Planning:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "a76f75a9e3c5e7c80c0fa0a77cff67be37460409a9e6b774de34984206b6bdcf",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:haiku:A1_8R_Planning:K",
+  "started_at_utc": "2026-11-16T11:39:07Z",
+  "status": "RECORDED_COMPLETE"
+}

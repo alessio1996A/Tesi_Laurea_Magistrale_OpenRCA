@@ -1,0 +1,94 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-1_q032",
+  "claim_sha256": "efcda52f9bf6983a1e2420dae9114e143386d2b331311e7df308d81416d7ed75",
+  "elapsed_seconds": 6.429,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T11:34:10Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_cause_probe_v0\",\"decision\":\"diagnosis\",\"predicted_fault_type\":\"transient container-level resource pressure (memory spike with page faults and CPU throttling)\",\"predicted_component\":\"node-6.cartservice-0 (container on node-6)\",\"confidence\":\"low\",\"evidence_ids\":[\"E002\",\"E005\",\"E001\",\"E004\"],\"alternatives\":[\"Normal transient load burst on cartservice that did not amount to a failure, since the logs show no errors\",\"Node-level resource fault on node-6, which E001 does not support because its ping, CPU, and disk metrics look stable\",\"Application-level fault inside cartservice (e.g., a request or GC pattern) that the logs do not show, since E004 found no error keywords\",\"Measurement artifact from sampling or aggregation, since units are unverified and the observations are truncated\"],\"limitations\":[\"Units are unverified (units_verified=false for every observation), so the magnitudes of the memory and CPU spikes cannot be quantified reliably.\",\"The observations are truncated (truncated=true for E001-E003), so the middle of each result is missing.\",\"The container memory and page-fault spike (around 1647760080) is a single transient peak. Its link to the reported failure window is not established.\",\"E004 found no error-keyword logs, and E003 shows only routine request logs, so there is no direct evidence of a failure symptom.\",\"E006 returned no service-level metrics for cartservice, so service-level impact (latency, error rate) is unobserved.\",\"The original instruction describes a failure, but the telemetry does not show an outage. The fault type is therefore inferred, not confirmed.\",\"E001 covers node-6 only, and node-6 is the host, not necessarily the source; no other nodes or services were checked.\"]}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "255033b8879238658be03d763af83f7d178fa5412ea125904dfb88ff7c576939",
+    "text_sha256": "255033b8879238658be03d763af83f7d178fa5412ea125904dfb88ff7c576939",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1",
+  "logical_model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "package_sha256": "b472199390dc7c322cbcf7ecf399a22e8b3d19c9e71d904edc718a715097eb46",
+    "parents": [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:haiku:A1:D"
+    ],
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 6.356916,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 5975,
+            "output_token_details": {
+              "reasoning": 683
+            },
+            "output_tokens": 1259,
+            "total_tokens": 7234
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "system_prompt_sha256": "81a5800500b3fafc23af4b7643e79a3d206c3ca6c80f6924514001ec85dc2a42"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_cause_probe_v0\",\"decision\":\"diagnosis\",\"predicted_fault_type\":\"transient container-level resource pressure (memory spike with page faults and CPU throttling)\",\"predicted_component\":\"node-6.cartservice-0 (container on node-6)\",\"confidence\":\"low\",\"evidence_ids\":[\"E002\",\"E005\",\"E001\",\"E004\"],\"alternatives\":[\"Normal transient load burst on cartservice that did not amount to a failure, since the logs show no errors\",\"Node-level resource fault on node-6, which E001 does not support because its ping, CPU, and disk metrics look stable\",\"Application-level fault inside cartservice (e.g., a request or GC pattern) that the logs do not show, since E004 found no error keywords\",\"Measurement artifact from sampling or aggregation, since units are unverified and the observations are truncated\"],\"limitations\":[\"Units are unverified (units_verified=false for every observation), so the magnitudes of the memory and CPU spikes cannot be quantified reliably.\",\"The observations are truncated (truncated=true for E001-E003), so the middle of each result is missing.\",\"The container memory and page-fault spike (around 1647760080) is a single transient peak. Its link to the reported failure window is not established.\",\"E004 found no error-keyword logs, and E003 shows only routine request logs, so there is no direct evidence of a failure symptom.\",\"E006 returned no service-level metrics for cartservice, so service-level impact (latency, error rate) is unobserved.\",\"The original instruction describes a failure, but the telemetry does not show an outage. The fault type is therefore inferred, not confirmed.\",\"E001 covers node-6 only, and node-6 is the host, not necessarily the source; no other nodes or services were checked.\"]}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 5975,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 1259,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:haiku:A1:C",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "8cf96e17728ee4215a649a745b52d2f8750840b10ec0400a055e31ccc7511fa1",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "C",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:haiku:A1:C",
+  "started_at_utc": "2026-11-16T11:34:03Z",
+  "status": "RECORDED_COMPLETE"
+}

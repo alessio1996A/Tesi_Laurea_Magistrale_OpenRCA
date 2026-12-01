@@ -1,0 +1,14 @@
+{
+  "approved_budget_usd": 50.0,
+  "case_id": "cloudbed-2_q047",
+  "evidence_sha256_before_api": "5af9965dd12941bc21e0b41e58b275628f943f0ab169c8a0e7443ef1d61502fc",
+  "git_commit": "e4845e7fe9a399e10dd2db6f320dfeaeeddf3379",
+  "model_key": "haiku",
+  "model_name": "claude-haiku-5-5",
+  "model_provider": "anthropic",
+  "plan_sha256": "d390d7acd3db6931c48a64bcd35757ebadf7a7dbdb12b718c1154b45e8757342",
+  "prompt_sha256_before_api": "309f9b80b5073b5d476eea45f3fe065db0e2ca8ff0aec31958f4e2f6edb6f6fd",
+  "run_id": "openrca_harness_evaluation20_cross_model_v1__haiku__cloudbed-2_q047__a1_8r__r01",
+  "status": "CLAIM_STARTED_NO_AUTO_RETRY",
+  "variant": "A1_8R"
+}

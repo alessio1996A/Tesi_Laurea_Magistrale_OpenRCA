@@ -1,0 +1,95 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-2_q045",
+  "claim_sha256": "45f3bffc2d5037b1db486600f8f477524127e58e7aea0594b2455153af67eac4",
+  "elapsed_seconds": 9.003,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T13:00:51Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Intermittent downstream dependency latency in productcatalogservice-grpc, possibly tied to DNS resolution timeouts toward basic-tidb-external (unconfirmed; the model's own probe flagged it as possibly wrong)\",\"rule_name\":null,\"scope\":null,\"evidence_ids\":[\"E001\",\"E002\",\"E003\",\"E005\",\"E009\",\"E010\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Units are unverified (units_verified=false on all evidence), so no threshold can be set with a confirmed unit\",\"The failure periods are not covered by sampled rows: E005 shows productcatalogservice-grpc mrt around 3.5 with no tail, while E001 shows mrt_max around 42277 over the same window\",\"No deterministic threshold can be justified from the observed data without inventing values\",\"The DNS-to-database link is not confirmed: only 2 DNS warning log records (E009) and no direct correlation with slow spans\",\"E010 covers only a 200-second window and is truncated, so it does not cover the full failure period\"],\"counterexamples\":[\"If productcatalogservice-grpc mean mrt stays near 3.5 during slow ListProducts spans, a latency-only rule would fire on normal periods or miss the failures\",\"E002 shows low CPU and low io await on all nodes, which argues against node-level saturation but cannot rule it out because the output is truncated\",\"E003, E011 and E012 show nonzero container_cpu_cfs_throttled_periods on node-5 adservice pods, but adservice is not on the slow trace path, so throttling alone does not explain the incident\",\"E007 returned no data for node-5 with the requested KPIs, so the container-level picture for node-5 is incomplete\"],\"limitations\":[\"Only 12 tool observations, with most outputs truncated in the middle by the bundler\",\"Metric names such as mrt_max and sr_media come from aggregated tables with unverified units, so magnitudes such as ms are not confirmed\",\"No evidence of TiDB database health was collected, so database down, slow, or unreachable cannot be distinguished\",\"E006 frontend errors (7 records) are sparse and do not establish outage scope\",\"The DNS hypothesis rests on two log lines and an i/o timeout message, which is not a causal diagnosis\",\"Sampled metric windows may not overlap the intermittent failure periods, so detectors built on them could miss the fault\",\"The model's cause probe is unverified and its confidence is medium at best\"],\"pseudocode\":null}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "08bed7ba5852e5c60e8782eb13d4d90f04579212d6cc7b50c2ad529c99f9f790",
+    "text_sha256": "08bed7ba5852e5c60e8782eb13d4d90f04579212d6cc7b50c2ad529c99f9f790",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1_PAVE",
+  "logical_model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "package_sha256": "357df101a33fa2154f18c4b774d6fff2c0313336c25f5fc5ddcc83b873b43b4e",
+    "parents": [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:haiku:A1_PAVE:C",
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:haiku:A1_PAVE:D"
+    ],
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 8.889433,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 12710,
+            "output_token_details": {
+              "reasoning": 599
+            },
+            "output_tokens": 1469,
+            "total_tokens": 14179
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "system_prompt_sha256": "0935e2b7232715b623bb174f0a059387659f8d9bc7939804c8a372d8aa27ba71"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Intermittent downstream dependency latency in productcatalogservice-grpc, possibly tied to DNS resolution timeouts toward basic-tidb-external (unconfirmed; the model's own probe flagged it as possibly wrong)\",\"rule_name\":null,\"scope\":null,\"evidence_ids\":[\"E001\",\"E002\",\"E003\",\"E005\",\"E009\",\"E010\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Units are unverified (units_verified=false on all evidence), so no threshold can be set with a confirmed unit\",\"The failure periods are not covered by sampled rows: E005 shows productcatalogservice-grpc mrt around 3.5 with no tail, while E001 shows mrt_max around 42277 over the same window\",\"No deterministic threshold can be justified from the observed data without inventing values\",\"The DNS-to-database link is not confirmed: only 2 DNS warning log records (E009) and no direct correlation with slow spans\",\"E010 covers only a 200-second window and is truncated, so it does not cover the full failure period\"],\"counterexamples\":[\"If productcatalogservice-grpc mean mrt stays near 3.5 during slow ListProducts spans, a latency-only rule would fire on normal periods or miss the failures\",\"E002 shows low CPU and low io await on all nodes, which argues against node-level saturation but cannot rule it out because the output is truncated\",\"E003, E011 and E012 show nonzero container_cpu_cfs_throttled_periods on node-5 adservice pods, but adservice is not on the slow trace path, so throttling alone does not explain the incident\",\"E007 returned no data for node-5 with the requested KPIs, so the container-level picture for node-5 is incomplete\"],\"limitations\":[\"Only 12 tool observations, with most outputs truncated in the middle by the bundler\",\"Metric names such as mrt_max and sr_media come from aggregated tables with unverified units, so magnitudes such as ms are not confirmed\",\"No evidence of TiDB database health was collected, so database down, slow, or unreachable cannot be distinguished\",\"E006 frontend errors (7 records) are sparse and do not establish outage scope\",\"The DNS hypothesis rests on two log lines and an i/o timeout message, which is not a causal diagnosis\",\"Sampled metric windows may not overlap the intermittent failure periods, so detectors built on them could miss the fault\",\"The model's cause probe is unverified and its confidence is medium at best\"],\"pseudocode\":null}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 12710,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 1469,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:haiku:A1_PAVE:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "877a9f09aa94e7dd93272221933a2c6d105bcc2d82d4ebc951d54e101eebc01f",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:haiku:A1_PAVE:K",
+  "started_at_utc": "2026-11-16T13:00:42Z",
+  "status": "RECORDED_COMPLETE"
+}

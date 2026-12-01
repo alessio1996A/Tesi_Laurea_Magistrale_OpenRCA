@@ -1,0 +1,154 @@
+{
+  "case_id": "cloudbed-2_q039",
+  "cloudbed": "cloudbed-2",
+  "error": null,
+  "evaluation20_provenance": {
+    "git_commit": "e4845e7fe9a399e10dd2db6f320dfeaeeddf3379",
+    "model_key": "gemini",
+    "model_name": "gemini-3.5-flash-lite",
+    "plan_sha256": "d390d7acd3db6931c48a64bcd35757ebadf7a7dbdb12b718c1154b45e8757342",
+    "provider": "google",
+    "provider_max_retries": 0,
+    "provider_versions": {
+      "google-genai": "2.34.0",
+      "langchain-core": "1.7.1",
+      "langchain-google-genai": "4.4.2",
+      "langgraph": "1.2.18"
+    },
+    "run_id": "openrca_harness_evaluation20_cross_model_v1__gemini__cloudbed-2_q039__a1_8r__r01"
+  },
+  "evidence_sha256": "e81e44d328a6db81b339aeece98482077dd00bce0f01fd92f331d6baaca7386f",
+  "historical_variant": "A1",
+  "json_status": "valid_json",
+  "max_tool_rounds": 6,
+  "metrics": {
+    "duration_seconds": 47.161,
+    "end_to_end_seconds": 55.973,
+    "input_tokens": 63624,
+    "llm_calls": 7,
+    "output_tokens": 399,
+    "preprocessing_seconds": 8.769,
+    "token_usage_complete": true,
+    "tool_calls": 6,
+    "tool_rounds": 6,
+    "total_tokens": 64023
+  },
+  "model": "gemini-3.5-flash-lite",
+  "model_provider": "google",
+  "output_contract_mode": "v2_enforce",
+  "output_contract_v2": {
+    "chronological_order": null,
+    "contract": "openrca_v2_task_aware_v1",
+    "diagnosed_faults": 1,
+    "error": null,
+    "expected_faults": 1,
+    "extra_fields": [],
+    "required_fields": [
+      "root cause reason"
+    ],
+    "task_index": "task_2",
+    "temporal_outliers": [],
+    "timestamp_in_window": null,
+    "valid": true
+  },
+  "prediction": "{\"1\": {\"root cause reason\": \"emailservice container memory usage spike causing resource contention on node-5\"}}",
+  "query_index": 39,
+  "raw_response": "{\n  \"1\": {\n    \"root cause reason\": \"emailservice container memory usage spike causing resource contention on node-5\"\n  }\n}",
+  "system_prompt_sha256": "309f9b80b5073b5d476eea45f3fe065db0e2ca8ff0aec31958f4e2f6edb6f6fd",
+  "task_index": "task_2",
+  "tool_trajectory": [
+    {
+      "nome": "tool_get_logs",
+      "parametri": {
+        "cmdb_id": "emailservice",
+        "end_unix": 1647808200,
+        "log_type": "service",
+        "start_unix": 1647806400
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_logs",
+      "risposta": "Intervallo Unix: 1647806400 - 1647808200\nTipo Log: service\nComponente: emailservice\nFiltro: Nessuna\nRecord trovati: 107\nRecord mostrati: 30\n\n              log_id  timestamp        cmdb_id                             log_name                                                                                                         value\nXbTqqH8B8vQa58bZwpK9 1647806428 emailservice-0 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\ngLTqqH8B8vQa58bZ3ZQM 1647806435 emailservice-0 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nFrTrqH8B8vQa58bZLpuo 1647806455 emailservice-2 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nRbTrqH8B8vQa58bZkKJ8 1647806476 emailservice-2 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nRrTrqH8B8vQa58bZkKJ8 1647806482 emailservice-2 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nirTrqH8B8vQa58bZ5KlB 1647806504 emailservice-1 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nVLTsqH8B8vQa58bZRLHn 1647806528 emailservice-1 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nW7TsqH8B8vQa58bZYrNt 1647806533 emailservice-1 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\ndbTsqH8B8vQa58bZxbun 1647806552 emailservice-0 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nd7TsqH8B8vQa58bZxbun 1647806561 emailservice-0 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nnLTtqH8B8vQa58bZTscL 1647806596 emailservice-0 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nG7TtqH8B8vQa58bZeMuc 1647806602 emailservice-2 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nZrTtqH8B8vQa58bZ29Mx 1647806626 emailservice-2 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\naLTtqH8B8vQa58bZ39Q3 1647806633 emailservice-2 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nirTuqH8B8vQa58bZStvB 1647806658 emailservice-1 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nHLTuqH8B8vQa58bZc-CL 1647806670 emailservice-0 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nI7TuqH8B8vQa58bZ-OoX 1647806702 emailservice-1 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\ncLTuqH8B8vQa58bZ_Orv 1647806705 emailservice-0 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nH7TvqH8B8vQa58bZLu4e 1647806718 emailservice-2 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\np7TvqH8B8vQa58bZrPcO 1647806746 emailservice-0 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nErTvqH8B8vQa58bZ2vu9 1647806764 emailservice-2 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nabTwqH8B8vQa58bZFf-a 1647806775 emailservice-2 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\ncbXwqH8B8vQa58bZkgoI 1647806802 emailservice-1 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nfLXwqH8B8vQa58bZrAwy 1647806816 emailservice-0 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nibXxqH8B8vQa58bZHhY- 1647806838 emailservice-1 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nirXxqH8B8vQa58bZHhY- 1647806839 emailservice-1 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nhLXxqH8B8vQa58bZMhkw 1647806848 emailservice-0 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nd7XxqH8B8vQa58bZiCBT 1647806873 emailservice-2 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nQ7XxqH8B8vQa58bZuyQa 1647806886 emailservice-0 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.\nx7XxqH8B8vQa58bZ8SiN 1647806897 emailservice-1 log_emailservice-service_application severity: INFO, message: A request to send order confirmation email to someone@example.com has been received.",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_logs",
+      "parametri": {
+        "cmdb_id": "emailservice",
+        "end_unix": 1647808200,
+        "keyword": "ERROR",
+        "log_type": "service",
+        "start_unix": 1647806400
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_logs",
+      "risposta": "Nessun log 'service' per cmdb_id=emailservice e keyword='ERROR'.",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_logs",
+      "parametri": {
+        "cmdb_id": "emailservice",
+        "end_unix": 1647808200,
+        "keyword": "Exception",
+        "log_type": "service",
+        "start_unix": 1647806400
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_logs",
+      "risposta": "Nessun log 'service' per cmdb_id=emailservice e keyword='Exception'.",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "parametri": {
+        "end_unix": 1647808200,
+        "max_rows": 20,
+        "service_name": "emailservice",
+        "start_unix": 1647806400
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "risposta": "Nessuna metrica trovata per il servizio emailservice.",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "parametri": {
+        "end_unix": 1647808200,
+        "max_rows": 20,
+        "start_unix": 1647806400
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "risposta": "Intervallo Unix: 1647806400 - 1647808200\nServizi trovati: 11\nServizi mostrati: 11\n\n                   service  campioni  rr_media   sr_media  mrt_media   mrt_max\n            adservice-grpc        30     100.0  76.737379   2.454468  2.625000\n            adservice-http        30     100.0 100.000000   9.446875  9.677083\n          cartservice-grpc        30     100.0 100.000000   1.064422  1.133065\n      checkoutservice-grpc        30     100.0 100.000000  55.154266 84.875000\n      currencyservice-grpc        30     100.0 100.000000   3.333256  4.290236\n         emailservice-grpc        30     100.0 100.000000   1.067417  1.575000\n             frontend-http        30     100.0 100.000000  50.921310 55.633475\n       paymentservice-grpc        30     100.0 100.000000   0.525542  0.840000\nproductcatalogservice-grpc        30     100.0 100.000000   3.609810  3.924093\nrecommendationservice-grpc        30     100.0 100.000000   3.150462  4.380928\n      shippingservice-grpc        30     100.0 100.000000   0.053720  0.138333",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "parametri": {
+        "end_unix": 1647808200,
+        "max_rows": 20,
+        "service_name": "adservice-grpc",
+        "start_unix": 1647806400
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "risposta": "Intervallo Unix: 1647806400 - 1647808200\nServizio: adservice-grpc\nCampioni trovati: 30\nCampioni restituiti: 20\n\n       service  timestamp    rr        sr      mrt  count\nadservice-grpc 1647806400 100.0 78.750000 2.475000     80\nadservice-grpc 1647806460 100.0 78.750000 2.475000     80\nadservice-grpc 1647806520 100.0 77.333333 2.503333     75\nadservice-grpc 1647806580 100.0 77.500000 2.411875     80\nadservice-grpc 1647806640 100.0 76.923077 2.471795     78\nadservice-grpc 1647806700 100.0 77.333333 2.586000     75\nadservice-grpc 1647806760 100.0 76.000000 2.489333     75\nadservice-grpc 1647806820 100.0 76.543210 2.507407     81\nadservice-grpc 1647806880 100.0 79.518072 2.361446     83\nadservice-grpc 1647806940 100.0 73.750000 2.400625     80\nadservice-grpc 1647807000 100.0 77.108434 2.484940     83\nadservice-grpc 1647807060 100.0 74.285714 2.362857     70\nadservice-grpc 1647807120 100.0 77.528090 2.455056     89\nadservice-grpc 1647807180 100.0 77.027027 2.372297     74\nadservice-grpc 1647807240 100.0 75.609756 2.601829     82\nadservice-grpc 1647807300 100.0 77.941176 2.297794     68\nadservice-grpc 1647807360 100.0 76.543210 2.543827     81\nadservice-grpc 1647807420 100.0 74.647887 2.372535     71\nadservice-grpc 1647807480 100.0 76.829268 2.625000     82\nadservice-grpc 1647807540 100.0 78.260870 2.397826     69",
+      "tipo": "tool_result"
+    }
+  ],
+  "variant": "A1_8R",
+  "variant_scheme": "current"
+}

@@ -1,0 +1,95 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-1_q032",
+  "claim_sha256": "e0ec74ac84c89db67734fd1763101022cfb9a257488e668b27cc3f0188b91fdd",
+  "elapsed_seconds": 6.95,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T11:34:17Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Unconfirmed: transient container-level memory and CPU-throttling pressure on node-6.cartservice-0, based on a single spike near 1647760080. Not established as the cause of the reported failure.\",\"rule_name\":null,\"scope\":null,\"evidence_ids\":[\"E002\",\"E005\",\"E001\",\"E004\",\"E006\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Units for container memory, page-fault, and CPU-throttling metrics remain unverified (units_verified=false for every observation), so no threshold can be stated in a verified unit.\",\"No observed failure symptom in the failure window: E004 found no error-keyword logs and E003 shows only routine request logs.\",\"No service-level metrics for cartservice (E006), so latency or error-rate impact cannot be linked to the spike.\",\"The memory and page-fault peak near 1647760080 is a single transient peak in a 30-minute window, and its timing relative to the reported failure is not established.\",\"Observations are truncated (E001-E003), so the middle of each result is missing and the window cannot be checked for other spikes.\"],\"counterexamples\":[\"A memory or page-fault spike on node-6.cartservice-0 with no failure symptom, which would mean the spike alone does not indicate failure.\",\"Ping, node CPU, and node disk metrics on node-6 stayed stable (E001), so the fault may not be node-level, but a container-level cause is also not confirmed.\",\"Routine service logs (E003) and no error keywords (E004) during the spike would argue against an application-level failure that the spike explains.\",\"The spike could be a sampling or aggregation artifact, since the observed per-series sample counts are small (31 samples over the window) and units are unknown.\"],\"limitations\":[\"The unverified cause probe (confidence low) is not ground truth and its alternatives were not resolved by any tool observation.\",\"Each observation is a captured, truncated result, so absence of a signal in the truncated part cannot be ruled out.\",\"E001 covers only node-6 and E002/E005 cover only one container. Other nodes and services were not checked, so the failure source is not localized.\",\"No threshold can be defined without verified units and a validated baseline. Any threshold derived from the single observed peak would be invented and is not permitted here.\",\"The reported failure itself is not observed in the telemetry, so the rule has no confirmed positive case to validate against.\"],\"combination\":null,\"pseudocode\":null}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "776e2e85f4568a15b279df8705bc4e5d6606df6ed88f44b22ea74b895e543d34",
+    "text_sha256": "776e2e85f4568a15b279df8705bc4e5d6606df6ed88f44b22ea74b895e543d34",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1",
+  "logical_model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "package_sha256": "29d289faac239c08b21a361750ce6e2d1707a349848b78cf95ba69eb2c5fb35e",
+    "parents": [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:haiku:A1:C",
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:haiku:A1:D"
+    ],
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 6.862694,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "INVALID_OUTPUT",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 6793,
+            "output_token_details": {
+              "reasoning": 522
+            },
+            "output_tokens": 1358,
+            "total_tokens": 8151
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "system_prompt_sha256": "0935e2b7232715b623bb174f0a059387659f8d9bc7939804c8a372d8aa27ba71"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Unconfirmed: transient container-level memory and CPU-throttling pressure on node-6.cartservice-0, based on a single spike near 1647760080. Not established as the cause of the reported failure.\",\"rule_name\":null,\"scope\":null,\"evidence_ids\":[\"E002\",\"E005\",\"E001\",\"E004\",\"E006\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Units for container memory, page-fault, and CPU-throttling metrics remain unverified (units_verified=false for every observation), so no threshold can be stated in a verified unit.\",\"No observed failure symptom in the failure window: E004 found no error-keyword logs and E003 shows only routine request logs.\",\"No service-level metrics for cartservice (E006), so latency or error-rate impact cannot be linked to the spike.\",\"The memory and page-fault peak near 1647760080 is a single transient peak in a 30-minute window, and its timing relative to the reported failure is not established.\",\"Observations are truncated (E001-E003), so the middle of each result is missing and the window cannot be checked for other spikes.\"],\"counterexamples\":[\"A memory or page-fault spike on node-6.cartservice-0 with no failure symptom, which would mean the spike alone does not indicate failure.\",\"Ping, node CPU, and node disk metrics on node-6 stayed stable (E001), so the fault may not be node-level, but a container-level cause is also not confirmed.\",\"Routine service logs (E003) and no error keywords (E004) during the spike would argue against an application-level failure that the spike explains.\",\"The spike could be a sampling or aggregation artifact, since the observed per-series sample counts are small (31 samples over the window) and units are unknown.\"],\"limitations\":[\"The unverified cause probe (confidence low) is not ground truth and its alternatives were not resolved by any tool observation.\",\"Each observation is a captured, truncated result, so absence of a signal in the truncated part cannot be ruled out.\",\"E001 covers only node-6 and E002/E005 cover only one container. Other nodes and services were not checked, so the failure source is not localized.\",\"No threshold can be defined without verified units and a validated baseline. Any threshold derived from the single observed peak would be invented and is not permitted here.\",\"The reported failure itself is not observed in the telemetry, so the rule has no confirmed positive case to validate against.\"],\"combination\":null,\"pseudocode\":null}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 6793,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 1358,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:haiku:A1:K",
+    "status": "INVALID_OUTPUT",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "1b6f2b5a124d8810be6bf7d784e5985fdbf11aa2a1e5e0d93405ce3707277b8b",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:haiku:A1:K",
+  "started_at_utc": "2026-11-16T11:34:10Z",
+  "status": "INVALID_OUTPUT"
+}

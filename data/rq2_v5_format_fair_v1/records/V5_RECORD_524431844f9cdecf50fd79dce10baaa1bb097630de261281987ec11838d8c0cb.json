@@ -1,0 +1,94 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-2_q026",
+  "claim_sha256": "da14ede5571329bec66ba78677222b4e0edaf71c3d0d0e9d558819a822a08dc1",
+  "elapsed_seconds": 7.261,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T12:24:50Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_cause_probe_v0\",\"decision\":\"diagnosis\",\"predicted_fault_type\":\"Disk write I/O contention or saturation on node-5 (bursty write throughput with elevated iowait)\",\"predicted_component\":\"node-5 (host block device / disk I/O path)\",\"confidence\":\"low\",\"evidence_ids\":[\"E001\",\"E004\",\"E005\",\"E002\"],\"alternatives\":[\"CPU limit throttling of recommendationservice containers on node-5 (cfs_throttled_periods and cfs_periods show peaks, but node-level CPU usage is low)\",\"Transient node-level CPU or iowait pressure without a sustained fault\",\"A fault outside node-5 that was not captured, since node-6 is used only as a comparison point and no service-level metrics were returned\",\"Measurement artifact from truncated or sampled observations rather than a real fault\"],\"limitations\":[\"Several observations were truncated (E001, E002, E005, E007, E008), so the middle of the KPI tables is not visible.\",\"Units were not verified (units_verified=false for every item), so the magnitudes of w_s and w_await cannot be interpreted with confidence.\",\"The disk-I/O signal is only in E004 for node-5. There is no same-window comparison of write I/O on node-6, so the imbalance is not established.\",\"Peak timestamps for the I/O metrics were not captured, so the I/O spikes cannot be aligned with the throttling peaks in time.\",\"No logs supporting a service-level or disk-level error were found (E006 returned no matching logs).\",\"Service-level metrics for recommendationservice returned nothing (E003), so the application impact is unknown.\",\"The evidence does not establish a root-cause datetime, and the diagnosis is a fault-type hypothesis only.\"]}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "4490b6219b2b0902aad3b04fce8a70228fb3916451ed2ccfaf1a4ca1dfecb3f8",
+    "text_sha256": "4490b6219b2b0902aad3b04fce8a70228fb3916451ed2ccfaf1a4ca1dfecb3f8",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1_PAVE",
+  "logical_model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "package_sha256": "582e27b252da58042932d6cfbd7fcff43eb77f6fd1f874fbb096255cd3177ba9",
+    "parents": [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:haiku:A1_PAVE:D"
+    ],
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 7.16412,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 8054,
+            "output_token_details": {
+              "reasoning": 754
+            },
+            "output_tokens": 1334,
+            "total_tokens": 9388
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "system_prompt_sha256": "81a5800500b3fafc23af4b7643e79a3d206c3ca6c80f6924514001ec85dc2a42"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_cause_probe_v0\",\"decision\":\"diagnosis\",\"predicted_fault_type\":\"Disk write I/O contention or saturation on node-5 (bursty write throughput with elevated iowait)\",\"predicted_component\":\"node-5 (host block device / disk I/O path)\",\"confidence\":\"low\",\"evidence_ids\":[\"E001\",\"E004\",\"E005\",\"E002\"],\"alternatives\":[\"CPU limit throttling of recommendationservice containers on node-5 (cfs_throttled_periods and cfs_periods show peaks, but node-level CPU usage is low)\",\"Transient node-level CPU or iowait pressure without a sustained fault\",\"A fault outside node-5 that was not captured, since node-6 is used only as a comparison point and no service-level metrics were returned\",\"Measurement artifact from truncated or sampled observations rather than a real fault\"],\"limitations\":[\"Several observations were truncated (E001, E002, E005, E007, E008), so the middle of the KPI tables is not visible.\",\"Units were not verified (units_verified=false for every item), so the magnitudes of w_s and w_await cannot be interpreted with confidence.\",\"The disk-I/O signal is only in E004 for node-5. There is no same-window comparison of write I/O on node-6, so the imbalance is not established.\",\"Peak timestamps for the I/O metrics were not captured, so the I/O spikes cannot be aligned with the throttling peaks in time.\",\"No logs supporting a service-level or disk-level error were found (E006 returned no matching logs).\",\"Service-level metrics for recommendationservice returned nothing (E003), so the application impact is unknown.\",\"The evidence does not establish a root-cause datetime, and the diagnosis is a fault-type hypothesis only.\"]}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 8054,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 1334,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:haiku:A1_PAVE:C",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "1f08372c2af8ce6754d5b86f90214a9b5e4ad7067671a6b0b32b5a6834b12784",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "C",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:haiku:A1_PAVE:C",
+  "started_at_utc": "2026-11-16T12:24:43Z",
+  "status": "RECORDED_COMPLETE"
+}

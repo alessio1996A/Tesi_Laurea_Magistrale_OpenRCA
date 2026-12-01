@@ -1,0 +1,14 @@
+{
+  "approved_budget_usd": 50.0,
+  "case_id": "cloudbed-2_q028",
+  "evidence_sha256_before_api": "89a2f8e61904dc1ed822c4e961ab682e50c8ab8abcdc808558f93faec27c47c0",
+  "git_commit": "e4845e7fe9a399e10dd2db6f320dfeaeeddf3379",
+  "model_key": "gemini",
+  "model_name": "gemini-3.5-flash-lite",
+  "model_provider": "google",
+  "plan_sha256": "d390d7acd3db6931c48a64bcd35757ebadf7a7dbdb12b718c1154b45e8757342",
+  "prompt_sha256_before_api": "8262174d570649dd418e53387f31669b64c2aa498618306751ac7b3be6499321",
+  "run_id": "openrca_harness_evaluation20_cross_model_v1__gemini__cloudbed-2_q028__a1__r01",
+  "status": "CLAIM_STARTED_NO_AUTO_RETRY",
+  "variant": "A1"
+}

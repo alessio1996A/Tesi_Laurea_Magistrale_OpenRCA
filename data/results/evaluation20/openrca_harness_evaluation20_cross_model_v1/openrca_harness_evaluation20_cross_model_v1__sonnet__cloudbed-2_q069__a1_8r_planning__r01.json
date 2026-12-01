@@ -1,0 +1,226 @@
+{
+  "case_id": "cloudbed-2_q069",
+  "cloudbed": "cloudbed-2",
+  "error": null,
+  "evaluation20_provenance": {
+    "git_commit": "e4845e7fe9a399e10dd2db6f320dfeaeeddf3379",
+    "model_key": "sonnet",
+    "model_name": "claude-sonnet-5-5",
+    "plan_sha256": "d390d7acd3db6931c48a64bcd35757ebadf7a7dbdb12b718c1154b45e8757342",
+    "provider": "anthropic",
+    "provider_max_retries": 0,
+    "provider_versions": {
+      "anthropic": "2.6.0",
+      "langchain-anthropic": "1.7.7",
+      "langchain-core": "1.7.1",
+      "langgraph": "1.2.18"
+    },
+    "run_id": "openrca_harness_evaluation20_cross_model_v1__sonnet__cloudbed-2_q069__a1_8r_planning__r01"
+  },
+  "evidence_sha256": "ca672aeba02ba3e304b34a687c981b12a697269abb3ae5037905fae5f1a126dd",
+  "exploration_round_limit": 4,
+  "historical_variant": "A1_VERIFY",
+  "json_status": "valid_json",
+  "max_tool_rounds": 6,
+  "max_verification_checks": 2,
+  "metrics": {
+    "duration_seconds": 44.18,
+    "end_to_end_seconds": 57.464,
+    "exploration_tool_rounds": 3,
+    "input_tokens": 56400,
+    "llm_calls": 5,
+    "output_tokens": 1998,
+    "preprocessing_seconds": 13.247,
+    "token_usage_complete": true,
+    "tool_calls": 8,
+    "tool_rounds": 3,
+    "total_tokens": 58398,
+    "verification_tool_calls": 0,
+    "verification_tool_results": 0,
+    "verification_tool_rounds": 0
+  },
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "output_contract_mode": "v2_enforce",
+  "output_contract_v2": {
+    "chronological_order": null,
+    "contract": "openrca_v2_task_aware_v1",
+    "diagnosed_faults": 1,
+    "error": null,
+    "expected_faults": 1,
+    "extra_fields": [],
+    "required_fields": [
+      "root cause occurrence datetime",
+      "root cause component"
+    ],
+    "task_index": "task_5",
+    "temporal_outliers": [],
+    "timestamp_in_window": true,
+    "valid": true
+  },
+  "prediction": "{\"1\": {\"root cause occurrence datetime\": \"2022-03-21 21:09:00\", \"root cause component\": \"node-6\"}}",
+  "query_index": 69,
+  "raw_response": "{\"1\": {\"root cause occurrence datetime\": \"2022-03-21 21:09:00\", \"root cause component\": \"node-6\"}}",
+  "system_prompt_sha256": "79c7e6aafa6078f0051ab1f40eb63305fa2951ec63fee134831cc0b904f9eae8",
+  "task_index": "task_5",
+  "tool_trajectory": [
+    {
+      "nome": "tool_get_node_metrics",
+      "origine": "llm",
+      "parametri": {
+        "cmdb_id": "node-6",
+        "end_unix": 1647869400,
+        "kpi_name": "system\\.(disk\\.(pct_usage|used)|cpu\\.(iowait|pct_usage|user)|io\\.(util|await|w_await|avg_q_sz))",
+        "start_unix": 1647867600
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "toolu_01KZsLzquTAwwcZJYhrreMs9"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "origine": "llm",
+      "parametri": {
+        "end_unix": 1647869400,
+        "start_unix": 1647867600
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "toolu_01CkM7xdkQo59U3Ufei4bKPH"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "origine": "llm",
+      "risposta": "Cloudbed: cloudbed-2\\nIntervallo Unix: 1647867600 - 1647869400\\nNodo: node-6\\nFiltro KPI: system\\.(disk\\.(pct_usage|used)|cpu\\.(iowait|pct_usage|user)|io\\.(util|await|w_await|avg_q_sz))\\nRecord analizzati: 270\\nGruppi trovati: 9\\nGruppi mostrati: 9\\n\\ncmdb_id              kpi_name  campioni        media       minimo      massimo  primo_timestamp  ultimo_timestamp\n node-6     system.cpu.iowait        30 1.715667e+00 8.000000e-02 1.305000e+01       1647867600        1647869340\n node-6  system.cpu.pct_usage        30 1.015633e+01 6.570000e+00 2.235000e+01       1647867600        1647869340\n node-6       system.cpu.user        30 5.431667e+00 4.040000e+00 1.088000e+01       1647867600        1647869340\n node-6 system.disk.pct_usage        30 4.545467e+01 4.366000e+01 5.051000e+01       1647867600        1647869340\n node-6      system.disk.used        30 3.412057e+09 3.005203e+09 3.948049e+09       1647867600        1647869340\n node-6    system.io.avg_q_sz        30 8.444667e+00 0.000000e+00 6.329000e+01       1647867600        1647869340\n node-6       system.io.await        30 1.393467e+01 1.900000e-01 1.207800e+02       1647867600        1647869340\n node-6        system.io.util        30 7.808333e+00 2.000000e-01 5.000000e+01       1647867600        1647869340\n node-6     system.io.w_await        30 1.404533e+01 1.900000e-01 1.221400e+02       1647867600        1647869340",
+      "tipo": "tool_result",
+      "tool_call_id": "toolu_01KZsLzquTAwwcZJYhrreMs9"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "origine": "llm",
+      "risposta": "Intervallo Unix: 1647867600 - 1647869400\nServizi trovati: 11\nServizi mostrati: 11\n\n                   service  campioni  rr_media   sr_media  mrt_media   mrt_max\n            adservice-grpc        30     100.0  79.739574   2.361058  2.661111\n            adservice-http        30     100.0 100.000000   9.130486  9.756250\n          cartservice-grpc        30     100.0 100.000000   1.082628  1.243396\n      checkoutservice-grpc        30     100.0 100.000000  41.884994 53.000000\n      currencyservice-grpc        30     100.0 100.000000   0.192933  0.305106\n         emailservice-grpc        30     100.0 100.000000   1.043546  1.240909\n             frontend-http        30     100.0 100.000000  40.761597 42.475868\n       paymentservice-grpc        30     100.0 100.000000   0.380043  0.583333\nproductcatalogservice-grpc        30     100.0 100.000000   3.465557  3.731962\nrecommendationservice-grpc        30     100.0 100.000000   3.106726  3.225697\n      shippingservice-grpc        30     100.0 100.000000   0.019246  0.037500",
+      "tipo": "tool_result",
+      "tool_call_id": "toolu_01CkM7xdkQo59U3Ufei4bKPH"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "origine": "llm",
+      "parametri": {
+        "end_unix": 1647869400,
+        "service_name": "adservice-grpc",
+        "start_unix": 1647867600
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "toolu_01NFMRFCng4ZJdK6sQ32iYPq"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "origine": "llm",
+      "parametri": {
+        "cmdb_id": "adservice",
+        "end_unix": 1647869400,
+        "start_unix": 1647867600
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "toolu_01VMx1Ko4RYauK7emvueFST2"
+    },
+    {
+      "nome": "tool_get_logs",
+      "origine": "llm",
+      "parametri": {
+        "cmdb_id": "adservice",
+        "end_unix": 1647869400,
+        "start_unix": 1647867600
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "toolu_01TQ5rn62NFXCERxuiv4ZKoq"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "origine": "llm",
+      "risposta": "Intervallo Unix: 1647867600 - 1647869400\nServizio: adservice-grpc\nCampioni trovati: 30\nCampioni restituiti: 30\n\n       service  timestamp    rr        sr      mrt  count\nadservice-grpc 1647867600 100.0 80.444444 2.343556    225\nadservice-grpc 1647867660 100.0 80.444444 2.343556    225\nadservice-grpc 1647867720 100.0 81.463415 2.347805    205\nadservice-grpc 1647867780 100.0 80.630631 2.187613    222\nadservice-grpc 1647867840 100.0 83.333333 2.421354    192\nadservice-grpc 1647867900 100.0 80.402010 2.408040    199\nadservice-grpc 1647867960 100.0 80.882353 2.238971    204\nadservice-grpc 1647868020 100.0 80.769231 2.421394    208\nadservice-grpc 1647868080 100.0 80.568720 2.334360    211\nadservice-grpc 1647868140 100.0 79.894180 2.661111    189\nadservice-grpc 1647868200 100.0 79.057592 2.508115    191\nadservice-grpc 1647868260 100.0 80.213904 2.338235    187\nadservice-grpc 1647868320 100.0 80.710660 2.369289    197\nadservice-grpc 1647868380 100.0 80.446927 2.424860    179\nadservice-grpc 1647868440 100.0 78.217822 2.347277    202\nadservice-grpc 1647868500 100.0 80.263158 2.358882    152\nadservice-grpc 1647868560 100.0 80.000000 2.367561    205\nadservice-grpc 1647868620 100.0 78.125000 2.318750    160\nadservice-grpc 1647868680 100.0 80.861244 2.365789    209\nadservice-grpc 1647868740 100.0 79.746835 2.328165    158\nadservice-grpc 1647868800 100.0 79.444444 2.333611    180\nadservice-grpc 1647868860 100.0 78.145695 2.341060    151\nadservice-grpc 1647868920 100.0 80.110497 2.303867    181\nadservice-grpc 1647868980 100.0 77.564103 2.461538    156\nadservice-grpc 1647869040 100.0 78.378378 2.314595    185\nadservice-grpc 1647869100 100.0 78.523490 2.393624    149\nadservice-grpc 1647869160 100.0 78.651685 2.251124    178\nadservice-grpc 1647869220 100.0 78.571429 2.309416    154\nadservice-grpc 1647869280 100.0 77.300613 2.344172    163\nadservice-grpc 1647869340 100.0 79.020979 2.344056    143",
+      "tipo": "tool_result",
+      "tool_call_id": "toolu_01NFMRFCng4ZJdK6sQ32iYPq"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "origine": "llm",
+      "risposta": "Nessun dato per cmdb_id=adservice e kpi_name=None.",
+      "tipo": "tool_result",
+      "tool_call_id": "toolu_01VMx1Ko4RYauK7emvueFST2"
+    },
+    {
+      "nome": "tool_get_logs",
+      "origine": "llm",
+      "risposta": "Intervallo Unix: 1647867600 - 1647869400\nTipo Log: service\nComponente: adservice\nFiltro: Nessuna\nRecord trovati: 22300\nRecord mostrati: 30\n\n              log_id  timestamp     cmdb_id                          log_name                                                                                                                                  value\nC2qQrH8B8vQa58bZLMRr 1647867601 adservice-0 log_adservice-service_application                                                                          at hipstershop.AdService.getAdsByCategory(AdService.java:186)\nCGqQrH8B8vQa58bZLMRr 1647867601 adservice-0 log_adservice-service_application                                                                        ar 21, 2022 1:00:01 PM io.grpc.internal.SerializingExecutor run\nCWqQrH8B8vQa58bZLMRr 1647867601 adservice-0 log_adservice-service_application EVERE: Exception while executing runnable io.grpc.internal.ServerImpl$JumpToApplicationThreadServerStreamListener$1HalfClosed@59c7fede\nCmqQrH8B8vQa58bZLMRr 1647867601 adservice-0 log_adservice-service_application                                                                                                          ava.lang.NullPointerException\nD2qQrH8B8vQa58bZLMRr 1647867601 adservice-0 log_adservice-service_application                           at io.grpc.stub.ServerCalls$UnaryServerCallHandler$UnaryServerCallListener.onHalfClose(ServerCalls.java:172)\nDGqQrH8B8vQa58bZLMRr 1647867601 adservice-0 log_adservice-service_application                                                                                 at hipstershop.AdService.access$400(AdService.java:64)\nDWqQrH8B8vQa58bZLMRr 1647867601 adservice-0 log_adservice-service_application                                                                      at hipstershop.AdService$AdServiceImpl.getAds(AdService.java:161)\nDmqQrH8B8vQa58bZLMRr 1647867601 adservice-0 log_adservice-service_application                                                             at hipstershop.AdServiceGrpc$MethodHandlers.invoke(AdServiceGrpc.java:217)\nE2qQrH8B8vQa58bZLMRr 1647867601 adservice-0 log_adservice-service_application                                                     at io.grpc.Contexts$ContextualizedServerCallListener.onHalfClose(Contexts.java:86)\nEGqQrH8B8vQa58bZLMRr 1647867601 adservice-0 log_adservice-service_application                                at io.grpc.PartialForwardingServerCallListener.onHalfClose(PartialForwardingServerCallListener.java:35)\nEWqQrH8B8vQa58bZLMRr 1647867601 adservice-0 log_adservice-service_application                                              at io.grpc.ForwardingServerCallListener.onHalfClose(ForwardingServerCallListener.java:23)\nEmqQrH8B8vQa58bZLMRr 1647867601 adservice-0 log_adservice-service_application           at io.grpc.ForwardingServerCallListener$SimpleForwardingServerCallListener.onHalfClose(ForwardingServerCallListener.java:40)\nF2qQrH8B8vQa58bZLMRr 1647867601 adservice-0 log_adservice-service_application                                                              at io.grpc.internal.SerializingExecutor.run(SerializingExecutor.java:123)\nFGqQrH8B8vQa58bZLMRr 1647867601 adservice-0 log_adservice-service_application                                        at io.grpc.internal.ServerCallImpl$ServerStreamListenerImpl.halfClosed(ServerCallImpl.java:331)\nFWqQrH8B8vQa58bZLMRr 1647867601 adservice-0 log_adservice-service_application               at io.grpc.internal.ServerImpl$JumpToApplicationThreadServerStreamListener$1HalfClosed.runInContext(ServerImpl.java:817)\nFmqQrH8B8vQa58bZLMRr 1647867601 adservice-0 log_adservice-service_application                                                                       at io.grpc.internal.ContextRunnable.run(ContextRunnable.java:37)\nG2qQrH8B8vQa58bZLMRr 1647867601 adservice-0 log_adservice-service_application                                                                                                                                    NaN\nGGqQrH8B8vQa58bZLMRr 1647867601 adservice-0 log_adservice-service_application                                                     at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149)\nGWqQrH8B8vQa58bZLMRr 1647867601 adservice-0 log_adservice-service_application                                                     at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)\nGmqQrH8B8vQa58bZLMRr 1647867601 adservice-0 log_adservice-service_application                                                                                               at java.lang.Thread.run(Thread.java:748)\nS2qQrH8B8vQa58bZMMae 1647867603 adservice-0 log_adservice-service_application                                                                        ar 21, 2022 1:00:03 PM io.grpc.internal.SerializingExecutor run\nT2qQrH8B8vQa58bZMMae 1647867603 adservice-0 log_adservice-service_application                                                                                 at hipstershop.AdService.access$400(AdService.java:64)\nTGqQrH8B8vQa58bZMMae 1647867603 adservice-0 log_adservice-service_application  EVERE: Exception while executing runnable io.grpc.internal.ServerImpl$JumpToApplicationThreadServerStreamListener$1HalfClosed@9482af3\nTWqQrH8B8vQa58bZMMae 1647867603 adservice-0 log_adservice-service_application                                                                                                          ava.lang.NullPointerException\nTmqQrH8B8vQa58bZMMae 1647867603 adservice-0 log_adservice-service_application                                                                          at hipstershop.AdService.getAdsByCategory(AdService.java:186)\nU2qQrH8B8vQa58bZMMae 1647867603 adservice-0 log_adservice-service_application                                at io.grpc.PartialForwardingServerCallListener.onHalfClose(PartialForwardingServerCallListener.java:35)\nUGqQrH8B8vQa58bZMMae 1647867603 adservice-0 log_adservice-service_application                                                                      at hipstershop.AdService$AdServiceImpl.getAds(AdService.java:161)\nUWqQrH8B8vQa58bZMMae 1647867603 adservice-0 log_adservice-service_application                                                             at hipstershop.AdServiceGrpc$MethodHandlers.invoke(AdServiceGrpc.java:217)\nUmqQrH8B8vQa58bZMMae 1647867603 adservice-0 log_adservice-service_application                           at io.grpc.stub.ServerCalls$UnaryServerCallHandler$UnaryServerCallListener.onHalfClose(ServerCalls.java:172)\nV2qQrH8B8vQa58bZMMae 1647867603 adservice-0 log_adservice-service_application                                        at io.grpc.internal.ServerCallImpl$ServerStreamListenerImpl.halfClosed(ServerCallImpl.java:331)",
+      "tipo": "tool_result",
+      "tool_call_id": "toolu_01TQ5rn62NFXCERxuiv4ZKoq"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "origine": "llm",
+      "parametri": {
+        "cmdb_id": "node-6",
+        "end_unix": 1647868080,
+        "kpi_name": "system\\.(disk\\.used|cpu\\.(iowait|pct_usage)|io\\.(util|w_await))",
+        "start_unix": 1647867600
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "toolu_01LnCA3i3oR5KAqtRAP8CGGu"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "origine": "llm",
+      "parametri": {
+        "cmdb_id": "node-6",
+        "end_unix": 1647868500,
+        "kpi_name": "system\\.(disk\\.used|cpu\\.(iowait|pct_usage)|io\\.(util|w_await))",
+        "start_unix": 1647868080
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "toolu_01ASyepm8bpW8RoMMKgbZxd9"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "origine": "llm",
+      "parametri": {
+        "cmdb_id": "node-6",
+        "end_unix": 1647869400,
+        "kpi_name": "system\\.(disk\\.used|cpu\\.(iowait|pct_usage)|io\\.(util|w_await))",
+        "start_unix": 1647868500
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "toolu_01MFJVmrDG3dUYRMGm2X59wB"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "origine": "llm",
+      "risposta": "Cloudbed: cloudbed-2\\nIntervallo Unix: 1647867600 - 1647868080\\nNodo: node-6\\nFiltro KPI: system\\.(disk\\.used|cpu\\.(iowait|pct_usage)|io\\.(util|w_await))\\nRecord analizzati: 40\\nGruppi trovati: 5\\nGruppi mostrati: 5\\n\\ncmdb_id             kpi_name  campioni        media       minimo      massimo  primo_timestamp  ultimo_timestamp\n node-6    system.cpu.iowait         8 1.262500e-01 8.000000e-02 2.700000e-01       1647867600        1647868020\n node-6 system.cpu.pct_usage         8 1.070250e+01 7.360000e+00 1.435000e+01       1647867600        1647868020\n node-6     system.disk.used         8 3.650799e+09 3.353905e+09 3.948049e+09       1647867600        1647868020\n node-6       system.io.util         8 6.500000e-01 2.500000e-01 1.050000e+00       1647867600        1647868020\n node-6    system.io.w_await         8 5.150000e-01 3.100000e-01 6.900000e-01       1647867600        1647868020",
+      "tipo": "tool_result",
+      "tool_call_id": "toolu_01LnCA3i3oR5KAqtRAP8CGGu"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "origine": "llm",
+      "risposta": "Cloudbed: cloudbed-2\\nIntervallo Unix: 1647868080 - 1647868500\\nNodo: node-6\\nFiltro KPI: system\\.(disk\\.used|cpu\\.(iowait|pct_usage)|io\\.(util|w_await))\\nRecord analizzati: 35\\nGruppi trovati: 5\\nGruppi mostrati: 5\\n\\ncmdb_id             kpi_name  campioni        media       minimo      massimo  primo_timestamp  ultimo_timestamp\n node-6    system.cpu.iowait         7 6.858571e+00 8.000000e-02 1.305000e+01       1647868080        1647868440\n node-6 system.cpu.pct_usage         7 1.533429e+01 6.760000e+00 2.235000e+01       1647868080        1647868440\n node-6     system.disk.used         7 3.264123e+09 3.005203e+09 3.388427e+09       1647868080        1647868440\n node-6       system.io.util         7 2.885000e+01 2.000000e-01 5.000000e+01       1647868080        1647868440\n node-6    system.io.w_await         7 5.876571e+01 3.200000e-01 1.221400e+02       1647868080        1647868440",
+      "tipo": "tool_result",
+      "tool_call_id": "toolu_01ASyepm8bpW8RoMMKgbZxd9"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "origine": "llm",
+      "risposta": "Cloudbed: cloudbed-2\\nIntervallo Unix: 1647868500 - 1647869400\\nNodo: node-6\\nFiltro KPI: system\\.(disk\\.used|cpu\\.(iowait|pct_usage)|io\\.(util|w_await))\\nRecord analizzati: 75\\nGruppi trovati: 5\\nGruppi mostrati: 5\\n\\ncmdb_id             kpi_name  campioni        media       minimo      massimo  primo_timestamp  ultimo_timestamp\n node-6    system.cpu.iowait        15 1.633330e-01 8.000000e-02 8.000000e-01       1647868500        1647869340\n node-6 system.cpu.pct_usage        15 7.448667e+00 6.570000e+00 9.670000e+00       1647868500        1647869340\n node-6     system.disk.used        15 3.353765e+09 3.353376e+09 3.354142e+09       1647868500        1647869340\n node-6       system.io.util        15 1.806667e+00 4.500000e-01 1.465000e+01       1647868500        1647869340\n node-6    system.io.w_await        15 3.920000e-01 1.900000e-01 5.600000e-01       1647868500        1647869340",
+      "tipo": "tool_result",
+      "tool_call_id": "toolu_01MFJVmrDG3dUYRMGm2X59wB"
+    }
+  ],
+  "variant": "A1_8R_Planning",
+  "variant_scheme": "current",
+  "verification": {
+    "causa_verificata": false,
+    "nota": "Controlli deterministici pre-finalizzazione: nessuna verifica causale garantita.",
+    "piano": [],
+    "risposte_tool_del_planner": 0,
+    "stato_piano": "proposte_non_eseguite",
+    "tool_chiamati_dal_planner": 0,
+    "versione": "pre_finalization_verification_v1"
+  }
+}

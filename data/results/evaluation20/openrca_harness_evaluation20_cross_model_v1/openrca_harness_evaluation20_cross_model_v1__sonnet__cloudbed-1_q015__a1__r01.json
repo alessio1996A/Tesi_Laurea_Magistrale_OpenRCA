@@ -1,0 +1,94 @@
+{
+  "case_id": "cloudbed-1_q015",
+  "cloudbed": "cloudbed-1",
+  "error": null,
+  "evaluation20_provenance": {
+    "git_commit": "e4845e7fe9a399e10dd2db6f320dfeaeeddf3379",
+    "model_key": "sonnet",
+    "model_name": "claude-sonnet-5-5",
+    "plan_sha256": "d390d7acd3db6931c48a64bcd35757ebadf7a7dbdb12b718c1154b45e8757342",
+    "provider": "anthropic",
+    "provider_max_retries": 0,
+    "provider_versions": {
+      "anthropic": "2.6.0",
+      "langchain-anthropic": "1.7.7",
+      "langchain-core": "1.7.1",
+      "langgraph": "1.2.18"
+    },
+    "run_id": "openrca_harness_evaluation20_cross_model_v1__sonnet__cloudbed-1_q015__a1__r01"
+  },
+  "evidence_sha256": "51c574001c1a5a5bdbc61541ca57d78608b4b9794c9c08d39cc3847febd324df",
+  "historical_variant": "A1_V2",
+  "json_status": "valid_json",
+  "max_tool_rounds": 6,
+  "metrics": {
+    "duration_seconds": 6.691,
+    "end_to_end_seconds": 18.998,
+    "input_tokens": 14052,
+    "llm_calls": 2,
+    "output_tokens": 655,
+    "preprocessing_seconds": 12.25,
+    "token_usage_complete": true,
+    "tool_calls": 2,
+    "tool_rounds": 1,
+    "total_tokens": 14707
+  },
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "output_contract_mode": "v2_enforce",
+  "output_contract_v2": {
+    "chronological_order": null,
+    "contract": "openrca_v2_task_aware_v1",
+    "diagnosed_faults": 1,
+    "error": null,
+    "expected_faults": 1,
+    "extra_fields": [
+      "root cause component",
+      "root cause reason"
+    ],
+    "required_fields": [
+      "root cause occurrence datetime"
+    ],
+    "task_index": "task_1",
+    "temporal_outliers": [],
+    "timestamp_in_window": true,
+    "valid": true
+  },
+  "prediction": "{\"1\": {\"root cause occurrence datetime\": \"2022-03-20 17:41:00\", \"root cause component\": \"node-5\", \"root cause reason\": \"node disk I/O stress on node-5 (high io await/util with elevated iowait and system CPU)\"}}",
+  "query_index": 15,
+  "raw_response": "{\"1\": {\"root cause occurrence datetime\": \"2022-03-20 17:41:00\", \"root cause component\": \"node-5\", \"root cause reason\": \"node disk I/O stress on node-5 (high io await/util with elevated iowait and system CPU)\"}}",
+  "system_prompt_sha256": "a4881d163ec88c3d34dd5cae39383987d3a13884dabeb9d6e3c0177c0255dc6b",
+  "task_index": "task_1",
+  "tool_trajectory": [
+    {
+      "nome": "tool_get_node_metrics",
+      "parametri": {
+        "cmdb_id": "node-5",
+        "end_unix": 1647770400,
+        "kpi_name": "system\\.io\\..*|system\\.cpu\\.(iowait|system|user)|system\\.disk.*",
+        "start_unix": 1647768600
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "parametri": {
+        "end_unix": 1647770400,
+        "start_unix": 1647768600
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "risposta": "Cloudbed: cloudbed-1\\nIntervallo Unix: 1647768600 - 1647770400\\nNodo: node-5\\nFiltro KPI: system\\.io\\..*|system\\.cpu\\.(iowait|system|user)|system\\.disk.*\\nRecord analizzati: 510\\nGruppi trovati: 17\\nGruppi mostrati: 17\\n\\ncmdb_id              kpi_name  campioni        media       minimo      massimo  primo_timestamp  ultimo_timestamp\n node-5     system.cpu.iowait        30 7.370000e-01 0.000000e+00 4.540000e+00       1647768600        1647770340\n node-5     system.cpu.system        30 3.056333e+00 2.450000e+00 5.200000e+00       1647768600        1647770340\n node-5       system.cpu.user        30 4.537667e+00 3.400000e+00 6.670000e+00       1647768600        1647770340\n node-5      system.disk.free        30 3.925903e+09 3.923671e+09 3.927358e+09       1647768600        1647770340\n node-5 system.disk.pct_usage        30 6.914633e+01 6.909000e+01 6.953000e+01       1647768600        1647770340\n node-5  system.disk.readonly        30 0.000000e+00 0.000000e+00 0.000000e+00       1647768600        1647770340\n node-5     system.disk.total        30 1.854945e+10 1.854945e+10 1.854945e+10       1647768600        1647770340\n node-5      system.disk.used        30 1.461510e+10 1.461364e+10 1.461733e+10       1647768600        1647770340\n node-5    system.io.avg_q_sz        30 5.167667e+00 0.000000e+00 3.594000e+01       1647768600        1647770340\n node-5       system.io.await        30 8.955000e+00 0.000000e+00 6.486000e+01       1647768600        1647770340\n node-5     system.io.r_await        30 4.323330e-01 0.000000e+00 2.920000e+00       1647768600        1647770340\n node-5         system.io.r_s        30 1.750000e+00 0.000000e+00 1.150000e+01       1647768600        1647770340\n node-5       system.io.rkb_s        30 2.573333e+01 0.000000e+00 1.840000e+02       1647768600        1647770340\n node-5       system.io.svctm        30 3.166670e-01 0.000000e+00 1.500000e+00       1647768600        1647770340\n node-5        system.io.util        30 6.610000e+00 0.000000e+00 4.110000e+01       1647768600        1647770340\n node-5     system.io.w_await        30 9.045000e+00 0.000000e+00 6.561000e+01       1647768600        1647770340\n node-5         system.io.w_s        30 5.653333e+01 0.000000e+00 3.850000e+02       1647768600        1647770340",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "risposta": "Intervallo Unix: 1647768600 - 1647770400\nServizi trovati: 11\nServizi mostrati: 11\n\n                   service  campioni  rr_media  sr_media  mrt_media   mrt_max\n            adservice-grpc        30     100.0     100.0   2.543356  2.628039\n            adservice-http        30     100.0     100.0   8.724722  8.912500\n          cartservice-grpc        30     100.0     100.0   1.114870  1.160998\n      checkoutservice-grpc        30     100.0     100.0  54.281069 79.083333\n      currencyservice-grpc        30     100.0     100.0   0.508652  0.610646\n         emailservice-grpc        30     100.0     100.0   1.237341  5.011538\n             frontend-http        30     100.0     100.0  48.272836 51.241215\n       paymentservice-grpc        30     100.0     100.0   1.081643  1.976190\nproductcatalogservice-grpc        30     100.0     100.0   4.240167  4.567457\nrecommendationservice-grpc        30     100.0     100.0   3.399118  3.494822\n      shippingservice-grpc        30     100.0     100.0   0.020422  0.055814",
+      "tipo": "tool_result"
+    }
+  ],
+  "variant": "A1",
+  "variant_scheme": "current"
+}

@@ -1,0 +1,95 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-2_q026",
+  "claim_sha256": "f3f626521aa78b0bbd0614eb3646a8d06dffe48574d42720dddb2c6c7ac99870",
+  "elapsed_seconds": 7.513,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T12:22:03Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Tentative, unverified: disk write I/O saturation or contention at the storage level. The probe points to node-5, but node-6 shows a similar or higher write-rate profile, so a shared backend cause is also possible.\",\"rule_name\":null,\"scope\":null,\"evidence_ids\":[\"E001\",\"E002\",\"E003\",\"E004\",\"E005\",\"E006\",\"E007\",\"E008\",\"E009\",\"E010\",\"E011\",\"E012\",\"E013\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"No baseline or reference period is available, so it cannot be shown that the write-rate or await values are abnormal rather than typical.\",\"Units are not verified (units_verified is false for every observation), so magnitudes of system.io.w_s and system.io.await cannot be interpreted or turned into thresholds.\",\"node-6 shows a comparable or higher system.io.w_s profile (E006, E012), so the signal does not isolate node-5 as the faulty node.\",\"The incident onset is not localized in time. The 30-sample means over the 1800-second window cannot establish when the failure began.\",\"Service, container, trace and error-log evidence does not corroborate a fault chain (E004, E008, E009, E010 returned no data), so a service-level impact cannot be linked to the I/O signal.\",\"The cause probe is self-reported, unverified, and low-confidence, and it is not ground truth.\"],\"counterexamples\":[\"Both node-5 and node-6 show elevated write rates and await over the same window, which is consistent with a normal or batch write workload or a cluster-wide backend issue rather than a node-5 fault.\",\"node-5 system.io.w_s is elevated only in a short sub-window (E011) and not sustained across the window, so the elevation may be transient and not the failure.\",\"node-6 system.io.await is low on average (E006), so await alone does not separate a node-5 fault from normal write activity.\",\"CPU iowait on node-5 is low on average (E001, E005), so iowait does not establish saturation.\",\"No trace evidence (E010) and no error-keyword logs (E009) were found, so the I/O pattern is not shown to produce a user-visible failure.\"],\"limitations\":[\"There is only one 30-minute window (1647784800 to 1647786600) and no baseline window for comparison.\",\"Several observations are truncated in the middle (E001, E002, E003, E007), so some KPIs and log entries were not visible.\",\"Units are unverified throughout, so no numeric threshold can be defended from this bundle.\",\"The bundle does not establish the root-cause datetime requested by the original instruction. It addresses only a possible fault type.\",\"Only sampled KPIs were queried. Other disk, network and application KPIs were not checked for node-5 or node-6 in isolation.\",\"The model's cause probe was labelled unverified and low-confidence, and its node-5 attribution is not supported over node-6 by the evidence.\",\"A deterministic rule would need a baseline window, verified units, and a discriminating comparison between node-5 and node-6 before it could be drafted.\"],\"pseudocode\":null}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "a1c533a96e64f2cf62f0d5a424f62c4bef26dc9142f0ac41875a80ec32d83e80",
+    "text_sha256": "a1c533a96e64f2cf62f0d5a424f62c4bef26dc9142f0ac41875a80ec32d83e80",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1_8R",
+  "logical_model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "package_sha256": "0d8dae2675c5fdd8e2f627c2eb8fd825740155431b34c72419cef3ff74e9dc74",
+    "parents": [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:haiku:A1_8R:C",
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:haiku:A1_8R:D"
+    ],
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 7.436639,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 9005,
+            "output_token_details": {
+              "reasoning": 458
+            },
+            "output_tokens": 1494,
+            "total_tokens": 10499
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "system_prompt_sha256": "0935e2b7232715b623bb174f0a059387659f8d9bc7939804c8a372d8aa27ba71"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Tentative, unverified: disk write I/O saturation or contention at the storage level. The probe points to node-5, but node-6 shows a similar or higher write-rate profile, so a shared backend cause is also possible.\",\"rule_name\":null,\"scope\":null,\"evidence_ids\":[\"E001\",\"E002\",\"E003\",\"E004\",\"E005\",\"E006\",\"E007\",\"E008\",\"E009\",\"E010\",\"E011\",\"E012\",\"E013\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"No baseline or reference period is available, so it cannot be shown that the write-rate or await values are abnormal rather than typical.\",\"Units are not verified (units_verified is false for every observation), so magnitudes of system.io.w_s and system.io.await cannot be interpreted or turned into thresholds.\",\"node-6 shows a comparable or higher system.io.w_s profile (E006, E012), so the signal does not isolate node-5 as the faulty node.\",\"The incident onset is not localized in time. The 30-sample means over the 1800-second window cannot establish when the failure began.\",\"Service, container, trace and error-log evidence does not corroborate a fault chain (E004, E008, E009, E010 returned no data), so a service-level impact cannot be linked to the I/O signal.\",\"The cause probe is self-reported, unverified, and low-confidence, and it is not ground truth.\"],\"counterexamples\":[\"Both node-5 and node-6 show elevated write rates and await over the same window, which is consistent with a normal or batch write workload or a cluster-wide backend issue rather than a node-5 fault.\",\"node-5 system.io.w_s is elevated only in a short sub-window (E011) and not sustained across the window, so the elevation may be transient and not the failure.\",\"node-6 system.io.await is low on average (E006), so await alone does not separate a node-5 fault from normal write activity.\",\"CPU iowait on node-5 is low on average (E001, E005), so iowait does not establish saturation.\",\"No trace evidence (E010) and no error-keyword logs (E009) were found, so the I/O pattern is not shown to produce a user-visible failure.\"],\"limitations\":[\"There is only one 30-minute window (1647784800 to 1647786600) and no baseline window for comparison.\",\"Several observations are truncated in the middle (E001, E002, E003, E007), so some KPIs and log entries were not visible.\",\"Units are unverified throughout, so no numeric threshold can be defended from this bundle.\",\"The bundle does not establish the root-cause datetime requested by the original instruction. It addresses only a possible fault type.\",\"Only sampled KPIs were queried. Other disk, network and application KPIs were not checked for node-5 or node-6 in isolation.\",\"The model's cause probe was labelled unverified and low-confidence, and its node-5 attribution is not supported over node-6 by the evidence.\",\"A deterministic rule would need a baseline window, verified units, and a discriminating comparison between node-5 and node-6 before it could be drafted.\"],\"pseudocode\":null}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 9005,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 1494,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:haiku:A1_8R:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "2e0b7c39203b6893ba556847e970888363812cc6fb982a6f98e674778a9e592c",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:haiku:A1_8R:K",
+  "started_at_utc": "2026-11-16T12:21:56Z",
+  "status": "RECORDED_COMPLETE"
+}

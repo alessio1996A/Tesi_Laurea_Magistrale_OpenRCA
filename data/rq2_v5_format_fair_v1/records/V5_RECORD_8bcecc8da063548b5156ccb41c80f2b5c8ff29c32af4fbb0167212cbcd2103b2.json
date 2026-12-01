@@ -1,0 +1,95 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-2_q026",
+  "claim_sha256": "1716d0cd04b5db18fdbe044741653718d665579aaa9a24e5266b3818bd522473",
+  "elapsed_seconds": 8.501,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T12:14:42Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Possible container CPU throttling on recommendationservice-0 (node-5), unconfirmed\",\"rule_name\":null,\"scope\":\"recommendationservice-0 container on node-5 (cloudbed-2); not generalizable from this evidence\",\"evidence_ids\":[\"E003\",\"E004\",\"E005\",\"E006\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Only aggregate statistics (mean/min/max/first/last) are available and no per-timestamp series exists to establish onset or duration.\",\"No fault-free baseline exists for container_cpu_cfs_throttled_periods or container_cpu_cfs_throttled_seconds, so any threshold would be invented.\",\"Units and counter semantics (cumulative vs. per-interval) are unverified; throttled_seconds has max about 13 but last value 0, which suggests a reset or non-cumulative behavior that is unresolved.\",\"The CPU limit configuration of the container is unknown, so throttling cannot be separated from a normal tight limit.\"],\"counterexamples\":[\"If throttled_periods and throttled_seconds are similarly elevated in healthy windows or on healthy sibling pods, the signal is not fault-specific.\",\"If node-5 CPU stays low (max 19.06 in E004/E006) while a real fault is injected elsewhere (e.g., disk I/O, another service), a throttling rule would give a false positive.\",\"If the throttling spike (max at 1647786300 for periods, 1647786480 for seconds) falls outside the actual fault onset, the rule would mislocate the root-cause time.\"],\"limitations\":[\"E003 and E005 are truncated in the middle, so memory, network and other KPIs were not seen.\",\"E001 and E002 returned no data, so there is no service-level or cpu KPI corroboration.\",\"No traces or logs were examined, and the model's cause probe is unverified and low confidence.\",\"Unix timestamps were not converted or checked against the 22:00-22:30 window, so the root-cause datetime is not established.\",\"Node iowait (max 10.17) and io.w_s (max 301.5) are an unexcluded alternative; no baseline exists to judge them.\",\"Observed throttling is a single spike inside summary statistics, which is not enough to define a deterministic threshold, window or aggregation.\"],\"pseudocode\":null}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "0f4bb7efdcc0e653c37af8b32fd3bebd8f2e024a40982283c3a75daa39c554f5",
+    "text_sha256": "0f4bb7efdcc0e653c37af8b32fd3bebd8f2e024a40982283c3a75daa39c554f5",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1_8R_Planning",
+  "logical_model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "package_sha256": "0d0808b02e788207d63a766fa9e61c26cddf2fb1942cf3b54a4cfc7fe93e769c",
+    "parents": [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:sonnet:A1_8R_Planning:C",
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:sonnet:A1_8R_Planning:D"
+    ],
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 8.427666,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 5423,
+            "output_token_details": {
+              "reasoning": 258
+            },
+            "output_tokens": 1068,
+            "total_tokens": 6491
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "system_prompt_sha256": "0935e2b7232715b623bb174f0a059387659f8d9bc7939804c8a372d8aa27ba71"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"Possible container CPU throttling on recommendationservice-0 (node-5), unconfirmed\",\"rule_name\":null,\"scope\":\"recommendationservice-0 container on node-5 (cloudbed-2); not generalizable from this evidence\",\"evidence_ids\":[\"E003\",\"E004\",\"E005\",\"E006\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Only aggregate statistics (mean/min/max/first/last) are available and no per-timestamp series exists to establish onset or duration.\",\"No fault-free baseline exists for container_cpu_cfs_throttled_periods or container_cpu_cfs_throttled_seconds, so any threshold would be invented.\",\"Units and counter semantics (cumulative vs. per-interval) are unverified; throttled_seconds has max about 13 but last value 0, which suggests a reset or non-cumulative behavior that is unresolved.\",\"The CPU limit configuration of the container is unknown, so throttling cannot be separated from a normal tight limit.\"],\"counterexamples\":[\"If throttled_periods and throttled_seconds are similarly elevated in healthy windows or on healthy sibling pods, the signal is not fault-specific.\",\"If node-5 CPU stays low (max 19.06 in E004/E006) while a real fault is injected elsewhere (e.g., disk I/O, another service), a throttling rule would give a false positive.\",\"If the throttling spike (max at 1647786300 for periods, 1647786480 for seconds) falls outside the actual fault onset, the rule would mislocate the root-cause time.\"],\"limitations\":[\"E003 and E005 are truncated in the middle, so memory, network and other KPIs were not seen.\",\"E001 and E002 returned no data, so there is no service-level or cpu KPI corroboration.\",\"No traces or logs were examined, and the model's cause probe is unverified and low confidence.\",\"Unix timestamps were not converted or checked against the 22:00-22:30 window, so the root-cause datetime is not established.\",\"Node iowait (max 10.17) and io.w_s (max 301.5) are an unexcluded alternative; no baseline exists to judge them.\",\"Observed throttling is a single spike inside summary statistics, which is not enough to define a deterministic threshold, window or aggregation.\"],\"pseudocode\":null}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 5423,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 1068,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:sonnet:A1_8R_Planning:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "8450f4af81e4b34dba6a69ad4701005cd850f5e222bd0426f21d1e1c7f3a0c03",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:sonnet:A1_8R_Planning:K",
+  "started_at_utc": "2026-11-16T12:14:33Z",
+  "status": "RECORDED_COMPLETE"
+}

@@ -1,0 +1,94 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-1_q050",
+  "claim_sha256": "b3fc1e16ea4d4eeb92d96fc10d16f8a36c0fac096c7666a1293f0f1666870f79",
+  "elapsed_seconds": 5.98,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T11:57:24Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_cause_probe_v0\",\"decision\":\"abstain\",\"predicted_fault_type\":null,\"predicted_component\":null,\"confidence\":\"low\",\"evidence_ids\":[\"E001\",\"E002\",\"E003\",\"E005\",\"E007\"],\"alternatives\":[\"Latency in the frontend-to-productcatalogservice path (E005) caused by a dependency or network issue outside the observed components\",\"A transient node-6 CPU saturation event (E001 max pct_usage about 76) that is not corroborated by container-level throttling or error signals\",\"A workload or traffic surge affecting frontend and productcatalogservice pods, with no fault in the resource metrics\",\"Measurement or sampling artifact, since the observations are truncated and units are unverified\"],\"limitations\":[\"Trace evidence (E005) shows slow GetProduct spans of roughly 1.0 to 1.5 seconds across frontend-0 and productcatalogservice-0/1/2, but it does not show which hop or resource is responsible.\",\"Node-6 metrics (E001) show only a brief CPU peak with no sustained saturation, and disk and memory look stable, so no resource fault is clearly established.\",\"The currencyservice-0 container metrics (E002) show no throttling or memory anomaly, so they do not support that component as the cause.\",\"Logs for node-6 (E003) and productcatalogservice-0 (E007) returned no service log entries, so there is no error-level corroboration.\",\"Several observations were truncated in the middle (E001, E002, E006), so some KPIs were not inspected.\",\"Units were not verified for any observation, and the bundle does not establish a fault class or a time-aligned causal link.\",\"Failure window is 10:00 to 10:30 but the observations cover 1647828000 to 1647829800; alignment is plausible but not confirmed against the reported failure.\",\"No direct evidence links a specific component to the failure, so a technical fault type cannot be supported without further data.\"]}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "6f2caab451a2d45fd8c80898eab025688b8a79f00dd3f6f546ed19853d8ddba0",
+    "text_sha256": "6f2caab451a2d45fd8c80898eab025688b8a79f00dd3f6f546ed19853d8ddba0",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1",
+  "logical_model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "package_sha256": "08117bc4b27b47bf349f7f3511a95c80683360886a74df61cf2c6a749525ef0e",
+    "parents": [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:haiku:A1:D"
+    ],
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 5.9011,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 7525,
+            "output_token_details": {
+              "reasoning": 466
+            },
+            "output_tokens": 1101,
+            "total_tokens": 8626
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "system_prompt_sha256": "81a5800500b3fafc23af4b7643e79a3d206c3ca6c80f6924514001ec85dc2a42"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_cause_probe_v0\",\"decision\":\"abstain\",\"predicted_fault_type\":null,\"predicted_component\":null,\"confidence\":\"low\",\"evidence_ids\":[\"E001\",\"E002\",\"E003\",\"E005\",\"E007\"],\"alternatives\":[\"Latency in the frontend-to-productcatalogservice path (E005) caused by a dependency or network issue outside the observed components\",\"A transient node-6 CPU saturation event (E001 max pct_usage about 76) that is not corroborated by container-level throttling or error signals\",\"A workload or traffic surge affecting frontend and productcatalogservice pods, with no fault in the resource metrics\",\"Measurement or sampling artifact, since the observations are truncated and units are unverified\"],\"limitations\":[\"Trace evidence (E005) shows slow GetProduct spans of roughly 1.0 to 1.5 seconds across frontend-0 and productcatalogservice-0/1/2, but it does not show which hop or resource is responsible.\",\"Node-6 metrics (E001) show only a brief CPU peak with no sustained saturation, and disk and memory look stable, so no resource fault is clearly established.\",\"The currencyservice-0 container metrics (E002) show no throttling or memory anomaly, so they do not support that component as the cause.\",\"Logs for node-6 (E003) and productcatalogservice-0 (E007) returned no service log entries, so there is no error-level corroboration.\",\"Several observations were truncated in the middle (E001, E002, E006), so some KPIs were not inspected.\",\"Units were not verified for any observation, and the bundle does not establish a fault class or a time-aligned causal link.\",\"Failure window is 10:00 to 10:30 but the observations cover 1647828000 to 1647829800; alignment is plausible but not confirmed against the reported failure.\",\"No direct evidence links a specific component to the failure, so a technical fault type cannot be supported without further data.\"]}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 7525,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 1101,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:haiku:A1:C",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "cca4936031a6aa671c438b974dc06e01f03c34df88a0bde3069397ddacea912f",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "C",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:haiku:A1:C",
+  "started_at_utc": "2026-11-16T11:57:18Z",
+  "status": "RECORDED_COMPLETE"
+}

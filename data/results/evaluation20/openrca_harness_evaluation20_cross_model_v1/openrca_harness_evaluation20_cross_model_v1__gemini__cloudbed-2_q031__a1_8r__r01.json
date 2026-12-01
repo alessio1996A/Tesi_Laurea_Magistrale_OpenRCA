@@ -1,0 +1,62 @@
+{
+  "case_id": "cloudbed-2_q031",
+  "cloudbed": "cloudbed-2",
+  "error": null,
+  "evaluation20_provenance": {
+    "git_commit": "e4845e7fe9a399e10dd2db6f320dfeaeeddf3379",
+    "model_key": "gemini",
+    "model_name": "gemini-3.5-flash-lite",
+    "plan_sha256": "d390d7acd3db6931c48a64bcd35757ebadf7a7dbdb12b718c1154b45e8757342",
+    "provider": "google",
+    "provider_max_retries": 0,
+    "provider_versions": {
+      "google-genai": "2.34.0",
+      "langchain-core": "1.7.1",
+      "langchain-google-genai": "4.4.2",
+      "langgraph": "1.2.18"
+    },
+    "run_id": "openrca_harness_evaluation20_cross_model_v1__gemini__cloudbed-2_q031__a1_8r__r01"
+  },
+  "evidence_sha256": "40ecc9909d4d45d45b1e499d03311296bd3b5f1fad7cd88109c7e06b0be6e0f9",
+  "historical_variant": "A1",
+  "json_status": "valid_json",
+  "max_tool_rounds": 6,
+  "metrics": {
+    "duration_seconds": 6.945,
+    "end_to_end_seconds": 14.783,
+    "input_tokens": 7895,
+    "llm_calls": 1,
+    "output_tokens": 43,
+    "preprocessing_seconds": 7.795,
+    "token_usage_complete": true,
+    "tool_calls": 0,
+    "tool_rounds": 0,
+    "total_tokens": 7938
+  },
+  "model": "gemini-3.5-flash-lite",
+  "model_provider": "google",
+  "output_contract_mode": "v2_enforce",
+  "output_contract_v2": {
+    "chronological_order": null,
+    "contract": "openrca_v2_task_aware_v1",
+    "diagnosed_faults": 2,
+    "error": null,
+    "expected_faults": 2,
+    "extra_fields": [],
+    "required_fields": [
+      "root cause component"
+    ],
+    "task_index": "task_3",
+    "temporal_outliers": [],
+    "timestamp_in_window": null,
+    "valid": true
+  },
+  "prediction": "{\"1\": {\"root cause component\": \"frontend\"}, \"2\": {\"root cause component\": \"node-5\"}}",
+  "query_index": 31,
+  "raw_response": "{\n  \"1\": {\n    \"root cause component\": \"frontend\"\n  },\n  \"2\": {\n    \"root cause component\": \"node-5\"\n  }\n}",
+  "system_prompt_sha256": "b6a803edafe328fa63f12177343c30cf3d30034a32a3592f4b635d84556556a0",
+  "task_index": "task_3",
+  "tool_trajectory": [],
+  "variant": "A1_8R",
+  "variant_scheme": "current"
+}

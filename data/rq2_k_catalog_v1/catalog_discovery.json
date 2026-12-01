@@ -1,0 +1,4876 @@
+{
+ "aggregate": {
+  "container": {
+   "container_cpu_cfs_periods": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 2,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_cpu_cfs_throttled_periods": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 2,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_cpu_cfs_throttled_seconds": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 2,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_cpu_load_average_10s": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 2,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_cpu_system_seconds": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 2,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_cpu_usage_seconds": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 2,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_cpu_user_seconds": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 2,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_file_descriptors": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 2,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_fs_inodes./dev/vda1": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 2,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_fs_inodes_free./dev/vda1": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 2,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_fs_io_current./dev/vda1": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 2,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_fs_io_time_seconds./dev/vda1": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 2,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_fs_io_time_weighted_seconds./dev/vda1": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 2,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_fs_limit_MB./dev/vda1": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 2,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_fs_read_seconds./dev/vda1": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 2,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_fs_reads./dev/vda": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 3,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_fs_reads./dev/vda1": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 2,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_fs_reads_MB./dev/vda": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 3,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_fs_reads_merged./dev/vda1": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 2,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_fs_sector_reads./dev/vda1": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 2,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_fs_sector_writes./dev/vda1": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 2,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_fs_usage_MB./dev/vda1": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 2,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_fs_write_seconds./dev/vda1": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 2,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_fs_writes./dev/vda": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 3,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_fs_writes./dev/vda1": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 2,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_fs_writes_MB./dev/vda": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 3,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_fs_writes_merged./dev/vda1": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 2,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_last_seen": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 2,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_memory_cache": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 2,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_memory_failcnt": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 2,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_memory_failures.container.pgfault": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 2,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_memory_failures.container.pgmajfault": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 2,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_memory_failures.hierarchy.pgfault": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 2,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_memory_failures.hierarchy.pgmajfault": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 2,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_memory_mapped_file": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 2,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_memory_max_usage_MB": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 2,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_memory_rss": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 2,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_memory_swap": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 2,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_memory_usage_MB": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 2,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_memory_working_set_MB": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 2,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_network_receive_MB.eth0": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_network_receive_errors.eth0": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_network_receive_packets.eth0": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_network_receive_packets_dropped.eth0": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_network_transmit_MB.eth0": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_network_transmit_errors.eth0": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_network_transmit_packets.eth0": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_network_transmit_packets_dropped.eth0": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_sockets": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 2,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_spec_cpu_period": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 2,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_spec_cpu_quota": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 2,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_spec_cpu_shares": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 2,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_spec_memory_limit_MB": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 2,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_spec_memory_reservation_limit_MB": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 2,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_spec_memory_swap_limit_MB": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 2,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_start_time_seconds": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 2,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_tasks_state.iowaiting": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 2,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_tasks_state.running": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 2,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_tasks_state.sleeping": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 2,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_tasks_state.stopped": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 2,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_tasks_state.uninterruptible": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 2,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_threads": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 2,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_threads_max": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 2,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "container_ulimits_soft.max_open_files": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 2,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   }
+  },
+  "node": {
+   "ping.can_connect": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 4,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "system.cpu.iowait": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "system.cpu.pct_usage": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "system.cpu.system": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "system.cpu.user": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "system.disk.free": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 0.7333333333333333,
+    "step_seconds": 60.0
+   },
+   "system.disk.pct_usage": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 0.7333333333333333,
+    "step_seconds": 60.0
+   },
+   "system.disk.readonly": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 0.7333333333333333,
+    "step_seconds": 60.0
+   },
+   "system.disk.total": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 0.7333333333333333,
+    "step_seconds": 60.0
+   },
+   "system.disk.used": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 0.7333333333333333,
+    "step_seconds": 60.0
+   },
+   "system.fs.inodes.free": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 0.7333333333333333,
+    "step_seconds": 60.0
+   },
+   "system.fs.inodes.in_use": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 0.7333333333333333,
+    "step_seconds": 60.0
+   },
+   "system.fs.inodes.total": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 0.7333333333333333,
+    "step_seconds": 60.0
+   },
+   "system.fs.inodes.used": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 0.7333333333333333,
+    "step_seconds": 60.0
+   },
+   "system.io.avg_q_sz": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "system.io.await": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "system.io.r_await": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "system.io.r_s": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "system.io.rkb_s": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "system.io.svctm": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "system.io.util": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "system.io.w_await": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "system.io.w_s": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "system.load.1": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "system.load.15": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "system.load.5": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "system.mem.free": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "system.mem.pct_usage": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "system.mem.real.pct_useage": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "system.mem.real.used": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 1.0,
+    "step_seconds": 300.0
+   },
+   "system.mem.total": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "system.mem.usable": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 1.0,
+    "step_seconds": 300.0
+   },
+   "system.mem.used": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "system.net.bytes_rcvd": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "system.net.bytes_sent": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "system.net.packets_in.count": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "system.net.packets_in.error": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "system.net.packets_out.count": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "system.net.packets_out.error": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "system.net.tcp.in_segs": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "system.net.tcp.out_segs": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "system.net.tcp.retrans_segs": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "system.net.udp.in_datagrams": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "system.net.udp.in_errors": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "system.net.udp.out_datagrams": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "system.net.udp.rcv_buf_errors": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "system.net.udp.snd_buf_errors": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "system.os.nofile.current": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "system.os.nofile.max": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "system.os.nofile.used_pct": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "system.process.zombie.num": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "system.swap.free": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "system.swap.si": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "system.swap.so": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "system.swap.total": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "system.swap.used": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "system.swap.used_pct": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "system.tcp.retrans_pct": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   },
+   "system.udp.connect.num": {
+    "cases": [
+     "cloudbed-1_q032",
+     "cloudbed-1_q050",
+     "cloudbed-2_q026",
+     "cloudbed-2_q045"
+    ],
+    "cloudbeds": [
+     "cloudbed-1",
+     "cloudbed-2"
+    ],
+    "components_missing_max": 0,
+    "coverage_min": 1.0,
+    "step_seconds": 60.0
+   }
+  }
+ },
+ "cases": [
+  "cloudbed-1_q032",
+  "cloudbed-1_q050",
+  "cloudbed-2_q026",
+  "cloudbed-2_q045"
+ ],
+ "code_commit": "5bc11bf68344b916dc1c6d41bf5d173cca37fdf5",
+ "median_step_seconds_by_level": {
+  "container": 60.0,
+  "node": 60.0
+ },
+ "per_case": {
+  "cloudbed-1_q032": {
+   "cloudbed": "cloudbed-1",
+   "components_total": {
+    "container": 42,
+    "node": 6
+   },
+   "levels": {
+    "container": {
+     "container_cpu_cfs_periods": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_cpu_cfs_throttled_periods": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_cpu_cfs_throttled_seconds": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_cpu_load_average_10s": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_cpu_system_seconds": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_cpu_usage_seconds": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_cpu_user_seconds": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_file_descriptors": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_inodes./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_inodes_free./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_io_current./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_io_time_seconds./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_io_time_weighted_seconds./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_limit_MB./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_read_seconds./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_reads./dev/vda": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_reads./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_reads_MB./dev/vda": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_reads_merged./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_sector_reads./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_sector_writes./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_usage_MB./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_write_seconds./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_writes./dev/vda": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_writes./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_writes_MB./dev/vda": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_writes_merged./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_last_seen": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_memory_cache": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_memory_failcnt": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_memory_failures.container.pgfault": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_memory_failures.container.pgmajfault": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_memory_failures.hierarchy.pgfault": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_memory_failures.hierarchy.pgmajfault": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_memory_mapped_file": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_memory_max_usage_MB": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_memory_rss": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_memory_swap": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_memory_usage_MB": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_memory_working_set_MB": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_network_receive_MB.eth0": {
+      "components": 42,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_network_receive_errors.eth0": {
+      "components": 42,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_network_receive_packets.eth0": {
+      "components": 42,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_network_receive_packets_dropped.eth0": {
+      "components": 42,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_network_transmit_MB.eth0": {
+      "components": 42,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_network_transmit_errors.eth0": {
+      "components": 42,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_network_transmit_packets.eth0": {
+      "components": 42,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_network_transmit_packets_dropped.eth0": {
+      "components": 42,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_sockets": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_spec_cpu_period": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_spec_cpu_quota": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_spec_cpu_shares": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_spec_memory_limit_MB": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_spec_memory_reservation_limit_MB": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_spec_memory_swap_limit_MB": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_start_time_seconds": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_tasks_state.iowaiting": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_tasks_state.running": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_tasks_state.sleeping": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_tasks_state.stopped": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_tasks_state.uninterruptible": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_threads": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_threads_max": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_ulimits_soft.max_open_files": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     }
+    },
+    "node": {
+     "ping.can_connect": {
+      "components": 3,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.cpu.iowait": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.cpu.pct_usage": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.cpu.system": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.cpu.user": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.disk.free": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 0.7333333333333333,
+      "step_seconds": 60.0
+     },
+     "system.disk.pct_usage": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 0.7333333333333333,
+      "step_seconds": 60.0
+     },
+     "system.disk.readonly": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 0.7333333333333333,
+      "step_seconds": 60.0
+     },
+     "system.disk.total": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 0.7333333333333333,
+      "step_seconds": 60.0
+     },
+     "system.disk.used": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 0.7333333333333333,
+      "step_seconds": 60.0
+     },
+     "system.fs.inodes.free": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 0.7333333333333333,
+      "step_seconds": 60.0
+     },
+     "system.fs.inodes.in_use": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 0.7333333333333333,
+      "step_seconds": 60.0
+     },
+     "system.fs.inodes.total": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 0.7333333333333333,
+      "step_seconds": 60.0
+     },
+     "system.fs.inodes.used": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 0.7333333333333333,
+      "step_seconds": 60.0
+     },
+     "system.io.avg_q_sz": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.io.await": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.io.r_await": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.io.r_s": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.io.rkb_s": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.io.svctm": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.io.util": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.io.w_await": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.io.w_s": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.load.1": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.load.15": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.load.5": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.mem.free": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.mem.pct_usage": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.mem.real.pct_useage": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.mem.real.used": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 300.0
+     },
+     "system.mem.total": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.mem.usable": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 300.0
+     },
+     "system.mem.used": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.net.bytes_rcvd": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.net.bytes_sent": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.net.packets_in.count": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.net.packets_in.error": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.net.packets_out.count": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.net.packets_out.error": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.net.tcp.in_segs": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.net.tcp.out_segs": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.net.tcp.retrans_segs": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.net.udp.in_datagrams": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.net.udp.in_errors": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.net.udp.out_datagrams": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.net.udp.rcv_buf_errors": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.net.udp.snd_buf_errors": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.os.nofile.current": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.os.nofile.max": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.os.nofile.used_pct": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.process.zombie.num": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.swap.free": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.swap.si": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.swap.so": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.swap.total": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.swap.used": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.swap.used_pct": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.tcp.retrans_pct": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.udp.connect.num": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     }
+    }
+   },
+   "window_seconds": 1800
+  },
+  "cloudbed-1_q050": {
+   "cloudbed": "cloudbed-1",
+   "components_total": {
+    "container": 42,
+    "node": 6
+   },
+   "levels": {
+    "container": {
+     "container_cpu_cfs_periods": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_cpu_cfs_throttled_periods": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_cpu_cfs_throttled_seconds": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_cpu_load_average_10s": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_cpu_system_seconds": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_cpu_usage_seconds": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_cpu_user_seconds": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_file_descriptors": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_inodes./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_inodes_free./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_io_current./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_io_time_seconds./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_io_time_weighted_seconds./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_limit_MB./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_read_seconds./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_reads./dev/vda": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_reads./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_reads_MB./dev/vda": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_reads_merged./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_sector_reads./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_sector_writes./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_usage_MB./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_write_seconds./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_writes./dev/vda": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_writes./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_writes_MB./dev/vda": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_writes_merged./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_last_seen": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_memory_cache": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_memory_failcnt": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_memory_failures.container.pgfault": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_memory_failures.container.pgmajfault": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_memory_failures.hierarchy.pgfault": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_memory_failures.hierarchy.pgmajfault": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_memory_mapped_file": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_memory_max_usage_MB": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_memory_rss": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_memory_swap": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_memory_usage_MB": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_memory_working_set_MB": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_network_receive_MB.eth0": {
+      "components": 42,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_network_receive_errors.eth0": {
+      "components": 42,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_network_receive_packets.eth0": {
+      "components": 42,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_network_receive_packets_dropped.eth0": {
+      "components": 42,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_network_transmit_MB.eth0": {
+      "components": 42,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_network_transmit_errors.eth0": {
+      "components": 42,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_network_transmit_packets.eth0": {
+      "components": 42,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_network_transmit_packets_dropped.eth0": {
+      "components": 42,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_sockets": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_spec_cpu_period": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_spec_cpu_quota": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_spec_cpu_shares": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_spec_memory_limit_MB": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_spec_memory_reservation_limit_MB": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_spec_memory_swap_limit_MB": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_start_time_seconds": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_tasks_state.iowaiting": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_tasks_state.running": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_tasks_state.sleeping": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_tasks_state.stopped": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_tasks_state.uninterruptible": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_threads": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_threads_max": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_ulimits_soft.max_open_files": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     }
+    },
+    "node": {
+     "ping.can_connect": {
+      "components": 4,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.cpu.iowait": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.cpu.pct_usage": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.cpu.system": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.cpu.user": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.disk.free": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 0.7333333333333333,
+      "step_seconds": 60.0
+     },
+     "system.disk.pct_usage": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 0.7333333333333333,
+      "step_seconds": 60.0
+     },
+     "system.disk.readonly": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 0.7333333333333333,
+      "step_seconds": 60.0
+     },
+     "system.disk.total": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 0.7333333333333333,
+      "step_seconds": 60.0
+     },
+     "system.disk.used": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 0.7333333333333333,
+      "step_seconds": 60.0
+     },
+     "system.fs.inodes.free": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 0.7333333333333333,
+      "step_seconds": 60.0
+     },
+     "system.fs.inodes.in_use": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 0.7333333333333333,
+      "step_seconds": 60.0
+     },
+     "system.fs.inodes.total": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 0.7333333333333333,
+      "step_seconds": 60.0
+     },
+     "system.fs.inodes.used": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 0.7333333333333333,
+      "step_seconds": 60.0
+     },
+     "system.io.avg_q_sz": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.io.await": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.io.r_await": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.io.r_s": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.io.rkb_s": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.io.svctm": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.io.util": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.io.w_await": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.io.w_s": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.load.1": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.load.15": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.load.5": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.mem.free": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.mem.pct_usage": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.mem.real.pct_useage": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.mem.real.used": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 300.0
+     },
+     "system.mem.total": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.mem.usable": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 300.0
+     },
+     "system.mem.used": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.net.bytes_rcvd": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.net.bytes_sent": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.net.packets_in.count": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.net.packets_in.error": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.net.packets_out.count": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.net.packets_out.error": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.net.tcp.in_segs": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.net.tcp.out_segs": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.net.tcp.retrans_segs": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.net.udp.in_datagrams": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.net.udp.in_errors": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.net.udp.out_datagrams": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.net.udp.rcv_buf_errors": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.net.udp.snd_buf_errors": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.os.nofile.current": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.os.nofile.max": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.os.nofile.used_pct": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.process.zombie.num": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.swap.free": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.swap.si": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.swap.so": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.swap.total": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.swap.used": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.swap.used_pct": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.tcp.retrans_pct": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.udp.connect.num": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     }
+    }
+   },
+   "window_seconds": 1800
+  },
+  "cloudbed-2_q026": {
+   "cloudbed": "cloudbed-2",
+   "components_total": {
+    "container": 42,
+    "node": 6
+   },
+   "levels": {
+    "container": {
+     "container_cpu_cfs_periods": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_cpu_cfs_throttled_periods": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_cpu_cfs_throttled_seconds": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_cpu_load_average_10s": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_cpu_system_seconds": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_cpu_usage_seconds": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_cpu_user_seconds": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_file_descriptors": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_inodes./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_inodes_free./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_io_current./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_io_time_seconds./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_io_time_weighted_seconds./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_limit_MB./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_read_seconds./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_reads./dev/vda": {
+      "components": 39,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_reads./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_reads_MB./dev/vda": {
+      "components": 39,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_reads_merged./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_sector_reads./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_sector_writes./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_usage_MB./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_write_seconds./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_writes./dev/vda": {
+      "components": 39,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_writes./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_writes_MB./dev/vda": {
+      "components": 39,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_writes_merged./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_last_seen": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_memory_cache": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_memory_failcnt": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_memory_failures.container.pgfault": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_memory_failures.container.pgmajfault": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_memory_failures.hierarchy.pgfault": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_memory_failures.hierarchy.pgmajfault": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_memory_mapped_file": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_memory_max_usage_MB": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_memory_rss": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_memory_swap": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_memory_usage_MB": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_memory_working_set_MB": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_network_receive_MB.eth0": {
+      "components": 42,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_network_receive_errors.eth0": {
+      "components": 42,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_network_receive_packets.eth0": {
+      "components": 42,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_network_receive_packets_dropped.eth0": {
+      "components": 42,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_network_transmit_MB.eth0": {
+      "components": 42,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_network_transmit_errors.eth0": {
+      "components": 42,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_network_transmit_packets.eth0": {
+      "components": 42,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_network_transmit_packets_dropped.eth0": {
+      "components": 42,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_sockets": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_spec_cpu_period": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_spec_cpu_quota": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_spec_cpu_shares": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_spec_memory_limit_MB": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_spec_memory_reservation_limit_MB": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_spec_memory_swap_limit_MB": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_start_time_seconds": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_tasks_state.iowaiting": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_tasks_state.running": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_tasks_state.sleeping": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_tasks_state.stopped": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_tasks_state.uninterruptible": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_threads": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_threads_max": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_ulimits_soft.max_open_files": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     }
+    },
+    "node": {
+     "ping.can_connect": {
+      "components": 2,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.cpu.iowait": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.cpu.pct_usage": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.cpu.system": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.cpu.user": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.disk.free": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.disk.pct_usage": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.disk.readonly": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.disk.total": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.disk.used": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.fs.inodes.free": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.fs.inodes.in_use": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.fs.inodes.total": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.fs.inodes.used": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.io.avg_q_sz": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.io.await": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.io.r_await": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.io.r_s": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.io.rkb_s": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.io.svctm": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.io.util": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.io.w_await": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.io.w_s": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.load.1": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.load.15": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.load.5": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.mem.free": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.mem.pct_usage": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.mem.real.pct_useage": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.mem.real.used": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 300.0
+     },
+     "system.mem.total": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.mem.usable": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 300.0
+     },
+     "system.mem.used": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.net.bytes_rcvd": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.net.bytes_sent": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.net.packets_in.count": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.net.packets_in.error": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.net.packets_out.count": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.net.packets_out.error": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.net.tcp.in_segs": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.net.tcp.out_segs": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.net.tcp.retrans_segs": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.net.udp.in_datagrams": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.net.udp.in_errors": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.net.udp.out_datagrams": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.net.udp.rcv_buf_errors": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.net.udp.snd_buf_errors": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.os.nofile.current": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.os.nofile.max": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.os.nofile.used_pct": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.process.zombie.num": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.swap.free": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.swap.si": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.swap.so": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.swap.total": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.swap.used": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.swap.used_pct": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.tcp.retrans_pct": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.udp.connect.num": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     }
+    }
+   },
+   "window_seconds": 1800
+  },
+  "cloudbed-2_q045": {
+   "cloudbed": "cloudbed-2",
+   "components_total": {
+    "container": 42,
+    "node": 6
+   },
+   "levels": {
+    "container": {
+     "container_cpu_cfs_periods": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_cpu_cfs_throttled_periods": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_cpu_cfs_throttled_seconds": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_cpu_load_average_10s": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_cpu_system_seconds": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_cpu_usage_seconds": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_cpu_user_seconds": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_file_descriptors": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_inodes./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_inodes_free./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_io_current./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_io_time_seconds./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_io_time_weighted_seconds./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_limit_MB./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_read_seconds./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_reads./dev/vda": {
+      "components": 39,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_reads./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_reads_MB./dev/vda": {
+      "components": 39,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_reads_merged./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_sector_reads./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_sector_writes./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_usage_MB./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_write_seconds./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_writes./dev/vda": {
+      "components": 39,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_writes./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_writes_MB./dev/vda": {
+      "components": 39,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_fs_writes_merged./dev/vda1": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_last_seen": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_memory_cache": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_memory_failcnt": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_memory_failures.container.pgfault": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_memory_failures.container.pgmajfault": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_memory_failures.hierarchy.pgfault": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_memory_failures.hierarchy.pgmajfault": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_memory_mapped_file": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_memory_max_usage_MB": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_memory_rss": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_memory_swap": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_memory_usage_MB": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_memory_working_set_MB": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_network_receive_MB.eth0": {
+      "components": 42,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_network_receive_errors.eth0": {
+      "components": 42,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_network_receive_packets.eth0": {
+      "components": 42,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_network_receive_packets_dropped.eth0": {
+      "components": 42,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_network_transmit_MB.eth0": {
+      "components": 42,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_network_transmit_errors.eth0": {
+      "components": 42,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_network_transmit_packets.eth0": {
+      "components": 42,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_network_transmit_packets_dropped.eth0": {
+      "components": 42,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_sockets": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_spec_cpu_period": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_spec_cpu_quota": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_spec_cpu_shares": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_spec_memory_limit_MB": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_spec_memory_reservation_limit_MB": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_spec_memory_swap_limit_MB": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_start_time_seconds": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_tasks_state.iowaiting": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_tasks_state.running": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_tasks_state.sleeping": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_tasks_state.stopped": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_tasks_state.uninterruptible": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_threads": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_threads_max": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "container_ulimits_soft.max_open_files": {
+      "components": 40,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     }
+    },
+    "node": {
+     "ping.can_connect": {
+      "components": 2,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.cpu.iowait": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.cpu.pct_usage": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.cpu.system": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.cpu.user": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.disk.free": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.disk.pct_usage": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.disk.readonly": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.disk.total": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.disk.used": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.fs.inodes.free": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.fs.inodes.in_use": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.fs.inodes.total": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.fs.inodes.used": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.io.avg_q_sz": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.io.await": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.io.r_await": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.io.r_s": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.io.rkb_s": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.io.svctm": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.io.util": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.io.w_await": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.io.w_s": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.load.1": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.load.15": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.load.5": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.mem.free": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.mem.pct_usage": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.mem.real.pct_useage": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.mem.real.used": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 300.0
+     },
+     "system.mem.total": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.mem.usable": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 300.0
+     },
+     "system.mem.used": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.net.bytes_rcvd": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.net.bytes_sent": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.net.packets_in.count": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.net.packets_in.error": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.net.packets_out.count": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.net.packets_out.error": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.net.tcp.in_segs": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.net.tcp.out_segs": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.net.tcp.retrans_segs": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.net.udp.in_datagrams": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.net.udp.in_errors": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.net.udp.out_datagrams": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.net.udp.rcv_buf_errors": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.net.udp.snd_buf_errors": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.os.nofile.current": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.os.nofile.max": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.os.nofile.used_pct": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.process.zombie.num": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.swap.free": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.swap.si": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.swap.so": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.swap.total": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.swap.used": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.swap.used_pct": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.tcp.retrans_pct": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     },
+     "system.udp.connect.num": {
+      "components": 6,
+      "coverage_median": 1.0,
+      "coverage_min": 1.0,
+      "step_seconds": 60.0
+     }
+    }
+   },
+   "window_seconds": 1800
+  }
+ },
+ "sha256_of_body_without_this_field": "9e4e24d238f75f0af4afda8feb2e62f00601aefe4de8ae4ada66f0812e430114",
+ "version": "rq2_k_catalog_v1"
+}

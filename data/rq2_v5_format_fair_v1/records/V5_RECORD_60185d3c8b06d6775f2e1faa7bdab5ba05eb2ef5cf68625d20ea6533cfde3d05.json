@@ -1,0 +1,203 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-2_q045",
+  "claim_sha256": "f7673078aa945d71a64f0fa764d69650b46ac6301fd26c1a848116a51552b7e9",
+  "elapsed_seconds": 102.782,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T12:30:42Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"1\":{\"root cause reason\":\"DNS resolution timeout when connecting to external database\"}}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "c63090a9014811e8f0e587607eaf01cf3bc74bd28bf41bd2b4351de80dc47002",
+    "text_sha256": "c63090a9014811e8f0e587607eaf01cf3bc74bd28bf41bd2b4351de80dc47002",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1",
+  "logical_model": "gemini",
+  "model_id": "gemini-3.5-flash-lite",
+  "model_provider": "google",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "max_tool_rounds": 6,
+    "max_verification_checks": 2,
+    "output_contract_mode": "v2_enforce",
+    "recursion_limit": 30,
+    "retry": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "elapsed_seconds": 102.754,
+          "error_message_sha256": null,
+          "error_type": null,
+          "stage_meter": {
+            "cost_estimate_usd_not_invoice": "UNKNOWN",
+            "input_tokens_observed": 35453,
+            "observed_model_requests": 5,
+            "output_tokens_observed": 278,
+            "schema": "rq2_v2_unified_stage_meter_v0",
+            "usage_complete": true,
+            "usd_hard_cap_guaranteed": false
+          },
+          "status": "RECORDED_COMPLETE"
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    }
+  },
+  "receipt": {
+    "artifact": {
+      "d_final_text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 0,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_d_final_text_meta_v0",
+        "text_blocks": 1
+      },
+      "diagnostic_run": {
+        "case_id": "cloudbed-2_q045",
+        "cloudbed": "cloudbed-2",
+        "error": null,
+        "evidence_sha256": "5907295001a13ed6bea1b17e6fbe0ced4961dc9b3f056a3618d90eefa975ca29",
+        "historical_variant": "A1_V2",
+        "json_status": "valid_json",
+        "max_tool_rounds": 6,
+        "metrics": {
+          "duration_seconds": 90.89,
+          "end_to_end_seconds": 102.654,
+          "input_tokens": 35453,
+          "llm_calls": 5,
+          "output_tokens": 278,
+          "preprocessing_seconds": 11.678,
+          "token_usage_complete": true,
+          "tool_calls": 4,
+          "tool_rounds": 4,
+          "total_tokens": 35731
+        },
+        "model": "gemini-3.5-flash-lite",
+        "model_provider": "google",
+        "output_contract_mode": "v2_enforce",
+        "output_contract_v2": {
+          "chronological_order": null,
+          "contract": "openrca_v2_task_aware_v1",
+          "diagnosed_faults": 1,
+          "error": null,
+          "expected_faults": 1,
+          "extra_fields": [],
+          "required_fields": [
+            "root cause reason"
+          ],
+          "task_index": "task_2",
+          "temporal_outliers": [],
+          "timestamp_in_window": null,
+          "valid": true
+        },
+        "prediction": "{\"1\": {\"root cause reason\": \"DNS resolution timeout when connecting to external database\"}}",
+        "query_index": 45,
+        "raw_response": "{\"1\":{\"root cause reason\":\"DNS resolution timeout when connecting to external database\"}}",
+        "system_prompt_sha256": "309f9b80b5073b5d476eea45f3fe065db0e2ca8ff0aec31958f4e2f6edb6f6fd",
+        "task_index": "task_2",
+        "tool_trajectory": [
+          {
+            "nome": "tool_get_traces",
+            "parametri": {
+              "end_unix": 1647822600,
+              "min_duration_ms": 500,
+              "start_unix": 1647820800
+            },
+            "tipo": "tool_call",
+            "tool_call_id": "call_17627136935961908254"
+          },
+          {
+            "nome": "tool_get_traces",
+            "risposta": "Intervallo: 1647820800 - 1647822600\nComponente: Tutti\nTrace ID: Tutti\nDurata Minima (ms): 500\nSpan trovati: 118\nSpan mostrati: 30\n\n    timestamp                  cmdb_id          span_id                         trace_id   duration                                         operation_name      parent_span status_code\n1647821875592 recommendationservice2-0 44850603cbd804ac a76ad72c806460f02dca4291ef753c31 206224.368 /hipstershop.RecommendationService/ListRecommendations 76235d1a3aa8bc0b           0\n1647821875592 recommendationservice2-0 3557046c9c2f2f05 a76ad72c806460f02dca4291ef753c31 206222.785        /hipstershop.ProductCatalogService/ListProducts 44850603cbd804ac           0\n1647821876659  productcatalogservice-1 adef75a4abdb7e0e 2083018418e900f89f493b37dbc20ccf 154979.931           hipstershop.ProductCatalogService/GetProduct 9da25243cecd1676           0\n1647821877688  productcatalogservice-1 7d21c77cdbd249a3 86f0b7fc82cce54eddddb3602ec8adb7  88973.699           hipstershop.ProductCatalogService/GetProduct 5d69b7bcae61ad43           2\n1647821998916 recommendationservice2-0 e980df1fb1f6d664 b187c7aff5abb32adb2e6927789d9e19  82899.725 /hipstershop.RecommendationService/ListRecommendations ec3406e05e540805           0\n1647821998916 recommendationservice2-0 39b40c8772f7bf50 b187c7aff5abb32adb2e6927789d9e19  82897.835        /hipstershop.ProductCatalogService/ListProducts e980df1fb1f6d664           0\n1647821999910 recommendationservice2-0 99c4ed037dddfb58 a209703ba9a2e31db9bf563eb806bc38  81905.904 /hipstershop.RecommendationService/ListRecommendations 2963feb020ab2eb9           0\n1647821999910 recommendationservice2-0 b080c4285be0cf91 a209703ba9a2e31db9bf563eb806bc38  81903.741        /hipstershop.ProductCatalogService/ListProducts 99c4ed037dddfb58           0\n1647822002019 recommendationservice2-0 7be0d1a30f244832 58a8ec925a5789f4c32a9f0bcd6d7597  79797.352 /hipstershop.RecommendationService/ListRecommendations 39a76a640cb70e69           0\n1647822002019 recommendationservice2-0 1ca25787928813f8 58a8ec925a5789f4c32a9f0bcd6d7597  79795.885        /hipstershop.ProductCatalogService/ListProducts 7be0d1a30f244832           0\n1647822006278 recommendationservice2-0 9394f87498c48dc9 f2a12458a07adede67da50168212c79a  75537.768 /hipstershop.RecommendationService/ListRecommendations e87cbca9423a9ba7           0\n1647822006278 recommendationservice2-0 252ec48f6cde05b1 f2a12458a07adede67da50168212c79a  75536.016        /hipstershop.ProductCatalogService/ListProducts 9394f87498c48dc9           0\n1647821925344  productcatalogservice-2 a46e9e4822b37b6c 13d59167ac3983b8ddf25064beb051fa  70003.238           hipstershop.ProductCatalogService/GetProduct d5d9e51d11a5c977           2\n1647822012201 recommendationservice2-0 80b972c408950925 b7f082a675c2393c3bd4e37212ab4a2e  69615.265 /hipstershop.RecommendationService/ListRecommendations 7e7227c2b3a0e69b           0\n1647822012201 recommendationservice2-0 e1f243ea091eb24b b7f082a675c2393c3bd4e37212ab4a2e  69613.595        /hipstershop.ProductCatalogService/ListProducts 80b972c408950925           0\n1647822001955              frontend2-0 754b3e986545711a 58a8ec925a5789f4c32a9f0bcd6d7597  60000.735                             hipstershop.Frontend/Recv.              NaN          13\n1647821999859              frontend2-0 59f634e80dc93079 a209703ba9a2e31db9bf563eb806bc38  60000.410                             hipstershop.Frontend/Recv.              NaN          13\n1647821997859              frontend2-0 4be45b206e52bc7a b187c7aff5abb32adb2e6927789d9e19  60000.384                             hipstershop.Frontend/Recv.              NaN          13\n1647822006235              frontend2-0 4f6beeaddee6b745 f2a12458a07adede67da50168212c79a  60000.369                             hipstershop.Frontend/Recv.              NaN          13\n1647821876658               frontend-0 d7aa2e39291abefa 2083018418e900f89f493b37dbc20ccf  60000.337                             hipstershop.Frontend/Recv.              NaN          13\n1647821877680               frontend-1 cc0528a6dcb82b62 86f0b7fc82cce54eddddb3602ec8adb7  60000.324                             hipstershop.Frontend/Recv.              NaN          13\n1647822012149              frontend2-0 e61f13ac9c8b339d b7f082a675c2393c3bd4e37212ab4a2e  60000.324                             hipstershop.Frontend/Recv.              NaN          13\n1647821875530              frontend2-0 4dae7978628b10ac a76ad72c806460f02dca4291ef753c31  60000.318                             hipstershop.Frontend/Recv.              NaN          13\n1647821878082               frontend-2 22cc30fc574f3296 cecea798218c6ca1d70b243f8afbecb9  60000.309                             hipstershop.Frontend/Recv.              NaN          13\n1647821925343               frontend-0 49751217aff1d34c 13d59167ac3983b8ddf25064beb051fa  60000.294                             hipstershop.Frontend/Recv.              NaN          13\n1647821876658               frontend-0 9da25243cecd1676 2083018418e900f89f493b37dbc20ccf  59999.980           hipstershop.ProductCatalogService/GetProduct d7aa2e39291abefa           1\n1647821878082               frontend-2 67fd640422576ded cecea798218c6ca1d70b243f8afbecb9  59999.942           hipstershop.ProductCatalogService/GetProduct 22cc30fc574f3296           1\n1647821925343               frontend-0 d5d9e51d11a5c977 13d59167ac3983b8ddf25064beb051fa  59999.899           hipstershop.ProductCatalogService/GetProduct 49751217aff1d34c           1\n1647821877688               frontend-1 5d69b7bcae61ad43 86f0b7fc82cce54eddddb3602ec8adb7  59992.081           hipstershop.ProductCatalogService/GetProduct cc0528a6dcb82b62           1\n1647822006277              frontend2-0 e87cbca9423a9ba7 f2a12458a07adede67da50168212c79a  59958.732  hipstershop.RecommendationService/ListRecommendations 4f6beeaddee6b745           1",
+            "tipo": "tool_result",
+            "tool_call_id": "call_17627136935961908254"
+          },
+          {
+            "nome": "tool_get_logs",
+            "parametri": {
+              "cmdb_id": "productcatalogservice-0",
+              "end_unix": 1647822600,
+              "log_type": "service",
+              "max_rows": 20,
+              "start_unix": 1647820800
+            },
+            "tipo": "tool_call",
+            "tool_call_id": "call_98064881013770745"
+          },
+          {
+            "nome": "tool_get_logs",
+            "risposta": "Intervallo Unix: 1647820800 - 1647822600\nTipo Log: service\nComponente: productcatalogservice-0\nFiltro: Nessuna\nRecord trovati: 2\nRecord mostrati: 2\n\n              log_id  timestamp                 cmdb_id                                      log_name                                                                                                                                                                                       value\nAcTXqX8B8vQa58bZQWYt 1647821920 productcatalogservice-0 log_productcatalogservice-service_application severity: warning, message: failed to query product by id: dial tcp: lookup basic-tidb-external.tidb-cluster on 168.254.20.10:53: read udp 172.20.8.93:48933->168.254.20.10:53: i/o timeout\nXsTYqX8B8vQa58bZQWZi 1647821986 productcatalogservice-0 log_productcatalogservice-service_application severity: warning, message: failed to query product by id: dial tcp: lookup basic-tidb-external.tidb-cluster on 168.254.20.10:53: read udp 172.20.8.93:41967->168.254.20.10:53: i/o timeout",
+            "tipo": "tool_result",
+            "tool_call_id": "call_98064881013770745"
+          },
+          {
+            "nome": "tool_get_logs",
+            "parametri": {
+              "cmdb_id": "productcatalogservice-1",
+              "end_unix": 1647822600,
+              "log_type": "service",
+              "max_rows": 20,
+              "start_unix": 1647820800
+            },
+            "tipo": "tool_call",
+            "tool_call_id": "call_4970404085166783144"
+          },
+          {
+            "nome": "tool_get_logs",
+            "risposta": "Intervallo Unix: 1647820800 - 1647822600\nTipo Log: service\nComponente: productcatalogservice-1\nFiltro: Nessuna\nRecord trovati: 6\nRecord mostrati: 6\n\n              log_id  timestamp                 cmdb_id                                      log_name                                                                             value\n88TWqX8B8vQa58bZ9WVZ 1647821906 productcatalogservice-1 log_productcatalogservice-service_application                          mysql] 2022/03/21 00:18:26 packets.go:37: unexpected EOF\n9MTWqX8B8vQa58bZ9WVZ 1647821906 productcatalogservice-1 log_productcatalogservice-service_application                          mysql] 2022/03/21 00:18:26 packets.go:37: unexpected EOF\nGsTXqX8B8vQa58bZfmYR 1647821936 productcatalogservice-1 log_productcatalogservice-service_application                          mysql] 2022/03/21 00:18:56 packets.go:37: unexpected EOF\nQ8TXqX8B8vQa58bZ32a6 1647821966 productcatalogservice-1 log_productcatalogservice-service_application                          mysql] 2022/03/21 00:19:26 packets.go:37: unexpected EOF\nQsTXqX8B8vQa58bZ32a6 1647821966 productcatalogservice-1 log_productcatalogservice-service_application                          mysql] 2022/03/21 00:19:26 packets.go:37: unexpected EOF\nRMTXqX8B8vQa58bZ32a6 1647821966 productcatalogservice-1 log_productcatalogservice-service_application severity: warning, message: failed to query product by id: driver: bad connection",
+            "tipo": "tool_result",
+            "tool_call_id": "call_4970404085166783144"
+          },
+          {
+            "nome": "tool_get_logs",
+            "parametri": {
+              "cmdb_id": "productcatalogservice-2",
+              "end_unix": 1647822600,
+              "log_type": "service",
+              "max_rows": 20,
+              "start_unix": 1647820800
+            },
+            "tipo": "tool_call",
+            "tool_call_id": "call_9262851708345121801"
+          },
+          {
+            "nome": "tool_get_logs",
+            "risposta": "Intervallo Unix: 1647820800 - 1647822600\nTipo Log: service\nComponente: productcatalogservice-2\nFiltro: Nessuna\nRecord trovati: 4\nRecord mostrati: 4\n\n              log_id  timestamp                 cmdb_id                                      log_name                                                                                                                                                                                        value\n-MTXqX8B8vQa58bZHGVq 1647821918 productcatalogservice-2 log_productcatalogservice-service_application severity: warning, message: failed to query product by id: dial tcp: lookup basic-tidb-external.tidb-cluster on 168.254.20.10:53: read udp 172.20.8.107:40291->168.254.20.10:53: i/o timeout\nQMTXqX8B8vQa58bZzGYy 1647821955 productcatalogservice-2 log_productcatalogservice-service_application                                                                                                                                     mysql] 2022/03/21 00:19:15 packets.go:37: unexpected EOF\ne8TYqX8B8vQa58bZU2a0 1647821995 productcatalogservice-2 log_productcatalogservice-service_application severity: warning, message: failed to query product by id: dial tcp: lookup basic-tidb-external.tidb-cluster on 168.254.20.10:53: read udp 172.20.8.107:45872->168.254.20.10:53: i/o timeout\nfcTYqX8B8vQa58bZU2a0 1647821995 productcatalogservice-2 log_productcatalogservice-service_application severity: warning, message: failed to query product by id: dial tcp: lookup basic-tidb-external.tidb-cluster on 168.254.20.10:53: read udp 172.20.8.107:45872->168.254.20.10:53: i/o timeout",
+            "tipo": "tool_result",
+            "tool_call_id": "call_9262851708345121801"
+          }
+        ],
+        "variant": "A1",
+        "variant_scheme": "current"
+      },
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 35453,
+        "observed_model_requests": 5,
+        "output_tokens_observed": 278,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:gemini:A1:D",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "0bfa0e1e245c34239d476a9c302044d6400858c6a0d40a29081b18216a6eb854",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "D",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:gemini:A1:D",
+  "started_at_utc": "2026-11-16T12:28:59Z",
+  "status": "RECORDED_COMPLETE"
+}

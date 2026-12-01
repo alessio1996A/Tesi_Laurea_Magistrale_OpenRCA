@@ -1,0 +1,94 @@
+{
+  "case_id": "cloudbed-2_q028",
+  "cloudbed": "cloudbed-2",
+  "error": "GoogleAPIError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+  "evaluation20_provenance": {
+    "git_commit": "e4845e7fe9a399e10dd2db6f320dfeaeeddf3379",
+    "model_key": "gemini",
+    "model_name": "gemini-3.5-flash-lite",
+    "plan_sha256": "d390d7acd3db6931c48a64bcd35757ebadf7a7dbdb12b718c1154b45e8757342",
+    "provider": "google",
+    "provider_max_retries": 0,
+    "provider_versions": {
+      "google-genai": "2.34.0",
+      "langchain-core": "1.7.1",
+      "langchain-google-genai": "4.4.2",
+      "langgraph": "1.2.18"
+    },
+    "run_id": "openrca_harness_evaluation20_cross_model_v1__gemini__cloudbed-2_q028__a0__r01"
+  },
+  "evidence_sha256": null,
+  "historical_variant": "A0",
+  "json_status": "invalid_v2_task_output: OutputContractError: Risposta vuota o non testuale",
+  "max_tool_rounds": 6,
+  "metrics": {
+    "duration_seconds": 56.39,
+    "end_to_end_seconds": 56.443,
+    "input_tokens": 4174,
+    "llm_calls": 2,
+    "output_tokens": 108,
+    "preprocessing_seconds": 0.0,
+    "token_usage_complete": false,
+    "tool_calls": 2,
+    "tool_rounds": 2,
+    "total_tokens": 4282
+  },
+  "model": "gemini-3.5-flash-lite",
+  "model_provider": "google",
+  "output_contract_mode": "v2_enforce",
+  "output_contract_v2": {
+    "chronological_order": null,
+    "contract": "openrca_v2_task_aware_v1",
+    "diagnosed_faults": null,
+    "error": "OutputContractError: Risposta vuota o non testuale",
+    "expected_faults": 1,
+    "extra_fields": [],
+    "required_fields": [
+      "root cause occurrence datetime",
+      "root cause component",
+      "root cause reason"
+    ],
+    "task_index": "task_7",
+    "temporal_outliers": [],
+    "timestamp_in_window": null,
+    "valid": false
+  },
+  "prediction": null,
+  "query_index": 28,
+  "raw_response": null,
+  "system_prompt_sha256": "8262174d570649dd418e53387f31669b64c2aa498618306751ac7b3be6499321",
+  "task_index": "task_7",
+  "tool_trajectory": [
+    {
+      "nome": "tool_get_service_metrics",
+      "parametri": {
+        "end_unix": 1647790200,
+        "start_unix": 1647788400
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "risposta": "Intervallo Unix: 1647788400 - 1647790200\nServizi trovati: 11\nServizi mostrati: 11\n\n                   service  campioni   rr_media  sr_media  mrt_media    mrt_max\n            adservice-grpc        30  99.634146  69.49925   5.442816  42.184146\n            adservice-http        30 100.000000 100.00000  18.081528 179.631250\n          cartservice-grpc        30 100.000000 100.00000   1.070075   1.243802\n      checkoutservice-grpc        30 100.000000 100.00000  53.556038 196.750000\n      currencyservice-grpc        30 100.000000 100.00000   1.841535   4.991648\n         emailservice-grpc        30 100.000000 100.00000   1.082625   2.100000\n             frontend-http        30 100.000000 100.00000  48.087646  75.525641\n       paymentservice-grpc        30 100.000000 100.00000   0.283000   0.840000\nproductcatalogservice-grpc        30 100.000000 100.00000   3.658833   3.845007\nrecommendationservice-grpc        30 100.000000 100.00000   3.009426   3.186585\n      shippingservice-grpc        30 100.000000 100.00000   0.049719   0.144828",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_logs",
+      "parametri": {
+        "end_unix": 1647790200,
+        "keyword": "error",
+        "log_type": "service",
+        "max_rows": 50,
+        "start_unix": 1647788400
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_logs",
+      "risposta": "Nessun log 'service' per cmdb_id=None e keyword='error'.",
+      "tipo": "tool_result"
+    }
+  ],
+  "variant": "A0",
+  "variant_scheme": "current"
+}

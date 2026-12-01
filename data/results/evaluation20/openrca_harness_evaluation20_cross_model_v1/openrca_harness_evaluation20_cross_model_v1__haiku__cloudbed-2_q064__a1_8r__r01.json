@@ -1,0 +1,140 @@
+{
+  "case_id": "cloudbed-2_q064",
+  "cloudbed": "cloudbed-2",
+  "error": null,
+  "evaluation20_provenance": {
+    "git_commit": "e4845e7fe9a399e10dd2db6f320dfeaeeddf3379",
+    "model_key": "haiku",
+    "model_name": "claude-haiku-5-5",
+    "plan_sha256": "d390d7acd3db6931c48a64bcd35757ebadf7a7dbdb12b718c1154b45e8757342",
+    "provider": "anthropic",
+    "provider_max_retries": 0,
+    "provider_versions": {
+      "anthropic": "2.6.0",
+      "langchain-anthropic": "1.7.7",
+      "langchain-core": "1.7.1",
+      "langgraph": "1.2.18"
+    },
+    "run_id": "openrca_harness_evaluation20_cross_model_v1__haiku__cloudbed-2_q064__a1_8r__r01"
+  },
+  "evidence_sha256": "17c34ae678aa3b1966e655f508f54ba761d9bb71cf51fa2bf655d7444064ad50",
+  "historical_variant": "A1",
+  "json_status": "invalid_v2_task_output: OutputContractError: JSON non analizzabile",
+  "max_tool_rounds": 6,
+  "metrics": {
+    "duration_seconds": 30.212,
+    "end_to_end_seconds": 42.917,
+    "input_tokens": 27843,
+    "llm_calls": 3,
+    "output_tokens": 1646,
+    "preprocessing_seconds": 12.649,
+    "token_usage_complete": true,
+    "tool_calls": 5,
+    "tool_rounds": 2,
+    "total_tokens": 29489
+  },
+  "model": "claude-haiku-5-5",
+  "model_provider": "anthropic",
+  "output_contract_mode": "v2_enforce",
+  "output_contract_v2": {
+    "chronological_order": null,
+    "contract": "openrca_v2_task_aware_v1",
+    "diagnosed_faults": null,
+    "error": "OutputContractError: JSON non analizzabile",
+    "expected_faults": 1,
+    "extra_fields": [],
+    "required_fields": [
+      "root cause component",
+      "root cause reason"
+    ],
+    "task_index": "task_6",
+    "temporal_outliers": [],
+    "timestamp_in_window": null,
+    "valid": false
+  },
+  "prediction": null,
+  "query_index": 64,
+  "raw_response": "```json\n{\n  \"1\": {\n    \"root cause occurrence datetime\": \"2022-03-21 18:53:00\",\n    \"root cause component\": \"node-6\",\n    \"root cause reason\": \"node disk write I/O consumption\"\n  }\n}\n```",
+  "system_prompt_sha256": "7bb588261853001afe1b0ac3c3ed834ab64c38f85046c2a6b353c0aed68a8a52",
+  "task_index": "task_6",
+  "tool_trajectory": [
+    {
+      "nome": "tool_get_node_metrics",
+      "parametri": {
+        "cmdb_id": "node-6",
+        "end_unix": 1647860400,
+        "kpi_name": "system.io.w_s|system.io.w_await",
+        "max_rows": 50,
+        "start_unix": 1647858600
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "parametri": {
+        "cmdb_id": "node-4",
+        "end_unix": 1647860400,
+        "kpi_name": "system.cpu.pct_usage|system.cpu.user",
+        "max_rows": 50,
+        "start_unix": 1647858600
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "parametri": {
+        "cmdb_id": "node-6",
+        "end_unix": 1647860400,
+        "max_rows": 50,
+        "start_unix": 1647858600
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "risposta": "Cloudbed: cloudbed-2\\nIntervallo Unix: 1647858600 - 1647860400\\nNodo: node-6\\nFiltro KPI: system.io.w_s|system.io.w_await\\nRecord analizzati: 60\\nGruppi trovati: 2\\nGruppi mostrati: 2\\n\\ncmdb_id          kpi_name  campioni     media  minimo  massimo  primo_timestamp  ultimo_timestamp\n node-6 system.io.w_await        30  0.489667    0.19     0.79       1647858600        1647860340\n node-6     system.io.w_s        30 21.433333    3.50    47.50       1647858600        1647860340",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "risposta": "Cloudbed: cloudbed-2\\nIntervallo Unix: 1647858600 - 1647860400\\nNodo: node-4\\nFiltro KPI: system.cpu.pct_usage|system.cpu.user\\nRecord analizzati: 60\\nGruppi trovati: 2\\nGruppi mostrati: 2\\n\\ncmdb_id             kpi_name  campioni    media  minimo  massimo  primo_timestamp  ultimo_timestamp\n node-4 system.cpu.pct_usage        30 4.164667    2.65    10.02       1647858600        1647860340\n node-4      system.cpu.user        30 2.174667    1.25     7.89       1647858600        1647860340",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "risposta": "Nessun dato per cmdb_id=node-6 e kpi_name=None.",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "parametri": {
+        "end_unix": 1647860400,
+        "max_rows": 30,
+        "start_unix": 1647858600
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_logs",
+      "parametri": {
+        "end_unix": 1647860200,
+        "log_type": "service",
+        "max_rows": 30,
+        "start_unix": 1647859900
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "risposta": "Intervallo Unix: 1647858600 - 1647860400\nServizi trovati: 11\nServizi mostrati: 11\n\n                   service  campioni   rr_media   sr_media  mrt_media     mrt_max\n            adservice-grpc        30 100.000000  75.671365   5.154245   95.761905\n            adservice-http        30 100.000000 100.000000   8.985972   14.300000\n          cartservice-grpc        30  99.975629  99.975629  51.290873  847.153034\n      checkoutservice-grpc        30 100.000000 100.000000 130.205045 1992.340909\n      currencyservice-grpc        30 100.000000 100.000000   0.167191    0.412703\n         emailservice-grpc        30 100.000000 100.000000   1.046067    1.160526\n             frontend-http        30 100.000000 100.000000 140.238298  862.683370\n       paymentservice-grpc        30 100.000000 100.000000   0.342117    0.525000\nproductcatalogservice-grpc        30 100.000000 100.000000   3.409825    3.749183\nrecommendationservice-grpc        30 100.000000 100.000000   3.054821    3.303956\n      shippingservice-grpc        30 100.000000 100.000000   0.011295    0.029439",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_logs",
+      "risposta": "Intervallo Unix: 1647859900 - 1647860200\nTipo Log: service\nComponente: Tutti\nFiltro: Nessuna\nRecord trovati: 38561\nRecord mostrati: 30\n\n              log_id  timestamp           cmdb_id                                log_name                                                                                                 value\n-0karH8B8vQa58bZp_qu 1647859900     cartservice-1     log_cartservice-service_application                             [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[1]\n-EkarH8B8vQa58bZp_qu 1647859900     cartservice-1     log_cartservice-service_application                      [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]\n-UkarH8B8vQa58bZp_qu 1647859900     cartservice-1     log_cartservice-service_application                                          Executing endpoint 'gRPC - /hipstershop.CartService/AddItem'\n-kkarH8B8vQa58bZp_qu 1647859900     cartservice-1     log_cartservice-service_application ddItemAsync called with userId=391e7f05-3414-470a-bbd9-4218fd12f75d, productId=L9ECAV7KIM, quantity=4\n00karH8B8vQa58bZp_qf 1647859900 currencyservice-0 log_currencyservice-service_application                                                severity: info, message: conversion request successful\n0EkarH8B8vQa58bZp_qf 1647859900 currencyservice-0 log_currencyservice-service_application                                                  severity: info, message: received conversion request\n0UkarH8B8vQa58bZp_qf 1647859900 currencyservice-0 log_currencyservice-service_application                                                severity: info, message: conversion request successful\n0kkarH8B8vQa58bZp_qf 1647859900 currencyservice-0 log_currencyservice-service_application                                                  severity: info, message: received conversion request\n10karH8B8vQa58bZp_qf 1647859900 currencyservice-0 log_currencyservice-service_application                                                severity: info, message: conversion request successful\n1EkarH8B8vQa58bZp_qf 1647859900 currencyservice-0 log_currencyservice-service_application                                                  severity: info, message: received conversion request\n1UkarH8B8vQa58bZp_qf 1647859900 currencyservice-0 log_currencyservice-service_application                                                severity: info, message: conversion request successful\n1kkarH8B8vQa58bZp_qf 1647859900 currencyservice-0 log_currencyservice-service_application                                                  severity: info, message: received conversion request\n20karH8B8vQa58bZp_qu 1647859900 currencyservice-0 log_currencyservice-service_application                                                severity: info, message: conversion request successful\n2EkarH8B8vQa58bZp_qf 1647859900 currencyservice-0 log_currencyservice-service_application                                                  severity: info, message: received conversion request\n2UkarH8B8vQa58bZp_qu 1647859900 currencyservice-0 log_currencyservice-service_application                                                severity: info, message: conversion request successful\n2kkarH8B8vQa58bZp_qu 1647859900 currencyservice-0 log_currencyservice-service_application                                                  severity: info, message: received conversion request\n30karH8B8vQa58bZp_qu 1647859900 currencyservice-2 log_currencyservice-service_application                                              severity: info, message: Getting supported currencies...\n3EkarH8B8vQa58bZp_qu 1647859900        frontend-1        log_frontend-service_application                                                             severity: debug, message: request started\n3UkarH8B8vQa58bZp_qu 1647859900        frontend-1        log_frontend-service_application                                                              severity: debug, message: view user cart\n3kkarH8B8vQa58bZp_qu 1647859900        frontend-1        log_frontend-service_application                                                            severity: debug, message: request complete\n40karH8B8vQa58bZp_qu 1647859900 currencyservice-2 log_currencyservice-service_application                                                  severity: info, message: received conversion request\n4EkarH8B8vQa58bZp_qu 1647859900 currencyservice-2 log_currencyservice-service_application                                                  severity: info, message: received conversion request\n4UkarH8B8vQa58bZp_qu 1647859900 currencyservice-2 log_currencyservice-service_application                                                severity: info, message: conversion request successful\n4kkarH8B8vQa58bZp_qu 1647859900 currencyservice-2 log_currencyservice-service_application                                              severity: info, message: Getting supported currencies...\n50karH8B8vQa58bZp_qu 1647859900 currencyservice-2 log_currencyservice-service_application                                              severity: info, message: Getting supported currencies...\n5EkarH8B8vQa58bZp_qu 1647859900 currencyservice-2 log_currencyservice-service_application                                                severity: info, message: conversion request successful\n5UkarH8B8vQa58bZp_qu 1647859900 currencyservice-2 log_currencyservice-service_application                                                  severity: info, message: received conversion request\n5kkarH8B8vQa58bZp_qu 1647859900 currencyservice-2 log_currencyservice-service_application                                                severity: info, message: conversion request successful\n60karH8B8vQa58bZp_qu 1647859900 currencyservice-2 log_currencyservice-service_application                                                severity: info, message: conversion request successful\n6EkarH8B8vQa58bZp_qu 1647859900 currencyservice-2 log_currencyservice-service_application                                                  severity: info, message: received conversion request",
+      "tipo": "tool_result"
+    }
+  ],
+  "variant": "A1_8R",
+  "variant_scheme": "current"
+}

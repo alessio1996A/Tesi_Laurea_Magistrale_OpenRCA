@@ -1,0 +1,95 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-2_q045",
+  "claim_sha256": "2afeb9fc08ed2f89635dfc0287846c37b3b5cd2764bb0d4bfb0e19e596736af9",
+  "elapsed_seconds": 7.941,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T12:55:11Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":null,\"rule_name\":null,\"scope\":\"cloudbed-2, 2022-03-21 08:00-08:30 window; frontend-http and productcatalogservice-grpc latency/success symptoms (E003, E005); no fault class or component is established\",\"evidence_ids\":[\"E003\",\"E005\",\"E006\",\"E009\",\"E012\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"No causally linked fault signature is observed: the probe itself reports confidence 'unassessed' and decision 'abstain'.\",\"Units are unverified for every observation (units_verified is false in all evidence), so latency and resource magnitudes cannot be compared or thresholded reliably.\",\"No trace data is available (E009 returned no traces), so the call path from frontend-http to productcatalogservice-grpc cannot be attributed.\",\"Service-level logs for productcatalogservice-0 and node-5.adservice-0 are empty (E008, E010, E013), so no application-level error cause is observed.\",\"The only frontend error evidence is 7 'request error' records (E005) with no stated error type, so it does not identify a cause.\",\"Evidence covers different windows (the 30-minute window in E003/E006 and the 8-minute window in E011/E012), so temporal correlation between symptoms is not established.\",\"The node-5 CFS throttling in E012 is one pod in a later window and is not linked to the frontend failures, so a CPU-throttling rule cannot be justified.\",\"Any threshold for a rule would have to be invented from unverified-unit values, which this rule-drafting process does not permit.\"],\"counterexamples\":[\"frontend-http rr_media of 97.0 and mrt_max of about 38900 (E003) could be caused by downstream slowness rather than a local frontend fault, as the probe itself notes, so a frontend-only rule would be non-discriminating.\",\"productcatalogservice-0 container metrics show zero CFS throttling (E006), which contradicts a CPU-throttling hypothesis for that component.\",\"Node-1 host metrics are normal (E007), which argues against a host-level fault on node-1 but does not rule out faults on other nodes.\",\"adservice-grpc sr_media of 82.5 and adservice-http mrt_max of about 175 (E003) show latency with no matching service log or trace evidence, so they could be unrelated noise.\"],\"limitations\":[\"The evidence bundle is truncated in E004, E006, E007, E011 and E012, so some observations are incomplete.\",\"No physical units or KPI definitions were verified by the bundler, so no metric can be assigned a unit for a required_signal.\",\"Log retrieval for the affected components returned nothing (E008, E010, E013), and E004 is a truncated general log sample, so application-level causes are unobserved.\",\"The model's own cause probe (E003, E005, E006, E012) is unverified, is not ground truth, and is itself abstained.\",\"No candidate rule can be stated with observable signals, thresholds and falsifying counterexamples that are grounded in verified evidence, so none is proposed.\"],\"pseudocode\":null}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "e277e586e482a85d65bae7782b0408936c204dda53a0bbd1485e8515ca4c90c6",
+    "text_sha256": "e277e586e482a85d65bae7782b0408936c204dda53a0bbd1485e8515ca4c90c6",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1_8R",
+  "logical_model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "package_sha256": "5c67e16a3ff17df2403e0fb631a5c6fa61bcb774bce495c59be33a968d886573",
+    "parents": [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:haiku:A1_8R:C",
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:haiku:A1_8R:D"
+    ],
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 7.749971,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 9481,
+            "output_token_details": {
+              "reasoning": 469
+            },
+            "output_tokens": 1522,
+            "total_tokens": 11003
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "system_prompt_sha256": "0935e2b7232715b623bb174f0a059387659f8d9bc7939804c8a372d8aa27ba71"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":null,\"rule_name\":null,\"scope\":\"cloudbed-2, 2022-03-21 08:00-08:30 window; frontend-http and productcatalogservice-grpc latency/success symptoms (E003, E005); no fault class or component is established\",\"evidence_ids\":[\"E003\",\"E005\",\"E006\",\"E009\",\"E012\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"No causally linked fault signature is observed: the probe itself reports confidence 'unassessed' and decision 'abstain'.\",\"Units are unverified for every observation (units_verified is false in all evidence), so latency and resource magnitudes cannot be compared or thresholded reliably.\",\"No trace data is available (E009 returned no traces), so the call path from frontend-http to productcatalogservice-grpc cannot be attributed.\",\"Service-level logs for productcatalogservice-0 and node-5.adservice-0 are empty (E008, E010, E013), so no application-level error cause is observed.\",\"The only frontend error evidence is 7 'request error' records (E005) with no stated error type, so it does not identify a cause.\",\"Evidence covers different windows (the 30-minute window in E003/E006 and the 8-minute window in E011/E012), so temporal correlation between symptoms is not established.\",\"The node-5 CFS throttling in E012 is one pod in a later window and is not linked to the frontend failures, so a CPU-throttling rule cannot be justified.\",\"Any threshold for a rule would have to be invented from unverified-unit values, which this rule-drafting process does not permit.\"],\"counterexamples\":[\"frontend-http rr_media of 97.0 and mrt_max of about 38900 (E003) could be caused by downstream slowness rather than a local frontend fault, as the probe itself notes, so a frontend-only rule would be non-discriminating.\",\"productcatalogservice-0 container metrics show zero CFS throttling (E006), which contradicts a CPU-throttling hypothesis for that component.\",\"Node-1 host metrics are normal (E007), which argues against a host-level fault on node-1 but does not rule out faults on other nodes.\",\"adservice-grpc sr_media of 82.5 and adservice-http mrt_max of about 175 (E003) show latency with no matching service log or trace evidence, so they could be unrelated noise.\"],\"limitations\":[\"The evidence bundle is truncated in E004, E006, E007, E011 and E012, so some observations are incomplete.\",\"No physical units or KPI definitions were verified by the bundler, so no metric can be assigned a unit for a required_signal.\",\"Log retrieval for the affected components returned nothing (E008, E010, E013), and E004 is a truncated general log sample, so application-level causes are unobserved.\",\"The model's own cause probe (E003, E005, E006, E012) is unverified, is not ground truth, and is itself abstained.\",\"No candidate rule can be stated with observable signals, thresholds and falsifying counterexamples that are grounded in verified evidence, so none is proposed.\"],\"pseudocode\":null}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 9481,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 1522,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:haiku:A1_8R:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "795786b5ef571ea1ef9a66c812a8247903ec60500241456c3ec82c647622be5a",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:haiku:A1_8R:K",
+  "started_at_utc": "2026-11-16T12:55:03Z",
+  "status": "RECORDED_COMPLETE"
+}

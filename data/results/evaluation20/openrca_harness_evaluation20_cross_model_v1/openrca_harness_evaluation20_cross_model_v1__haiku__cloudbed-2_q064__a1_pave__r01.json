@@ -1,0 +1,195 @@
+{
+  "case_id": "cloudbed-2_q064",
+  "cloudbed": "cloudbed-2",
+  "error": null,
+  "evaluation20_provenance": {
+    "git_commit": "e4845e7fe9a399e10dd2db6f320dfeaeeddf3379",
+    "model_key": "haiku",
+    "model_name": "claude-haiku-5-5",
+    "plan_sha256": "d390d7acd3db6931c48a64bcd35757ebadf7a7dbdb12b718c1154b45e8757342",
+    "provider": "anthropic",
+    "provider_max_retries": 0,
+    "provider_versions": {
+      "anthropic": "2.6.0",
+      "langchain-anthropic": "1.7.7",
+      "langchain-core": "1.7.1",
+      "langgraph": "1.2.18"
+    },
+    "run_id": "openrca_harness_evaluation20_cross_model_v1__haiku__cloudbed-2_q064__a1_pave__r01"
+  },
+  "evidence_sha256": "17c34ae678aa3b1966e655f508f54ba761d9bb71cf51fa2bf655d7444064ad50",
+  "exploration_round_limit": 4,
+  "historical_variant": "A1_VERIFY_ST",
+  "json_status": "invalid_v2_task_output: OutputContractError: JSON non analizzabile",
+  "max_tool_rounds": 6,
+  "max_verification_checks": 2,
+  "metrics": {
+    "duration_seconds": 29.928,
+    "end_to_end_seconds": 42.225,
+    "exploration_tool_rounds": 2,
+    "input_tokens": 32609,
+    "llm_calls": 4,
+    "output_tokens": 1970,
+    "preprocessing_seconds": 12.243,
+    "token_usage_complete": true,
+    "tool_calls": 4,
+    "tool_rounds": 3,
+    "total_tokens": 34579,
+    "verification_tool_calls": 1,
+    "verification_tool_results": 1,
+    "verification_tool_rounds": 1
+  },
+  "model": "claude-haiku-5-5",
+  "model_provider": "anthropic",
+  "output_contract_mode": "v2_enforce",
+  "output_contract_v2": {
+    "chronological_order": null,
+    "contract": "openrca_v2_task_aware_v1",
+    "diagnosed_faults": null,
+    "error": "OutputContractError: JSON non analizzabile",
+    "expected_faults": 1,
+    "extra_fields": [],
+    "required_fields": [
+      "root cause component",
+      "root cause reason"
+    ],
+    "task_index": "task_6",
+    "temporal_outliers": [],
+    "timestamp_in_window": null,
+    "valid": false
+  },
+  "prediction": null,
+  "query_index": 64,
+  "raw_response": "```json\n{\n  \"1\": {\n    \"root cause component\": \"node-6\",\n    \"root cause reason\": \"node disk write I/O consumption\"\n  }\n}\n```",
+  "structural_temporal_context": {
+    "candidati_omessi_dal_report_regole": 0,
+    "causa_verificata": false,
+    "famiglie_potenzialmente_confrontabili": [
+      "cpu",
+      "memory",
+      "read_io"
+    ],
+    "nota": "Associazioni lessicali nodo-container e ordine dei segnali; non rappresentano una topologia di servizi verificata, un percorso di propagazione o una prova causale. L'assenza di una coppia non esclude un guasto.",
+    "propagazione_verificata": false,
+    "relazioni": [],
+    "relazioni_omesse_per_budget": 0,
+    "stato": "nessuna_relazione_osservata",
+    "totale_relazioni": 0,
+    "versione": "structural_temporal_context_v1"
+  },
+  "structural_temporal_context_sha256": "9d0f283f7729746810dffa6f261f3e22e8dbacb246c27186683522a550116fb9",
+  "system_prompt_sha256": "7bb588261853001afe1b0ac3c3ed834ab64c38f85046c2a6b353c0aed68a8a52",
+  "task_index": "task_6",
+  "tool_trajectory": [
+    {
+      "nome": "tool_get_node_metrics",
+      "origine": "llm",
+      "parametri": {
+        "cmdb_id": "node-6",
+        "end_unix": 1647860400,
+        "kpi_name": "system.io.w_s|system.io.w_await",
+        "max_rows": 100,
+        "start_unix": 1647858600
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "toolu_01ALgVh8NEvXGiiG5H4LTbv8"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "origine": "llm",
+      "parametri": {
+        "cmdb_id": "node-4",
+        "end_unix": 1647860400,
+        "kpi_name": "system.cpu.pct_usage|system.cpu.user",
+        "max_rows": 100,
+        "start_unix": 1647858600
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "toolu_011JuXmm7wfNG4oo6U9UUJyt"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "origine": "llm",
+      "risposta": "Cloudbed: cloudbed-2\\nIntervallo Unix: 1647858600 - 1647860400\\nNodo: node-6\\nFiltro KPI: system.io.w_s|system.io.w_await\\nRecord analizzati: 60\\nGruppi trovati: 2\\nGruppi mostrati: 2\\n\\ncmdb_id          kpi_name  campioni     media  minimo  massimo  primo_timestamp  ultimo_timestamp\n node-6 system.io.w_await        30  0.489667    0.19     0.79       1647858600        1647860340\n node-6     system.io.w_s        30 21.433333    3.50    47.50       1647858600        1647860340",
+      "tipo": "tool_result",
+      "tool_call_id": "toolu_01ALgVh8NEvXGiiG5H4LTbv8"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "origine": "llm",
+      "risposta": "Cloudbed: cloudbed-2\\nIntervallo Unix: 1647858600 - 1647860400\\nNodo: node-4\\nFiltro KPI: system.cpu.pct_usage|system.cpu.user\\nRecord analizzati: 60\\nGruppi trovati: 2\\nGruppi mostrati: 2\\n\\ncmdb_id             kpi_name  campioni    media  minimo  massimo  primo_timestamp  ultimo_timestamp\n node-4 system.cpu.pct_usage        30 4.164667    2.65    10.02       1647858600        1647860340\n node-4      system.cpu.user        30 2.174667    1.25     7.89       1647858600        1647860340",
+      "tipo": "tool_result",
+      "tool_call_id": "toolu_011JuXmm7wfNG4oo6U9UUJyt"
+    },
+    {
+      "nome": "tool_get_logs",
+      "origine": "llm",
+      "parametri": {
+        "cmdb_id": "node-6",
+        "end_unix": 1647860200,
+        "log_type": "service",
+        "max_rows": 30,
+        "start_unix": 1647859900
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "toolu_015S977hF7N33pYtRiDD1D3E"
+    },
+    {
+      "nome": "tool_get_logs",
+      "origine": "llm",
+      "risposta": "Nessun log 'service' per cmdb_id=node-6 e keyword='None'.",
+      "tipo": "tool_result",
+      "tool_call_id": "toolu_015S977hF7N33pYtRiDD1D3E"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "origine": "planner",
+      "parametri": {
+        "cmdb_id": "node-6",
+        "end_unix": 1647860400,
+        "kpi_name": "system.io.w_s",
+        "start_unix": 1647858600
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "planner-check-0"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "origine": "planner",
+      "risposta": "Cloudbed: cloudbed-2\\nIntervallo Unix: 1647858600 - 1647860400\\nNodo: node-6\\nFiltro KPI: system.io.w_s\\nRecord analizzati: 30\\nGruppi trovati: 1\\nGruppi mostrati: 1\\n\\ncmdb_id      kpi_name  campioni     media  minimo  massimo  primo_timestamp  ultimo_timestamp\n node-6 system.io.w_s        30 21.433333     3.5     47.5       1647858600        1647860340",
+      "tipo": "tool_result",
+      "tool_call_id": "planner-check-0"
+    }
+  ],
+  "variant": "A1_PAVE",
+  "variant_scheme": "current",
+  "verification": {
+    "causa_verificata": false,
+    "nota": "Controlli deterministici pre-finalizzazione: nessuna verifica causale garantita.",
+    "piano": [
+      {
+        "arguments": {
+          "cmdb_id": "node-6",
+          "end_unix": 1647860400,
+          "kpi_name": "system.io.w_s",
+          "start_unix": 1647858600
+        },
+        "candidate_index": 0,
+        "category": "node disk write I/O consumption",
+        "component": "node-6",
+        "provenance": "regole_diagnostiche_v0.candidati_riportati[0]",
+        "rule_id": "R10",
+        "scope": "node",
+        "signal_interval_unix": [
+          1647859980,
+          1647860100
+        ],
+        "tool": "tool_get_node_metrics"
+      }
+    ],
+    "risposte_tool_del_planner": 1,
+    "stato_piano": "proposte_non_eseguite",
+    "tool_chiamati_dal_planner": 1,
+    "versione": "pre_finalization_verification_v1"
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-1_q032",
+  "claim_sha256": "40df0accca1969a6698b82045b1699ab59d384d2849227f682cb6e24238a0a9c",
+  "elapsed_seconds": 9.758,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-18T09:39:45Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":null,\"rule_name\":null,\"scope\":\"Cloudbed-1, window 1647759600-1647761400 (Unix seconds), focused on node-6 and cartservice-0 telemetry, where the trace and service observations show elevated latency. Root cause is not established.\",\"evidence_ids\":[\"E001\",\"E002\",\"E003\",\"E005\",\"E007\",\"E008\",\"E009\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Trace span duration units are not verified (the bundle has units_verified=false for every observation), so no latency threshold can be stated without inventing units.\",\"Container and service metric units are not verified either, so no numeric threshold on CPU, throttling, or response-time metrics can be justified.\",\"The observed latency rise (cartservice-0 GetCart/AddItem spans decaying from about 18890 to about 988 over the window) is a detector observation only. It is not a confirmed root cause, and no causal mechanism has been tested.\",\"Log-based evidence is incomplete: E006 returned no service logs for cmdb_id=None with keyword 'error', and E004 and E008 are truncated, so error-pattern signals cannot be assessed.\",\"Seven of nine observations are truncated by the bundler (E001, E002, E004, E005, E007, E008, E009), so the full metric and span population is not visible.\"],\"counterexamples\":[\"Node-6 host-level signals (ping.can_connect mean 1.0, CPU percent usage mean about 10.3, disk usage percent mean about 19.1, swap usage 0) stay low and stable in E001, which argues against a node-wide resource saturation explanation, but this does not rule out a container-scoped cause.\",\"Container CPU throttling for cartservice-0 is low on average (mean about 0.32 periods, maximum 5.0 at a single timestamp in E002), so throttling alone does not explain the sustained latency decay in E009.\"],\"limitations\":[\"The task asks for a root cause, but the available evidence supports only a localized latency anomaly on cartservice-0 spans and possibly the cartservice-grpc service mrt_max (E003, max about 747 in an unverified unit). It does not establish a fault class.\",\"Per-span duration values in E005 and E009 show a monotonic decrease over the observed span sample, which could reflect a sampling artifact (for example, sampling by time or a min-duration filter of 1000 ms in E005) rather than the true latency trend. This has not been checked.\",\"Log sampling is limited (E004 shows 50 of 169796 records, E008 shows 40 of 26444 records), so absence of error logs is not evidence of absence of errors.\",\"Evidence was gathered with call_origin='unknown' for every observation, so the provenance of each tool call is not verifiable.\",\"No discovery-stage hypothesis has been validated. Any next step should first verify units for trace duration and service metrics, then re-query untruncated windows for cartservice-0 and its downstream dependencies, and only then propose a candidate rule.\"],\"pseudocode\":null}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "2bd37d904c6f9410f26f3c1b56abd372b284d08ba8dfcb0a842db01ffcbaefca",
+    "text_sha256": "2bd37d904c6f9410f26f3c1b56abd372b284d08ba8dfcb0a842db01ffcbaefca",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1_8R",
+  "logical_model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_dk_ablation_matrix_v0",
+  "provenance": {
+    "package_sha256": "370f52f6ad088ed210cf5b9af9fd710e1717a9ec5d9b7494e453045ad9e25040",
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 9.572885,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 10939,
+            "output_token_details": {
+              "reasoning": 868
+            },
+            "output_tokens": 1907,
+            "total_tokens": 12846
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "source_d_record_sha256": "c485bacd11012369d9debc076c1d3fd522959c6605a4b4ec622f8b3ee53db02a",
+    "source_namespace": "data/rq2_v5_format_fair_v1",
+    "system_prompt_sha256": "7ffe92fab8e48230ef38e51ca8644b838a9f04788d8a7fa01c11401545446b63",
+    "variant": "K_NO_CAUSE"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":null,\"rule_name\":null,\"scope\":\"Cloudbed-1, window 1647759600-1647761400 (Unix seconds), focused on node-6 and cartservice-0 telemetry, where the trace and service observations show elevated latency. Root cause is not established.\",\"evidence_ids\":[\"E001\",\"E002\",\"E003\",\"E005\",\"E007\",\"E008\",\"E009\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Trace span duration units are not verified (the bundle has units_verified=false for every observation), so no latency threshold can be stated without inventing units.\",\"Container and service metric units are not verified either, so no numeric threshold on CPU, throttling, or response-time metrics can be justified.\",\"The observed latency rise (cartservice-0 GetCart/AddItem spans decaying from about 18890 to about 988 over the window) is a detector observation only. It is not a confirmed root cause, and no causal mechanism has been tested.\",\"Log-based evidence is incomplete: E006 returned no service logs for cmdb_id=None with keyword 'error', and E004 and E008 are truncated, so error-pattern signals cannot be assessed.\",\"Seven of nine observations are truncated by the bundler (E001, E002, E004, E005, E007, E008, E009), so the full metric and span population is not visible.\"],\"counterexamples\":[\"Node-6 host-level signals (ping.can_connect mean 1.0, CPU percent usage mean about 10.3, disk usage percent mean about 19.1, swap usage 0) stay low and stable in E001, which argues against a node-wide resource saturation explanation, but this does not rule out a container-scoped cause.\",\"Container CPU throttling for cartservice-0 is low on average (mean about 0.32 periods, maximum 5.0 at a single timestamp in E002), so throttling alone does not explain the sustained latency decay in E009.\"],\"limitations\":[\"The task asks for a root cause, but the available evidence supports only a localized latency anomaly on cartservice-0 spans and possibly the cartservice-grpc service mrt_max (E003, max about 747 in an unverified unit). It does not establish a fault class.\",\"Per-span duration values in E005 and E009 show a monotonic decrease over the observed span sample, which could reflect a sampling artifact (for example, sampling by time or a min-duration filter of 1000 ms in E005) rather than the true latency trend. This has not been checked.\",\"Log sampling is limited (E004 shows 50 of 169796 records, E008 shows 40 of 26444 records), so absence of error logs is not evidence of absence of errors.\",\"Evidence was gathered with call_origin='unknown' for every observation, so the provenance of each tool call is not verifiable.\",\"No discovery-stage hypothesis has been validated. Any next step should first verify units for trace duration and service metrics, then re-query untruncated windows for cartservice-0 and its downstream dependencies, and only then propose a candidate rule.\"],\"pseudocode\":null}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 10939,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 1907,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:haiku:A1_8R:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "50d8c76658ac69bca0551d52a40f63bda1d8ff1d8b1f676c4a2a91dcc27f97ef",
+  "runner_version": "rq2_dk_ablation_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "784277cc864eadf3ede7806f37f13af08979cfee",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:haiku:A1_8R:K",
+  "started_at_utc": "2026-11-18T09:39:35Z",
+  "status": "RECORDED_COMPLETE"
+}

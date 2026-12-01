@@ -1,0 +1,94 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-2_q045",
+  "claim_sha256": "2be5374ed8d97bbbba511a9507e22fb9884d3c0557437b686441f0e5641e2018",
+  "elapsed_seconds": 5.482,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T12:46:08Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_cause_probe_v0\",\"decision\":\"diagnosis\",\"predicted_fault_type\":\"Container CPU throttling / CPU resource exhaustion on adservice pods\",\"predicted_component\":\"adservice-0 and adservice-1 (node-5)\",\"confidence\":\"low\",\"evidence_ids\":[\"E001\",\"E003\",\"E004\"],\"alternatives\":[\"Container CPU load or stress fault injected on adservice pods (the CPU usage rise looks like a counter increase)\",\"Node-level (node-5) resource contention that affects co-located pods\",\"Application-level fault in adservice, such as a code or latency problem, with CPU as a downstream symptom\",\"A fault in another service that adservice depends on or that calls it; the evidence did not examine other components\",\"No real fault, because the cumulative-counter increments seen may be normal behavior\"],\"limitations\":[\"Middle portions of the observations are truncated, so memory, network, and I/O metrics could not be inspected.\",\"Counter-type metrics (cfs throttled periods, cpu usage seconds) appear cumulative, so first and last values show growth rather than absolute load. Units are unverified.\",\"The throttled periods, throttled seconds, and CPU usage all rise toward the end of the window (last values equal the max), but there is no baseline comparison or other-service comparison.\",\"The service-level metrics query (E002) returned nothing, so there are no latency or error-rate data.\",\"Only adservice pods were examined, so the root cause could lie elsewhere in cloudbed-2.\",\"The window shows throttling only at the end, so the onset time and causality are unclear.\"]}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "c96089449823cfcf7f6c48557306bed4e93464ad2e28a1375f18e67eb5fe5397",
+    "text_sha256": "c96089449823cfcf7f6c48557306bed4e93464ad2e28a1375f18e67eb5fe5397",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1_PAVE",
+  "logical_model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "package_sha256": "1110b3dbe7383f0c48fd4dda6d904cd35ce43f399d1f22374f8ebe7ed262ce43",
+    "parents": [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:sonnet:A1_PAVE:D"
+    ],
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 5.317726,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 4749,
+            "output_token_details": {
+              "reasoning": 0
+            },
+            "output_tokens": 527,
+            "total_tokens": 5276
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "system_prompt_sha256": "81a5800500b3fafc23af4b7643e79a3d206c3ca6c80f6924514001ec85dc2a42"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_cause_probe_v0\",\"decision\":\"diagnosis\",\"predicted_fault_type\":\"Container CPU throttling / CPU resource exhaustion on adservice pods\",\"predicted_component\":\"adservice-0 and adservice-1 (node-5)\",\"confidence\":\"low\",\"evidence_ids\":[\"E001\",\"E003\",\"E004\"],\"alternatives\":[\"Container CPU load or stress fault injected on adservice pods (the CPU usage rise looks like a counter increase)\",\"Node-level (node-5) resource contention that affects co-located pods\",\"Application-level fault in adservice, such as a code or latency problem, with CPU as a downstream symptom\",\"A fault in another service that adservice depends on or that calls it; the evidence did not examine other components\",\"No real fault, because the cumulative-counter increments seen may be normal behavior\"],\"limitations\":[\"Middle portions of the observations are truncated, so memory, network, and I/O metrics could not be inspected.\",\"Counter-type metrics (cfs throttled periods, cpu usage seconds) appear cumulative, so first and last values show growth rather than absolute load. Units are unverified.\",\"The throttled periods, throttled seconds, and CPU usage all rise toward the end of the window (last values equal the max), but there is no baseline comparison or other-service comparison.\",\"The service-level metrics query (E002) returned nothing, so there are no latency or error-rate data.\",\"Only adservice pods were examined, so the root cause could lie elsewhere in cloudbed-2.\",\"The window shows throttling only at the end, so the onset time and causality are unclear.\"]}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 4749,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 527,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "str",
+        "nontext_blocks": 0,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:sonnet:A1_PAVE:C",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "1dfcbed20bd0358d293903ab0c5e2d312a7592ad19c7c00f6e93124416513154",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "C",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q045:sonnet:A1_PAVE:C",
+  "started_at_utc": "2026-11-16T12:46:03Z",
+  "status": "RECORDED_COMPLETE"
+}

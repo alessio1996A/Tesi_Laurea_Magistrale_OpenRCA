@@ -1,0 +1,95 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-2_q026",
+  "claim_sha256": "4c3dfde5a9e209a0614dcd3e9933372e8d2557fd1cc604586d0a2711c3a9aace",
+  "elapsed_seconds": 11.252,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T12:15:59Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"container I/O load (page-cache growth) in recommendationservice-0 on node-5. This is the model's own unverified probe, and it is not supported strongly enough to be a rule.\",\"rule_name\":null,\"scope\":\"recommendationservice-0 (container on node-5), cloudbed-2, window 1647784800-1647786600\",\"evidence_ids\":[\"E001\",\"E003\",\"E004\",\"E005\",\"E006\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Metric units are unverified for every KPI (units_verified=false), so no numeric threshold can be tied to a physical quantity.\",\"Only one incident is available, so any threshold would be copied from this incident's observed values rather than derived from a baseline or from several incidents.\",\"The container-level I/O, network and working-set KPIs were in the truncated middle of E001 and E005 and were never seen, so the I/O hypothesis cannot be checked against its own direct signals.\",\"There are no request, trace or log signals (E002 returned nothing). A workload or traffic surge therefore cannot be separated from an I/O fault.\"],\"counterexamples\":[\"A legitimate traffic or workload increase in recommendationservice would also raise CPU usage, memory usage and cache, and would match a cache-growth rule without any fault.\",\"The node-5 io.w_s peak (max 292.5) and the disk.used rise (E004) are not attributed to this container and may be coincidental.\",\"node-5 system.cpu.pct_usage stayed low (mean 9.4, max 19.06, E006), so the container CPU throttling in E001/E005 is not corroborated at node level. This weakens a node-wide stress explanation but does not confirm container I/O.\"],\"limitations\":[\"The container memory_usage_MB rise (about 80 to 900), the memory_cache rise (about 3.3e7 to 8.2e8) and the cpu_usage_seconds rise (about 0.08 to 5.55) all fall in the 1647785820-1647786000 interval (E003). Sampling is coarse (about 60 s) and the exact onset is uncertain.\",\"The near-match between cache growth and memory usage growth is consistent with file I/O but does not prove it, and it can also come from normal caching behavior.\",\"The tool output is a bundler summary (mean/min/max/first/last) with no time series. Rate-of-change and duration conditions cannot be validated.\",\"Any rule written now would just restate this incident's numbers as thresholds. That would be invented thresholds, which is not allowed.\"],\"pseudocode\":null}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "74b03dfa63088a12148c792f2506f6c6a3c614f124392df32dac00a937143c43",
+    "text_sha256": "74b03dfa63088a12148c792f2506f6c6a3c614f124392df32dac00a937143c43",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1_PAVE",
+  "logical_model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "package_sha256": "73e57e77c2ba4baafe1ae4bdff7d30cb74d96f75e2bf9aea434cc8286542f655",
+    "parents": [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:sonnet:A1_PAVE:C",
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:sonnet:A1_PAVE:D"
+    ],
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 11.179941,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 5986,
+            "output_token_details": {
+              "reasoning": 562
+            },
+            "output_tokens": 1440,
+            "total_tokens": 7426
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "system_prompt_sha256": "0935e2b7232715b623bb174f0a059387659f8d9bc7939804c8a372d8aa27ba71"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_candidate_rule_v0\",\"status\":\"insufficient_evidence\",\"hypothesized_fault_type\":\"container I/O load (page-cache growth) in recommendationservice-0 on node-5. This is the model's own unverified probe, and it is not supported strongly enough to be a rule.\",\"rule_name\":null,\"scope\":\"recommendationservice-0 (container on node-5), cloudbed-2, window 1647784800-1647786600\",\"evidence_ids\":[\"E001\",\"E003\",\"E004\",\"E005\",\"E006\"],\"required_signals\":[],\"conditions\":[],\"combination\":null,\"abstain_when\":[\"Metric units are unverified for every KPI (units_verified=false), so no numeric threshold can be tied to a physical quantity.\",\"Only one incident is available, so any threshold would be copied from this incident's observed values rather than derived from a baseline or from several incidents.\",\"The container-level I/O, network and working-set KPIs were in the truncated middle of E001 and E005 and were never seen, so the I/O hypothesis cannot be checked against its own direct signals.\",\"There are no request, trace or log signals (E002 returned nothing). A workload or traffic surge therefore cannot be separated from an I/O fault.\"],\"counterexamples\":[\"A legitimate traffic or workload increase in recommendationservice would also raise CPU usage, memory usage and cache, and would match a cache-growth rule without any fault.\",\"The node-5 io.w_s peak (max 292.5) and the disk.used rise (E004) are not attributed to this container and may be coincidental.\",\"node-5 system.cpu.pct_usage stayed low (mean 9.4, max 19.06, E006), so the container CPU throttling in E001/E005 is not corroborated at node level. This weakens a node-wide stress explanation but does not confirm container I/O.\"],\"limitations\":[\"The container memory_usage_MB rise (about 80 to 900), the memory_cache rise (about 3.3e7 to 8.2e8) and the cpu_usage_seconds rise (about 0.08 to 5.55) all fall in the 1647785820-1647786000 interval (E003). Sampling is coarse (about 60 s) and the exact onset is uncertain.\",\"The near-match between cache growth and memory usage growth is consistent with file I/O but does not prove it, and it can also come from normal caching behavior.\",\"The tool output is a bundler summary (mean/min/max/first/last) with no time series. Rate-of-change and duration conditions cannot be validated.\",\"Any rule written now would just restate this incident's numbers as thresholds. That would be invented thresholds, which is not allowed.\"],\"pseudocode\":null}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 5986,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 1440,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:sonnet:A1_PAVE:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "04b51ca9d4ca763b35f033771e15a070a1122b29e41d44cd9331be421e5c5b5e",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:sonnet:A1_PAVE:K",
+  "started_at_utc": "2026-11-16T12:15:48Z",
+  "status": "RECORDED_COMPLETE"
+}

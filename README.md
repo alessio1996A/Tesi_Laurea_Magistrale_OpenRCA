@@ -120,7 +120,7 @@ src/
   evaluation/   Configurazione, runner, scoring, campagne RQ1 e pipeline RQ2 (D→C→K, verifica L1/L2)
   tests/        Test offline (senza chiamate ai modelli)
 tests/          Test di EVALUATION20 (campagna, preflight, preregistrazione)
-data/rq2/       Release dei dati di discovery di RQ2
+data/          Risultati sperimentali finali di RQ1 e RQ2 (descrizione in data/README.md)
 docs/           Sintesi del progetto (PDF) e note_tecniche/ (risultati RQ1, esito L2, mappa del codice)
 tools/          Strumenti per il controllo dei commenti e per la mappa del codice
 requirements.txt
@@ -150,8 +150,10 @@ PYTHONPATH=src:. python -m pytest src/tests tests -q -p no:cacheprovider
 
 - **Dataset.** I dati grezzi di OpenRCA (metriche, log, trace) non sono nel repository: si scaricano dal
   benchmark originale.
-- **Risultati.** Le predizioni, i punteggi ufficiali e i report delle analisi sono, per ora, su Google Drive
-  (`Tesi_OpenRCA/data/results/…`); le note in `docs/note_tecniche/` riportano i nomi dei file e gli SHA-256 dei report.
+- **Risultati.** Predizioni, punteggi ufficiali e report delle analisi finali (RQ1 e RQ2) sono in `data/`, con gli
+  stessi percorsi che usa il codice e che citano le note tecniche; elenco e provenienza in [data/README.md](data/README.md).
+  Le campagne di sviluppo (8 incidenti) e le prove preliminari di RQ2 non sono nel repository: restano nell'archivio
+  dell'autore.
 - **Chiavi API.** Mai nel repository: variabili d'ambiente o Secrets di Colab.
 - **Cronologia.** I documenti citano commit e tag dello sviluppo (per esempio `6747eecc…`, `ddb2ca49…`).
   Appartengono alla cronologia originale del lavoro, conservata dall'autore in archivio: questo repository

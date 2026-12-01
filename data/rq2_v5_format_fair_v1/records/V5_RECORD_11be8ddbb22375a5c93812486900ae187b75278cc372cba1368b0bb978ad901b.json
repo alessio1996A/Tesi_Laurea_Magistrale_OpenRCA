@@ -1,0 +1,94 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-1_q050",
+  "claim_sha256": "4bb3c8ad504b9c1192e82eda364b24cf163a6fff42efec28a027ed7de32e445c",
+  "elapsed_seconds": 9.745,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T12:01:24Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\"schema_version\":\"rq2_cause_probe_v0\",\"decision\":\"diagnosis\",\"predicted_fault_type\":\"Latency degradation from resource contention (suspected CPU saturation on node-6 affecting productcatalogservice calls)\",\"predicted_component\":\"node-6 (hosting productcatalogservice-0) and the productcatalogservice-grpc call path\",\"confidence\":\"low\",\"evidence_ids\":[\"E001\",\"E002\",\"E003\",\"E005\",\"E007\"],\"alternatives\":[\"Network-level latency or packet loss between frontend and productcatalogservice; E001 shows system.tcp.retrans_pct of 0.01 on node-6 versus 0 on node-1, which is too small to confirm this alone.\",\"Application-level slowness inside productcatalogservice code or its downstream dependencies, which the traces alone cannot separate from infrastructure causes.\",\"Transient load or a workload spike rather than a persistent fault; the window is only 30 samples per series.\",\"Frontend-side slowness (frontend-http mrt_max about 74.6), which may be a symptom rather than a cause.\",\"Checkoutservice-grpc latency (mrt_max about 71.8), which may propagate from the same upstream path.\"],\"limitations\":[\"The evidence bundle is truncated in the middle of both node metrics (E001, E002) and container metrics (E007), so some KPIs were not observed.\",\"No container metrics exist for node-6 (E004 returned no data for cmdb_id=node-6), so pod-level CPU or memory on that node is unverified.\",\"Container CPU throttling counters for productcatalogservice-0 are zero (E007), which argues against CFS throttling as the cause.\",\"The slow spans in E005 span productcatalogservice-0, -1, and -2 and frontend-0, which points to a shared cause but does not identify it.\",\"No logs were found for productcatalogservice-0 (E006), so no error-level evidence supports a specific fault.\",\"Node-6 CPU usage peaks at about 76% against a mean of about 18%, which is a weak basis for a saturation claim. Units were not verified.\",\"Mapping between pods and nodes is inferred from the node-6 container series name, not from a verified placement record.\",\"The link between node-6 metrics and the productcatalogservice latency is correlational; no time alignment was shown between the CPU peak and the slow spans.\",\"Service success rates are 100% (E003), so the failure is latency-based rather than an error-based outage. This narrows but does not determine the fault type.\"]}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "315ab8aed89910f49038dd40a9e03bef379d63809787c89caa7f8c7b00710ed1",
+    "text_sha256": "315ab8aed89910f49038dd40a9e03bef379d63809787c89caa7f8c7b00710ed1",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1_PAVE",
+  "logical_model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "model_provider": "anthropic",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "package_sha256": "9df5149c0a273a277ad25b1f4f7a98f2752f14558350a1242c76ca9463330562",
+    "parents": [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:haiku:A1_PAVE:D"
+    ],
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 9.662446,
+          "finish_reason": "end_turn",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_creation": 0,
+              "cache_read": 0,
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "input_tokens": 6884,
+            "output_token_details": {
+              "reasoning": 892
+            },
+            "output_tokens": 1711,
+            "total_tokens": 8595
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "system_prompt_sha256": "81a5800500b3fafc23af4b7643e79a3d206c3ca6c80f6924514001ec85dc2a42"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\"schema_version\":\"rq2_cause_probe_v0\",\"decision\":\"diagnosis\",\"predicted_fault_type\":\"Latency degradation from resource contention (suspected CPU saturation on node-6 affecting productcatalogservice calls)\",\"predicted_component\":\"node-6 (hosting productcatalogservice-0) and the productcatalogservice-grpc call path\",\"confidence\":\"low\",\"evidence_ids\":[\"E001\",\"E002\",\"E003\",\"E005\",\"E007\"],\"alternatives\":[\"Network-level latency or packet loss between frontend and productcatalogservice; E001 shows system.tcp.retrans_pct of 0.01 on node-6 versus 0 on node-1, which is too small to confirm this alone.\",\"Application-level slowness inside productcatalogservice code or its downstream dependencies, which the traces alone cannot separate from infrastructure causes.\",\"Transient load or a workload spike rather than a persistent fault; the window is only 30 samples per series.\",\"Frontend-side slowness (frontend-http mrt_max about 74.6), which may be a symptom rather than a cause.\",\"Checkoutservice-grpc latency (mrt_max about 71.8), which may propagate from the same upstream path.\"],\"limitations\":[\"The evidence bundle is truncated in the middle of both node metrics (E001, E002) and container metrics (E007), so some KPIs were not observed.\",\"No container metrics exist for node-6 (E004 returned no data for cmdb_id=node-6), so pod-level CPU or memory on that node is unverified.\",\"Container CPU throttling counters for productcatalogservice-0 are zero (E007), which argues against CFS throttling as the cause.\",\"The slow spans in E005 span productcatalogservice-0, -1, and -2 and frontend-0, which points to a shared cause but does not identify it.\",\"No logs were found for productcatalogservice-0 (E006), so no error-level evidence supports a specific fault.\",\"Node-6 CPU usage peaks at about 76% against a mean of about 18%, which is a weak basis for a saturation claim. Units were not verified.\",\"Mapping between pods and nodes is inferred from the node-6 container series name, not from a verified placement record.\",\"The link between node-6 metrics and the productcatalogservice latency is correlational; no time alignment was shown between the CPU peak and the slow spans.\",\"Service success rates are 100% (E003), so the failure is latency-based rather than an error-based outage. This narrows but does not determine the fault type.\"]}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 6884,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 1711,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 1,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:haiku:A1_PAVE:C",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "d4edadb8b758e30367291328531da5cfe7e54c49db98e35c112dc8df4edcf076",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "C",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:haiku:A1_PAVE:C",
+  "started_at_utc": "2026-11-16T12:01:14Z",
+  "status": "RECORDED_COMPLETE"
+}

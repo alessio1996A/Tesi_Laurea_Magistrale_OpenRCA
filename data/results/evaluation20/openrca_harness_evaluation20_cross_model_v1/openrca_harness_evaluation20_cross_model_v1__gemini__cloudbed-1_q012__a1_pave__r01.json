@@ -1,0 +1,173 @@
+{
+  "case_id": "cloudbed-1_q012",
+  "cloudbed": "cloudbed-1",
+  "error": null,
+  "evaluation20_provenance": {
+    "git_commit": "e4845e7fe9a399e10dd2db6f320dfeaeeddf3379",
+    "model_key": "gemini",
+    "model_name": "gemini-3.5-flash-lite",
+    "plan_sha256": "d390d7acd3db6931c48a64bcd35757ebadf7a7dbdb12b718c1154b45e8757342",
+    "provider": "google",
+    "provider_max_retries": 0,
+    "provider_versions": {
+      "google-genai": "2.34.0",
+      "langchain-core": "1.7.1",
+      "langchain-google-genai": "4.4.2",
+      "langgraph": "1.2.18"
+    },
+    "run_id": "openrca_harness_evaluation20_cross_model_v1__gemini__cloudbed-1_q012__a1_pave__r01"
+  },
+  "evidence_sha256": "4da930aaf523ea8732c60f75ea51d6f54ca045d01ba2e5831e08e3a9ae105d18",
+  "exploration_round_limit": 4,
+  "historical_variant": "A1_VERIFY_ST",
+  "json_status": "valid_json",
+  "max_tool_rounds": 6,
+  "max_verification_checks": 2,
+  "metrics": {
+    "duration_seconds": 35.637,
+    "end_to_end_seconds": 50.64,
+    "exploration_tool_rounds": 4,
+    "input_tokens": 42951,
+    "llm_calls": 5,
+    "output_tokens": 302,
+    "preprocessing_seconds": 14.943,
+    "token_usage_complete": true,
+    "tool_calls": 4,
+    "tool_rounds": 4,
+    "total_tokens": 43253,
+    "verification_tool_calls": 0,
+    "verification_tool_results": 0,
+    "verification_tool_rounds": 0
+  },
+  "model": "gemini-3.5-flash-lite",
+  "model_provider": "google",
+  "output_contract_mode": "v2_enforce",
+  "output_contract_v2": {
+    "chronological_order": null,
+    "contract": "openrca_v2_task_aware_v1",
+    "diagnosed_faults": 1,
+    "error": null,
+    "expected_faults": 1,
+    "extra_fields": [
+      "root cause component",
+      "root cause occurrence datetime"
+    ],
+    "required_fields": [
+      "root cause reason"
+    ],
+    "task_index": "task_2",
+    "temporal_outliers": [],
+    "timestamp_in_window": true,
+    "valid": true
+  },
+  "prediction": "{\"1\": {\"root cause occurrence datetime\": \"2022-03-20 16:00:00\", \"root cause component\": \"node-6\", \"root cause reason\": \"system.cpu.pct_usage\"}}",
+  "query_index": 12,
+  "raw_response": "{\n  \"1\": {\n    \"root cause occurrence datetime\": \"2022-03-20 16:00:00\",\n    \"root cause component\": \"node-6\",\n    \"root cause reason\": \"system.cpu.pct_usage\"\n  }\n}",
+  "structural_temporal_context": {
+    "candidati_omessi_dal_report_regole": 0,
+    "causa_verificata": false,
+    "famiglie_potenzialmente_confrontabili": [
+      "cpu",
+      "memory",
+      "read_io"
+    ],
+    "nota": "Associazioni lessicali nodo-container e ordine dei segnali; non rappresentano una topologia di servizi verificata, un percorso di propagazione o una prova causale. L'assenza di una coppia non esclude un guasto.",
+    "propagazione_verificata": false,
+    "relazioni": [],
+    "relazioni_omesse_per_budget": 0,
+    "stato": "nessuna_relazione_osservata",
+    "totale_relazioni": 0,
+    "versione": "structural_temporal_context_v1"
+  },
+  "structural_temporal_context_sha256": "9d0f283f7729746810dffa6f261f3e22e8dbacb246c27186683522a550116fb9",
+  "system_prompt_sha256": "309f9b80b5073b5d476eea45f3fe065db0e2ca8ff0aec31958f4e2f6edb6f6fd",
+  "task_index": "task_2",
+  "tool_trajectory": [
+    {
+      "nome": "tool_get_node_metrics",
+      "origine": "llm",
+      "parametri": {
+        "cmdb_id": "node-6",
+        "end_unix": 1647765000,
+        "start_unix": 1647763200
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "call_10036928504638465355"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "origine": "llm",
+      "risposta": "Cloudbed: cloudbed-1\\nIntervallo Unix: 1647763200 - 1647765000\\nNodo: node-6\\nFiltro KPI: Nessuno\\nRecord analizzati: 1722\\nGruppi trovati: 59\\nGruppi mostrati: 59\\n\\ncmdb_id                      kpi_name  campioni        media       minimo      massimo  primo_timestamp  ultimo_timestamp\n node-6              ping.can_connect        30 1.000000e+00 1.000000e+00 1.000000e+00       1647763200        1647764940\n node-6             system.cpu.iowait        30 3.466700e-02 0.000000e+00 3.400000e-01       1647763200        1647764940\n node-6          system.cpu.pct_usage        30 1.038133e+01 8.680000e+00 1.669000e+01       1647763200        1647764940\n node-6             system.cpu.system        30 4.837667e+00 4.310000e+00 6.280000e+00       1647763200        1647764940\n node-6               system.cpu.user        30 5.508000e+00 4.330000e+00 1.140000e+01       1647763200        1647764940\n node-6              system.disk.free        30 1.506388e+09 1.423843e+09 2.041732e+09       1647763200        1647764940\n node-6         system.disk.pct_usage        30 1.908633e+01 1.791000e+01 2.667000e+01       1647763200        1647764940\n node-6          system.disk.readonly        30 0.000000e+00 0.000000e+00 0.000000e+00       1647763200        1647764940\n node-6             system.disk.total        30 5.528632e+09 5.101720e+09 8.303561e+09       1647763200        1647764940\n node-6              system.disk.used        30 4.001512e+09 3.656269e+09 6.244274e+09       1647763200        1647764940\n node-6         system.fs.inodes.free        30 4.225958e+09 3.861039e+09 6.594509e+09       1647763200        1647764940\n node-6       system.fs.inodes.in_use        30 1.148667e+00 1.010000e+00 1.170000e+00       1647763200        1647764940\n node-6        system.fs.inodes.total        30 4.227627e+09 3.862610e+09 6.596809e+09       1647763200        1647764940\n node-6         system.fs.inodes.used        30 1.668702e+06 1.571486e+06 2.300422e+06       1647763200        1647764940\n node-6            system.io.avg_q_sz        30 9.333000e-03 0.000000e+00 1.000000e-01       1647763200        1647764940\n node-6               system.io.await        30 2.146670e-01 0.000000e+00 1.310000e+00       1647763200        1647764940\n node-6             system.io.r_await        30 5.466700e-02 0.000000e+00 6.700000e-01       1647763200        1647764940\n node-6                 system.io.r_s        30 3.000000e-01 0.000000e+00 5.500000e+00       1647763200        1647764940\n node-6               system.io.rkb_s        30 4.333333e+00 0.000000e+00 9.800000e+01       1647763200        1647764940\n node-6               system.io.svctm        30 7.866700e-02 0.000000e+00 7.500000e-01       1647763200        1647764940\n node-6                system.io.util        30 2.366670e-01 0.000000e+00 1.700000e+00       1647763200        1647764940\n node-6             system.io.w_await        30 1.820000e-01 0.000000e+00 1.310000e+00       1647763200        1647764940\n node-6                 system.io.w_s        30 9.783333e+00 0.000000e+00 7.100000e+01       1647763200        1647764940\n node-6                 system.load.1        30 8.573330e-01 3.100000e-01 1.880000e+00       1647763200        1647764940\n node-6                system.load.15        30 8.656670e-01 8.100000e-01 9.700000e-01       1647763200        1647764940\n node-6                 system.load.5        30 8.620000e-01 7.000000e-01 1.120000e+00       1647763200        1647764940\n node-6               system.mem.free        30 3.867800e+03 2.996000e+03 4.125000e+03       1647763200        1647764940\n node-6          system.mem.pct_usage        30 2.081700e+01 2.054000e+01 2.402000e+01       1647763200        1647764940\n node-6    system.mem.real.pct_useage        30 1.721333e+01 1.696000e+01 1.952000e+01       1647763200        1647764940\n node-6          system.mem.real.used         6 5.570833e+03 5.453000e+03 6.130000e+03       1647763200        1647764700\n node-6              system.mem.total        30 3.211700e+04 3.211700e+04 3.211700e+04       1647763200        1647764940\n node-6             system.mem.usable         6 2.540000e+04 2.484500e+04 2.551700e+04       1647763200        1647764700\n node-6               system.mem.used        30 6.685800e+03 6.597000e+03 7.716000e+03       1647763200        1647764940\n node-6         system.net.bytes_rcvd        30 4.617254e+04 4.341433e+04 5.545588e+04       1647763200        1647764940\n node-6         system.net.bytes_sent        30 7.284681e+04 4.714570e+04 2.634082e+05       1647763200        1647764940\n node-6   system.net.packets_in.count        30 8.338933e+01 7.704000e+01 9.459000e+01       1647763200        1647764940\n node-6   system.net.packets_in.error        30 0.000000e+00 0.000000e+00 0.000000e+00       1647763200        1647764940\n node-6  system.net.packets_out.count        30 9.526333e+01 8.929000e+01 1.055300e+02       1647763200        1647764940\n node-6  system.net.packets_out.error        30 0.000000e+00 0.000000e+00 0.000000e+00       1647763200        1647764940\n node-6        system.net.tcp.in_segs        30 2.238810e+02 1.897200e+02 3.978300e+02       1647763200        1647764940\n node-6       system.net.tcp.out_segs        30 1.010973e+03 2.575100e+02 7.007330e+03       1647763200        1647764940\n node-6   system.net.tcp.retrans_segs        30 5.333000e-03 0.000000e+00 2.000000e-02       1647763200        1647764940\n node-6   system.net.udp.in_datagrams        30 8.868037e+02 8.135900e+02 1.022730e+03       1647763200        1647764940\n node-6      system.net.udp.in_errors        30 0.000000e+00 0.000000e+00 0.000000e+00       1647763200        1647764940\n node-6  system.net.udp.out_datagrams        30 1.359637e+02 1.256700e+02 1.438800e+02       1647763200        1647764940\n node-6 system.net.udp.rcv_buf_errors        30 0.000000e+00 0.000000e+00 0.000000e+00       1647763200        1647764940\n node-6 system.net.udp.snd_buf_errors        30 0.000000e+00 0.000000e+00 0.000000e+00       1647763200        1647764940\n node-6      system.os.nofile.current        30 1.288533e+04 1.280000e+04 1.296000e+04       1647763200        1647764940\n node-6          system.os.nofile.max        30 6.553600e+06 6.553600e+06 6.553600e+06       1647763200        1647764940\n node-6     system.os.nofile.used_pct        30 1.965330e-01 1.950000e-01 1.980000e-01       1647763200        1647764940\n node-6     system.process.zombie.num        30 2.490000e+02 2.490000e+02 2.490000e+02       1647763200        1647764940\n node-6              system.swap.free        30 0.000000e+00 0.000000e+00 0.000000e+00       1647763200        1647764940\n node-6                system.swap.si        30 0.000000e+00 0.000000e+00 0.000000e+00       1647763200        1647764940\n node-6                system.swap.so        30 0.000000e+00 0.000000e+00 0.000000e+00       1647763200        1647764940\n node-6             system.swap.total        30 0.000000e+00 0.000000e+00 0.000000e+00       1647763200        1647764940\n node-6              system.swap.used        30 0.000000e+00 0.000000e+00 0.000000e+00       1647763200        1647764940\n node-6          system.swap.used_pct        30 0.000000e+00 0.000000e+00 0.000000e+00       1647763200        1647764940\n node-6        system.tcp.retrans_pct        30 1.000000e-02 1.000000e-02 1.000000e-02       1647763200        1647764940\n node-6        system.udp.connect.num        30 1.503333e+01 1.100000e+01 1.600000e+01       1647763200        1647764940",
+      "tipo": "tool_result",
+      "tool_call_id": "call_10036928504638465355"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "origine": "llm",
+      "parametri": {
+        "end_unix": 1647765000,
+        "start_unix": 1647763200
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "call_1229919667442744640"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "origine": "llm",
+      "risposta": "Intervallo Unix: 1647763200 - 1647765000\nServizi trovati: 11\nServizi mostrati: 11\n\n                   service  campioni  rr_media  sr_media  mrt_media   mrt_max\n            adservice-grpc        30     100.0     100.0   2.531530  2.711765\n            adservice-http        30     100.0     100.0   8.751736  8.912500\n          cartservice-grpc        30     100.0     100.0   1.092557  1.157580\n      checkoutservice-grpc        30     100.0     100.0  50.763673 62.366667\n      currencyservice-grpc        30     100.0     100.0   0.657930  0.745493\n         emailservice-grpc        30     100.0     100.0   1.058044  1.216667\n             frontend-http        30     100.0     100.0  47.947831 50.458270\n       paymentservice-grpc        30     100.0     100.0   1.057330  1.166667\nproductcatalogservice-grpc        30     100.0     100.0   4.122789  4.289074\nrecommendationservice-grpc        30     100.0     100.0   3.403349  3.549084\n      shippingservice-grpc        30     100.0     100.0   0.014272  0.051500",
+      "tipo": "tool_result",
+      "tool_call_id": "call_1229919667442744640"
+    },
+    {
+      "nome": "tool_get_logs",
+      "origine": "llm",
+      "parametri": {
+        "end_unix": 1647765000,
+        "log_type": "service",
+        "max_rows": 50,
+        "start_unix": 1647763200
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "call_17315060692814423665"
+    },
+    {
+      "nome": "tool_get_logs",
+      "origine": "llm",
+      "risposta": "Intervallo Unix: 1647763200 - 1647765000\nTipo Log: service\nComponente: Tutti\nFiltro: Nessuna\nRecord trovati: 180691\nRecord mostrati: 50\n\n              log_id  timestamp           cmdb_id                                log_name                                                                                                       value\n0ClXpn8BDiVcQfZwIf5O 1647763200     cartservice-0     log_cartservice-service_application                                         etCartAsync called with userId=3852d86d-64b3-4f5c-b5c8-1b0525b7083b\n0SlXpn8BDiVcQfZwIf5O 1647763200     cartservice-0     log_cartservice-service_application                            [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]\n0ilXpn8BDiVcQfZwIf5O 1647763200     cartservice-0     log_cartservice-service_application                                                 Executed endpoint 'gRPC - /hipstershop.CartService/GetCart'\n0ylXpn8BDiVcQfZwIf5O 1647763200     cartservice-0     log_cartservice-service_application                                   [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[2]\n1ClXpn8BDiVcQfZwIf5O 1647763200     cartservice-0     log_cartservice-service_application                                                           Request finished in 0.7801ms 200 application/grpc\n1ylXpn8BDiVcQfZwIf5O 1647763200 currencyservice-2 log_currencyservice-service_application                                                        severity: info, message: received conversion request\n2ClXpn8BDiVcQfZwIf5O 1647763200 currencyservice-2 log_currencyservice-service_application                                                      severity: info, message: conversion request successful\n2SlXpn8BDiVcQfZwIf5O 1647763200 currencyservice-2 log_currencyservice-service_application                                                        severity: info, message: received conversion request\n2ilXpn8BDiVcQfZwIf5O 1647763200 currencyservice-2 log_currencyservice-service_application                                                      severity: info, message: conversion request successful\n2ylXpn8BDiVcQfZwIf5O 1647763200 currencyservice-2 log_currencyservice-service_application                                                        severity: info, message: received conversion request\n3ClXpn8BDiVcQfZwIf5O 1647763200 currencyservice-2 log_currencyservice-service_application                                                      severity: info, message: conversion request successful\n3SlXpn8BDiVcQfZwIf5O 1647763200 currencyservice-2 log_currencyservice-service_application                                                    severity: info, message: Getting supported currencies...\n3ilXpn8BDiVcQfZwIf5O 1647763200 currencyservice-2 log_currencyservice-service_application                                                        severity: info, message: received conversion request\n3ylXpn8BDiVcQfZwIf5O 1647763200 currencyservice-2 log_currencyservice-service_application                                                      severity: info, message: conversion request successful\n4ClXpn8BDiVcQfZwIf5O 1647763200     cartservice-2     log_cartservice-service_application                                   [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[1]\n4SlXpn8BDiVcQfZwIf5O 1647763200     cartservice-2     log_cartservice-service_application      Request starting HTTP/2 POST http://cartservice:7070/hipstershop.CartService/GetCart application/grpc \n4ilXpn8BDiVcQfZwIf5O 1647763200     cartservice-2     log_cartservice-service_application                            [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]\n4ylXpn8BDiVcQfZwIf5O 1647763200     cartservice-2     log_cartservice-service_application                                                Executing endpoint 'gRPC - /hipstershop.CartService/GetCart'\n5ClXpn8BDiVcQfZwIf5O 1647763200     cartservice-2     log_cartservice-service_application                                         etCartAsync called with userId=019aae62-e123-4185-9534-5fa7d5c13fd5\n5SlXpn8BDiVcQfZwIf5O 1647763200     cartservice-2     log_cartservice-service_application                            [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]\n5ilXpn8BDiVcQfZwIf5O 1647763200     cartservice-2     log_cartservice-service_application                                                 Executed endpoint 'gRPC - /hipstershop.CartService/GetCart'\n5ylXpn8BDiVcQfZwIf5O 1647763200     cartservice-2     log_cartservice-service_application                                   [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[2]\nLipXpn8BDiVcQfZwJwAE 1647763200 currencyservice-2 log_currencyservice-service_application                                                    severity: info, message: Getting supported currencies...\nLypXpn8BDiVcQfZwJwAE 1647763200 currencyservice-2 log_currencyservice-service_application                                                    severity: info, message: Getting supported currencies...\nMCpXpn8BDiVcQfZwJwAE 1647763200 currencyservice-2 log_currencyservice-service_application                                                        severity: info, message: received conversion request\nMSpXpn8BDiVcQfZwJwAE 1647763200 currencyservice-2 log_currencyservice-service_application                                                      severity: info, message: conversion request successful\nMipXpn8BDiVcQfZwJwAE 1647763200 currencyservice-2 log_currencyservice-service_application                                                        severity: info, message: received conversion request\nMypXpn8BDiVcQfZwJwAE 1647763200 currencyservice-2 log_currencyservice-service_application                                                      severity: info, message: conversion request successful\nNClXpn8BDiVcQfZwIv92 1647763200     cartservice-2     log_cartservice-service_application                                                           Request finished in 0.7579ms 200 application/grpc\nNCpXpn8BDiVcQfZwJwAE 1647763200 currencyservice-2 log_currencyservice-service_application                                                        severity: info, message: received conversion request\nNSlXpn8BDiVcQfZwIv92 1647763200     cartservice-2     log_cartservice-service_application                                   [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[1]\nNSpXpn8BDiVcQfZwJwAE 1647763200 currencyservice-2 log_currencyservice-service_application                                                      severity: info, message: conversion request successful\nNilXpn8BDiVcQfZwIv92 1647763200     cartservice-2     log_cartservice-service_application      Request starting HTTP/2 POST http://cartservice:7070/hipstershop.CartService/GetCart application/grpc \nNylXpn8BDiVcQfZwIv92 1647763200     cartservice-2     log_cartservice-service_application                            [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]\nOClXpn8BDiVcQfZwIv92 1647763200     cartservice-2     log_cartservice-service_application                                                Executing endpoint 'gRPC - /hipstershop.CartService/GetCart'\nOSlXpn8BDiVcQfZwIv92 1647763200     cartservice-2     log_cartservice-service_application                                         etCartAsync called with userId=9df78782-4415-46c9-ad6e-03eae4cdf913\nOilXpn8BDiVcQfZwIv92 1647763200     cartservice-2     log_cartservice-service_application                            [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]\nOylXpn8BDiVcQfZwIv92 1647763200     cartservice-2     log_cartservice-service_application                                                 Executed endpoint 'gRPC - /hipstershop.CartService/GetCart'\nPClXpn8BDiVcQfZwIv92 1647763200     cartservice-2     log_cartservice-service_application                                   [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[2]\nPSlXpn8BDiVcQfZwIv92 1647763200     cartservice-2     log_cartservice-service_application                                                           Request finished in 0.7603ms 200 application/grpc\nPSpXpn8BDiVcQfZwJwAE 1647763200        frontend-0        log_frontend-service_application                                                                   severity: debug, message: request started\nPilXpn8BDiVcQfZwIv92 1647763200     cartservice-2     log_cartservice-service_application                                   [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Hosting.Diagnostics[1]\nPipXpn8BDiVcQfZwJwAE 1647763200        frontend-0        log_frontend-service_application                                                                  severity: debug, message: setting currency\nPylXpn8BDiVcQfZwIv92 1647763200     cartservice-2     log_cartservice-service_application      Request starting HTTP/2 POST http://cartservice:7070/hipstershop.CartService/GetCart application/grpc \nPypXpn8BDiVcQfZwJwAE 1647763200        frontend-0        log_frontend-service_application                                                                  severity: debug, message: request complete\nQClXpn8BDiVcQfZwIv92 1647763200     cartservice-2     log_cartservice-service_application                            [40m\u001b[32minfo\u001b[39m\u001b[22m\u001b[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]\nQCpXpn8BDiVcQfZwJwAE 1647763200        frontend-0        log_frontend-service_application                                                                   severity: debug, message: request started\nQSlXpn8BDiVcQfZwIv92 1647763200     cartservice-2     log_cartservice-service_application                                                Executing endpoint 'gRPC - /hipstershop.CartService/GetCart'\nQSpXpn8BDiVcQfZwJwAE 1647763200        frontend-0        log_frontend-service_application                                                                               severity: info, message: home\nQilXpn8BDiVcQfZwIv92 1647763200     cartservice-2     log_cartservice-service_application                                         etCartAsync called with userId=94b86217-a484-4cd1-a6e5-813d06b3a6dd",
+      "tipo": "tool_result",
+      "tool_call_id": "call_17315060692814423665"
+    },
+    {
+      "nome": "tool_get_logs",
+      "origine": "llm",
+      "parametri": {
+        "cmdb_id": "shippingservice2-0",
+        "end_unix": 1647765000,
+        "keyword": "error",
+        "log_type": "service",
+        "max_rows": 50,
+        "start_unix": 1647763200
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "call_659361651685271595"
+    },
+    {
+      "nome": "tool_get_logs",
+      "origine": "llm",
+      "risposta": "Nessun log 'service' per cmdb_id=shippingservice2-0 e keyword='error'.",
+      "tipo": "tool_result",
+      "tool_call_id": "call_659361651685271595"
+    }
+  ],
+  "variant": "A1_PAVE",
+  "variant_scheme": "current",
+  "verification": {
+    "causa_verificata": false,
+    "nota": "Controlli deterministici pre-finalizzazione: nessuna verifica causale garantita.",
+    "piano": [],
+    "risposte_tool_del_planner": 0,
+    "stato_piano": "proposte_non_eseguite",
+    "tool_chiamati_dal_planner": 0,
+    "versione": "pre_finalization_verification_v1"
+  }
+}

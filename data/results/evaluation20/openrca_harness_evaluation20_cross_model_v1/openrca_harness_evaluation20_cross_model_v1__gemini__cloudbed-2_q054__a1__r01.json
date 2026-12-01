@@ -1,0 +1,155 @@
+{
+  "case_id": "cloudbed-2_q054",
+  "cloudbed": "cloudbed-2",
+  "error": null,
+  "evaluation20_provenance": {
+    "git_commit": "e4845e7fe9a399e10dd2db6f320dfeaeeddf3379",
+    "model_key": "gemini",
+    "model_name": "gemini-3.5-flash-lite",
+    "plan_sha256": "d390d7acd3db6931c48a64bcd35757ebadf7a7dbdb12b718c1154b45e8757342",
+    "provider": "google",
+    "provider_max_retries": 0,
+    "provider_versions": {
+      "google-genai": "2.34.0",
+      "langchain-core": "1.7.1",
+      "langchain-google-genai": "4.4.2",
+      "langgraph": "1.2.18"
+    },
+    "run_id": "openrca_harness_evaluation20_cross_model_v1__gemini__cloudbed-2_q054__a1__r01"
+  },
+  "evidence_sha256": "b997dd187c0aaa1ecb4e8583f15e72f313fd4460858f89c907af41a07e88d9a6",
+  "historical_variant": "A1_V2",
+  "json_status": "valid_json",
+  "max_tool_rounds": 6,
+  "metrics": {
+    "duration_seconds": 57.999,
+    "end_to_end_seconds": 64.495,
+    "input_tokens": 61869,
+    "llm_calls": 7,
+    "output_tokens": 426,
+    "preprocessing_seconds": 6.446,
+    "token_usage_complete": true,
+    "tool_calls": 6,
+    "tool_rounds": 6,
+    "total_tokens": 62295
+  },
+  "model": "gemini-3.5-flash-lite",
+  "model_provider": "google",
+  "output_contract_mode": "v2_enforce",
+  "output_contract_v2": {
+    "chronological_order": null,
+    "contract": "openrca_v2_task_aware_v1",
+    "diagnosed_faults": 1,
+    "error": null,
+    "expected_faults": 1,
+    "extra_fields": [],
+    "required_fields": [
+      "root cause occurrence datetime",
+      "root cause component"
+    ],
+    "task_index": "task_5",
+    "temporal_outliers": [],
+    "timestamp_in_window": true,
+    "valid": true
+  },
+  "prediction": "{\"1\": {\"root cause occurrence datetime\": \"2022-03-21 12:46:00\", \"root cause component\": \"checkoutservice-1\"}}",
+  "query_index": 54,
+  "raw_response": "{\n  \"1\": {\n    \"root cause occurrence datetime\": \"2022-03-21 12:46:00\",\n    \"root cause component\": \"checkoutservice-1\"\n  }\n}",
+  "system_prompt_sha256": "79c7e6aafa6078f0051ab1f40eb63305fa2951ec63fee134831cc0b904f9eae8",
+  "task_index": "task_5",
+  "tool_trajectory": [
+    {
+      "nome": "tool_get_traces",
+      "parametri": {
+        "end_unix": 1647838800,
+        "max_rows": 50,
+        "min_duration_ms": 1000,
+        "start_unix": 1647837000
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_traces",
+      "risposta": "Intervallo: 1647837000 - 1647838800\nComponente: Tutti\nTrace ID: Tutti\nDurata Minima (ms): 1000\nSpan trovati: 135\nSpan mostrati: 50\n\n    timestamp           cmdb_id          span_id                         trace_id  duration                         operation_name      parent_span status_code\n1647838018788 checkoutservice-1 6f380ea86e773bcb dffc47fbf015c0ff38e0e76aec8dd064 60017.607 hipstershop.CheckoutService/PlaceOrder 72f949883e292514          13\n1647837986703 checkoutservice-1 56ba796db13fdd0c b69fe8b90176b6f5a2221a18fc707796 60014.110 hipstershop.CheckoutService/PlaceOrder 0ef802c89832e6f0          14\n1647838128841        frontend-1 303c59ddbff6bc6d 33a2809739abcd68215635aa24c45abc 60000.507             hipstershop.Frontend/Recv.              NaN          13\n1647838003880        frontend-0 cba08e6a9673dd8b 9684d6c001d1db46e20a1b162db6eb58 60000.401             hipstershop.Frontend/Recv.              NaN          13\n1647838002497        frontend-0 9f96720c926a94ee c20094e7fce859ef014a679716dd0c95 60000.398             hipstershop.Frontend/Recv.              NaN          13\n1647838072150        frontend-1 3058abec35b69d48 8f8afb46b60c9752a190e6708c86f7e5 60000.390             hipstershop.Frontend/Recv.              NaN          13\n1647838208267        frontend-2 1c627e442848ad11 ff9d80aadccd70447b1ecf90cc6df755 60000.378             hipstershop.Frontend/Recv.              NaN          13\n1647838122613        frontend-2 c5e2b7272456bbc7 afd3eabb8b9c89e2d4f67634fa55e55e 60000.358             hipstershop.Frontend/Recv.              NaN          13\n1647838018787        frontend-2 02a1715005443ee0 dffc47fbf015c0ff38e0e76aec8dd064 60000.343             hipstershop.Frontend/Recv.              NaN          13\n1647838244299        frontend-1 bdd8a88efb724193 123bfa76dbb2b65533e8dd4b85ab4d5c 60000.342             hipstershop.Frontend/Recv.              NaN          13\n1647838179605        frontend-2 e6d59f8c0d09ab4d ea4ad738eb248d186c8cb02e41b35411 60000.333             hipstershop.Frontend/Recv.              NaN          13\n1647838072642        frontend-2 ca7ffff9f103401c 896e53504319affb39e473cf29d7626e 60000.332             hipstershop.Frontend/Recv.              NaN          13\n1647838020037        frontend-2 825470f9c8ddeb9e 81a55cc5a4a8d5b99663245287488e00 60000.331             hipstershop.Frontend/Recv.              NaN          13\n1647838111832        frontend-2 aa0e1519e9c0448a 3a0c65ac173ad1433b5eb28e888d7eb0 60000.313             hipstershop.Frontend/Recv.              NaN          13\n1647838018607        frontend-0 b8f0cfe5b1372869 85c192c9679a89b03fce1abea88dd51c 60000.311             hipstershop.Frontend/Recv.              NaN          13\n1647838118687        frontend-2 187810bae933167a eae8edf62af69b15c9012513b3b52a43 60000.310             hipstershop.Frontend/Recv.              NaN          13\n1647838066405        frontend-1 6422be3cefa3e2a3 5d7374c48841327b996645d5a7f705bf 60000.279             hipstershop.Frontend/Recv.              NaN          13\n1647838170634        frontend-2 7bd4d351f5c6e5ca 1a7b591fef4a12803608df55f0071846 60000.275             hipstershop.Frontend/Recv.              NaN          13\n1647837986702        frontend-1 d33752d7a4e2c669 b69fe8b90176b6f5a2221a18fc707796 60000.266             hipstershop.Frontend/Recv.              NaN          13\n1647838123412        frontend-0 5b8a83490ac93a18 75ff0738b435d58a751db17bafe97402 60000.261             hipstershop.Frontend/Recv.              NaN          13\n1647838109633        frontend-0 b3b2dbb1b4291d04 ca59419f03026b60ce9d129e4c83c4b7 60000.259             hipstershop.Frontend/Recv.              NaN          13\n1647838244300 checkoutservice-2 918e8ffe9284589b 123bfa76dbb2b65533e8dd4b85ab4d5c 60000.238 hipstershop.CheckoutService/PlaceOrder 03ad35216eb62102          13\n1647838036693        frontend-0 c1e308d6a2c2de49 b8c5269d989044bd6c3c879758476fa5 60000.229             hipstershop.Frontend/Recv.              NaN          13\n1647838252660        frontend-0 927b7b4da1ea5d98 df9d8a3b2aba6f2c5938559114ffaa71 60000.223             hipstershop.Frontend/Recv.              NaN          13\n1647838002497        frontend-0 03d82cf5fd29d25d c20094e7fce859ef014a679716dd0c95 60000.034 hipstershop.CheckoutService/PlaceOrder 9f96720c926a94ee           1\n1647838002498 checkoutservice-0 09392eb4ef70c80d c20094e7fce859ef014a679716dd0c95 59999.991 hipstershop.CheckoutService/PlaceOrder 03d82cf5fd29d25d          14\n1647838122613        frontend-2 6d02773de310d527 afd3eabb8b9c89e2d4f67634fa55e55e 59999.976 hipstershop.CheckoutService/PlaceOrder c5e2b7272456bbc7           1\n1647838018787        frontend-2 72f949883e292514 dffc47fbf015c0ff38e0e76aec8dd064 59999.971 hipstershop.CheckoutService/PlaceOrder 02a1715005443ee0           1\n1647838072150        frontend-1 dc28b50d1dc1d9b2 8f8afb46b60c9752a190e6708c86f7e5 59999.954 hipstershop.CheckoutService/PlaceOrder 3058abec35b69d48           1\n1647838244299        frontend-1 03ad35216eb62102 123bfa76dbb2b65533e8dd4b85ab4d5c 59999.950 hipstershop.CheckoutService/PlaceOrder bdd8a88efb724193           1\n1647837986702        frontend-1 0ef802c89832e6f0 b69fe8b90176b6f5a2221a18fc707796 59999.925 hipstershop.CheckoutService/PlaceOrder d33752d7a4e2c669           1\n1647838066405        frontend-1 0e85f4737a81fe75 5d7374c48841327b996645d5a7f705bf 59999.925 hipstershop.CheckoutService/PlaceOrder 6422be3cefa3e2a3           1\n1647838072151 checkoutservice-2 ec9094deb0a3a361 8f8afb46b60c9752a190e6708c86f7e5 59999.897 hipstershop.CheckoutService/PlaceOrder dc28b50d1dc1d9b2          13\n1647838122614 checkoutservice-2 af1df087366f9984 afd3eabb8b9c89e2d4f67634fa55e55e 59999.895 hipstershop.CheckoutService/PlaceOrder 6d02773de310d527          13\n1647838252660        frontend-0 3fe588ca1f76b08a df9d8a3b2aba6f2c5938559114ffaa71 59999.895 hipstershop.CheckoutService/PlaceOrder 927b7b4da1ea5d98           1\n1647838066406 checkoutservice-0 0da076b686b498d1 5d7374c48841327b996645d5a7f705bf 59999.862 hipstershop.CheckoutService/PlaceOrder 0e85f4737a81fe75          13\n1647838252661 checkoutservice-2 92ff39bb35f4a393 df9d8a3b2aba6f2c5938559114ffaa71 59999.837 hipstershop.CheckoutService/PlaceOrder 3fe588ca1f76b08a          13\n1647838148608        frontend-1 d510f09b497c6a30 e3b337addc38bc9a1f59ee1765b70fdb 59999.815             hipstershop.Frontend/Recv.              NaN          13\n1647838148609 checkoutservice-0 84338646c663d495 e3b337addc38bc9a1f59ee1765b70fdb 59999.797 hipstershop.CheckoutService/PlaceOrder 8ca57067f3b3f0c9          13\n1647838081608        frontend-0 0352c4a3a2c5a9ae c25faf016196d328e3013f7042799671 59999.775             hipstershop.Frontend/Recv.              NaN          13\n1647838148608        frontend-1 8ca57067f3b3f0c9 e3b337addc38bc9a1f59ee1765b70fdb 59999.438 hipstershop.CheckoutService/PlaceOrder d510f09b497c6a30           1\n1647838018810 checkoutservice-1 afd27cfdfc947245 dffc47fbf015c0ff38e0e76aec8dd064 59995.316   hipstershop.ShippingService/GetQuote 6f380ea86e773bcb           1\n1647838052461        frontend-2 2a57b01070cd8213 aea823c6a213ce4fb9be74e9152a583d 59990.671             hipstershop.Frontend/Recv.              NaN          13\n1647838103418        frontend-2 d187aa96c72cedf3 e312b39b29a88084db928394e89514e1 59990.586             hipstershop.Frontend/Recv.              NaN          13\n1647838154144        frontend-1 0cee45c438243120 79fdb49b753aacf8780d634824249188 59990.477             hipstershop.Frontend/Recv.              NaN          13\n1647838044314        frontend-2 c61f97602e9fae6a 02370728feb32e9737496936a04e7bb8 59990.171             hipstershop.Frontend/Recv.              NaN          13\n1647838090518        frontend-0 2feb42978e943995 be0914d4d0c5b9631723b09fd3de12fd 59990.064             hipstershop.Frontend/Recv.              NaN          13\n1647838123122        frontend-1 cff65bfb15dbe2e4 797f4aa1fe7c9839a307dd5ca093567f 59989.933             hipstershop.Frontend/Recv.              NaN          13\n1647838131320        frontend-2 b19a039b99a1aebf 74fe261af8a069e351686077948c0cb4 59989.765             hipstershop.Frontend/Recv.              NaN          13\n1647838065797        frontend-0 eb8a99161c87dab6 d1835765d47a6027a7376090bc23fb9d 59989.698             hipstershop.Frontend/Recv.              NaN          13",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_logs",
+      "parametri": {
+        "cmdb_id": "frontend-1",
+        "end_unix": 1647838800,
+        "log_type": "service",
+        "max_rows": 20,
+        "start_unix": 1647837000
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_logs",
+      "risposta": "Intervallo Unix: 1647837000 - 1647838800\nTipo Log: service\nComponente: frontend-1\nFiltro: Nessuna\nRecord trovati: 8285\nRecord mostrati: 20\n\n              log_id  timestamp    cmdb_id                         log_name                                              value\n0_S9qn8B8vQa58bZOrs0 1647837000 frontend-1 log_frontend-service_application         severity: debug, message: request complete\n0fS9qn8B8vQa58bZOrs0 1647837000 frontend-1 log_frontend-service_application          severity: debug, message: request started\n0vS9qn8B8vQa58bZOrs0 1647837000 frontend-1 log_frontend-service_application     severity: debug, message: serving product page\n1PS9qn8B8vQa58bZOrs0 1647837000 frontend-1 log_frontend-service_application          severity: debug, message: request started\n1_S9qn8B8vQa58bZOrs0 1647837000 frontend-1 log_frontend-service_application          severity: debug, message: request started\n1fS9qn8B8vQa58bZOrs0 1647837000 frontend-1 log_frontend-service_application           severity: debug, message: view user cart\n1vS9qn8B8vQa58bZOrs0 1647837000 frontend-1 log_frontend-service_application         severity: debug, message: request complete\n2PS9qn8B8vQa58bZOrs0 1647837000 frontend-1 log_frontend-service_application     severity: debug, message: serving product page\n2fS9qn8B8vQa58bZOrs0 1647837000 frontend-1 log_frontend-service_application         severity: debug, message: request complete\nx_S9qn8B8vQa58bZOrzl 1647837000 frontend-1 log_frontend-service_application     severity: debug, message: serving product page\nxvS9qn8B8vQa58bZOrzl 1647837000 frontend-1 log_frontend-service_application          severity: debug, message: request started\nyPS9qn8B8vQa58bZOrzl 1647837000 frontend-1 log_frontend-service_application severity: warning, message: failed to retrieve ads\nyfS9qn8B8vQa58bZOrzl 1647837000 frontend-1 log_frontend-service_application         severity: debug, message: request complete\nt_S9qn8B8vQa58bZQr4C 1647837002 frontend-1 log_frontend-service_application            severity: debug, message: placing order\ntvS9qn8B8vQa58bZQr4C 1647837002 frontend-1 log_frontend-service_application          severity: debug, message: request started\nuPS9qn8B8vQa58bZQr4C 1647837002 frontend-1 log_frontend-service_application              severity: info, message: order placed\nu_S9qn8B8vQa58bZQr4C 1647837002 frontend-1 log_frontend-service_application                      severity: info, message: home\nufS9qn8B8vQa58bZQr4C 1647837002 frontend-1 log_frontend-service_application         severity: debug, message: request complete\nuvS9qn8B8vQa58bZQr4C 1647837002 frontend-1 log_frontend-service_application          severity: debug, message: request started\nvPS9qn8B8vQa58bZQr4C 1647837002 frontend-1 log_frontend-service_application         severity: debug, message: request complete",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "parametri": {
+        "end_unix": 1647838800,
+        "max_rows": 20,
+        "service_name": "checkoutservice",
+        "start_unix": 1647837000
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "risposta": "Nessuna metrica trovata per il servizio checkoutservice.",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "parametri": {
+        "end_unix": 1647838800,
+        "max_rows": 20,
+        "service_name": "frontend",
+        "start_unix": 1647837000
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "risposta": "Nessuna metrica trovata per il servizio frontend.",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "parametri": {
+        "cmdb_id": "node-1",
+        "end_unix": 1647838800,
+        "max_rows": 20,
+        "start_unix": 1647837000
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "risposta": "Nessun dato per cmdb_id=node-1 e kpi_name=None.",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "parametri": {
+        "cmdb_id": "checkoutservice-1",
+        "end_unix": 1647838800,
+        "max_rows": 20,
+        "start_unix": 1647837000
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "risposta": "Intervallo Unix (secondi): 1647837000 - 1647838800\nFiltro componente: checkoutservice-1\nFiltro KPI: Nessuno\nRecord analizzati: 1920\nGruppi componente/KPI trovati: 64\nGruppi mostrati: 20\n\n                 cmdb_id                                        kpi_name  campioni         media        minimo  timestamp_minimo       massimo  timestamp_massimo  primo_valore  primo_timestamp  ultimo_valore  ultimo_timestamp\nnode-5.checkoutservice-1                       container_cpu_cfs_periods        30     15.133333      5.500000        1647838680     25.000000         1647837900     17.000000       1647837000      12.500000        1647838740\nnode-5.checkoutservice-1             container_cpu_cfs_throttled_periods        30      1.433333      0.000000        1647838260      3.500000         1647837660      1.000000       1647837000       0.500000        1647838740\nnode-5.checkoutservice-1             container_cpu_cfs_throttled_seconds        30      0.074162      0.000000        1647838260      0.219792         1647837780      0.070312       1647837000       0.079776        1647838740\nnode-5.checkoutservice-1                  container_cpu_load_average_10s        30      0.000000      0.000000        1647837000      0.000000         1647837000      0.000000       1647837000       0.000000        1647838740\nnode-5.checkoutservice-1                    container_cpu_system_seconds        30      0.028500      0.005000        1647838260      0.050000         1647837480      0.030000       1647837000       0.025000        1647838740\nnode-5.checkoutservice-1                     container_cpu_usage_seconds        30      0.081218      0.015337        1647838260      0.119849         1647837120      0.089668       1647837000       0.069696        1647838740\nnode-5.checkoutservice-1                      container_cpu_user_seconds        30      0.038833      0.005000        1647838260      0.075000         1647837240      0.040000       1647837000       0.025000        1647838740\nnode-5.checkoutservice-1                      container_file_descriptors        30      9.133333      9.000000        1647837000     10.500000         1647838020      9.000000       1647837000       9.000000        1647838740\nnode-5.checkoutservice-1                   container_fs_inodes./dev/vda1        30      0.000000      0.000000        1647837000      0.000000         1647837000      0.000000       1647837000       0.000000        1647838740\nnode-5.checkoutservice-1              container_fs_inodes_free./dev/vda1        30      0.000000      0.000000        1647837000      0.000000         1647837000      0.000000       1647837000       0.000000        1647838740\nnode-5.checkoutservice-1               container_fs_io_current./dev/vda1        30      0.000000      0.000000        1647837000      0.000000         1647837000      0.000000       1647837000       0.000000        1647838740\nnode-5.checkoutservice-1          container_fs_io_time_seconds./dev/vda1        30      0.000000      0.000000        1647837000      0.000000         1647837000      0.000000       1647837000       0.000000        1647838740\nnode-5.checkoutservice-1 container_fs_io_time_weighted_seconds./dev/vda1        30      0.000000      0.000000        1647837000      0.000000         1647837000      0.000000       1647837000       0.000000        1647838740\nnode-5.checkoutservice-1                 container_fs_limit_MB./dev/vda1        30 604630.738281 604630.738281        1647837000 604630.738281         1647837000 604630.738281       1647837000  604630.738281        1647838740\nnode-5.checkoutservice-1             container_fs_read_seconds./dev/vda1        30      0.000000      0.000000        1647837000      0.000000         1647837000      0.000000       1647837000       0.000000        1647838740\nnode-5.checkoutservice-1                     container_fs_reads./dev/vda        30      0.000000      0.000000        1647837000      0.000000         1647837000      0.000000       1647837000       0.000000        1647838740\nnode-5.checkoutservice-1                    container_fs_reads./dev/vda1        30      0.000000      0.000000        1647837000      0.000000         1647837000      0.000000       1647837000       0.000000        1647838740\nnode-5.checkoutservice-1                  container_fs_reads_MB./dev/vda        30      0.000000      0.000000        1647837000      0.000000         1647837000      0.000000       1647837000       0.000000        1647838740\nnode-5.checkoutservice-1             container_fs_reads_merged./dev/vda1        30      0.000000      0.000000        1647837000      0.000000         1647837000      0.000000       1647837000       0.000000        1647838740\nnode-5.checkoutservice-1             container_fs_sector_reads./dev/vda1        30      0.000000      0.000000        1647837000      0.000000         1647837000      0.000000       1647837000       0.000000        1647838740",
+      "tipo": "tool_result"
+    }
+  ],
+  "variant": "A1",
+  "variant_scheme": "current"
+}

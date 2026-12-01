@@ -1,0 +1,605 @@
+{
+  "admitted_to_l2": [
+    "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:sonnet:A1_8R_Planning:K"
+  ],
+  "admitted_to_l2_sha256": "527a93436e309c71175cd96b9e47cf868c3418ec0237df1e78bbc36190bb7b8f",
+  "cases": [
+    "cloudbed-1_q032",
+    "cloudbed-1_q050",
+    "cloudbed-2_q026",
+    "cloudbed-2_q045"
+  ],
+  "code_commit": "88e46580c38dd89cbfae8076ba0752776c1c12b5",
+  "freeze_sha256": "38d23b4c8b4369fafd4e145107e21260403b9ba4601e361031cd533b2fd8ea78",
+  "history_files_missing": {},
+  "protocol_version": "rq2_k_l1_protocol_v1",
+  "rules": [
+    {
+      "caveats": [],
+      "classes": [],
+      "eligible_for_l2": false,
+      "l1_failures": [],
+      "l1_outcome": "NON_CLASSIFICABILE",
+      "l1_pass": true,
+      "per_case": {
+        "cloudbed-1_q032": {
+          "cells": {
+            "false": 179,
+            "total": 180,
+            "true": 1,
+            "unknown": 0
+          },
+          "components_excluded": [],
+          "components_in_population": 6,
+          "components_total": 6,
+          "components_total_in_catalog": 6,
+          "decision": "positive",
+          "evaluable_fraction": 1.0,
+          "excluded_missing_metrics": {},
+          "firing_component_count": 1,
+          "firing_components": [
+            "node-2"
+          ],
+          "first_fire_unix_by_component": {
+            "node-2": 1647760440
+          },
+          "level": "node",
+          "population_coverage": 1.0,
+          "reason": {},
+          "unknown_by_cause": {}
+        },
+        "cloudbed-1_q050": {
+          "cells": {
+            "false": 177,
+            "total": 180,
+            "true": 3,
+            "unknown": 0
+          },
+          "components_excluded": [],
+          "components_in_population": 6,
+          "components_total": 6,
+          "components_total_in_catalog": 6,
+          "decision": "positive",
+          "evaluable_fraction": 1.0,
+          "excluded_missing_metrics": {},
+          "firing_component_count": 3,
+          "firing_components": [
+            "node-1",
+            "node-2",
+            "node-3"
+          ],
+          "first_fire_unix_by_component": {
+            "node-1": 1647828360,
+            "node-2": 1647828360,
+            "node-3": 1647828300
+          },
+          "level": "node",
+          "population_coverage": 1.0,
+          "reason": {},
+          "unknown_by_cause": {}
+        },
+        "cloudbed-2_q026": {
+          "cells": {
+            "false": 177,
+            "total": 180,
+            "true": 3,
+            "unknown": 0
+          },
+          "components_excluded": [],
+          "components_in_population": 6,
+          "components_total": 6,
+          "components_total_in_catalog": 6,
+          "decision": "positive",
+          "evaluable_fraction": 1.0,
+          "excluded_missing_metrics": {},
+          "firing_component_count": 2,
+          "firing_components": [
+            "node-5",
+            "node-6"
+          ],
+          "first_fire_unix_by_component": {
+            "node-5": 1647786240,
+            "node-6": 1647784920
+          },
+          "level": "node",
+          "population_coverage": 1.0,
+          "reason": {},
+          "unknown_by_cause": {}
+        },
+        "cloudbed-2_q045": {
+          "cells": {
+            "false": 180,
+            "total": 180,
+            "true": 0,
+            "unknown": 0
+          },
+          "components_excluded": [],
+          "components_in_population": 6,
+          "components_total": 6,
+          "components_total_in_catalog": 6,
+          "decision": "negative",
+          "evaluable_fraction": 1.0,
+          "excluded_missing_metrics": {},
+          "firing_component_count": 0,
+          "firing_components": [],
+          "first_fire_unix_by_component": {},
+          "level": "node",
+          "population_coverage": 1.0,
+          "reason": {},
+          "unknown_by_cause": {}
+        }
+      },
+      "reporting": "descrittivo_solo_L1",
+      "rule_name": "high_node_cpu_iowait_detection",
+      "rule_sha256": "95d65f5e22fc37e85dbba31213162534d8cf7c81803168c5b019b8a0b36279f4",
+      "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-2_q026:gemini:A1_8R:K"
+    },
+    {
+      "caveats": [],
+      "classes": [],
+      "eligible_for_l2": false,
+      "l1_failures": [],
+      "l1_outcome": "NON_CLASSIFICABILE",
+      "l1_pass": true,
+      "per_case": {
+        "cloudbed-1_q032": {
+          "cells": {
+            "false": 697,
+            "total": 1200,
+            "true": 503,
+            "unknown": 0
+          },
+          "components_excluded": [
+            "node-6.redis-cart-0",
+            "node-6.redis-cart2-0"
+          ],
+          "components_in_population": 40,
+          "components_total": 42,
+          "components_total_in_catalog": 42,
+          "decision": "positive",
+          "evaluable_fraction": 1.0,
+          "excluded_missing_metrics": {
+            "node-6.redis-cart-0": [
+              "container_cpu_cfs_throttled_periods",
+              "container_cpu_cfs_throttled_seconds"
+            ],
+            "node-6.redis-cart2-0": [
+              "container_cpu_cfs_throttled_periods",
+              "container_cpu_cfs_throttled_seconds"
+            ]
+          },
+          "firing_component_count": 21,
+          "firing_components": [
+            "node-5.cartservice2-0",
+            "node-5.checkoutservice-2",
+            "node-5.shippingservice-2",
+            "node-6.cartservice-0",
+            "node-6.cartservice-2",
+            "node-6.checkoutservice-0",
+            "node-6.checkoutservice-1",
+            "node-6.checkoutservice2-0",
+            "node-6.currencyservice-0",
+            "node-6.currencyservice-1",
+            "node-6.currencyservice-2",
+            "node-6.currencyservice2-0",
+            "node-6.frontend-0",
+            "node-6.frontend2-0",
+            "node-6.productcatalogservice-0",
+            "node-6.productcatalogservice-1",
+            "node-6.productcatalogservice-2",
+            "node-6.productcatalogservice2-0",
+            "node-6.shippingservice-0",
+            "node-6.shippingservice-1",
+            "node-6.shippingservice2-0"
+          ],
+          "first_fire_unix_by_component": {
+            "node-5.cartservice2-0": 1647759600,
+            "node-5.checkoutservice-2": 1647759600,
+            "node-5.shippingservice-2": 1647761220,
+            "node-6.cartservice-0": 1647759600,
+            "node-6.cartservice-2": 1647759600,
+            "node-6.checkoutservice-0": 1647759600,
+            "node-6.checkoutservice-1": 1647759600,
+            "node-6.checkoutservice2-0": 1647759600,
+            "node-6.currencyservice-0": 1647759600,
+            "node-6.currencyservice-1": 1647759600,
+            "node-6.currencyservice-2": 1647759600,
+            "node-6.currencyservice2-0": 1647759600,
+            "node-6.frontend-0": 1647759600,
+            "node-6.frontend2-0": 1647759600,
+            "node-6.productcatalogservice-0": 1647760080,
+            "node-6.productcatalogservice-1": 1647759600,
+            "node-6.productcatalogservice-2": 1647759600,
+            "node-6.productcatalogservice2-0": 1647759600,
+            "node-6.shippingservice-0": 1647761220,
+            "node-6.shippingservice-1": 1647761220,
+            "node-6.shippingservice2-0": 1647759600
+          },
+          "level": "container",
+          "population_coverage": 0.9523809523809523,
+          "reason": {},
+          "unknown_by_cause": {}
+        },
+        "cloudbed-1_q050": {
+          "cells": {
+            "false": 697,
+            "total": 1200,
+            "true": 503,
+            "unknown": 0
+          },
+          "components_excluded": [
+            "node-6.redis-cart-0",
+            "node-6.redis-cart2-0"
+          ],
+          "components_in_population": 40,
+          "components_total": 42,
+          "components_total_in_catalog": 42,
+          "decision": "positive",
+          "evaluable_fraction": 1.0,
+          "excluded_missing_metrics": {
+            "node-6.redis-cart-0": [
+              "container_cpu_cfs_throttled_periods",
+              "container_cpu_cfs_throttled_seconds"
+            ],
+            "node-6.redis-cart2-0": [
+              "container_cpu_cfs_throttled_periods",
+              "container_cpu_cfs_throttled_seconds"
+            ]
+          },
+          "firing_component_count": 20,
+          "firing_components": [
+            "node-5.cartservice2-0",
+            "node-5.checkoutservice-2",
+            "node-5.shippingservice-2",
+            "node-6.adservice2-0",
+            "node-6.cartservice-0",
+            "node-6.cartservice-1",
+            "node-6.cartservice-2",
+            "node-6.checkoutservice-0",
+            "node-6.checkoutservice-1",
+            "node-6.checkoutservice2-0",
+            "node-6.currencyservice-0",
+            "node-6.currencyservice-1",
+            "node-6.currencyservice-2",
+            "node-6.currencyservice2-0",
+            "node-6.frontend2-0",
+            "node-6.paymentservice-1",
+            "node-6.productcatalogservice2-0",
+            "node-6.shippingservice-0",
+            "node-6.shippingservice-1",
+            "node-6.shippingservice2-0"
+          ],
+          "first_fire_unix_by_component": {
+            "node-5.cartservice2-0": 1647829440,
+            "node-5.checkoutservice-2": 1647828000,
+            "node-5.shippingservice-2": 1647828000,
+            "node-6.adservice2-0": 1647828000,
+            "node-6.cartservice-0": 1647828000,
+            "node-6.cartservice-1": 1647828000,
+            "node-6.cartservice-2": 1647828000,
+            "node-6.checkoutservice-0": 1647828000,
+            "node-6.checkoutservice-1": 1647828000,
+            "node-6.checkoutservice2-0": 1647828000,
+            "node-6.currencyservice-0": 1647828000,
+            "node-6.currencyservice-1": 1647828000,
+            "node-6.currencyservice-2": 1647828000,
+            "node-6.currencyservice2-0": 1647829200,
+            "node-6.frontend2-0": 1647828000,
+            "node-6.paymentservice-1": 1647828000,
+            "node-6.productcatalogservice2-0": 1647828000,
+            "node-6.shippingservice-0": 1647828000,
+            "node-6.shippingservice-1": 1647828000,
+            "node-6.shippingservice2-0": 1647828000
+          },
+          "level": "container",
+          "population_coverage": 0.9523809523809523,
+          "reason": {},
+          "unknown_by_cause": {}
+        },
+        "cloudbed-2_q026": {
+          "cells": {
+            "false": 834,
+            "total": 1200,
+            "true": 366,
+            "unknown": 0
+          },
+          "components_excluded": [
+            "node-5.redis-cart-0",
+            "node-5.redis-cart2-0"
+          ],
+          "components_in_population": 40,
+          "components_total": 42,
+          "components_total_in_catalog": 42,
+          "decision": "positive",
+          "evaluable_fraction": 1.0,
+          "excluded_missing_metrics": {
+            "node-5.redis-cart-0": [
+              "container_cpu_cfs_throttled_periods",
+              "container_cpu_cfs_throttled_seconds"
+            ],
+            "node-5.redis-cart2-0": [
+              "container_cpu_cfs_throttled_periods",
+              "container_cpu_cfs_throttled_seconds"
+            ]
+          },
+          "firing_component_count": 20,
+          "firing_components": [
+            "node-5.cartservice-0",
+            "node-5.cartservice-1",
+            "node-5.cartservice-2",
+            "node-5.checkoutservice-0",
+            "node-5.checkoutservice-1",
+            "node-5.checkoutservice-2",
+            "node-5.checkoutservice2-0",
+            "node-5.currencyservice-1",
+            "node-5.currencyservice-2",
+            "node-5.paymentservice-0",
+            "node-5.paymentservice-1",
+            "node-5.recommendationservice-0",
+            "node-5.recommendationservice-1",
+            "node-5.recommendationservice-2",
+            "node-6.adservice2-0",
+            "node-6.cartservice2-0",
+            "node-6.currencyservice2-0",
+            "node-6.frontend2-0",
+            "node-6.productcatalogservice2-0",
+            "node-6.recommendationservice2-0"
+          ],
+          "first_fire_unix_by_component": {
+            "node-5.cartservice-0": 1647784800,
+            "node-5.cartservice-1": 1647784800,
+            "node-5.cartservice-2": 1647784800,
+            "node-5.checkoutservice-0": 1647784800,
+            "node-5.checkoutservice-1": 1647784800,
+            "node-5.checkoutservice-2": 1647784800,
+            "node-5.checkoutservice2-0": 1647784800,
+            "node-5.currencyservice-1": 1647784800,
+            "node-5.currencyservice-2": 1647784800,
+            "node-5.paymentservice-0": 1647784800,
+            "node-5.paymentservice-1": 1647784800,
+            "node-5.recommendationservice-0": 1647786000,
+            "node-5.recommendationservice-1": 1647786000,
+            "node-5.recommendationservice-2": 1647786000,
+            "node-6.adservice2-0": 1647784800,
+            "node-6.cartservice2-0": 1647784800,
+            "node-6.currencyservice2-0": 1647784800,
+            "node-6.frontend2-0": 1647784800,
+            "node-6.productcatalogservice2-0": 1647784800,
+            "node-6.recommendationservice2-0": 1647786000
+          },
+          "level": "container",
+          "population_coverage": 0.9523809523809523,
+          "reason": {},
+          "unknown_by_cause": {}
+        },
+        "cloudbed-2_q045": {
+          "cells": {
+            "false": 921,
+            "total": 1200,
+            "true": 279,
+            "unknown": 0
+          },
+          "components_excluded": [
+            "node-5.redis-cart-0",
+            "node-5.redis-cart2-0"
+          ],
+          "components_in_population": 40,
+          "components_total": 42,
+          "components_total_in_catalog": 42,
+          "decision": "positive",
+          "evaluable_fraction": 1.0,
+          "excluded_missing_metrics": {
+            "node-5.redis-cart-0": [
+              "container_cpu_cfs_throttled_periods",
+              "container_cpu_cfs_throttled_seconds"
+            ],
+            "node-5.redis-cart2-0": [
+              "container_cpu_cfs_throttled_periods",
+              "container_cpu_cfs_throttled_seconds"
+            ]
+          },
+          "firing_component_count": 15,
+          "firing_components": [
+            "node-5.adservice-0",
+            "node-5.adservice-1",
+            "node-5.adservice-2",
+            "node-5.cartservice-0",
+            "node-5.cartservice-1",
+            "node-5.checkoutservice-0",
+            "node-5.checkoutservice-1",
+            "node-5.checkoutservice-2",
+            "node-5.checkoutservice2-0",
+            "node-5.currencyservice-0",
+            "node-6.adservice2-0",
+            "node-6.currencyservice2-0",
+            "node-6.frontend2-0",
+            "node-6.paymentservice2-0",
+            "node-6.productcatalogservice2-0"
+          ],
+          "first_fire_unix_by_component": {
+            "node-5.adservice-0": 1647822360,
+            "node-5.adservice-1": 1647822420,
+            "node-5.adservice-2": 1647822420,
+            "node-5.cartservice-0": 1647820800,
+            "node-5.cartservice-1": 1647820800,
+            "node-5.checkoutservice-0": 1647820800,
+            "node-5.checkoutservice-1": 1647820800,
+            "node-5.checkoutservice-2": 1647820800,
+            "node-5.checkoutservice2-0": 1647820800,
+            "node-5.currencyservice-0": 1647820800,
+            "node-6.adservice2-0": 1647820800,
+            "node-6.currencyservice2-0": 1647820800,
+            "node-6.frontend2-0": 1647820800,
+            "node-6.paymentservice2-0": 1647820800,
+            "node-6.productcatalogservice2-0": 1647820800
+          },
+          "level": "container",
+          "population_coverage": 0.9523809523809523,
+          "reason": {},
+          "unknown_by_cause": {}
+        }
+      },
+      "reporting": "descrittivo_solo_L1",
+      "rule_name": "container_cfs_throttling_burst_vs_zero_baseline",
+      "rule_sha256": "f59cb0acc8d6b6f4c13e8e051f9d03650d054f1986b7a4ed442e258acd077405",
+      "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:sonnet:A0:K"
+    },
+    {
+      "caveats": [
+        "Rileva un RIAVVIO OSSERVABILE del container; non dimostra di per se' la causa della terminazione del processo."
+      ],
+      "classes": [
+        "container process termination"
+      ],
+      "eligible_for_l2": true,
+      "l1_failures": [],
+      "l1_outcome": "FORMALIZZABILE",
+      "l1_pass": true,
+      "per_case": {
+        "cloudbed-1_q032": {
+          "cells": {
+            "false": 1190,
+            "total": 1200,
+            "true": 10,
+            "unknown": 0
+          },
+          "components_excluded": [
+            "node-6.redis-cart-0",
+            "node-6.redis-cart2-0"
+          ],
+          "components_in_population": 40,
+          "components_total": 42,
+          "components_total_in_catalog": 42,
+          "decision": "positive",
+          "evaluable_fraction": 1.0,
+          "excluded_missing_metrics": {
+            "node-6.redis-cart-0": [
+              "container_start_time_seconds"
+            ],
+            "node-6.redis-cart2-0": [
+              "container_start_time_seconds"
+            ]
+          },
+          "firing_component_count": 1,
+          "firing_components": [
+            "node-6.cartservice-0"
+          ],
+          "first_fire_unix_by_component": {
+            "node-6.cartservice-0": 1647760080
+          },
+          "level": "container",
+          "population_coverage": 0.9523809523809523,
+          "reason": {},
+          "unknown_by_cause": {}
+        },
+        "cloudbed-1_q050": {
+          "cells": {
+            "false": 1200,
+            "total": 1200,
+            "true": 0,
+            "unknown": 0
+          },
+          "components_excluded": [
+            "node-6.redis-cart-0",
+            "node-6.redis-cart2-0"
+          ],
+          "components_in_population": 40,
+          "components_total": 42,
+          "components_total_in_catalog": 42,
+          "decision": "negative",
+          "evaluable_fraction": 1.0,
+          "excluded_missing_metrics": {
+            "node-6.redis-cart-0": [
+              "container_start_time_seconds"
+            ],
+            "node-6.redis-cart2-0": [
+              "container_start_time_seconds"
+            ]
+          },
+          "firing_component_count": 0,
+          "firing_components": [],
+          "first_fire_unix_by_component": {},
+          "level": "container",
+          "population_coverage": 0.9523809523809523,
+          "reason": {},
+          "unknown_by_cause": {}
+        },
+        "cloudbed-2_q026": {
+          "cells": {
+            "false": 1200,
+            "total": 1200,
+            "true": 0,
+            "unknown": 0
+          },
+          "components_excluded": [
+            "node-5.redis-cart-0",
+            "node-5.redis-cart2-0"
+          ],
+          "components_in_population": 40,
+          "components_total": 42,
+          "components_total_in_catalog": 42,
+          "decision": "negative",
+          "evaluable_fraction": 1.0,
+          "excluded_missing_metrics": {
+            "node-5.redis-cart-0": [
+              "container_start_time_seconds"
+            ],
+            "node-5.redis-cart2-0": [
+              "container_start_time_seconds"
+            ]
+          },
+          "firing_component_count": 0,
+          "firing_components": [],
+          "first_fire_unix_by_component": {},
+          "level": "container",
+          "population_coverage": 0.9523809523809523,
+          "reason": {},
+          "unknown_by_cause": {}
+        },
+        "cloudbed-2_q045": {
+          "cells": {
+            "false": 1198,
+            "total": 1200,
+            "true": 2,
+            "unknown": 0
+          },
+          "components_excluded": [
+            "node-5.redis-cart-0",
+            "node-5.redis-cart2-0"
+          ],
+          "components_in_population": 40,
+          "components_total": 42,
+          "components_total_in_catalog": 42,
+          "decision": "positive",
+          "evaluable_fraction": 1.0,
+          "excluded_missing_metrics": {
+            "node-5.redis-cart-0": [
+              "container_start_time_seconds"
+            ],
+            "node-5.redis-cart2-0": [
+              "container_start_time_seconds"
+            ]
+          },
+          "firing_component_count": 1,
+          "firing_components": [
+            "node-6.adservice2-0"
+          ],
+          "first_fire_unix_by_component": {
+            "node-6.adservice2-0": 1647822480
+          },
+          "level": "container",
+          "population_coverage": 0.9523809523809523,
+          "reason": {},
+          "unknown_by_cause": {}
+        }
+      },
+      "reporting": "candidata_a_L2",
+      "rule_name": "container_start_time_advance_restart_detector",
+      "rule_sha256": "0900114090720e58891885ef3e811d17e12036190862d3c7fba64233886fa822",
+      "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q032:sonnet:A1_8R_Planning:K"
+    }
+  ],
+  "schema": "rq2_k_l1_report_v1",
+  "sealed_incidents_opened": false,
+  "uses_ground_truth": false
+}

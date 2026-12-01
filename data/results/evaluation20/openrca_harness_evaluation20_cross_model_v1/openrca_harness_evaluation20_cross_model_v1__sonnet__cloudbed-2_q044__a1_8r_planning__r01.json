@@ -1,0 +1,226 @@
+{
+  "case_id": "cloudbed-2_q044",
+  "cloudbed": "cloudbed-2",
+  "error": null,
+  "evaluation20_provenance": {
+    "git_commit": "e4845e7fe9a399e10dd2db6f320dfeaeeddf3379",
+    "model_key": "sonnet",
+    "model_name": "claude-sonnet-5-5",
+    "plan_sha256": "d390d7acd3db6931c48a64bcd35757ebadf7a7dbdb12b718c1154b45e8757342",
+    "provider": "anthropic",
+    "provider_max_retries": 0,
+    "provider_versions": {
+      "anthropic": "2.6.0",
+      "langchain-anthropic": "1.7.7",
+      "langchain-core": "1.7.1",
+      "langgraph": "1.2.18"
+    },
+    "run_id": "openrca_harness_evaluation20_cross_model_v1__sonnet__cloudbed-2_q044__a1_8r_planning__r01"
+  },
+  "evidence_sha256": "9d4fe33ae87a7b74bf4fa4874298cc675913125278f89c119642783d09f5b374",
+  "exploration_round_limit": 4,
+  "historical_variant": "A1_VERIFY",
+  "json_status": "valid_json",
+  "max_tool_rounds": 6,
+  "max_verification_checks": 2,
+  "metrics": {
+    "duration_seconds": 133.696,
+    "end_to_end_seconds": 148.018,
+    "exploration_tool_rounds": 4,
+    "input_tokens": 64159,
+    "llm_calls": 5,
+    "output_tokens": 2407,
+    "preprocessing_seconds": 14.28,
+    "token_usage_complete": true,
+    "tool_calls": 8,
+    "tool_rounds": 4,
+    "total_tokens": 66566,
+    "verification_tool_calls": 0,
+    "verification_tool_results": 0,
+    "verification_tool_rounds": 0
+  },
+  "model": "claude-sonnet-5-5",
+  "model_provider": "anthropic",
+  "output_contract_mode": "v2_enforce",
+  "output_contract_v2": {
+    "chronological_order": null,
+    "contract": "openrca_v2_task_aware_v1",
+    "diagnosed_faults": 1,
+    "error": null,
+    "expected_faults": 1,
+    "extra_fields": [],
+    "required_fields": [
+      "root cause occurrence datetime",
+      "root cause reason"
+    ],
+    "task_index": "task_4",
+    "temporal_outliers": [],
+    "timestamp_in_window": true,
+    "valid": true
+  },
+  "prediction": "{\"1\": {\"root cause occurrence datetime\": \"2022-03-21 07:48:00\", \"root cause reason\": \"node-4 CPU load: sustained node-level CPU spike, with system.cpu.pct_usage rising from about 2.7% to 43% and system.cpu.user from about 1.3% to 41.6%\"}}",
+  "query_index": 44,
+  "raw_response": "{\"1\": {\"root cause occurrence datetime\": \"2022-03-21 07:48:00\", \"root cause reason\": \"node-4 CPU load: sustained node-level CPU spike, with system.cpu.pct_usage rising from about 2.7% to 43% and system.cpu.user from about 1.3% to 41.6%\"}}",
+  "system_prompt_sha256": "056f1871666986b9befa291f3d6ed68bd53583d306dd95e06cc369d3fd936fac",
+  "task_index": "task_4",
+  "tool_trajectory": [
+    {
+      "nome": "tool_get_node_metrics",
+      "origine": "llm",
+      "parametri": {
+        "cmdb_id": "node-4",
+        "end_unix": 1647820800,
+        "max_rows": 60,
+        "start_unix": 1647819000
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "toolu_01KJEuh5zb4rvTJehYk5DwSU"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "origine": "llm",
+      "parametri": {
+        "end_unix": 1647820800,
+        "max_rows": 40,
+        "start_unix": 1647819000
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "toolu_017kZDVHeqpxFA81sfw6SyUX"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "origine": "llm",
+      "risposta": "Cloudbed: cloudbed-2\\nIntervallo Unix: 1647819000 - 1647820800\\nNodo: node-4\\nFiltro KPI: Nessuno\\nRecord analizzati: 1722\\nGruppi trovati: 59\\nGruppi mostrati: 59\\n\\ncmdb_id                      kpi_name  campioni        media       minimo      massimo  primo_timestamp  ultimo_timestamp\n node-4              ping.can_connect        30 1.000000e+00 1.000000e+00 1.000000e+00       1647819000        1647820740\n node-4             system.cpu.iowait        30 5.806670e-01 3.100000e-01 9.600000e-01       1647819000        1647820740\n node-4          system.cpu.pct_usage        30 6.849667e+00 2.230000e+00 4.341000e+01       1647819000        1647820740\n node-4             system.cpu.system        30 9.673330e-01 8.300000e-01 1.210000e+00       1647819000        1647820740\n node-4               system.cpu.user        30 5.299000e+00 1.010000e+00 4.163000e+01       1647819000        1647820740\n node-4              system.disk.free        30 1.828335e+09 1.827304e+09 1.828760e+09       1647819000        1647820740\n node-4         system.disk.pct_usage        30 5.297133e+01 5.297000e+01 5.298000e+01       1647819000        1647820740\n node-4          system.disk.readonly        30 0.000000e+00 0.000000e+00 0.000000e+00       1647819000        1647820740\n node-4             system.disk.total        30 7.616300e+09 7.616300e+09 7.616300e+09       1647819000        1647820740\n node-4              system.disk.used        30 5.779511e+09 5.779086e+09 5.780543e+09       1647819000        1647820740\n node-4         system.fs.inodes.free        30 6.559074e+09 6.554946e+09 6.560771e+09       1647819000        1647820740\n node-4       system.fs.inodes.in_use        30 3.400000e-01 3.400000e-01 3.400000e-01       1647819000        1647820740\n node-4        system.fs.inodes.total        30 6.561663e+09 6.557536e+09 6.563359e+09       1647819000        1647820740\n node-4         system.fs.inodes.used        30 2.589099e+06 2.589073e+06 2.589121e+06       1647819000        1647820740\n node-4            system.io.avg_q_sz        30 0.000000e+00 0.000000e+00 0.000000e+00       1647819000        1647820740\n node-4               system.io.await        30 0.000000e+00 0.000000e+00 0.000000e+00       1647819000        1647820740\n node-4             system.io.r_await        30 0.000000e+00 0.000000e+00 0.000000e+00       1647819000        1647820740\n node-4                 system.io.r_s        30 0.000000e+00 0.000000e+00 0.000000e+00       1647819000        1647820740\n node-4               system.io.rkb_s        30 0.000000e+00 0.000000e+00 0.000000e+00       1647819000        1647820740\n node-4               system.io.svctm        30 0.000000e+00 0.000000e+00 0.000000e+00       1647819000        1647820740\n node-4                system.io.util        30 0.000000e+00 0.000000e+00 0.000000e+00       1647819000        1647820740\n node-4             system.io.w_await        30 0.000000e+00 0.000000e+00 0.000000e+00       1647819000        1647820740\n node-4                 system.io.w_s        30 1.666670e-01 0.000000e+00 2.000000e+00       1647819000        1647820740\n node-4                 system.load.1        30 1.021000e+00 5.000000e-02 6.260000e+00       1647819000        1647820740\n node-4                system.load.15        30 6.746670e-01 2.900000e-01 1.480000e+00       1647819000        1647820740\n node-4                 system.load.5        30 9.153330e-01 2.000000e-01 3.200000e+00       1647819000        1647820740\n node-4               system.mem.free        30 9.047300e+03 8.935000e+03 9.158000e+03       1647819000        1647820740\n node-4          system.mem.pct_usage        30 5.339767e+01 5.337000e+01 5.343000e+01       1647819000        1647820740\n node-4    system.mem.real.pct_useage        30 4.797200e+01 4.794000e+01 4.801000e+01       1647819000        1647820740\n node-4          system.mem.real.used         6 1.535367e+04 1.534600e+04 1.536500e+04       1647819180        1647820680\n node-4              system.mem.total        30 3.201100e+04 3.201100e+04 3.201100e+04       1647819000        1647820740\n node-4             system.mem.usable         6 1.492000e+04 1.490900e+04 1.492700e+04       1647819180        1647820680\n node-4               system.mem.used        30 1.709333e+04 1.708400e+04 1.710500e+04       1647819000        1647820740\n node-4         system.net.bytes_rcvd        30 8.071938e+04 4.915062e+04 1.105299e+05       1647819000        1647820740\n node-4         system.net.bytes_sent        30 1.229142e+05 7.166563e+04 1.988025e+05       1647819000        1647820740\n node-4   system.net.packets_in.count        30 1.022460e+02 8.446000e+01 1.125100e+02       1647819000        1647820740\n node-4   system.net.packets_in.error        30 0.000000e+00 0.000000e+00 0.000000e+00       1647819000        1647820740\n node-4  system.net.packets_out.count        30 1.018697e+02 8.373000e+01 1.247200e+02       1647819000        1647820740\n node-4  system.net.packets_out.error        30 0.000000e+00 0.000000e+00 0.000000e+00       1647819000        1647820740\n node-4        system.net.tcp.in_segs        30 3.537373e+02 3.196400e+02 3.873800e+02       1647819000        1647820740\n node-4       system.net.tcp.out_segs        30 6.247320e+02 4.696200e+02 1.121730e+03       1647819000        1647820740\n node-4   system.net.tcp.retrans_segs        30 8.333000e-03 0.000000e+00 7.000000e-02       1647819000        1647820740\n node-4   system.net.udp.in_datagrams        30 1.009000e+00 9.700000e-01 1.180000e+00       1647819000        1647820740\n node-4      system.net.udp.in_errors        30 0.000000e+00 0.000000e+00 0.000000e+00       1647819000        1647820740\n node-4  system.net.udp.out_datagrams        30 1.009000e+00 9.700000e-01 1.180000e+00       1647819000        1647820740\n node-4 system.net.udp.rcv_buf_errors        30 0.000000e+00 0.000000e+00 0.000000e+00       1647819000        1647820740\n node-4 system.net.udp.snd_buf_errors        30 0.000000e+00 0.000000e+00 0.000000e+00       1647819000        1647820740\n node-4      system.os.nofile.current        30 1.504427e+04 1.494400e+04 1.510400e+04       1647819000        1647820740\n node-4          system.os.nofile.max        30 6.553600e+06 6.553600e+06 6.553600e+06       1647819000        1647820740\n node-4     system.os.nofile.used_pct        30 2.294670e-01 2.280000e-01 2.300000e-01       1647819000        1647820740\n node-4     system.process.zombie.num        30 0.000000e+00 0.000000e+00 0.000000e+00       1647819000        1647820740\n node-4              system.swap.free        30 0.000000e+00 0.000000e+00 0.000000e+00       1647819000        1647820740\n node-4                system.swap.si        30 0.000000e+00 0.000000e+00 0.000000e+00       1647819000        1647820740\n node-4                system.swap.so        30 0.000000e+00 0.000000e+00 0.000000e+00       1647819000        1647820740\n node-4             system.swap.total        30 0.000000e+00 0.000000e+00 0.000000e+00       1647819000        1647820740\n node-4              system.swap.used        30 0.000000e+00 0.000000e+00 0.000000e+00       1647819000        1647820740\n node-4          system.swap.used_pct        30 0.000000e+00 0.000000e+00 0.000000e+00       1647819000        1647820740\n node-4        system.tcp.retrans_pct        30 0.000000e+00 0.000000e+00 0.000000e+00       1647819000        1647820740\n node-4        system.udp.connect.num        30 1.000000e+01 1.000000e+01 1.000000e+01       1647819000        1647820740",
+      "tipo": "tool_result",
+      "tool_call_id": "toolu_01KJEuh5zb4rvTJehYk5DwSU"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "origine": "llm",
+      "risposta": "Intervallo Unix: 1647819000 - 1647820800\nServizi trovati: 11\nServizi mostrati: 11\n\n                   service  campioni  rr_media  sr_media  mrt_media     mrt_max\n            adservice-grpc        30     100.0  86.65624   2.483248    2.694643\n            adservice-http        30     100.0 100.00000   9.036181    9.362500\n          cartservice-grpc        30     100.0 100.00000   1.103527    1.455217\n      checkoutservice-grpc        30     100.0 100.00000  59.927401   95.166667\n      currencyservice-grpc        30     100.0 100.00000   5.778867   12.633871\n         emailservice-grpc        30     100.0 100.00000   1.069250    1.750000\n             frontend-http        30     100.0 100.00000 484.389203 5985.185185\n       paymentservice-grpc        30     100.0 100.00000   0.849250    1.260000\nproductcatalogservice-grpc        30     100.0 100.00000   3.703783    4.392483\nrecommendationservice-grpc        30     100.0 100.00000   3.215556    3.422840\n      shippingservice-grpc        30     100.0 100.00000   0.051195    0.198611",
+      "tipo": "tool_result",
+      "tool_call_id": "toolu_017kZDVHeqpxFA81sfw6SyUX"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "origine": "llm",
+      "parametri": {
+        "end_unix": 1647820800,
+        "service_name": "adservice-grpc",
+        "start_unix": 1647819000
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "toolu_01XvrhnpD69q6gvKScSAiFJk"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "origine": "llm",
+      "parametri": {
+        "cmdb_id": "adservice",
+        "end_unix": 1647820800,
+        "kpi_name": "cpu_usage|memory|threads|fs_writes|network",
+        "start_unix": 1647819000
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "toolu_014WmcQv8Jzp7cuLLaDGzHRT"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "origine": "llm",
+      "risposta": "Intervallo Unix: 1647819000 - 1647820800\nServizio: adservice-grpc\nCampioni trovati: 30\nCampioni restituiti: 30\n\n       service  timestamp    rr        sr      mrt  count\nadservice-grpc 1647819000 100.0 85.714286 2.694643     28\nadservice-grpc 1647819060 100.0 89.655172 2.600000     29\nadservice-grpc 1647819120 100.0 84.722222 2.465972     72\nadservice-grpc 1647819180 100.0 87.837838 2.522973     74\nadservice-grpc 1647819240 100.0 86.486486 2.277703     74\nadservice-grpc 1647819300 100.0 86.842105 2.524342     76\nadservice-grpc 1647819360 100.0 86.956522 2.427536     69\nadservice-grpc 1647819420 100.0 87.179487 2.511538     78\nadservice-grpc 1647819480 100.0 87.500000 2.438194     72\nadservice-grpc 1647819540 100.0 88.461538 2.498718     78\nadservice-grpc 1647819600 100.0 84.507042 2.402113     71\nadservice-grpc 1647819660 100.0 86.585366 2.513415     82\nadservice-grpc 1647819720 100.0 83.544304 2.441772     79\nadservice-grpc 1647819780 100.0 89.041096 2.570548     73\nadservice-grpc 1647819840 100.0 84.415584 2.414935     77\nadservice-grpc 1647819900 100.0 88.888889 2.494444     81\nadservice-grpc 1647819960 100.0 89.189189 2.549324     74\nadservice-grpc 1647820020 100.0 83.116883 2.570779     77\nadservice-grpc 1647820080 100.0 92.307692 2.479231     65\nadservice-grpc 1647820140 100.0 82.278481 2.544937     79\nadservice-grpc 1647820200 100.0 90.123457 2.419753     81\nadservice-grpc 1647820260 100.0 83.783784 2.482432     74\nadservice-grpc 1647820320 100.0 85.897436 2.239103     78\nadservice-grpc 1647820380 100.0 87.671233 2.490411     73\nadservice-grpc 1647820440 100.0 86.486486 2.591892     74\nadservice-grpc 1647820500 100.0 87.500000 2.465278     72\nadservice-grpc 1647820560 100.0 83.750000 2.451250     80\nadservice-grpc 1647820620 100.0 89.041096 2.502055     73\nadservice-grpc 1647820680 100.0 83.783784 2.304730     74\nadservice-grpc 1647820740 100.0 86.419753 2.607407     81",
+      "tipo": "tool_result",
+      "tool_call_id": "toolu_01XvrhnpD69q6gvKScSAiFJk"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "origine": "llm",
+      "risposta": "Nessun dato per cmdb_id=adservice e kpi_name=cpu_usage|memory|threads|fs_writes|network.",
+      "tipo": "tool_result",
+      "tool_call_id": "toolu_014WmcQv8Jzp7cuLLaDGzHRT"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "origine": "llm",
+      "parametri": {
+        "end_unix": 1647820800,
+        "service_name": "frontend-http",
+        "start_unix": 1647819000
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "toolu_01FCzknQEcHN3SFvnKgVETvF"
+    },
+    {
+      "nome": "tool_get_traces",
+      "origine": "llm",
+      "parametri": {
+        "end_unix": 1647820800,
+        "max_rows": 30,
+        "min_duration_ms": 3000,
+        "start_unix": 1647819000
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "toolu_011kNf8GMXAiDD8PJ1ptNb3d"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "origine": "llm",
+      "risposta": "Intervallo Unix: 1647819000 - 1647820800\nServizio: frontend-http\nCampioni trovati: 30\nCampioni restituiti: 30\n\n      service  timestamp    rr    sr         mrt  count\nfrontend-http 1647819000 100.0 100.0 5985.185185     54\nfrontend-http 1647819060 100.0 100.0 5943.396226     53\nfrontend-http 1647819120 100.0 100.0 1051.194444    117\nfrontend-http 1647819180 100.0 100.0   59.092562    121\nfrontend-http 1647819240 100.0 100.0   54.625969    129\nfrontend-http 1647819300 100.0 100.0   61.305652    115\nfrontend-http 1647819360 100.0 100.0   55.256870    131\nfrontend-http 1647819420 100.0 100.0   57.457377    122\nfrontend-http 1647819480 100.0 100.0   57.334127    126\nfrontend-http 1647819540 100.0 100.0   61.320968    124\nfrontend-http 1647819600 100.0 100.0   52.130859    128\nfrontend-http 1647819660 100.0 100.0   57.998047    128\nfrontend-http 1647819720 100.0 100.0   57.448872    133\nfrontend-http 1647819780 100.0 100.0   58.070161    124\nfrontend-http 1647819840 100.0 100.0   58.791270    126\nfrontend-http 1647819900 100.0 100.0   59.804545    132\nfrontend-http 1647819960 100.0 100.0   54.604962    131\nfrontend-http 1647820020 100.0 100.0   62.628696    115\nfrontend-http 1647820080 100.0 100.0   55.091463    123\nfrontend-http 1647820140 100.0 100.0   55.263889    126\nfrontend-http 1647820200 100.0 100.0   61.725746    134\nfrontend-http 1647820260 100.0 100.0   56.286614    127\nfrontend-http 1647820320 100.0 100.0   59.334167    120\nfrontend-http 1647820380 100.0 100.0   55.810902    133\nfrontend-http 1647820440 100.0 100.0   58.799153    118\nfrontend-http 1647820500 100.0 100.0   56.495528    123\nfrontend-http 1647820560 100.0 100.0   54.109690    129\nfrontend-http 1647820620 100.0 100.0   56.786475    122\nfrontend-http 1647820680 100.0 100.0   59.345600    125\nfrontend-http 1647820740 100.0 100.0   54.980075    133",
+      "tipo": "tool_result",
+      "tool_call_id": "toolu_01FCzknQEcHN3SFvnKgVETvF"
+    },
+    {
+      "nome": "tool_get_traces",
+      "origine": "llm",
+      "risposta": "Intervallo: 1647819000 - 1647820800\nComponente: Tutti\nTrace ID: Tutti\nDurata Minima (ms): 3000\nSpan trovati: 73\nSpan mostrati: 30\n\n    timestamp     cmdb_id          span_id                         trace_id  duration             operation_name parent_span status_code\n1647819046110 frontend2-0 0b286f54b92db217 1b13152d96889f87da84743b386387dd  8910.811 hipstershop.Frontend/Recv.         NaN           0\n1647819001689 frontend2-0 80514ecdce8e335a f5889da5da4236d443735cebfcd5cbe4  8808.996 hipstershop.Frontend/Recv.         NaN           0\n1647819000943 frontend2-0 c0b50f2f9e8ff5de 601e8fedde9e3da8a5f55aaed3486e6b  8641.780 hipstershop.Frontend/Recv.         NaN           0\n1647819032393 frontend2-0 031eb8b5aafec3d0 f940de7fb3515c74246046470454bbcb  8524.147 hipstershop.Frontend/Recv.         NaN           0\n1647819018691 frontend2-0 075a163b0878c046 faa21ef0befb7ab4fd18c6e0c85f9234  8509.123 hipstershop.Frontend/Recv.         NaN           0\n1647819000481  frontend-2 932e4a014f43bfba 665bfacb1169b5ae4a9220fde1a7e794  8412.321 hipstershop.Frontend/Recv.         NaN           0\n1647819071712 frontend2-0 707d55e45544baa1 b658860da83310103cb6ace3dfce8520  7948.390 hipstershop.Frontend/Recv.         NaN           0\n1647819046376 frontend2-0 47407ce368a4db1b bb08a34c6c72d049b5ca87e5c8eb5fae  7943.170 hipstershop.Frontend/Recv.         NaN           0\n1647819089855 frontend2-0 5fc22ec489717e11 f75e16a940c434b8a509b60d011b1792  7937.880 hipstershop.Frontend/Recv.         NaN           0\n1647819052203 frontend2-0 5b0530fbf14affb1 7318bfbf1fc54e0e4d83167cec8fcda0  7933.702 hipstershop.Frontend/Recv.         NaN           0\n1647819031271 frontend2-0 49dc56faed7c04dc 91a2d549d9cad3c9d6cd03c380cf9d19  7911.254 hipstershop.Frontend/Recv.         NaN           0\n1647819076504 frontend2-0 547a048e5e2d144e 4db440406fb12fc62fe63614dddce792  7896.698 hipstershop.Frontend/Recv.         NaN           0\n1647819064514 frontend2-0 d70d94d9e899d20e b22009124f42a2fcedd28a9ab81f6ca2  7832.989 hipstershop.Frontend/Recv.         NaN           0\n1647819062927 frontend2-0 7a5c7b3480b20c76 ac1f33e4a637e5abb8e3b2b4218cc5d6  7786.740 hipstershop.Frontend/Recv.         NaN           0\n1647819050000  frontend-2 42d1209826dfe34d a4fbb375fbe2f66b63811a881aa57ab6  7679.601 hipstershop.Frontend/Recv.         NaN           0\n1647819066875  frontend-2 94113b343d9346f9 92075bce45c22cf05c10ea0160bf2591  7679.320 hipstershop.Frontend/Recv.         NaN           0\n1647819089770  frontend-0 81c204ab78645ae6 4bb419a74dae52422fc5a5db1918a584  7678.422 hipstershop.Frontend/Recv.         NaN           0\n1647819043744  frontend-1 9d509427ac0176f3 a40c9e50c54e2db7c11eeed1dc8cacab  7678.018 hipstershop.Frontend/Recv.         NaN           0\n1647819031532  frontend-2 691977a950d88005 bb6e67f8f335d8d6c39d60a523930489  7677.721 hipstershop.Frontend/Recv.         NaN           0\n1647819081681  frontend-1 207f83f7f9d97d71 eb7e785868bbd8e4630dc2bd7ae0dbf2  7677.673 hipstershop.Frontend/Recv.         NaN           0\n1647819062212  frontend-1 fdd191cd520e0bd8 fddaf79b64682fa111a2987608446b04  7677.404 hipstershop.Frontend/Recv.         NaN           0\n1647819017379 frontend2-0 acdb3f93d2d56cb8 05e52a473811a67460d17614508c4eb3  7337.788 hipstershop.Frontend/Recv.         NaN           0\n1647819007885 frontend2-0 e3f9ad18c373a20d f856bc718b55cee49bb8e022725f57b7  7301.372 hipstershop.Frontend/Recv.         NaN           0\n1647819030910 frontend2-0 c81947cc1b0fcbc1 9bb99c81606a69fa1a17954f99c20989  7225.066 hipstershop.Frontend/Recv.         NaN           0\n1647819070933  frontend-0 d2fbc8f126f9c3d2 91680937f89aad8980fd0ae201d43a3c  7210.786 hipstershop.Frontend/Recv.         NaN           0\n1647819061529  frontend-0 8f89ca77f25e0dba 1d48482a2abcfae3de985b6464db3888  7210.399 hipstershop.Frontend/Recv.         NaN           0\n1647819012414  frontend-0 c5ef9e8d5c35585f ddc5737b1631a3a6efa52a9c137c1bd8  7209.600 hipstershop.Frontend/Recv.         NaN           0\n1647819036725  frontend-0 6f708e347e3f2737 4ee2049e6473a645aec3e45123378ea7  7209.463 hipstershop.Frontend/Recv.         NaN           0\n1647819046128  frontend-0 df103f7934259dd3 5a34fb8d688d749e53c7bcf4ad83446b  7207.958 hipstershop.Frontend/Recv.         NaN           0\n1647819018905  frontend-1 d73635a1467f1bd6 3dc0de0bb8e700ee32a8d3c308bb46aa  7207.277 hipstershop.Frontend/Recv.         NaN           0",
+      "tipo": "tool_result",
+      "tool_call_id": "toolu_011kNf8GMXAiDD8PJ1ptNb3d"
+    },
+    {
+      "nome": "tool_get_traces",
+      "origine": "llm",
+      "parametri": {
+        "end_unix": 1647819120,
+        "start_unix": 1647819000,
+        "trace_id": "fddaf79b64682fa111a2987608446b04"
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "toolu_012ZS46cFrHi1P4fMz5RvYVh"
+    },
+    {
+      "nome": "tool_get_traces",
+      "origine": "llm",
+      "parametri": {
+        "end_unix": 1647819120,
+        "start_unix": 1647819000,
+        "trace_id": "1b13152d96889f87da84743b386387dd"
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "toolu_01FeuoXotwXPsFaDuDTUWUX1"
+    },
+    {
+      "nome": "tool_get_traces",
+      "origine": "llm",
+      "risposta": "Intervallo: 1647819000 - 1647819120\nComponente: Tutti\nTrace ID: fddaf79b64682fa111a2987608446b04\nDurata Minima (ms): Nessuna\nSpan trovati: 28\nSpan mostrati: 28\n\n    timestamp                 cmdb_id          span_id                         trace_id  duration                                          operation_name      parent_span status_code\n1647819062212              frontend-1 fdd191cd520e0bd8 fddaf79b64682fa111a2987608446b04  7677.404                              hipstershop.Frontend/Recv.              NaN           0\n1647819063408              frontend-1 b4655fd6898e0bee fddaf79b64682fa111a2987608446b04   598.394                         hipstershop.CartService/GetCart fdd191cd520e0bd8           0\n1647819068791              frontend-1 dc7ec9ae24a80646 fddaf79b64682fa111a2987608446b04   598.199                     hipstershop.CurrencyService/Convert fdd191cd520e0bd8           0\n1647819064605              frontend-1 a895d16e559c4dfe fddaf79b64682fa111a2987608446b04   598.119                     hipstershop.CurrencyService/Convert fdd191cd520e0bd8           0\n1647819065203              frontend-1 e61434d1e8408f8d fddaf79b64682fa111a2987608446b04   598.108                     hipstershop.CurrencyService/Convert fdd191cd520e0bd8           0\n1647819062213              frontend-1 360011a3246c0273 fddaf79b64682fa111a2987608446b04   598.060      hipstershop.CurrencyService/GetSupportedCurrencies fdd191cd520e0bd8           0\n1647819067595              frontend-1 ca3be8ea4d592631 fddaf79b64682fa111a2987608446b04   598.003                     hipstershop.CurrencyService/Convert fdd191cd520e0bd8           0\n1647819066997              frontend-1 a75b4632ed439e63 fddaf79b64682fa111a2987608446b04   597.980                     hipstershop.CurrencyService/Convert fdd191cd520e0bd8           0\n1647819065801              frontend-1 c4c92288983a0da3 fddaf79b64682fa111a2987608446b04   597.972                     hipstershop.CurrencyService/Convert fdd191cd520e0bd8           0\n1647819064007              frontend-1 fd3f0bc8e3d3e324 fddaf79b64682fa111a2987608446b04   597.961                     hipstershop.CurrencyService/Convert fdd191cd520e0bd8           0\n1647819068193              frontend-1 2f6b9c3c70dc616a fddaf79b64682fa111a2987608446b04   597.959                     hipstershop.CurrencyService/Convert fdd191cd520e0bd8           0\n1647819066399              frontend-1 443fd2247bf2b5c0 fddaf79b64682fa111a2987608446b04   597.911                     hipstershop.CurrencyService/Convert fdd191cd520e0bd8           0\n1647819062811              frontend-1 544c34b679607e81 fddaf79b64682fa111a2987608446b04   597.592          hipstershop.ProductCatalogService/ListProducts fdd191cd520e0bd8           0\n1647819069389              frontend-1 358c03f7eed352be fddaf79b64682fa111a2987608446b04   500.148                            hipstershop.AdService/GetAds fdd191cd520e0bd8           4\n1647819067594       currencyservice-0 3d2d087d4b83a336 fddaf79b64682fa111a2987608446b04     0.132                grpc.hipstershop.CurrencyService/Convert a75b4632ed439e63           0\n1647819068790       currencyservice-2 344a347a6ec3bc28 fddaf79b64682fa111a2987608446b04     0.128                grpc.hipstershop.CurrencyService/Convert 2f6b9c3c70dc616a           0\n1647819066996       currencyservice-2 f126121245a5284a fddaf79b64682fa111a2987608446b04     0.127                grpc.hipstershop.CurrencyService/Convert 443fd2247bf2b5c0           0\n1647819066398       currencyservice-1 31ca8af5dc29d39d fddaf79b64682fa111a2987608446b04     0.123                grpc.hipstershop.CurrencyService/Convert c4c92288983a0da3           0\n1647819068192       currencyservice-1 73c95f78275364a5 fddaf79b64682fa111a2987608446b04     0.123                grpc.hipstershop.CurrencyService/Convert ca3be8ea4d592631           0\n1647819065800       currencyservice-0 3e6ec499cde53da2 fddaf79b64682fa111a2987608446b04     0.119                grpc.hipstershop.CurrencyService/Convert e61434d1e8408f8d           0\n1647819062810       currencyservice-0 761f232abc078c26 fddaf79b64682fa111a2987608446b04     0.113 grpc.hipstershop.CurrencyService/GetSupportedCurrencies 360011a3246c0273           0\n1647819064604       currencyservice-1 8fe2df75fde08b9f fddaf79b64682fa111a2987608446b04     0.108                grpc.hipstershop.CurrencyService/Convert fd3f0bc8e3d3e324           0\n1647819065202       currencyservice-2 88d9d2fe53d279a3 fddaf79b64682fa111a2987608446b04     0.105                grpc.hipstershop.CurrencyService/Convert a895d16e559c4dfe           0\n1647819069388       currencyservice-0 27bbb996b595ecdc fddaf79b64682fa111a2987608446b04     0.098                grpc.hipstershop.CurrencyService/Convert dc7ec9ae24a80646           0\n1647819063407 productcatalogservice-0 aa9c446c2caf7b62 fddaf79b64682fa111a2987608446b04     0.027          hipstershop.ProductCatalogService/ListProducts 544c34b679607e81           0\n1647819069986             adservice-1 81078de274c02c1e fddaf79b64682fa111a2987608446b04     0.012                            hipstershop.adservice/getads 358c03f7eed352be          OK\n1647819064005           cartservice-0 0c62beefebbaad49 fddaf79b64682fa111a2987608446b04     0.000                        /hipstershop.CartService/GetCart b4655fd6898e0bee         200\n1647819064005           cartservice-0 25f962fd8174e140 fddaf79b64682fa111a2987608446b04     0.000                                                    HGET 0c62beefebbaad49          Ok",
+      "tipo": "tool_result",
+      "tool_call_id": "toolu_012ZS46cFrHi1P4fMz5RvYVh"
+    },
+    {
+      "nome": "tool_get_traces",
+      "origine": "llm",
+      "risposta": "Intervallo: 1647819000 - 1647819120\nComponente: Tutti\nTrace ID: 1b13152d96889f87da84743b386387dd\nDurata Minima (ms): Nessuna\nSpan trovati: 32\nSpan mostrati: 30\n\n    timestamp                  cmdb_id          span_id                         trace_id  duration                                          operation_name      parent_span status_code\n1647819046110              frontend2-0 0b286f54b92db217 1b13152d96889f87da84743b386387dd  8910.811                              hipstershop.Frontend/Recv.              NaN           0\n1647819047925              frontend2-0 47d5476cc06d7ada 1b13152d96889f87da84743b386387dd   866.054            hipstershop.ProductCatalogService/GetProduct 0b286f54b92db217           0\n1647819048791              frontend2-0 ba9ef0033cb9e34f 1b13152d96889f87da84743b386387dd   803.790            hipstershop.ProductCatalogService/GetProduct 0b286f54b92db217           0\n1647819052001              frontend2-0 c306fdcedc0bcba3 1b13152d96889f87da84743b386387dd   616.039                     hipstershop.CurrencyService/Convert 0b286f54b92db217           0\n1647819046110              frontend2-0 fd0a7165c44581a9 1b13152d96889f87da84743b386387dd   614.258      hipstershop.CurrencyService/GetSupportedCurrencies 0b286f54b92db217           0\n1647819052617              frontend2-0 00df456ea4e35861 1b13152d96889f87da84743b386387dd   602.862            hipstershop.ProductCatalogService/GetProduct 0b286f54b92db217           0\n1647819049594              frontend2-0 179b2b1f5adaa6e5 1b13152d96889f87da84743b386387dd   602.828            hipstershop.ProductCatalogService/GetProduct 0b286f54b92db217           0\n1647819050197              frontend2-0 f0d2e3ae4ea37c08 1b13152d96889f87da84743b386387dd   602.641            hipstershop.ProductCatalogService/GetProduct 0b286f54b92db217           0\n1647819053819              frontend2-0 4c5fa20a962b2d26 1b13152d96889f87da84743b386387dd   602.588            hipstershop.ProductCatalogService/GetProduct 0b286f54b92db217           0\n1647819050800              frontend2-0 c98a5c8481878ae2 1b13152d96889f87da84743b386387dd   602.471            hipstershop.ProductCatalogService/GetProduct 0b286f54b92db217           0\n1647819047324              frontend2-0 221b9c537abcf94c 1b13152d96889f87da84743b386387dd   601.015   hipstershop.RecommendationService/ListRecommendations 0b286f54b92db217           0\n1647819053220              frontend2-0 45bd495cdbd1664f 1b13152d96889f87da84743b386387dd   599.660                     hipstershop.CurrencyService/Convert 0b286f54b92db217           0\n1647819046724              frontend2-0 bebc65fbfc5c928f 1b13152d96889f87da84743b386387dd   599.322                         hipstershop.CartService/GetCart 0b286f54b92db217           0\n1647819054422              frontend2-0 5d5d1ff4b7bc46b2 1b13152d96889f87da84743b386387dd   598.291                     hipstershop.CurrencyService/Convert 0b286f54b92db217           0\n1647819051402              frontend2-0 126ff1e8759470be 1b13152d96889f87da84743b386387dd   598.115                    hipstershop.ShippingService/GetQuote 0b286f54b92db217           0\n1647819053213 productcatalogservice2-0 58eb4ff36eca7896 1b13152d96889f87da84743b386387dd     5.017            hipstershop.ProductCatalogService/GetProduct 00df456ea4e35861           0\n1647819046719       currencyservice2-0 dbef52a1aafc02d4 1b13152d96889f87da84743b386387dd     4.811 grpc.hipstershop.CurrencyService/GetSupportedCurrencies fd0a7165c44581a9           0\n1647819054416 productcatalogservice2-0 11a6978066e309fd 1b13152d96889f87da84743b386387dd     4.791            hipstershop.ProductCatalogService/GetProduct 4c5fa20a962b2d26           0\n1647819050794 productcatalogservice2-0 e87d5f4924c92611 1b13152d96889f87da84743b386387dd     4.682            hipstershop.ProductCatalogService/GetProduct f0d2e3ae4ea37c08           0\n1647819049589 productcatalogservice2-0 855e0d711a178619 1b13152d96889f87da84743b386387dd     4.533            hipstershop.ProductCatalogService/GetProduct ba9ef0033cb9e34f           0\n1647819048785 productcatalogservice2-0 0b25f171be0a9d92 1b13152d96889f87da84743b386387dd     4.515            hipstershop.ProductCatalogService/GetProduct 47d5476cc06d7ada           0\n1647819051397 productcatalogservice2-0 a730607228a198b4 1b13152d96889f87da84743b386387dd     4.510            hipstershop.ProductCatalogService/GetProduct c98a5c8481878ae2           0\n1647819050191 productcatalogservice2-0 85b62cbe4c01a380 1b13152d96889f87da84743b386387dd     4.404            hipstershop.ProductCatalogService/GetProduct 179b2b1f5adaa6e5           0\n1647819047921 recommendationservice2-0 3f7ed5a35ce7d243 1b13152d96889f87da84743b386387dd     2.606  /hipstershop.RecommendationService/ListRecommendations 221b9c537abcf94c           0\n1647819047921 recommendationservice2-0 9f555b3c1916fa23 1b13152d96889f87da84743b386387dd     2.241         /hipstershop.ProductCatalogService/ListProducts 3f7ed5a35ce7d243           0\n1647819055020       currencyservice2-0 4980b95618297a0e 1b13152d96889f87da84743b386387dd     0.123                grpc.hipstershop.CurrencyService/Convert 5d5d1ff4b7bc46b2           0\n1647819053819       currencyservice2-0 5b638c087829f7b6 1b13152d96889f87da84743b386387dd     0.071                grpc.hipstershop.CurrencyService/Convert 45bd495cdbd1664f           0\n1647819051999       shippingservice2-0 7d5bb5af3d59cfb4 1b13152d96889f87da84743b386387dd     0.059                    hipstershop.ShippingService/GetQuote 126ff1e8759470be           0\n1647819052617       currencyservice2-0 abdd8332cbf612fd 1b13152d96889f87da84743b386387dd     0.056                grpc.hipstershop.CurrencyService/Convert c306fdcedc0bcba3           0\n1647819047922  productcatalogservice-2 28b6f1232f9c6da3 1b13152d96889f87da84743b386387dd     0.025          hipstershop.ProductCatalogService/ListProducts 9f555b3c1916fa23           0",
+      "tipo": "tool_result",
+      "tool_call_id": "toolu_01FeuoXotwXPsFaDuDTUWUX1"
+    }
+  ],
+  "variant": "A1_8R_Planning",
+  "variant_scheme": "current",
+  "verification": {
+    "causa_verificata": false,
+    "nota": "Controlli deterministici pre-finalizzazione: nessuna verifica causale garantita.",
+    "piano": [],
+    "risposte_tool_del_planner": 0,
+    "stato_piano": "proposte_non_eseguite",
+    "tool_chiamati_dal_planner": 0,
+    "versione": "pre_finalization_verification_v1"
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "case_id": "cloudbed-2_q074",
+  "cloudbed": "cloudbed-2",
+  "error": null,
+  "evaluation20_provenance": {
+    "git_commit": "e4845e7fe9a399e10dd2db6f320dfeaeeddf3379",
+    "model_key": "gemini",
+    "model_name": "gemini-3.5-flash-lite",
+    "plan_sha256": "d390d7acd3db6931c48a64bcd35757ebadf7a7dbdb12b718c1154b45e8757342",
+    "provider": "google",
+    "provider_max_retries": 0,
+    "provider_versions": {
+      "google-genai": "2.34.0",
+      "langchain-core": "1.7.1",
+      "langchain-google-genai": "4.4.2",
+      "langgraph": "1.2.18"
+    },
+    "run_id": "openrca_harness_evaluation20_cross_model_v1__gemini__cloudbed-2_q074__a1__r01"
+  },
+  "evidence_sha256": "08eab91cbda245d9f412cc9ea3ed9deaa9309013703fe23c082d6e87a3fa5095",
+  "historical_variant": "A1_V2",
+  "json_status": "valid_json",
+  "max_tool_rounds": 6,
+  "metrics": {
+    "duration_seconds": 136.339,
+    "end_to_end_seconds": 143.697,
+    "input_tokens": 40987,
+    "llm_calls": 7,
+    "output_tokens": 469,
+    "preprocessing_seconds": 7.315,
+    "token_usage_complete": true,
+    "tool_calls": 6,
+    "tool_rounds": 6,
+    "total_tokens": 41456
+  },
+  "model": "gemini-3.5-flash-lite",
+  "model_provider": "google",
+  "output_contract_mode": "v2_enforce",
+  "output_contract_v2": {
+    "chronological_order": null,
+    "contract": "openrca_v2_task_aware_v1",
+    "diagnosed_faults": 1,
+    "error": null,
+    "expected_faults": 1,
+    "extra_fields": [],
+    "required_fields": [
+      "root cause occurrence datetime",
+      "root cause reason"
+    ],
+    "task_index": "task_4",
+    "temporal_outliers": [],
+    "timestamp_in_window": true,
+    "valid": true
+  },
+  "prediction": "{\"1\": {\"root cause occurrence datetime\": \"2022-03-21 07:00:00\", \"root cause reason\": \"node resource exhaustion\"}}",
+  "query_index": 74,
+  "raw_response": "{\n  \"1\": {\n    \"root cause occurrence datetime\": \"2022-03-21 07:00:00\",\n    \"root cause reason\": \"node resource exhaustion\"\n  }\n}",
+  "system_prompt_sha256": "056f1871666986b9befa291f3d6ed68bd53583d306dd95e06cc369d3fd936fac",
+  "task_index": "task_4",
+  "tool_trajectory": [
+    {
+      "nome": "tool_get_service_metrics",
+      "parametri": {
+        "end_unix": 1647819000,
+        "max_rows": 50,
+        "service_name": "frontend",
+        "start_unix": 1647817200
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "risposta": "Nessuna metrica trovata per il servizio frontend.",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_traces",
+      "parametri": {
+        "end_unix": 1647819000,
+        "max_rows": 20,
+        "min_duration_ms": 1000,
+        "start_unix": 1647817200
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_traces",
+      "risposta": "Intervallo: 1647817200 - 1647819000\nComponente: Tutti\nTrace ID: Tutti\nDurata Minima (ms): 1000\nSpan trovati: 177\nSpan mostrati: 20\n\n    timestamp     cmdb_id          span_id                         trace_id  duration             operation_name parent_span status_code\n1647818870618 frontend2-0 9b9ee61d1e217095 6d88b3f94b6fad8f7b3fdda9410049c0  8936.453 hipstershop.Frontend/Recv.         NaN           0\n1647818955594 frontend2-0 6d161bb7132ba108 47a9fdcf9397820c877dd54b57fca0ec  8823.294 hipstershop.Frontend/Recv.         NaN           0\n1647818878377 frontend2-0 41812f8f924020ff d8b67ce3bce2bdf187badf9b5091c6f7  8629.978 hipstershop.Frontend/Recv.         NaN           0\n1647818856836 frontend2-0 142e626f044186ec e35af9bb2dd8b8deaf2623617c82435b  8589.839 hipstershop.Frontend/Recv.         NaN           0\n1647818894466 frontend2-0 2b0eeb72db5f9ce1 88b80bcdd44d9efd8285455a4ff9f772  8567.500 hipstershop.Frontend/Recv.         NaN           0\n1647818858638 frontend2-0 0748d88f27b7fe5f a93f1e1d91f83a9b2ee4a563bc9fc4ef  8545.951 hipstershop.Frontend/Recv.         NaN           0\n1647818839912 frontend2-0 806d9f8189b17c6f dcb301c070d1d9f680ed3cdb2cbf25c3  8532.388 hipstershop.Frontend/Recv.         NaN           0\n1647818882748 frontend2-0 b73fa89cf218a7fd 6861d0fdfb9dc31f2544dbdcfe843c16  8525.541 hipstershop.Frontend/Recv.         NaN           0\n1647818982252 frontend2-0 981b965dc635d1b8 bf5aab591376d30d1db2c3b71480b03c  8497.585 hipstershop.Frontend/Recv.         NaN           0\n1647818829255 frontend2-0 9da968ae8e3098d2 94e6bd46c078f59c7b7e768adbfbca47  8464.737 hipstershop.Frontend/Recv.         NaN           0\n1647818967610 frontend2-0 8483ad9de579438c d444a129559e0852d77311f2b8ac163c  8449.361 hipstershop.Frontend/Recv.         NaN           0\n1647818939505  frontend-0 994306703510315c f79c752532795615196f517e59dc58a3  8412.328 hipstershop.Frontend/Recv.         NaN           0\n1647818988878  frontend-2 a49746da65cdd038 b7fbd42051d7d2cac9e67e3ad268c215  8409.484 hipstershop.Frontend/Recv.         NaN           0\n1647818798738  frontend-0 c5d8199534765ee7 6cc7260a5d628a5745992cc59f0f93c6  8409.248 hipstershop.Frontend/Recv.         NaN           0\n1647818814340  frontend-0 cee8cb860da87aae 2cf80d62f019ceb91ac35188bc9a0449  8409.040 hipstershop.Frontend/Recv.         NaN           0\n1647818916303  frontend-0 bef386f12820d0a3 ace3d3fac630e84e215a1b31f50b84df  8409.039 hipstershop.Frontend/Recv.         NaN           0\n1647818897701  frontend-0 99be55d406dbbce7 07c4bf8150461ec5511bac0d9aabe4e6  8408.723 hipstershop.Frontend/Recv.         NaN           0\n1647818975276  frontend-2 4087ef9360206a18 63e50bc9f45ed1369edd1b695762694b  8408.605 hipstershop.Frontend/Recv.         NaN           0\n1647818964676  frontend-2 2a796015e695f869 da15559b3e4ff2a384dc58f4d623594e  8406.969 hipstershop.Frontend/Recv.         NaN           0\n1647818928906  frontend-0 537d982a38782a04 335c08aa7e86deb76eb778fbce79b035  8406.124 hipstershop.Frontend/Recv.         NaN           0",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_traces",
+      "parametri": {
+        "cmdb_id": "recommendationservice",
+        "end_unix": 1647819000,
+        "max_rows": 10,
+        "min_duration_ms": 1000,
+        "start_unix": 1647817200
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_traces",
+      "risposta": "Nessuna traccia per cmdb_id=recommendationservice e trace_id=None.",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_traces",
+      "parametri": {
+        "cmdb_id": "frontend-0",
+        "end_unix": 1647819000,
+        "max_rows": 10,
+        "min_duration_ms": 1000,
+        "start_unix": 1647817200
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_traces",
+      "risposta": "Intervallo: 1647817200 - 1647819000\nComponente: frontend-0\nTrace ID: Tutti\nDurata Minima (ms): 1000\nSpan trovati: 35\nSpan mostrati: 10\n\n    timestamp    cmdb_id          span_id                         trace_id  duration             operation_name parent_span status_code\n1647818939505 frontend-0 994306703510315c f79c752532795615196f517e59dc58a3  8412.328 hipstershop.Frontend/Recv.         NaN           0\n1647818798738 frontend-0 c5d8199534765ee7 6cc7260a5d628a5745992cc59f0f93c6  8409.248 hipstershop.Frontend/Recv.         NaN           0\n1647818814340 frontend-0 cee8cb860da87aae 2cf80d62f019ceb91ac35188bc9a0449  8409.040 hipstershop.Frontend/Recv.         NaN           0\n1647818916303 frontend-0 bef386f12820d0a3 ace3d3fac630e84e215a1b31f50b84df  8409.039 hipstershop.Frontend/Recv.         NaN           0\n1647818897701 frontend-0 99be55d406dbbce7 07c4bf8150461ec5511bac0d9aabe4e6  8408.723 hipstershop.Frontend/Recv.         NaN           0\n1647818928906 frontend-0 537d982a38782a04 335c08aa7e86deb76eb778fbce79b035  8406.124 hipstershop.Frontend/Recv.         NaN           0\n1647818974027 frontend-0 f75e03a3d5a31875 33a6e01745996d81c8473b934ba3b512  7679.205 hipstershop.Frontend/Recv.         NaN           0\n1647818983901 frontend-0 025d7b76bbd675e6 5c536ac44f2aa29866772fefdb672a4f  7678.917 hipstershop.Frontend/Recv.         NaN           0\n1647818960558 frontend-0 defd1e079460e48e 364123029de5e4bd463077c2d7a9c3cc  7677.892 hipstershop.Frontend/Recv.         NaN           0\n1647818870135 frontend-0 7c816742b8755e84 b7b24352ba337210bbdda0804987afbd  7677.778 hipstershop.Frontend/Recv.         NaN           0",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_traces",
+      "parametri": {
+        "end_unix": 1647819000,
+        "max_rows": 1,
+        "min_duration_ms": 1000,
+        "start_unix": 1647817200,
+        "trace_id": "f79c752532795615196f517e59dc58a3"
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_traces",
+      "risposta": "Intervallo: 1647817200 - 1647819000\nComponente: Tutti\nTrace ID: f79c752532795615196f517e59dc58a3\nDurata Minima (ms): 1000\nSpan trovati: 1\nSpan mostrati: 1\n\n    timestamp    cmdb_id          span_id                         trace_id  duration             operation_name parent_span status_code\n1647818939505 frontend-0 994306703510315c f79c752532795615196f517e59dc58a3  8412.328 hipstershop.Frontend/Recv.         NaN           0",
+      "tipo": "tool_result"
+    },
+    {
+      "nome": "tool_get_traces",
+      "parametri": {
+        "end_unix": 1647819000,
+        "max_rows": 5,
+        "min_duration_ms": 100,
+        "start_unix": 1647817200
+      },
+      "tipo": "tool_call"
+    },
+    {
+      "nome": "tool_get_traces",
+      "risposta": "Intervallo: 1647817200 - 1647819000\nComponente: Tutti\nTrace ID: Tutti\nDurata Minima (ms): 100\nSpan trovati: 2387\nSpan mostrati: 5\n\n    timestamp     cmdb_id          span_id                         trace_id  duration             operation_name parent_span status_code\n1647818870618 frontend2-0 9b9ee61d1e217095 6d88b3f94b6fad8f7b3fdda9410049c0  8936.453 hipstershop.Frontend/Recv.         NaN           0\n1647818955594 frontend2-0 6d161bb7132ba108 47a9fdcf9397820c877dd54b57fca0ec  8823.294 hipstershop.Frontend/Recv.         NaN           0\n1647818878377 frontend2-0 41812f8f924020ff d8b67ce3bce2bdf187badf9b5091c6f7  8629.978 hipstershop.Frontend/Recv.         NaN           0\n1647818856836 frontend2-0 142e626f044186ec e35af9bb2dd8b8deaf2623617c82435b  8589.839 hipstershop.Frontend/Recv.         NaN           0\n1647818894466 frontend2-0 2b0eeb72db5f9ce1 88b80bcdd44d9efd8285455a4ff9f772  8567.500 hipstershop.Frontend/Recv.         NaN           0",
+      "tipo": "tool_result"
+    }
+  ],
+  "variant": "A1",
+  "variant_scheme": "current"
+}

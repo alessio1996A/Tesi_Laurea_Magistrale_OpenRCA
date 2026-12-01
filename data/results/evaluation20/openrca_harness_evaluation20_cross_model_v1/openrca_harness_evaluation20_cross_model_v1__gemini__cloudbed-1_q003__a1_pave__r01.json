@@ -1,0 +1,170 @@
+{
+  "case_id": "cloudbed-1_q003",
+  "cloudbed": "cloudbed-1",
+  "error": null,
+  "evaluation20_provenance": {
+    "git_commit": "e4845e7fe9a399e10dd2db6f320dfeaeeddf3379",
+    "model_key": "gemini",
+    "model_name": "gemini-3.5-flash-lite",
+    "plan_sha256": "d390d7acd3db6931c48a64bcd35757ebadf7a7dbdb12b718c1154b45e8757342",
+    "provider": "google",
+    "provider_max_retries": 0,
+    "provider_versions": {
+      "google-genai": "2.34.0",
+      "langchain-core": "1.7.1",
+      "langchain-google-genai": "4.4.2",
+      "langgraph": "1.2.18"
+    },
+    "run_id": "openrca_harness_evaluation20_cross_model_v1__gemini__cloudbed-1_q003__a1_pave__r01"
+  },
+  "evidence_sha256": "996200dd77b8ff3915f3c821ac49663440b84b9f613d396eab759c75136dd9b2",
+  "exploration_round_limit": 4,
+  "historical_variant": "A1_VERIFY_ST",
+  "json_status": "valid_json",
+  "max_tool_rounds": 6,
+  "max_verification_checks": 2,
+  "metrics": {
+    "duration_seconds": 52.015,
+    "end_to_end_seconds": 67.414,
+    "exploration_tool_rounds": 4,
+    "input_tokens": 28858,
+    "llm_calls": 5,
+    "output_tokens": 285,
+    "preprocessing_seconds": 15.352,
+    "token_usage_complete": true,
+    "tool_calls": 4,
+    "tool_rounds": 4,
+    "total_tokens": 29143,
+    "verification_tool_calls": 0,
+    "verification_tool_results": 0,
+    "verification_tool_rounds": 0
+  },
+  "model": "gemini-3.5-flash-lite",
+  "model_provider": "google",
+  "output_contract_mode": "v2_enforce",
+  "output_contract_v2": {
+    "chronological_order": null,
+    "contract": "openrca_v2_task_aware_v1",
+    "diagnosed_faults": 1,
+    "error": null,
+    "expected_faults": 1,
+    "extra_fields": [
+      "root cause occurrence datetime"
+    ],
+    "required_fields": [
+      "root cause component",
+      "root cause reason"
+    ],
+    "task_index": "task_6",
+    "temporal_outliers": [],
+    "timestamp_in_window": true,
+    "valid": true
+  },
+  "prediction": "{\"1\": {\"root cause occurrence datetime\": \"2022-03-20 10:48:00\", \"root cause component\": \"node-1\", \"root cause reason\": \"node memory exhaustion\"}}",
+  "query_index": 3,
+  "raw_response": "{\n  \"1\": {\n    \"root cause occurrence datetime\": \"2022-03-20 10:48:00\",\n    \"root cause component\": \"node-1\",\n    \"root cause reason\": \"node memory exhaustion\"\n  }\n}",
+  "structural_temporal_context": {
+    "candidati_omessi_dal_report_regole": 0,
+    "causa_verificata": false,
+    "famiglie_potenzialmente_confrontabili": [
+      "cpu",
+      "memory",
+      "read_io"
+    ],
+    "nota": "Associazioni lessicali nodo-container e ordine dei segnali; non rappresentano una topologia di servizi verificata, un percorso di propagazione o una prova causale. L'assenza di una coppia non esclude un guasto.",
+    "propagazione_verificata": false,
+    "relazioni": [],
+    "relazioni_omesse_per_budget": 0,
+    "stato": "nessuna_relazione_osservata",
+    "totale_relazioni": 0,
+    "versione": "structural_temporal_context_v1"
+  },
+  "structural_temporal_context_sha256": "9d0f283f7729746810dffa6f261f3e22e8dbacb246c27186683522a550116fb9",
+  "system_prompt_sha256": "7bb588261853001afe1b0ac3c3ed834ab64c38f85046c2a6b353c0aed68a8a52",
+  "task_index": "task_6",
+  "tool_trajectory": [
+    {
+      "nome": "tool_get_service_metrics",
+      "origine": "llm",
+      "parametri": {
+        "end_unix": 1647745200,
+        "start_unix": 1647743400
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "call_12031979926170342668"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "origine": "llm",
+      "risposta": "Intervallo Unix: 1647743400 - 1647745200\nServizi trovati: 11\nServizi mostrati: 11\n\n                   service  campioni  rr_media  sr_media  mrt_media   mrt_max\n            adservice-grpc        30     100.0     100.0   2.504390  2.663547\n            adservice-http        30     100.0     100.0   8.766111  8.972917\n          cartservice-grpc        30     100.0     100.0   1.123711  1.727103\n      checkoutservice-grpc        30     100.0     100.0  52.334160 62.884615\n      currencyservice-grpc        30     100.0     100.0   0.663002  0.830233\n         emailservice-grpc        30     100.0     100.0   1.051410  1.225000\n             frontend-http        30     100.0     100.0  48.235512 50.519253\n       paymentservice-grpc        30     100.0     100.0   1.056281  1.260000\nproductcatalogservice-grpc        30     100.0     100.0   4.160734  4.283276\nrecommendationservice-grpc        30     100.0     100.0   3.372393  3.473790\n      shippingservice-grpc        30     100.0     100.0   0.022306  0.069231",
+      "tipo": "tool_result",
+      "tool_call_id": "call_12031979926170342668"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "origine": "llm",
+      "parametri": {
+        "cmdb_id": "node-1",
+        "end_unix": 1647745200,
+        "kpi_name": "system.mem.pct_usage",
+        "start_unix": 1647743400
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "call_4216803241011900675"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "origine": "llm",
+      "risposta": "Cloudbed: cloudbed-1\\nIntervallo Unix: 1647743400 - 1647745200\\nNodo: node-1\\nFiltro KPI: system.mem.pct_usage\\nRecord analizzati: 30\\nGruppi trovati: 1\\nGruppi mostrati: 1\\n\\ncmdb_id             kpi_name  campioni  media  minimo  massimo  primo_timestamp  ultimo_timestamp\n node-1 system.mem.pct_usage        30 59.696   23.37    75.93       1647743400        1647745140",
+      "tipo": "tool_result",
+      "tool_call_id": "call_4216803241011900675"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "origine": "llm",
+      "parametri": {
+        "cmdb_id": "node-1",
+        "end_unix": 1647745200,
+        "start_unix": 1647743400
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "call_724791574861271904"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "origine": "llm",
+      "risposta": "Nessun dato per cmdb_id=node-1 e kpi_name=None.",
+      "tipo": "tool_result",
+      "tool_call_id": "call_724791574861271904"
+    },
+    {
+      "nome": "tool_get_traces",
+      "origine": "llm",
+      "parametri": {
+        "end_unix": 1647745200,
+        "min_duration_ms": 50,
+        "start_unix": 1647743400
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "call_1003235013893305744"
+    },
+    {
+      "nome": "tool_get_traces",
+      "origine": "llm",
+      "risposta": "Intervallo: 1647743400 - 1647745200\nComponente: Tutti\nTrace ID: Tutti\nDurata Minima (ms): 50\nSpan trovati: 7571\nSpan mostrati: 30\n\n    timestamp     cmdb_id          span_id                         trace_id  duration                      operation_name      parent_span status_code\n1647744067364 frontend2-0 ba13075ab2e84510 7e0ae1d9f32ed92ec5c9d70d7153f4a4   168.847          hipstershop.Frontend/Recv.              NaN           0\n1647744249820  frontend-1 d81d50cc8c008522 f320f22fac3c5dbb785debb69d42b082   154.558          hipstershop.Frontend/Recv.              NaN           0\n1647743649412  frontend-2 a884faf7c54ad6af b324965c7366a5061c6bfd4675cb94ff   151.376          hipstershop.Frontend/Recv.              NaN           0\n1647744241613  frontend-1 b10f976784934258 8a808da75633953896ca574ef7303b6d   151.238          hipstershop.Frontend/Recv.              NaN           0\n1647744935519  frontend-1 c1b2071ceb3e4e39 4c4d629e738b18302a0afa8931fd8479   150.193          hipstershop.Frontend/Recv.              NaN           0\n1647744295616  frontend-0 4bed04ce84593045 fe1b2265041c9ba07a5999f5b80a3902   146.338          hipstershop.Frontend/Recv.              NaN           0\n1647743532920  frontend-2 ea067bb73c83d080 f4b1031ebd52b2440e93bdca5dd70c53   146.268          hipstershop.Frontend/Recv.              NaN           0\n1647744517824  frontend-2 86f45898953a4a31 0c17d4642d810724c324687b1d636dd2   145.485          hipstershop.Frontend/Recv.              NaN           0\n1647743581616  frontend-1 3f4ad60f4f1c6a2a 738a652978a10e6592a3b07ad9c66875   145.375          hipstershop.Frontend/Recv.              NaN           0\n1647744473313  frontend-2 ac9eccf14d656b8f 42eb9f1be3551239978edb5885b7a634   145.311          hipstershop.Frontend/Recv.              NaN           0\n1647743818112  frontend-1 01902dfcd929f9c8 4a359b71c0d382b0277025a955985dbe   145.094          hipstershop.Frontend/Recv.              NaN           0\n1647743899318  frontend-1 1b4f1ab5a03be780 affc9590d33c85aeac1ce0cd78c887ab   144.495          hipstershop.Frontend/Recv.              NaN           0\n1647744146917  frontend-2 0ae164399495f5d0 f921d1d3607b2d02fefa2e9f57f5a258   144.197          hipstershop.Frontend/Recv.              NaN           0\n1647744027616  frontend-2 25689120767b747b 406b547a9a210b88a5b2364fa0fa4f69   144.025          hipstershop.Frontend/Recv.              NaN           0\n1647745056143  frontend-2 486ec3d91427c87c 50e77ea94dce66b03113053cff4607e1   144.004          hipstershop.Frontend/Recv.              NaN           0\n1647743658619 frontend2-0 9e93c367f42aa851 a69507c05c5c14fc3f9f80fccf5bf832   143.790          hipstershop.Frontend/Recv.              NaN           0\n1647744067385 frontend2-0 511e9552fd5b9d59 7e0ae1d9f32ed92ec5c9d70d7153f4a4   143.466 hipstershop.CurrencyService/Convert ba13075ab2e84510           0\n1647743829829  frontend-2 abf6646eab323fff ffdd6ca02a3010506418a0a451ed9ddd   142.255          hipstershop.Frontend/Recv.              NaN           0\n1647744688322  frontend-0 21adcad44e82e90d 4014168cce52f25c107a650ce9aeeba3   141.941          hipstershop.Frontend/Recv.              NaN           0\n1647744137621  frontend-0 6ef4f93bef6ee791 883f285415594acf389c4b14656b4f85   140.533          hipstershop.Frontend/Recv.              NaN           0\n1647743414227 frontend2-0 e0a930a03ca98049 0f6fb136575b5599062ad76a6780f1a2   139.555          hipstershop.Frontend/Recv.              NaN           0\n1647744505721  frontend-2 9cd7c38539084e99 9271b622414e06620ad86e0b33584c31   139.263          hipstershop.Frontend/Recv.              NaN           0\n1647744416829 frontend2-0 101ac7c4a21922ad 5915a75bc59210d217e67adf16190d37   139.035          hipstershop.Frontend/Recv.              NaN           0\n1647743409824  frontend-1 71a7b925881aea9e 3fa4d3f5d3ad191698fe9cbe5eb1bf50   138.728          hipstershop.Frontend/Recv.              NaN           0\n1647744906730  frontend-1 601e47edc317e4f3 f6a431bef4357229a749327b4d7c7c55   138.676          hipstershop.Frontend/Recv.              NaN           0\n1647745056132  frontend-1 b7c6acbf2293f0da b18591b68dedec71aee95055fe9ce4a7   137.920          hipstershop.Frontend/Recv.              NaN           0\n1647744895032  frontend-0 d3befd10758e7b07 7d07148d599eda3c79091516681911be   137.899          hipstershop.Frontend/Recv.              NaN           0\n1647745155029  frontend-1 a371491ba051eda2 6fb20e168472d33a9a49db6c2b5e0fd1   137.679          hipstershop.Frontend/Recv.              NaN           0\n1647744611522  frontend-0 b18f39ecb3ccf5ed fb759cf40a562af1d59047908caf0de6   136.501          hipstershop.Frontend/Recv.              NaN           0\n1647744554324 frontend2-0 5eff2ea0e197f226 7a518819416292ae2526b8b2fca5521b   136.373          hipstershop.Frontend/Recv.              NaN           0",
+      "tipo": "tool_result",
+      "tool_call_id": "call_1003235013893305744"
+    }
+  ],
+  "variant": "A1_PAVE",
+  "variant_scheme": "current",
+  "verification": {
+    "causa_verificata": false,
+    "nota": "Controlli deterministici pre-finalizzazione: nessuna verifica causale garantita.",
+    "piano": [],
+    "risposte_tool_del_planner": 0,
+    "stato_piano": "proposte_non_eseguite",
+    "tool_chiamati_dal_planner": 0,
+    "versione": "pre_finalization_verification_v1"
+  }
+}

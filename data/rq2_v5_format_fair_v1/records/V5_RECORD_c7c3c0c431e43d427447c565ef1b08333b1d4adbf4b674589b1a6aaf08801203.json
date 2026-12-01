@@ -1,0 +1,90 @@
+{
+  "blocked_by": null,
+  "case_id": "cloudbed-1_q050",
+  "claim_sha256": "9f71ac192c5582fd19accb14bbe4f116fb3af8c642b06988fcf52edeaa66dea4",
+  "elapsed_seconds": 1.536,
+  "error_summary": null,
+  "finished_at_utc": "2026-11-16T11:44:16Z",
+  "format": {
+    "deviation": "NONE",
+    "language_tag": null,
+    "original_response": "{\n  \"schema_version\": \"rq2_candidate_rule_v0\",\n  \"status\": \"insufficient_evidence\",\n  \"hypothesized_fault_type\": null,\n  \"rule_name\": null,\n  \"scope\": null,\n  \"evidence_ids\": [],\n  \"required_signals\": [],\n  \"conditions\": [],\n  \"combination\": null,\n  \"abstain_when\": [\n    \"Insufficient evidence is available to determine a specific root cause or fault type.\",\n    \"The provided evidence bundle only contains basic CPU metrics (system.cpu.pct_usage) for two nodes without application logs, error traces, network metrics, or service dependency data.\",\n    \"The observed CPU usage values do not provide enough distinguishing features or anomalies to construct a robust, falsifiable monitoring rule.\"\n  ],\n  \"counterexamples\": [],\n  \"limitations\": [\n    \"The provided evidence bundle only contains basic CPU metrics for node-1 and node-6 over the specified time range.\",\n    \"The CPU usage observations do not exhibit definitive anomalies or errors that explain the system failure mentioned in the original instruction.\",\n    \"No application logs, error traces, network metrics, or service dependency data are available to determine the root cause.\"\n  ],\n  \"pseudocode\": null\n}",
+    "policy": "rq2_v5_1_single_json_fence_outside_text_v1",
+    "raw_sha256": "4c6cd13f7726707458911a2b0e70db3313dc86e40be6150312001b53d6cbf426",
+    "text_sha256": "4c6cd13f7726707458911a2b0e70db3313dc86e40be6150312001b53d6cbf426",
+    "version": "rq2_v5_response_normalization_v2"
+  },
+  "harness": "A1_8R_Planning",
+  "logical_model": "gemini",
+  "model_id": "gemini-3.5-flash-lite",
+  "model_provider": "google",
+  "protocol": "rq2_v5_format_fair_matrix_v0",
+  "provenance": {
+    "package_sha256": "8990d563ddc9352c76e87f90ccae9e3404af0bbcda87fe8eec2eb4706bf46ced",
+    "parents": [
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:gemini:A1_8R_Planning:C",
+      "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:gemini:A1_8R_Planning:D"
+    ],
+    "retry": {
+      "attempts": [
+        {
+          "api_attempts": 1,
+          "attempt": 1,
+          "elapsed_seconds": 1.444827,
+          "finish_reason": "STOP",
+          "provider_error": null,
+          "status": "RECORDED_COMPLETE",
+          "usage": {
+            "complete": true,
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "input_tokens": 1620,
+            "output_token_details": null,
+            "output_tokens": 284,
+            "total_tokens": 1904
+          }
+        }
+      ],
+      "max_attempts": 2,
+      "policy": "rq2_v5_one_transport_retry_v1"
+    },
+    "system_prompt_sha256": "0935e2b7232715b623bb174f0a059387659f8d9bc7939804c8a372d8aa27ba71"
+  },
+  "receipt": {
+    "artifact": {
+      "raw_response": "{\n  \"schema_version\": \"rq2_candidate_rule_v0\",\n  \"status\": \"insufficient_evidence\",\n  \"hypothesized_fault_type\": null,\n  \"rule_name\": null,\n  \"scope\": null,\n  \"evidence_ids\": [],\n  \"required_signals\": [],\n  \"conditions\": [],\n  \"combination\": null,\n  \"abstain_when\": [\n    \"Insufficient evidence is available to determine a specific root cause or fault type.\",\n    \"The provided evidence bundle only contains basic CPU metrics (system.cpu.pct_usage) for two nodes without application logs, error traces, network metrics, or service dependency data.\",\n    \"The observed CPU usage values do not provide enough distinguishing features or anomalies to construct a robust, falsifiable monitoring rule.\"\n  ],\n  \"counterexamples\": [],\n  \"limitations\": [\n    \"The provided evidence bundle only contains basic CPU metrics for node-1 and node-6 over the specified time range.\",\n    \"The CPU usage observations do not exhibit definitive anomalies or errors that explain the system failure mentioned in the original instruction.\",\n    \"No application logs, error traces, network metrics, or service dependency data are available to determine the root cause.\"\n  ],\n  \"pseudocode\": null\n}",
+      "stage_meter": {
+        "cost_estimate_usd_not_invoice": "UNKNOWN",
+        "input_tokens_observed": 1620,
+        "observed_model_requests": 1,
+        "output_tokens_observed": 284,
+        "schema": "rq2_v2_unified_stage_meter_v0",
+        "usage_complete": true,
+        "usd_hard_cap_guaranteed": false
+      },
+      "text_extraction": {
+        "content_kind": "list",
+        "nontext_blocks": 0,
+        "policy": "rq2_ck_exact_text_fragments_candidate_v1",
+        "schema": "rq2_v3_ck_text_extraction_meta_v0",
+        "text_blocks": 1
+      }
+    },
+    "can_execute_api": false,
+    "can_write_scientific_records": false,
+    "observed_requests_are_http_hard_cap": false,
+    "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:gemini:A1_8R_Planning:K",
+    "status": "RECORDED_COMPLETE",
+    "usd_cost_known": false,
+    "version": "rq2_v4_scientific_receipt_adapter_candidate_v0"
+  },
+  "record_sha256": "62e7a67ba90c677208c4938fbfae6fb4b66b2761a22fc84b334f03da5a8910f8",
+  "runner_version": "rq2_v5_matrix_runner_v0",
+  "schema": "rq2_v5_stage_record_v0",
+  "source_commit": "ddb2ca499c4b41aa32a36fdc2f9850cb09bb75c3",
+  "stage": "K",
+  "stage_id": "rq2_v4_task_aware_d_discovery_v0:cloudbed-1_q050:gemini:A1_8R_Planning:K",
+  "started_at_utc": "2026-11-16T11:44:15Z",
+  "status": "RECORDED_COMPLETE"
+}

@@ -1,0 +1,7 @@
+{
+  "execution_freeze_sha256": "f53effaa81fada14bab31b50ba0983e3642ff818294ac43550587e6982e4ee5f",
+  "official_scorer_source_sha256": "9a1c235139266c32b0e95c7e9938591b8fe014aad4cde95580f73f13a54d53f1",
+  "protocol": "openrca_harness_evaluation20_cross_model_v1",
+  "scoring_report": "openrca_harness_evaluation20_cross_model_v1_official_raw_scoring_v1.json",
+  "scoring_report_sha256": "d2f7f6495a36c89664cb6cd864bc0f59dd55b4aa18cee29032b1d0c81748d780"
+}

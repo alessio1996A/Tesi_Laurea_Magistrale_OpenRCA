@@ -1,0 +1,210 @@
+{
+  "case_id": "cloudbed-1_q023",
+  "cloudbed": "cloudbed-1",
+  "error": null,
+  "evaluation20_provenance": {
+    "git_commit": "e4845e7fe9a399e10dd2db6f320dfeaeeddf3379",
+    "model_key": "gemini",
+    "model_name": "gemini-3.5-flash-lite",
+    "plan_sha256": "d390d7acd3db6931c48a64bcd35757ebadf7a7dbdb12b718c1154b45e8757342",
+    "provider": "google",
+    "provider_max_retries": 0,
+    "provider_versions": {
+      "google-genai": "2.34.0",
+      "langchain-core": "1.7.1",
+      "langchain-google-genai": "4.4.2",
+      "langgraph": "1.2.18"
+    },
+    "run_id": "openrca_harness_evaluation20_cross_model_v1__gemini__cloudbed-1_q023__a1_pave__r01"
+  },
+  "evidence_sha256": "cd7239ac6dd36455402e64fbf7d36c3a1b7d5b29ac9703ad9c98a5c5b50427af",
+  "exploration_round_limit": 4,
+  "historical_variant": "A1_VERIFY_ST",
+  "json_status": "valid_json",
+  "max_tool_rounds": 6,
+  "max_verification_checks": 2,
+  "metrics": {
+    "duration_seconds": 22.055,
+    "end_to_end_seconds": 39.681,
+    "exploration_tool_rounds": 4,
+    "input_tokens": 27354,
+    "llm_calls": 5,
+    "output_tokens": 354,
+    "preprocessing_seconds": 17.563,
+    "token_usage_complete": true,
+    "tool_calls": 5,
+    "tool_rounds": 5,
+    "total_tokens": 27708,
+    "verification_tool_calls": 1,
+    "verification_tool_results": 1,
+    "verification_tool_rounds": 1
+  },
+  "model": "gemini-3.5-flash-lite",
+  "model_provider": "google",
+  "output_contract_mode": "v2_enforce",
+  "output_contract_v2": {
+    "chronological_order": true,
+    "contract": "openrca_v2_task_aware_v1",
+    "diagnosed_faults": 2,
+    "error": null,
+    "expected_faults": 2,
+    "extra_fields": [],
+    "required_fields": [
+      "root cause occurrence datetime",
+      "root cause component"
+    ],
+    "task_index": "task_5",
+    "temporal_outliers": [],
+    "timestamp_in_window": true,
+    "valid": true
+  },
+  "prediction": "{\"1\": {\"root cause occurrence datetime\": \"2022-03-20 21:30:00\", \"root cause component\": \"node-1\"}, \"2\": {\"root cause occurrence datetime\": \"2022-03-20 21:36:30\", \"root cause component\": \"node-6\"}}",
+  "query_index": 23,
+  "raw_response": "{\n  \"1\": {\n    \"root cause occurrence datetime\": \"2022-03-20 21:30:00\",\n    \"root cause component\": \"node-1\"\n  },\n  \"2\": {\n    \"root cause occurrence datetime\": \"2022-03-20 21:36:30\",\n    \"root cause component\": \"node-6\"\n  }\n}",
+  "structural_temporal_context": {
+    "candidati_omessi_dal_report_regole": 0,
+    "causa_verificata": false,
+    "famiglie_potenzialmente_confrontabili": [
+      "cpu",
+      "memory",
+      "read_io"
+    ],
+    "nota": "Associazioni lessicali nodo-container e ordine dei segnali; non rappresentano una topologia di servizi verificata, un percorso di propagazione o una prova causale. L'assenza di una coppia non esclude un guasto.",
+    "propagazione_verificata": false,
+    "relazioni": [],
+    "relazioni_omesse_per_budget": 0,
+    "stato": "nessuna_relazione_osservata",
+    "totale_relazioni": 0,
+    "versione": "structural_temporal_context_v1"
+  },
+  "structural_temporal_context_sha256": "9d0f283f7729746810dffa6f261f3e22e8dbacb246c27186683522a550116fb9",
+  "system_prompt_sha256": "5a35531fa1d7bcfbca5c1fc14677edfb0c311363f89266015109437e808a73a5",
+  "task_index": "task_5",
+  "tool_trajectory": [
+    {
+      "nome": "tool_get_node_metrics",
+      "origine": "llm",
+      "parametri": {
+        "end_unix": 1647784800,
+        "kpi_name": "system.io.w_s",
+        "max_rows": 50,
+        "start_unix": 1647783000
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "call_13300372005864312700"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "origine": "llm",
+      "risposta": "Cloudbed: cloudbed-1\\nIntervallo Unix: 1647783000 - 1647784800\\nNodo: Tutti\\nFiltro KPI: system.io.w_s\\nRecord analizzati: 180\\nGruppi trovati: 6\\nGruppi mostrati: 6\\n\\ncmdb_id      kpi_name  campioni     media  minimo  massimo  primo_timestamp  ultimo_timestamp\n node-1 system.io.w_s        30 56.954667     3.0    359.0       1647783000        1647784740\n node-2 system.io.w_s        30 18.833333     0.0     78.5       1647783000        1647784740\n node-3 system.io.w_s        30 18.766667     0.0     55.0       1647783000        1647784740\n node-4 system.io.w_s        30  0.883333     0.0     14.0       1647783000        1647784740\n node-5 system.io.w_s        30  6.416667     0.0    119.0       1647783000        1647784740\n node-6 system.io.w_s        30 10.100000     0.0     75.0       1647783000        1647784740",
+      "tipo": "tool_result",
+      "tool_call_id": "call_13300372005864312700"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "origine": "llm",
+      "parametri": {
+        "end_unix": 1647784800,
+        "max_rows": 50,
+        "start_unix": 1647783000
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "call_15546815462031160276"
+    },
+    {
+      "nome": "tool_get_service_metrics",
+      "origine": "llm",
+      "risposta": "Intervallo Unix: 1647783000 - 1647784800\nServizi trovati: 11\nServizi mostrati: 11\n\n                   service  campioni  rr_media  sr_media  mrt_media    mrt_max\n            adservice-grpc        30     100.0     100.0   2.729692   3.811667\n            adservice-http        30     100.0     100.0   8.928125   9.162500\n          cartservice-grpc        30     100.0     100.0   1.114041   1.396642\n      checkoutservice-grpc        30     100.0     100.0  62.168564 208.346154\n      currencyservice-grpc        30     100.0     100.0   0.738882   0.814304\n         emailservice-grpc        30     100.0     100.0   1.030585   1.312500\n             frontend-http        30     100.0     100.0  50.391093  54.449611\n       paymentservice-grpc        30     100.0     100.0   1.048833   1.312500\nproductcatalogservice-grpc        30     100.0     100.0   4.342245   4.489142\nrecommendationservice-grpc        30     100.0     100.0   3.535433   3.776684\n      shippingservice-grpc        30     100.0     100.0   0.045490   0.131250",
+      "tipo": "tool_result",
+      "tool_call_id": "call_15546815462031160276"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "origine": "llm",
+      "parametri": {
+        "end_unix": 1647784800,
+        "kpi_name": "container_cpu_usage_seconds_total",
+        "max_rows": 50,
+        "start_unix": 1647783000
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "call_7389816999703873159"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "origine": "llm",
+      "risposta": "Nessun dato per cmdb_id=None e kpi_name=container_cpu_usage_seconds_total.",
+      "tipo": "tool_result",
+      "tool_call_id": "call_7389816999703873159"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "origine": "llm",
+      "parametri": {
+        "end_unix": 1647784800,
+        "kpi_name": "container_memory_usage_MB",
+        "max_rows": 50,
+        "start_unix": 1647783000
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "call_13649583687203586368"
+    },
+    {
+      "nome": "tool_get_container_metrics",
+      "origine": "llm",
+      "risposta": "Intervallo Unix (secondi): 1647783000 - 1647784800\nFiltro componente: Tutti\nFiltro KPI: container_memory_usage_MB\nRecord analizzati: 1200\nGruppi componente/KPI trovati: 40\nGruppi mostrati: 40\n\n                        cmdb_id                  kpi_name  campioni      media     minimo  timestamp_minimo    massimo  timestamp_massimo  primo_valore  primo_timestamp  ultimo_valore  ultimo_timestamp\n             node-5.adservice-2 container_memory_usage_MB        30 159.561589 159.558594        1647783000 159.648438         1647784080    159.558594       1647783000     159.558594        1647784740\n          node-5.cartservice2-0 container_memory_usage_MB        30  88.201497  87.097656        1647783000  88.994141         1647784740     87.097656       1647783000      88.994141        1647784740\n       node-5.checkoutservice-2 container_memory_usage_MB        30  33.830056  33.773438        1647784560  33.851562         1647783360     33.839844       1647783000      33.785156        1647784740\n              node-5.frontend-1 container_memory_usage_MB        30  30.170052  30.158203        1647783180  30.175781         1647783000     30.175781       1647783000      30.171875        1647784740\n              node-5.frontend-2 container_memory_usage_MB        30  28.918424  28.906250        1647783120  28.933594         1647783660     28.910156       1647783000      28.925781        1647784740\n       node-5.shippingservice-2 container_memory_usage_MB        30  33.272895  33.121094        1647784620  33.433594         1647783000     33.433594       1647783000      33.121094        1647784740\n             node-6.adservice-0 container_memory_usage_MB        30 249.913151 249.910156        1647783000 250.000000         1647783240    249.910156       1647783000     249.910156        1647784740\n             node-6.adservice-1 container_memory_usage_MB        30 159.066406 159.066406        1647783000 159.066406         1647783000    159.066406       1647783000     159.066406        1647784740\n            node-6.adservice2-0 container_memory_usage_MB        30 240.415169 240.390625        1647783000 240.441406         1647783960    240.390625       1647783000     240.441406        1647784740\n           node-6.cartservice-0 container_memory_usage_MB        30 149.271094 146.875000        1647783180 166.816406         1647783060    152.113281       1647783000     149.494141        1647784740\n           node-6.cartservice-1 container_memory_usage_MB        30 132.231055 130.699219        1647783000 133.677734         1647784680    130.699219       1647783000     133.658203        1647784740\n           node-6.cartservice-2 container_memory_usage_MB        30 114.668815 113.125000        1647783000 116.064453         1647784740    113.125000       1647783000     116.064453        1647784740\n       node-6.checkoutservice-0 container_memory_usage_MB        30  33.823893  33.820312        1647783000  33.832031         1647784740     33.820312       1647783000      33.832031        1647784740\n       node-6.checkoutservice-1 container_memory_usage_MB        30  23.996094  23.996094        1647783000  23.996094         1647783000     23.996094       1647783000      23.996094        1647784740\n      node-6.checkoutservice2-0 container_memory_usage_MB        30  34.256185  34.253906        1647783000  34.257812         1647783780     34.253906       1647783000      34.257812        1647784740\n       node-6.currencyservice-0 container_memory_usage_MB        30 255.987760 255.937500        1647783420 256.000000         1647783120    255.986328       1647783000     256.000000        1647784740\n       node-6.currencyservice-1 container_memory_usage_MB        30  67.645052  67.449219        1647783780  67.789062         1647784380     67.570312       1647783000      67.566406        1647784740\n       node-6.currencyservice-2 container_memory_usage_MB        30 255.734049 251.677734        1647783780 255.996094         1647783000    255.996094       1647783000     255.996094        1647784740\n      node-6.currencyservice2-0 container_memory_usage_MB        30 127.776953 125.244141        1647783960 127.982422         1647783180    127.953125       1647783000     127.925781        1647784740\n          node-6.emailservice-0 container_memory_usage_MB        30  92.429688  92.429688        1647783000  92.429688         1647783000     92.429688       1647783000      92.429688        1647784740\n          node-6.emailservice-1 container_memory_usage_MB        30  75.488281  75.488281        1647783000  75.488281         1647783000     75.488281       1647783000      75.488281        1647784740\n          node-6.emailservice-2 container_memory_usage_MB        30  76.792969  76.792969        1647783000  76.792969         1647783000     76.792969       1647783000      76.792969        1647784740\n         node-6.emailservice2-0 container_memory_usage_MB        30  70.667969  70.667969        1647783000  70.667969         1647783000     70.667969       1647783000      70.667969        1647784740\n              node-6.frontend-0 container_memory_usage_MB        30  32.170508  32.160156        1647783000  32.195312         1647784680     32.160156       1647783000      32.195312        1647784740\n             node-6.frontend2-0 container_memory_usage_MB        30  36.273438  36.273438        1647783000  36.273438         1647783000     36.273438       1647783000      36.273438        1647784740\n        node-6.paymentservice-0 container_memory_usage_MB        30  45.250000  45.250000        1647783000  45.250000         1647783000     45.250000       1647783000      45.250000        1647784740\n        node-6.paymentservice-1 container_memory_usage_MB        30  68.625000  68.625000        1647783000  68.625000         1647783000     68.625000       1647783000      68.625000        1647784740\n        node-6.paymentservice-2 container_memory_usage_MB        30  44.234375  44.234375        1647783000  44.234375         1647783000     44.234375       1647783000      44.234375        1647784740\n       node-6.paymentservice2-0 container_memory_usage_MB        30  45.300781  45.300781        1647783000  45.300781         1647783000     45.300781       1647783000      45.300781        1647784740\n node-6.productcatalogservice-0 container_memory_usage_MB        30  35.871094  35.871094        1647783000  35.871094         1647783000     35.871094       1647783000      35.871094        1647784740\n node-6.productcatalogservice-1 container_memory_usage_MB        30  35.351562  35.351562        1647783000  35.351562         1647783000     35.351562       1647783000      35.351562        1647784740\n node-6.productcatalogservice-2 container_memory_usage_MB        30  40.570312  40.570312        1647783000  40.570312         1647783000     40.570312       1647783000      40.570312        1647784740\nnode-6.productcatalogservice2-0 container_memory_usage_MB        30  34.578125  34.578125        1647783000  34.578125         1647783000     34.578125       1647783000      34.578125        1647784740\n node-6.recommendationservice-0 container_memory_usage_MB        30  87.203125  87.203125        1647783000  87.203125         1647783000     87.203125       1647783000      87.203125        1647784740\n node-6.recommendationservice-1 container_memory_usage_MB        30 103.515625 103.515625        1647783000 103.515625         1647783000    103.515625       1647783000     103.515625        1647784740\n node-6.recommendationservice-2 container_memory_usage_MB        30  83.128906  83.128906        1647783000  83.128906         1647783000     83.128906       1647783000      83.128906        1647784740\nnode-6.recommendationservice2-0 container_memory_usage_MB        30  79.480469  79.480469        1647783000  79.480469         1647783000     79.480469       1647783000      79.480469        1647784740\n       node-6.shippingservice-0 container_memory_usage_MB        30  49.758789  49.750000        1647783000  49.761719         1647783540     49.750000       1647783000      49.761719        1647784740\n       node-6.shippingservice-1 container_memory_usage_MB        30  53.039062  53.039062        1647783000  53.039062         1647783000     53.039062       1647783000      53.039062        1647784740\n      node-6.shippingservice2-0 container_memory_usage_MB        30  31.574219  31.574219        1647783000  31.574219         1647783000     31.574219       1647783000      31.574219        1647784740",
+      "tipo": "tool_result",
+      "tool_call_id": "call_13649583687203586368"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "origine": "planner",
+      "parametri": {
+        "cmdb_id": "node-6",
+        "end_unix": 1647784800,
+        "kpi_name": "system.io.w_s",
+        "start_unix": 1647783000
+      },
+      "tipo": "tool_call",
+      "tool_call_id": "planner-check-0"
+    },
+    {
+      "nome": "tool_get_node_metrics",
+      "origine": "planner",
+      "risposta": "Cloudbed: cloudbed-1\\nIntervallo Unix: 1647783000 - 1647784800\\nNodo: node-6\\nFiltro KPI: system.io.w_s\\nRecord analizzati: 30\\nGruppi trovati: 1\\nGruppi mostrati: 1\\n\\ncmdb_id      kpi_name  campioni  media  minimo  massimo  primo_timestamp  ultimo_timestamp\n node-6 system.io.w_s        30   10.1     0.0     75.0       1647783000        1647784740",
+      "tipo": "tool_result",
+      "tool_call_id": "planner-check-0"
+    }
+  ],
+  "variant": "A1_PAVE",
+  "variant_scheme": "current",
+  "verification": {
+    "causa_verificata": false,
+    "nota": "Controlli deterministici pre-finalizzazione: nessuna verifica causale garantita.",
+    "piano": [
+      {
+        "arguments": {
+          "cmdb_id": "node-6",
+          "end_unix": 1647784800,
+          "kpi_name": "system.io.w_s",
+          "start_unix": 1647783000
+        },
+        "candidate_index": 0,
+        "category": "node disk write I/O consumption",
+        "component": "node-6",
+        "provenance": "regole_diagnostiche_v0.candidati_riportati[0]",
+        "rule_id": "R10",
+        "scope": "node",
+        "signal_interval_unix": [
+          1647783780,
+          1647783900
+        ],
+        "tool": "tool_get_node_metrics"
+      }
+    ],
+    "risposte_tool_del_planner": 1,
+    "stato_piano": "proposte_non_eseguite",
+    "tool_chiamati_dal_planner": 1,
+    "versione": "pre_finalization_verification_v1"
+  }
+}
