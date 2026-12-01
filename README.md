@@ -81,7 +81,7 @@ incidenti, 10.000 estrazioni, seme 20261119, non corretto per confronti multipli
 - Sui **token** l'harness fa risparmiare con Sonnet e Haiku e costa di più con Gemini (A1 e A1_8R).
 - I multipli rispetto ad A0 sono ingranditi dal fatto che A0 ha punteggi bassi: accanto al multiplo va
   letta la differenza assoluta e il suo intervallo, riportati in
-  [docs/note_tecniche/RQ1_risultati.md](docs/note_tecniche/RQ1_risultati.md).
+  [docs/RQ1_risultati.md](docs/RQ1_risultati.md).
 - I modelli non vengono confrontati tra loro: i token sono contati in modo diverso da provider diversi.
 
 **Limiti.** Analisi post hoc di dati congelati; una esecuzione per cella, quindi la variabilità tra esecuzioni non
@@ -107,7 +107,7 @@ causa) e **K** (proposta di una pseudo-regola deterministica). 4 incidenti × 3 
 verifica ha funzionato come filtro e la regola non selettiva non è entrata nell'harness. Non si afferma che un
 LLM non possa produrre regole verificabili per queste classi: il risultato riguarda una regola, un campione di
 10 gruppi e 3 positivi. Dettagli, limiti e cause plausibili (ipotesi, non provate):
-[docs/note_tecniche/RQ2_esito_L2.md](docs/note_tecniche/RQ2_esito_L2.md) e, per l'ablazione D→K,
+[docs/RQ2_esito_L2.md](docs/RQ2_esito_L2.md) e, per l'ablazione D→K,
 nella [sintesi del progetto](docs/Sintesi_progetto_OpenRCA.pdf) (pagine 10–11).
 
 ## 5. Struttura del repository
@@ -120,12 +120,12 @@ src/
   evaluation/   Configurazione, runner, scoring, campagne RQ1 e pipeline RQ2 (D→C→K, verifica L1/L2)
   tests/        Test offline (senza chiamate ai modelli), compresi quelli di EVALUATION20
 data/          Risultati sperimentali finali di RQ1 e RQ2 (descrizione in data/README.md)
-docs/           Sintesi del progetto (PDF) e note_tecniche/ (risultati RQ1, esito L2, mappa del codice)
+docs/           Sintesi del progetto (PDF), risultati RQ1, esito L2, mappa del codice, come funziona il codice
 tools/controllo_codice/   Controllo dei commenti e generatore della mappa del codice
 pytest.ini, requirements.txt
 ```
 
-Guida ai moduli: [src/README.md](src/README.md). Indice dei documenti: [docs/note_tecniche/INDICE_DOCUMENTAZIONE.md](docs/note_tecniche/INDICE_DOCUMENTAZIONE.md).
+Guida ai moduli: [src/README.md](src/README.md). Indice dei documenti: [docs/INDICE_DOCUMENTAZIONE.md](docs/INDICE_DOCUMENTAZIONE.md).
 
 ## 6. Eseguire i test
 
@@ -162,7 +162,8 @@ In Colab: `!python -m pytest`.
 ## 8. Documentazione
 
 - [Sintesi del progetto (PDF, 12 pagine)](docs/Sintesi_progetto_OpenRCA.pdf)
-- [Indice delle note tecniche](docs/note_tecniche/INDICE_DOCUMENTAZIONE.md)
-- [RQ1: risultati normalizzati rispetto ad A0](docs/note_tecniche/RQ1_risultati.md)
-- [RQ2: esito della verifica operativa](docs/note_tecniche/RQ2_esito_L2.md)
-- [Mappa del codice](docs/note_tecniche/MAPPA_CODICE.md)
+- [Indice dei documenti](docs/INDICE_DOCUMENTAZIONE.md)
+- [Come funziona il codice: flusso di RQ1 e RQ2](docs/COME_FUNZIONA_IL_CODICE.md)
+- [RQ1: risultati normalizzati rispetto ad A0](docs/RQ1_risultati.md)
+- [RQ2: esito della verifica operativa](docs/RQ2_esito_L2.md)
+- [Mappa del codice](docs/MAPPA_CODICE.md)

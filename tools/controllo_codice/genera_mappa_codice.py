@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Genera `docs/note_tecniche/MAPPA_CODICE.md`: la mappa dei moduli del progetto, con lo stato del refactoring dei commenti.
+"""Genera `docs/MAPPA_CODICE.md`: la mappa dei moduli del progetto, con lo stato del refactoring dei commenti.
 
 Che cosa fa
 -----------
@@ -15,7 +15,7 @@ La lingua e' stimata con due piccoli elenchi di parole (euristica): puo' sbaglia
 vengono contati a parte come "incerti" e non fanno scattare "da fare".
 
 Uso (dalla radice del progetto)
-    python tools/controllo_codice/genera_mappa_codice.py            # riscrive docs/note_tecniche/MAPPA_CODICE.md
+    python tools/controllo_codice/genera_mappa_codice.py            # riscrive docs/MAPPA_CODICE.md
     python tools/controllo_codice/genera_mappa_codice.py --stdout   # stampa soltanto
 Sola lettura sul codice: scrive un solo file, la mappa.
 """
@@ -34,7 +34,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from controlla_solo_commenti import FROZEN_BLOB_SHA1, FROZEN_SHA256  # noqa: E402  (stesso elenco del controllore)
 
 DOC_CONSOLIDAMENTO = "tools/controllo_codice/elenco_moduli.md"
-USCITA = "docs/note_tecniche/MAPPA_CODICE.md"
+USCITA = "docs/MAPPA_CODICE.md"
 
 # Parole molto frequenti in inglese e in italiano, per stimare la lingua di un commento.
 PAROLE_EN = set("the of and to in is are for with this that from not be as by on or an it if when only no per its "
@@ -214,7 +214,7 @@ def costruisci(radice: Path) -> str:
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description="Genera la mappa del codice (docs/note_tecniche/MAPPA_CODICE.md)")
+    ap = argparse.ArgumentParser(description="Genera la mappa del codice (docs/MAPPA_CODICE.md)")
     ap.add_argument("--root", default=".", help="radice del repository (default: cartella corrente)")
     ap.add_argument("--stdout", action="store_true", help="stampa la mappa invece di scriverla")
     args = ap.parse_args(argv)

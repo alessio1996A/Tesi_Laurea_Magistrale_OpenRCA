@@ -32,4 +32,4 @@ si riempiono scaricando il benchmark originale.
 | `rq2_dk_l1_l2_v1/` | Verifica L1 delle 8 candidate dell'ablazione (`l1_report_dk.json`) | `evaluation/rq2_dk_l1_l2.py` |
 
 I risultati commentati sono nella [sintesi del progetto](../docs/Sintesi_progetto_OpenRCA.pdf) e nelle
-[note tecniche](../docs/note_tecniche/INDICE_DOCUMENTAZIONE.md).
+[documenti tecnici](../docs/INDICE_DOCUMENTAZIONE.md).

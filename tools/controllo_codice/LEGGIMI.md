@@ -45,5 +45,5 @@ Poi i test completi (devono dare lo stesso esito di prima della modifica):
 
 ## Mappa del codice
 
-`docs/note_tecniche/MAPPA_CODICE.md` si rigenera con `python tools/controllo_codice/genera_mappa_codice.py` (legge `tools/controllo_codice/elenco_moduli.md`): per ogni modulo mostra gruppo, scopo,
+`docs/MAPPA_CODICE.md` si rigenera con `python tools/controllo_codice/genera_mappa_codice.py` (legge `tools/controllo_codice/elenco_moduli.md`): per ogni modulo mostra gruppo, scopo,
 protezione da hash e stato dei commenti (misurato).
