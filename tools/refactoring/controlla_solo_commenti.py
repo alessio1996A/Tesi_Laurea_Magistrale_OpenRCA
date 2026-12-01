@@ -6,7 +6,9 @@ Cosa verifica
 1. I 25 file bloccati da hash non sono stati toccati: i 13 con SHA-256 congelato (consolidamento del 16 novembre 2026, sez. 7.2) e i
    13 con hash git SHA-1 verificato da `rq2_protocol_identity_preflight` (uno, `agent/tools.py`, e' in entrambi gli elenchi).
    In piu', cerca da solo nel codice ogni hash che coincide con un file sorgente del progetto (protezioni non elencate).
-2. Nessun file di `src/` e' stato cancellato, rinominato o spostato rispetto al riferimento (`--base`).
+2. Nessun file di `src/` e' stato cancellato, rinominato o spostato rispetto al riferimento (`--base`). Con `--consenti-cancellazioni`
+   sono ammesse le sole cancellazioni (non rinomine ne' spostamenti) di file NON protetti da hash, e vengono contate: serve a
+   verificare una pulizia del codice (rimozione di moduli non usati) senza altre modifiche. Cancellare un file protetto e' sempre un errore.
 3. Per ogni file `.py` modificato di `src/`, l'albero sintattico (AST) e' IDENTICO a quello del riferimento una volta
    tolte le docstring. Quindi sono cambiati soltanto commenti `#`, docstring e spazi: nessuna istruzione, nome,
    stringa del codice, prompt, etichetta o costante.
@@ -20,6 +22,7 @@ Cosa verifica
 Uso (PowerShell, dalla radice del progetto)
     python .\\tools\\refactoring\\controlla_solo_commenti.py --base <commit o ramo di partenza>
     python .\\tools\\refactoring\\controlla_solo_commenti.py --base HEAD        # modifiche non ancora committate
+    python .\\tools\\refactoring\\controlla_solo_commenti.py --base HEAD --consenti-cancellazioni   # pulizia del codice
 Colab:  !python tools/refactoring/controlla_solo_commenti.py --base <commit o ramo di partenza>
 Codice di uscita 0 = tutto in regola; 1 = almeno un controllo fallito.
 """
@@ -194,6 +197,8 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Verifica che il refactoring abbia cambiato solo commenti e docstring")
     ap.add_argument("--base", required=True, help="riferimento git (tag, branch o commit) con il codice originale")
     ap.add_argument("--root", default=".", help="radice del repository (default: cartella corrente)")
+    ap.add_argument("--consenti-cancellazioni", action="store_true",
+                    help="ammette la cancellazione di file di src/ non protetti da hash (pulizia del codice); le rinomine restano errori")
     args = ap.parse_args(argv)
     root = Path(args.root).resolve()
     problems, warnings = [], []
@@ -243,18 +248,21 @@ def main(argv=None) -> int:
 
     # 2. Cancellazioni, rinomine, spostamenti.
     status = git(root, "diff", "--name-status", "-M", args.base, "--", "src").splitlines()
-    changed = []
+    protetti = {f"src/{rel}" for rel in known}
+    changed, cancellati_ok = [], 0
     for line in status:
         parts = line.split("\t")
         code, paths = parts[0], parts[1:]
-        if code.startswith(("D", "R", "C")):
+        if code == "D" and args.consenti_cancellazioni and paths[0] not in protetti:
+            cancellati_ok += 1
+        elif code.startswith(("D", "R", "C")):
             problems.append(f"CANCELLATO/RINOMINATO/SPOSTATO: {' -> '.join(paths)}")
         elif code == "A":
             warnings.append(f"file nuovo (non confrontabile): {paths[0]}")
         elif code == "M" and paths[0].endswith(".py"):
             changed.append(paths[0])
-    print(f"[2] file di src/ modificati: {len(changed)}; cancellati/rinominati: "
-          f"{sum(p.startswith('CANCELLATO') for p in problems)}")
+    print(f"[2] file di src/ modificati: {len(changed)}; cancellati/rinominati non ammessi: "
+          f"{sum(p.startswith('CANCELLATO') for p in problems)}; cancellati ammessi (--consenti-cancellazioni): {cancellati_ok}")
 
     # 3. Albero sintattico invariato (docstring escluse).
     ok_count = 0

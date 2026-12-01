@@ -47,8 +47,12 @@ rinominati né spostati, anche dove il nome è storico (`v2_*`, `rq2_v3_*`).
 | Ablazione D→K (K senza il passo C) | `rq2_dk_ablation.py`, `rq2_dk_run_cli.py`, `rq2_dk_l1_l2.py` |
 
 I moduli `rq2_v2_*`, `rq2_v3_*` e `rq2_v4_*` sono la preparazione del run: piani, registri a sola creazione
-(*ledger*), dispatcher disattivati di default, sonde e prototipi. Sono conservati perché documentano le
-decisioni di protocollo, non fanno parte del percorso che produce i risultati finali.
+(*ledger*) e dispatcher disattivati di default. Sono conservati perché documentano le decisioni di protocollo e
+perché i controlli del nucleo li richiedono; non fanno parte del percorso che produce i risultati finali.
+
+Dallo stato finale sono stati rimossi 44 moduli che nessun risultato richiede (campagne RQ1 storiche, audit in
+sola lettura, script manuali, prototipi e sonde RQ2 precedenti a V5) e i 36 file di test che li riguardavano. Il
+codice resta nella cronologia git: per esempio `git show 386ba18:src/evaluation/paired_runner.py`.
 
 ## Test
 

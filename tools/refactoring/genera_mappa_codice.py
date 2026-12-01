@@ -4,7 +4,7 @@
 Che cosa fa
 -----------
 Legge l'elenco dei moduli per gruppo (`tools/refactoring/elenco_moduli.md`),
-che assegna ogni modulo di `src/` a un gruppo (A nucleo, B1/B2 storici in sola conservazione, C1/C2 archiviabili),
+che assegna ogni modulo di `src/` a un gruppo (A nucleo; B fuori dal nucleo ma conservato perche' richiesto da test o preflight),
 e per ogni modulo riporta: righe, scopo (prima riga della docstring del modulo), protezione da hash e stato dei commenti.
 
 Stato dei commenti (misurato, non dichiarato a mano):
@@ -45,10 +45,7 @@ PAROLE_IT = set("il lo la le gli un una di del della dei delle degli da in con p
 # Nomi dei gruppi come compaiono nell'Appendice A (ordine di presentazione).
 NOMI_GRUPPI = OrderedDict([
     ("A", "A. Nucleo del codice finale (da mantenere e documentare)"),
-    ("B1", "B1. Campagne e audit RQ1 storici (conservare: hanno prodotto risultati citabili)"),
-    ("B2", "B2. Audit e preflight in sola lettura (conservare: documentano le decisioni di protocollo)"),
-    ("C1", "C1. Script manuali una tantum (candidati all'archivio dopo la consegna)"),
-    ("C2", "C2. RQ2 pre-V5: ledger, dispatcher, pilot, sonde, prototipi (candidati all'archivio dopo la consegna)"),
+    ("B", "B. Fuori dal nucleo, conservati perche' richiesti da test o preflight"),
 ])
 
 
@@ -69,7 +66,7 @@ def leggi_gruppi(radice: Path) -> OrderedDict:
     gruppi: OrderedDict = OrderedDict((g, []) for g in NOMI_GRUPPI)
     gruppo, sotto = None, ""
     for riga in righe[inizio:]:
-        m = re.match(r"### A\.\d+ .*\(gruppo (A|B1|B2|C1|C2)", riga)
+        m = re.match(r"### A\.\d+ .*\(gruppo (A|B)", riga)
         if m:
             gruppo, sotto = m.group(1), ""
             gruppi[gruppo].append(["", []])
@@ -139,7 +136,7 @@ def misura(percorso: Path) -> dict:
     conteggio = Counter(lingua(b) or "?" for b in blocchi)
     doc_modulo = ast.get_docstring(albero) or ""
     scopo = next((r.strip() for r in doc_modulo.splitlines() if r.strip()), "(nessuna docstring di modulo)")
-    return {"righe": testo.count("\n") + 1, "scopo": scopo, "en": conteggio["en"], "incerti": conteggio["?"],
+    return {"righe": len(testo.splitlines()), "scopo": scopo, "en": conteggio["en"], "incerti": conteggio["?"],
             "senza_doc": senza_doc + (0 if doc_modulo else 1)}
 
 
@@ -191,8 +188,10 @@ def costruisci(radice: Path) -> str:
         "## Come leggere questa mappa",
         "",
         "- I moduli sono divisi in **gruppi** secondo il grafo degli import dai punti d'ingresso che hanno prodotto i risultati.",
-        "  \"Fuori dal nucleo\" significa \"non necessario al codice finale\", **non** \"eliminabile\": i percorsi compaiono nei record,",
-        "  negli addendum e negli hash, quindi nessun modulo viene spostato, rinominato o cancellato prima della consegna.",
+        "  Il gruppo A e' il nucleo. Il gruppo B raccoglie i moduli che nessun punto d'ingresso raggiunge, ma che un test del nucleo,",
+        "  un altro modulo rimasto o il preflight di release (che ne calcola l'hash) richiedono: per questo restano.",
+        "  Il codice delle campagne storiche, degli audit e delle prove preliminari e' stato rimosso dallo stato finale e si recupera",
+        "  dalla cronologia git (commit 386ba18). I percorsi dei moduli rimasti non sono stati spostati ne' rinominati: compaiono nei record e negli hash.",
         "- **Protezione**: alcuni file sono verificati da un hash (SHA-256 congelati in `tools/refactoring/controlla_solo_commenti.py`; hash git dei sorgenti RQ1 in",
         "  `evaluation/rq2_protocol_identity_preflight.py`). Cambiare anche un solo carattere, commenti compresi, fa fallire quei controlli:",
         "  restano com'erano, anche se i loro commenti sono in inglese o in italiano misto.",

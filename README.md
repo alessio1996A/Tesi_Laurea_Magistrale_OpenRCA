@@ -161,6 +161,9 @@ PYTHONPATH=src:. python -m pytest src/tests tests -q -p no:cacheprovider
   rimasti invariati proprio perché compaiono nei record e negli hash congelati.
 - **Moduli protetti da hash.** Alcuni file sorgente sono verificati da hash (elenco in
   [tools/refactoring/LEGGIMI.md](tools/refactoring/LEGGIMI.md)): non vanno modificati nemmeno nei commenti.
+- **Codice rimosso.** Dallo stato finale sono stati tolti 44 moduli che nessun risultato richiede (campagne RQ1
+  storiche, audit in sola lettura, script manuali, prototipi RQ2 precedenti a V5) e i 36 file di test che li
+  riguardavano. Restano nella cronologia git, ultimo commit che li contiene: `386ba18`.
 
 ## 8. Documentazione
 

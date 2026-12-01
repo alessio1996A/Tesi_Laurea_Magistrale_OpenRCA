@@ -14,7 +14,9 @@ Si lavora su un ramo a parte e si confronta sempre con un commit di partenza not
      `graph_engine.py`, `model_factory.py`, `tool_factory.py`, `harness/evidence_builder.py`, `signal_catalog.py`,
      `harness/rules/rule_container_cpu.py` (R01), `output/v2_task_contract.py`, `evaluation/experiment_*`, `evaluation20_*`);
    - `agent/tools.py` e' in entrambi gli elenchi: in totale 25 file distinti.
-3. Nessuna cancellazione, spostamento o ridenominazione di file prima della consegna: i percorsi compaiono nei record e negli hash.
+3. Nessuno spostamento o ridenominazione di file: i percorsi compaiono nei record e negli hash. Le cancellazioni sono ammesse solo per
+   moduli non protetti da hash e non richiesti da test o preflight (e' cosi' che la pulizia del codice ha rimosso 44 moduli); si
+   verificano con `--consenti-cancellazioni`.
 4. Non si riscrive la storia dei branch (niente rebase, niente force-push).
 5. Non rieseguire L2b (o altri passi che verificano la catena dei file congelati): sono legati ai commit della cronologia originale.
 6. **Niente docstring su classi Pydantic (`BaseModel`) e su funzioni `@tool`**: la loro docstring viene inviata al modello
@@ -28,11 +30,12 @@ Si lavora su un ramo a parte e si confronta sempre con un commit di partenza not
 ## Controlli (dalla radice del progetto)
 
     python tools/refactoring/controlla_solo_commenti.py --base HEAD      # modifiche non ancora committate
+    python tools/refactoring/controlla_solo_commenti.py --base HEAD --consenti-cancellazioni   # come sopra, ammettendo cancellazioni di file non protetti
     python tools/refactoring/controlla_solo_commenti.py --base main                  # tutto il ramo di lavoro rispetto a main
 
 Se si usa un ramo come riferimento, deve essere aggiornato (`git fetch origin`, meglio `origin/<ramo>`): un riferimento indietro mostrerebbe "modifiche" non dovute al refactoring.
 
-Esce con codice 0 solo se: i 25 file protetti sono identici; nessun file di `src/` e' stato cancellato o rinominato; per ogni
+Esce con codice 0 solo se: i 25 file protetti sono identici; nessun file di `src/` e' stato cancellato o rinominato (salvo, con `--consenti-cancellazioni`, la cancellazione di file non protetti); per ogni
 file modificato l'albero sintattico (senza docstring) e' uguale a quello del riferimento; la docstring di nessuna classe Pydantic
 e di nessuna funzione `@tool` e' cambiata.
 
