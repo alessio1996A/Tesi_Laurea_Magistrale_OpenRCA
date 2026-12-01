@@ -34,14 +34,19 @@ from evaluation.rq2_v2_unified_provenance_gate import (
     UnifiedRQ2ProvenanceError, audit_captured_v2_d,
 )
 
+# Versione del journal: compare nello schema di ogni claim e record.
 VERSION = "rq2_v2_unified_synthetic_claim_journal_v0"
+# Cartelle del journal, relative alla radice dei dati: una per i claim (tentativi iniziati) e una per i record
+# (esiti). Sono separate dagli archivi V1 e dal pilot Sonnet V2.
 RELATIVE_ROOT = Path("data/rq2_v2_unified_synthetic_v0")
 CLAIMS = RELATIVE_ROOT / "claims"
 RECORDS = RELATIVE_ROOT / "records"
+# Stati ammessi di un record: completato, output non valido, errore del fornitore, bloccato per dipendenza.
 STATUSES = frozenset((
     "RECORDED_COMPLETE", "INVALID_OUTPUT", "PROVIDER_ERROR",
     "BLOCKED_DEPENDENCY",
 ))
+# Impronta SHA-256 valida: 64 cifre esadecimali minuscole.
 _HEX = re.compile(r"[0-9a-f]{64}\Z")
 
 
@@ -51,6 +56,7 @@ class UnifiedRQ2JournalError(ValueError):
 
 @lru_cache(maxsize=1)
 def _planned_rows() -> dict[str, dict]:
+    """Piano di discovery come dizionario `ID dello stage -> riga del piano`; calcolato una sola volta (cache)."""
     # Piano deterministico identico per tutti i journal, nessuna I/O.
     return {
         row["stage_id"]: row
@@ -59,6 +65,7 @@ def _planned_rows() -> dict[str, dict]:
 
 
 def _entry(stage_id: str) -> dict:
+    """Riga del piano per lo stage indicato; rifiuta ID che non sono testo o che non sono pianificati."""
     if type(stage_id) is not str:
         raise UnifiedRQ2JournalError("Stage ID must be text")
     row = _planned_rows().get(stage_id)
@@ -68,6 +75,7 @@ def _entry(stage_id: str) -> dict:
 
 
 def _paths(root: Path) -> None:
+    """Controlla la radice sintetica e le cartelle del journal: niente link simbolici, solo cartelle."""
     # synthetic_guard rifiuta anche Market.zip, data/processed e la V1.
     synthetic_guard(root)
     for part in (
@@ -81,12 +89,17 @@ def _paths(root: Path) -> None:
 
 
 def _stage_path(root: Path, stage_id: str, folder: Path, prefix: str) -> Path:
+    """Percorso del file di uno stage: `<radice>/<cartella>/<prefisso><SHA-256 dell'ID>.json`.
+
+    Il nome deriva solo dall'ID dello stage (che deve essere pianificato), mai da testo prodotto dal modello.
+    """
     _entry(stage_id)
     name = hashlib.sha256(stage_id.encode("utf-8")).hexdigest()
     return root / folder / (prefix + name + ".json")
 
 
 def _read(path: Path) -> dict | None:
+    """Legge un file in forma canonica; restituisce None se non esiste, errore se non e' canonico."""
     if not path.exists() and not path.is_symlink():
         return None
     try:
@@ -96,13 +109,25 @@ def _read(path: Path) -> dict | None:
 
 
 def _assert_sha(value: object, field: str) -> None:
+    """Verifica che `value` sia un'impronta SHA-256 valida; `field` serve solo al messaggio di errore."""
     if type(value) is not str or not _HEX.fullmatch(value):
         raise UnifiedRQ2JournalError("Invalid SHA256: " + field)
 
 
 def _validate_payload(stage: str, status: str, artifact: dict,
                       entry: dict, d_record: dict | None) -> None:
-    """Cattura stati invalidi senza mascherarli con successi inventati."""
+    """Cattura stati invalidi senza mascherarli con successi inventati.
+
+    Argomenti: `stage` lettera dello stage, `status` stato dichiarato, `artifact` contenuto, `entry` riga del piano,
+    `d_record` record di D (serve per C e K). Non restituisce nulla: solleva `UnifiedRQ2JournalError` se lo stato
+    dichiarato contraddice il contenuto.
+
+    Regole: BLOCKED_DEPENDENCY ha artefatto vuoto; PROVIDER_ERROR ha solo il campo `provider_error` non vuoto;
+    per D (una run con errore di esecuzione e' sempre rifiutata) lo stato e' "completato" se e solo se la
+    provenienza dei tool passa l'audit, `json_status` e' valid_json, l'output e' un JSON con i campi attesi e il
+    contratto V2 e' valido; per C e K l'artefatto e' la sola risposta grezza (testo) e lo stato e' "completato" se e
+    solo se la risposta passa il validatore dello stage con gli ID di evidenza di D (che deve essere completo).
+    """
     if status == "BLOCKED_DEPENDENCY":
         if artifact:
             raise UnifiedRQ2JournalError("Blocked stage cannot carry output")
@@ -190,6 +215,7 @@ class UnifiedRQ2SyntheticJournal:
     """Archivio di prova create-only, NON utilizzabile con dati OpenRCA reali."""
 
     def __init__(self, *, data_dir: Path):
+        """Apre il journal sulla radice sintetica `data_dir`, carica il piano e ne verifica il contenuto."""
         self.root = Path(data_dir)
         _paths(self.root)
         self.plan = build_offline_discovery_plan()
@@ -197,18 +223,26 @@ class UnifiedRQ2SyntheticJournal:
         self.audit_restart()
 
     def _entry_model(self, stage_id: str, model_id: str) -> dict:
+        """Riga del piano per lo stage, dopo aver controllato che l'ID del modello sia ESATTAMENTE quello previsto."""
         item = _entry(stage_id)
         if type(model_id) is not str or model_id != item["model_id"]:
             raise UnifiedRQ2JournalError("Exact model ID mismatch")
         return item
 
     def _path(self, stage_id: str, *, claim: bool) -> Path:
+        """Percorso del file di claim (`claim=True`) o di record (`claim=False`) dello stage."""
         return _stage_path(
             self.root, stage_id, CLAIMS if claim else RECORDS,
             "V2U_CLAIM_" if claim else "V2U_RECORD_",
         )
 
     def load_claim(self, *, stage_id: str, _memo: dict | None = None) -> dict | None:
+        """Legge e convalida il claim di uno stage; restituisce None se non esiste.
+
+        Controlla chiavi esatte, schema, protocollo, impronta del piano, ID dello stage e del modello, tentativo
+        numero 1, autorizzazione sintetica, dipendenze coerenti con il piano e impronta del claim stesso.
+        `_memo` e' un dizionario interno usato da un singolo audit per non rileggere gli stessi file.
+        """
         # Memo esclusivo di un singolo audit completo; nessun caching
         # fra operazioni o fra restart. Anche la prossima audit_restart()
         # dovra' rileggere e validare i file dal disco.
@@ -250,6 +284,12 @@ class UnifiedRQ2SyntheticJournal:
         return obj
 
     def load_record(self, *, stage_id: str, _memo: dict | None = None) -> dict | None:
+        """Legge e convalida il record di uno stage; restituisce None se non esiste.
+
+        Controlla chiavi esatte, schema, protocollo, impronte (record e artefatto), assenza di chiavi di ground truth,
+        riferimenti ai genitori (impronta e modello), stato "bloccato" coerente con i genitori, coerenza con il claim
+        e infine il contenuto (`_validate_payload`). `_memo` e' un dizionario interno usato da un singolo audit.
+        """
         if _memo is None:
             _paths(self.root)
         item = _entry(stage_id)
@@ -320,12 +360,18 @@ class UnifiedRQ2SyntheticJournal:
         return obj
 
     def audit_restart(self) -> dict:
+        """Rilegge e verifica TUTTI i file del journal (sola lettura) e restituisce un riepilogo con i contatori.
+
+        Un claim senza record e' "orfano": viene solo contato (`unresolved_claims_for_manual_review`), mai
+        cancellato ne' riusato. Solleva `UnifiedRQ2JournalError` per file estranei o incoerenti.
+        """
         _paths(self.root)
         # Verifica TUTTI i file a OGNI audit; dentro la stessa scansione
         # ogni record e' letto e convalidato una sola volta. Non si elimina
         # alcun controllo su SHA, parent, provenance, claim o payload.
         _memo = {"claims": {}, "records": {}}
         count_claim, count_record, unresolved, matched = 0, 0, 0, 0
+        # --- 1. Si leggono e si convalidano tutti i file di claim e di record.
         for folder, claim, prefix in (
             (CLAIMS, True, "V2U_CLAIM_"),
             (RECORDS, False, "V2U_RECORD_"),
@@ -353,6 +399,8 @@ class UnifiedRQ2SyntheticJournal:
                     self.load_record(stage_id=sid, _memo=_memo)
                     count_record += 1
 
+        # --- 2. Claim e record insieme: le dipendenze del claim non devono essere cambiate e ogni claim senza
+        # record viene contato come "da rivedere a mano".
         # Un claim orfano non viene cancellato né riciclato, nemmeno se
         # il processo e' fallito prima di una qualunque chiamata LLM.
         location = self.root / CLAIMS
@@ -388,19 +436,28 @@ class UnifiedRQ2SyntheticJournal:
         }
 
     def claim_stage(self, *, stage_id: str, model_id: str) -> dict:
+        """Crea il claim di uno stage (il tentativo viene dichiarato PRIMA di eseguirlo), una sola volta.
+
+        Argomenti (per nome): `stage_id` stage pianificato, `model_id` ID esatto del modello. Rifiuta se lo stage
+        ha gia' un claim o un record (mai un retry automatico) o se un genitore manca o non e' completo.
+        Il file e' creato in modo esclusivo. Restituisce un breve riepilogo con l'impronta del claim.
+        """
         _paths(self.root)
         item = self._entry_model(stage_id, model_id)
+        # --- 1. Audit del journal e rifiuto di claim o record gia' presenti.
         self.audit_restart()
         if self.load_claim(stage_id=stage_id) is not None:
             raise UnifiedRQ2JournalError("Already claimed: never auto retry")
         if self.load_record(stage_id=stage_id) is not None:
             raise UnifiedRQ2JournalError("Already recorded: create-only")
+        # --- 2. Dipendenze: ogni genitore deve essere completo; se ne salva l'impronta nel claim.
         deps = {}
         for pid in item["depends_on"]:
             prior = self.load_record(stage_id=pid)
             if prior is None or prior["status"] != "RECORDED_COMPLETE":
                 raise UnifiedRQ2JournalError("Parent missing/invalid: stage blocked")
             deps[pid] = prior["record_sha256"]
+        # --- 3. Claim con la sua impronta, scritto con creazione esclusiva.
         core = {
             "schema": VERSION + "_claim",
             "protocol": PROTOCOL,
@@ -428,11 +485,18 @@ class UnifiedRQ2SyntheticJournal:
 
     def record_stage(self, *, stage_id: str, model_id: str,
                      status: str, artifact: dict) -> dict:
-        """Registra un singolo outcome di una fixture; MAI una API reale."""
+        """Registra un singolo outcome di una fixture; MAI una API reale.
+
+        Argomenti (per nome): `stage_id` stage pianificato, `model_id` ID esatto del modello, `status` uno degli
+        `STATUSES`, `artifact` contenuto (vuoto solo se bloccato). Controlla che lo stato sia coerente con i genitori
+        e con il contenuto, che per uno stage tentato esista il claim e che le dipendenze non siano cambiate dopo il
+        claim. Il record e' creato in modo esclusivo. Restituisce un breve riepilogo con l'impronta del record.
+        """
         _paths(self.root)
         item = self._entry_model(stage_id, model_id)
         if type(status) is not str or status not in STATUSES or type(artifact) is not dict:
             raise UnifiedRQ2JournalError("Invalid status/artifact")
+        # --- 1. Audit, rifiuto di un record gia' presente e legame con i genitori (i loro record devono esistere).
         self.audit_restart()
         if self.load_record(stage_id=stage_id) is not None:
             raise UnifiedRQ2JournalError("Already recorded: create-only")
@@ -459,6 +523,7 @@ class UnifiedRQ2SyntheticJournal:
             if claim["dependencies"] != deps:
                 raise UnifiedRQ2JournalError("Dependency SHA changed after claim")
             claim_sha = claim["claim_sha256"]
+        # --- 2. Contenuto: niente ground truth, poi coerenza dello stato dichiarato con il contenuto.
         # Rifiutare etichette/GT prima di qualunque ispezione del payload.
         try:
             reject_gt_keys(artifact)
@@ -469,6 +534,7 @@ class UnifiedRQ2SyntheticJournal:
             self.load_record(stage_id=stage_id.rsplit(":", 1)[0] + ":D")
             if item["stage"] != "D" else None,
         )
+        # --- 3. Record con le sue impronte, scritto con creazione esclusiva.
         core = {
             "schema": VERSION + "_record",
             "protocol": PROTOCOL,

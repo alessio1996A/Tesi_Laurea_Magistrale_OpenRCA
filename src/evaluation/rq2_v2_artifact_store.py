@@ -21,13 +21,18 @@ from evaluation.rq2_v2_isolation_policy import (
     ROOT_RELATIVE, RQ2V2IsolationError, preview_v2_destination,
 )
 
+# Versione dello schema dell'archivio: compare in ogni record salvato.
 VERSION = "rq2_v2_synthetic_artifact_store_v0"
+# File "marcatore" che deve stare nella radice dei dati e contenere ESATTAMENTE questi byte: dichiara che la
+# radice e' una cartella di prova solo sintetica.
 MARKER = ".rq2_v2_synthetic_only"
 MARKER_BYTES = b"RQ2_V2_SYNTHETIC_ONLY_NO_API_V0\n"
+# Stati ammessi di uno stage: completato, output non valido, errore del fornitore, bloccato per dipendenza.
 STATUSES = frozenset((
     "RECORDED_COMPLETE", "INVALID_OUTPUT", "PROVIDER_ERROR",
     "BLOCKED_DEPENDENCY",
 ))
+# Chiavi vietate dentro i record: etichette, ground truth e punteggi non devono mai finire nell'archivio.
 FORBIDDEN_KEYS = frozenset((
     "ground_truth", "ground_truth_reason", "scoring_points",
     "reference_fault_types", "true_fault_type", "true_label",
@@ -40,6 +45,11 @@ class RQ2V2StoreError(ValueError):
 
 
 def canonical(value) -> bytes:
+    """Serializza un valore in JSON canonico (chiavi ordinate, senza spazi, UTF-8) e restituisce i byte.
+
+    Solleva `RQ2V2StoreError` se il valore non e' serializzabile (per esempio contiene NaN o infinito) o se il
+    risultato supera 2.000.000 di byte.
+    """
     try:
         encoded = json.dumps(value, sort_keys=True, ensure_ascii=False,
                              separators=(",", ":"), allow_nan=False).encode("utf-8")
@@ -51,10 +61,16 @@ def canonical(value) -> bytes:
 
 
 def digest(value) -> str:
+    """Impronta SHA-256 (in esadecimale) della forma canonica del valore."""
     return hashlib.sha256(canonical(value)).hexdigest()
 
 
 def reject_gt_keys(value) -> None:
+    """Rifiuta (con `RQ2V2StoreError`) chiavi vietate in dizionari e liste annidati.
+
+    Una chiave e' vietata se non e' una stringa o se, in minuscolo, e' in `FORBIDDEN_KEYS` (ground truth,
+    etichette, punteggi).
+    """
     if type(value) is dict:
         for key, item in value.items():
             if type(key) is not str or key.lower() in FORBIDDEN_KEYS:
@@ -114,6 +130,11 @@ def write_exclusive(path: Path, value: dict) -> None:
 
 
 def read_canonical(path: Path) -> dict:
+    """Legge un file JSON e lo restituisce come dizionario, solo se e' scritto proprio in forma canonica.
+
+    Rifiuta link simbolici, file mancanti o piu' grandi di 2.000.000 di byte, JSON illeggibile, valori che non
+    sono un dizionario e file i cui byte differiscono dalla forma canonica.
+    """
     if path.is_symlink() or not path.is_file():
         raise RQ2V2StoreError("Invalid/missing stored file")
     if path.stat().st_size > 2_000_000:
@@ -129,6 +150,7 @@ def read_canonical(path: Path) -> dict:
 
 
 def _parent_ids(stage_id: str) -> list[str]:
+    """ID degli stage genitori: D non ne ha, C dipende da D, K dipende da C. Altre lettere: errore."""
     stem, stage = stage_id.rsplit(":", 1)
     if stage == "D":
         return []
@@ -143,6 +165,7 @@ class RQ2V2SyntheticArtifactStore:
     """Nuova radice V2, ma solo fixture e nessuna autorizzazione API."""
 
     def __init__(self, *, data_dir: Path):
+        """Apre l'archivio sulla radice sintetica `data_dir` (percorso assoluto) e ne verifica il contenuto."""
         self.data_dir = data_dir
         synthetic_guard(data_dir)
         self.root = data_dir / ARTIFACTS_RELATIVE
@@ -150,6 +173,7 @@ class RQ2V2SyntheticArtifactStore:
         self.audit_restart()
 
     def _preview(self, stage_id: str) -> dict:
+        """Anteprima della destinazione V2 di uno stage; uno stage non pianificato o bloccato e' un errore."""
         synthetic_guard(self.data_dir)
         try:
             return preview_v2_destination(
@@ -159,9 +183,17 @@ class RQ2V2SyntheticArtifactStore:
             raise RQ2V2StoreError("Unplanned/locked stage ID") from exc
 
     def _path(self, stage_id: str) -> Path:
+        """Percorso del file di record dello stage (il nome deriva dall'hash dell'ID, mai da testo del modello)."""
         return Path(self._preview(stage_id)["artifact_path_preview"])
 
     def load(self, *, stage_id: str) -> dict | None:
+        """Legge e convalida il record di uno stage; restituisce None se non e' ancora stato salvato.
+
+        Controlla: chiavi esatte, impronta del record e dell'artefatto, identita' (schema, protocollo, ID, modello,
+        stato), dipendenze coerenti con gli stage genitori, coerenza tra stato e presenza di claim e artefatto
+        (uno stage bloccato non ha ne' claim ne' risultato), assenza di chiavi di ground truth.
+        Solleva `RQ2V2StoreError` al primo controllo che fallisce.
+        """
         path = self._path(stage_id)
         if not path.exists() and not path.is_symlink():
             return None
@@ -205,6 +237,11 @@ class RQ2V2SyntheticArtifactStore:
         return record
 
     def audit_restart(self) -> dict:
+        """Rilegge e verifica TUTTI i record presenti (sola lettura); restituisce un riepilogo con i contatori.
+
+        Rifiuta file estranei nella cartella, nomi di file non pianificati, riferimenti ai genitori spezzati
+        (impronta o modello diversi) e stati "bloccato" incoerenti con l'esito dei genitori.
+        """
         synthetic_guard(self.data_dir)
         count = 0
         if self.root.exists():
@@ -241,6 +278,18 @@ class RQ2V2SyntheticArtifactStore:
 
     def save(self, *, stage_id: str, model_id: str,
              status: str, artifact: dict, claim_sha256: str | None) -> dict:
+        """Salva il record di uno stage in modo create-only; restituisce un breve riepilogo.
+
+        Argomenti (per nome): `stage_id` ID dello stage, `model_id` ID esatto del modello, `status` uno degli
+        `STATUSES`, `artifact` contenuto da archiviare (vuoto solo per uno stage bloccato), `claim_sha256` impronta
+        del claim (None solo per uno stage bloccato).
+
+        Passi: (1) controlli su modello, stato e artefatto, e rifiuto se lo stage e' gia' salvato; (2) legame con i
+        genitori (devono esistere ed essere dello stesso modello), claim e assenza di ground truth; (3) lo stato deve
+        corrispondere al contenuto osservato, senza reinterpretazioni; (4) costruzione del record con le impronte e
+        scrittura esclusiva. Solleva `RQ2V2StoreError` al primo controllo che fallisce.
+        """
+        # --- 1. Controlli sui parametri (modello, stato, artefatto) e rifiuto se lo stage e' gia' salvato.
         preview = self._preview(stage_id)
         if (
             type(model_id) is not str or not model_id.strip()
@@ -253,6 +302,8 @@ class RQ2V2SyntheticArtifactStore:
             raise RQ2V2StoreError("Create-only: stage already stored")
         self.audit_restart()
 
+        # --- 2. Dipendenze e claim: ogni genitore deve esistere ed essere dello stesso modello (se ne registra
+        # l'impronta); lo stato "bloccato" vale solo se un genitore e' fallito; niente ground truth nell'artefatto.
         dependencies = {}
         for pid in _parent_ids(stage_id):
             parent = self.load(stage_id=pid)
@@ -275,6 +326,7 @@ class RQ2V2SyntheticArtifactStore:
             raise RQ2V2StoreError("Attempted stage needs claim and artifact")
         reject_gt_keys(artifact)
 
+        # --- 3. Coerenza tra stato e contenuto: D (run diagnostica) e C/K (risposta grezza o errore).
         # Lo status tecnico deve corrispondere al contenuto osservato.
         # Niente risultati inventati ne' reinterpretazioni post-hoc.
         if preview["stage"] == "D" and status != "BLOCKED_DEPENDENCY":
@@ -335,6 +387,7 @@ class RQ2V2SyntheticArtifactStore:
                     valid_contract = True
                 if (status == "RECORDED_COMPLETE") != valid_contract:
                     raise RQ2V2StoreError("C/K status/contract mismatch")
+        # --- 4. Record finale con impronte; scrittura esclusiva (create-only), mai sovrascrittura.
         core = {
             "schema": VERSION, "protocol": DRAFT_PROTOCOL,
             "stage_id": stage_id, "model_id": model_id,

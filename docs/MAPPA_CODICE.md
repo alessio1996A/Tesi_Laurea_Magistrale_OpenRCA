@@ -24,7 +24,7 @@ Non modificare a mano: si rigenera con lo stesso comando.
 | Gruppo | Moduli | Bloccati da hash | Commenti completi | Da fare |
 |---|---:|---:|---:|---:|
 | A. Nucleo del codice finale | 105 | 25 | 80 | 0 |
-| B. Fuori dal nucleo, conservati perche' richiesti da test o preflight | 13 | 0 | 7 | 6 |
+| B. Fuori dal nucleo, conservati perche' richiesti da test o preflight | 13 | 0 | 10 | 3 |
 
 ## A. Nucleo del codice finale (da mantenere e documentare)
 
@@ -211,9 +211,9 @@ Non modificare a mano: si rigenera con lo stesso comando.
 
 | Modulo | Righe | Scopo (prima riga della docstring) | Protezione | Commenti |
 |---|---:|---|---|---|
-| `evaluation/rq2_v2_artifact_store.py` | 353 | Archivio RQ2-V2 separato, create-only, SOLO per prove sintetiche offline. | - | da fare (EN 0, senza docstring 11) |
-| `evaluation/rq2_v2_isolation_policy.py` | 100 | Bozza RQ2-V2: verifica OFFLINE di identita' e destinazioni disgiunte. | - | da fare (EN 0, senza docstring 1) |
-| `evaluation/rq2_v2_unified_synthetic_journal.py` | 498 | Journal UNIFICATO G3 (5 harness x 3 modelli), SOLO fixture sintetiche. | - | da fare (EN 0, senza docstring 13) |
+| `evaluation/rq2_v2_artifact_store.py` | 406 | Archivio RQ2-V2 separato, create-only, SOLO per prove sintetiche offline. | - | completo |
+| `evaluation/rq2_v2_isolation_policy.py` | 114 | Bozza RQ2-V2: verifica OFFLINE di identita' e destinazioni disgiunte. | - | completo |
+| `evaluation/rq2_v2_unified_synthetic_journal.py` | 564 | Journal UNIFICATO G3 (5 harness x 3 modelli), SOLO fixture sintetiche. | - | completo |
 
 **Rubrica K e ledger del pilot Sonnet C**
 
