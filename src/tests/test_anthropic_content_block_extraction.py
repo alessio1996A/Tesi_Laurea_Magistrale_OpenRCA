@@ -11,8 +11,10 @@ from langchain_core.messages import AIMessage
 from langchain_core.tools import tool
 
 from agent.graph_engine import (
-    crea_grafo_rca, esegui_grafo_rca, testo_messaggio,
+    crea_grafo_rca, esegui_grafo_rca,
 )
+# Alias: il nome originale inizia per "test" e pytest lo raccoglierebbe come se fosse un test.
+from agent.graph_engine import testo_messaggio as estrai_testo_messaggio
 
 
 JSON_RESPONSE = '{"1":{"root cause reason":"Packet loss observed on service link"}}'
@@ -50,7 +52,7 @@ def harmless_tool(text: str) -> str:
 class TestAnthropicContentExtraction(unittest.TestCase):
     def test_original_string_unchanged(self):
         self.assertEqual(
-            testo_messaggio(JSON_RESPONSE, solo_testo=True), JSON_RESPONSE
+            estrai_testo_messaggio(JSON_RESPONSE, solo_testo=True), JSON_RESPONSE
         )
 
     def test_claude_thinking_signature_is_not_in_final_json(self):
@@ -60,7 +62,7 @@ class TestAnthropicContentExtraction(unittest.TestCase):
             {"type": "tool_use", "name": "mock", "input": {}},
             {"type": "text", "text": JSON_RESPONSE},
         ]
-        final = testo_messaggio(blocks, solo_testo=True)
+        final = estrai_testo_messaggio(blocks, solo_testo=True)
         self.assertEqual(final, JSON_RESPONSE)
         self.assertEqual(json.loads(final)["1"]["root cause reason"],
                          "Packet loss observed on service link")
@@ -70,13 +72,13 @@ class TestAnthropicContentExtraction(unittest.TestCase):
 
     def test_only_nontext_blocks_is_empty_not_fake_diagnosis(self):
         blocks = [THINKING_BLOCK, {"type": "tool_use", "name": "mock"}]
-        self.assertEqual(testo_messaggio(blocks, solo_testo=True), "")
+        self.assertEqual(estrai_testo_messaggio(blocks, solo_testo=True), "")
 
     def test_normal_tool_observation_semantics_preserved(self):
         opaque = {"type": "custom_observation", "foo": 1}
-        self.assertEqual(testo_messaggio([opaque]), str(opaque))
+        self.assertEqual(estrai_testo_messaggio([opaque]), str(opaque))
         self.assertEqual(
-            testo_messaggio([{"type": "text", "text": "ok"}]), "ok"
+            estrai_testo_messaggio([{"type": "text", "text": "ok"}]), "ok"
         )
 
     def test_graph_end_to_end_no_tools_anthropic_text_only(self):

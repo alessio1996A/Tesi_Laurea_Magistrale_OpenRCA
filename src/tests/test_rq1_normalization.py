@@ -199,7 +199,7 @@ class NormalizationTests(unittest.TestCase):
         self.assertEqual(report["source_result_hash_mismatches"], 1)
 
     def snapshot(self):
-        return {str(p.relative_to(self.dir)): hashlib.sha256(p.read_bytes()).hexdigest()
+        return {p.relative_to(self.dir).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
                 for p in sorted(self.dir.rglob("*")) if p.is_file()}
 
     def test_frozen_inputs_stay_byte_identical_and_only_one_new_file_appears(self):

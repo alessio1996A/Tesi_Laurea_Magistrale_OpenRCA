@@ -91,15 +91,19 @@ class RQ2V2Sync429RetryGuards(unittest.TestCase):
             "evaluation/rq2_v2_unified_live_dispatcher.py"
         )
         tree = ast.parse(path.read_text(encoding="utf-8"))
-        flags = [
-            node.value.value for node in tree.body
+        # `LIVE_API_ENABLED` non e' piu' una costante: vale `runtime_live_optin()`, cioe' True solo con l'opt-in esplicito
+        # nell'ambiente. Il sorgente non deve mai abilitare l'API con un valore letterale.
+        assegnazioni = [
+            node.value for node in tree.body
             if isinstance(node, ast.Assign)
             and any(isinstance(target, ast.Name)
                     and target.id == "LIVE_API_ENABLED"
                     for target in node.targets)
-            and isinstance(node.value, ast.Constant)
         ]
-        self.assertEqual(flags, [False])
+        self.assertEqual(len(assegnazioni), 1)
+        self.assertNotIsInstance(assegnazioni[0], ast.Constant)
+        self.assertIsInstance(assegnazioni[0], ast.Call)
+        self.assertEqual(assegnazioni[0].func.id, "runtime_live_optin")
 
 
 if __name__ == "__main__":
