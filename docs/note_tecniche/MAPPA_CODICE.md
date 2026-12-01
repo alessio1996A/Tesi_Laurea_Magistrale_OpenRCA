@@ -23,7 +23,7 @@ Non modificare a mano: si rigenera con lo stesso comando.
 
 | Gruppo | Moduli | Bloccati da hash | Commenti completi | Da fare |
 |---|---:|---:|---:|---:|
-| A. Nucleo del codice finale | 105 | 25 | 78 | 2 |
+| A. Nucleo del codice finale | 105 | 25 | 79 | 1 |
 | B. Fuori dal nucleo, conservati perche' richiesti da test o preflight | 13 | 0 | 0 | 13 |
 
 ## A. Nucleo del codice finale (da mantenere e documentare)
@@ -183,10 +183,10 @@ Non modificare a mano: si rigenera con lo stesso comando.
 | Modulo | Righe | Scopo (prima riga della docstring) | Protezione | Commenti |
 |---|---:|---|---|---|
 | `evaluation/rq2_a_offline_scoring.py` | 584 | RQ2-A: valutazione OFFLINE delle diagnosi D e C sui 4 incidenti di discovery. | - | completo |
-| `evaluation/rq2_dk_ablation.py` | 439 | RQ2 - ablazione D->K: lo stadio K SENZA il passo C (nessun file congelato modificato). | - | da fare (EN 0, senza docstring 2) |
+| `evaluation/rq2_dk_ablation.py` | 496 | RQ2 - ablazione D->K: lo stadio K SENZA il passo C (nessun file congelato modificato). | - | completo |
 | `evaluation/rq2_dk_l1_l2.py` | 678 | RQ2 - ablazione D->K: L1 e L2 applicati alle candidate di K senza causa (esplorativo, post hoc). | - | da fare (EN 0, senza docstring 14) |
 | `evaluation/rq2_dk_run_cli.py` | 212 | RQ2 - ablazione D->K: riga di comando per PowerShell e Colab (check, run, summary, compare). | - | completo |
-| `evaluation/rq2_fault_type_eval_policy.py` | 245 | RQ2-A: politica congelata che normalizza il tipo di guasto proposto da C e lo valuta OFFLINE. | - | completo |
+| `evaluation/rq2_fault_type_eval_policy.py` | 246 | RQ2-A: politica congelata che normalizza il tipo di guasto proposto da C e lo valuta OFFLINE. | - | completo |
 
 ## B. Fuori dal nucleo, conservati perche' richiesti da test o preflight
 

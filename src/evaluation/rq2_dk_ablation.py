@@ -51,14 +51,28 @@ from evaluation.rq2_v4_unified_gtfree_discovery_plan import (
 from evaluation.rq2_v5_response_normalization import apply_policy
 from evaluation.rq2_v5_retry import ck_error_is_transport, run_with_one_retry
 
+# Che cos'e' un'"ablazione": si toglie UN solo pezzo del sistema (qui la causa scritta da C) e si guarda
+# che cosa cambia nel risultato.
+# Come e' organizzato il file:
+#   1. costanti e prompt  -> il prompt di K senza la frase sulla causa, con il suo hash
+#   2. preparazione       -> prepare_k_no_cause, build_dk_plan, d_parent_id, c_parent_id
+#   3. lettura e chiamata -> SourceDRecords (sola lettura del run congelato), DKExecutor (una chiamata per stadio)
+#   4. ciclo              -> run_dk_stage (uno stadio) e run_dk_matrix (tutti gli stadi scelti)
+#   5. confronto          -> compare_with_frozen (K congelato contro K senza causa)
+# Lo usano rq2_dk_run_cli (la riga di comando) e rq2_dk_l1_l2 (l'analisi successiva).
+
+# Versione del codice e nome del protocollo: finiscono in ogni record scritto.
 VERSION = "rq2_dk_ablation_v0"
 PROTOCOL = "rq2_dk_ablation_matrix_v0"
 # Archivio NUOVO per i 60 K senza causa; quello del run congelato e' solo letto.
 NAMESPACE = Path("data/rq2_dk_ablation_v1")
+# Cartella del run congelato (V5.1): da qui si leggono i record D e i K da confrontare.
 SOURCE_NAMESPACE = mr.NAMESPACE
+# 4 incidenti x 3 modelli x 5 harness = 60 stadi K.
 EXPECTED_K_STAGES = 60
 
 # Frase di RULE_SYSTEM che nomina la sonda di causa di C e frase che la sostituisce.
+# Le due frasi restano in inglese perche' fanno parte del testo del prompt che arriva al modello.
 _CAUSE_SENTENCE = (
     "Use ONLY the observed tool evidence and the model's own previously frozen cause\n"
     "probe (which may be wrong); it is NOT ground truth."
@@ -70,9 +84,12 @@ _NO_CAUSE_SENTENCE = (
 if RULE_SYSTEM.count(_CAUSE_SENTENCE) != 1:  # il prompt congelato e' cambiato: ci si ferma
     raise RuntimeError("RULE_SYSTEM diverso da quello atteso: ablazione non valida")
 
+# Prompt di K senza causa: uguale a RULE_SYSTEM tranne la frase sostituita. L'hash permette di dimostrare,
+# nel manifest e nei record, quale prompt e' stato davvero usato.
 K_NO_CAUSE_SYSTEM = RULE_SYSTEM.replace(_CAUSE_SENTENCE, _NO_CAUSE_SENTENCE)
 K_NO_CAUSE_SYSTEM_SHA256 = hashlib.sha256(
     K_NO_CAUSE_SYSTEM.encode("utf-8")).hexdigest()
+# Nome dello stadio nei pacchetti e nei record (distingue K senza causa da K del run congelato).
 K_STAGE_NAME = "K_candidate_rule_no_cause"
 
 
@@ -91,15 +108,19 @@ def prepare_k_no_cause(
     le evidenze dalla sola traiettoria degli strumenti di D (la risposta di D non
     viene usata); 4) assembla il pacchetto SENZA il campo della causa.
     """
+    # K lavora solo nella fase di discovery (i 4 incidenti non sigillati)
     if phase != "discovery":
         raise ProbeInputError("K is forbidden outside discovery phase")
     instruction = _instruction(original_instruction)
+    # le evidenze sono solo la traiettoria degli strumenti di D: la risposta di D non entra mai nel pacchetto
     bundle = _run_bundle(diagnostic_run, allowed_tool_names)
     observed = {
         "original_instruction": instruction,
         "evidence_bundle": bundle,
+        # la diagnosi non e' verificata con la ground truth: il modello non deve fidarsene
         "diagnosis_is_gt_verified": False,
     }
+    # pacchetto finale con il prompt di sistema SENZA causa; qui non c'e' nessuna chiamata a modelli
     return _package(K_STAGE_NAME, K_NO_CAUSE_SYSTEM, observed, bundle)
 
 
@@ -110,6 +131,7 @@ def build_dk_plan() -> tuple[dict, list[dict]]:
     non sono esattamente 60 o se un id e' duplicato.
     """
     plan = build_offline_v4_discovery_plan()
+    # del piano V4 si tengono solo le righe dello stadio K
     rows = [r for r in plan["entries"] if r["stage"] == "K"]
     ids = [r["stage_id"] for r in rows]
     if len(rows) != EXPECTED_K_STAGES or len(set(ids)) != len(ids):
@@ -119,6 +141,8 @@ def build_dk_plan() -> tuple[dict, list[dict]]:
 
 def d_parent_id(row: dict) -> str:
     """Identificativo dello stadio D dello stesso caso/modello/harness di `row`."""
+    # lo stage_id e' fatto di parti separate da ":" e finisce con la lettera dello stadio (D, C o K):
+    # si sostituisce solo l'ultima parte
     return row["stage_id"].rsplit(":", 1)[0] + ":D"
 
 
@@ -135,6 +159,7 @@ class SourceDRecords:
     """
 
     def __init__(self, root: Path):
+        """Apre l'archivio del run congelato (sola lettura); errore se manca la cartella `records`."""
         self.root = Path(root)
         self.records = self.root / "records"
         if not self.records.is_dir():
@@ -142,6 +167,7 @@ class SourceDRecords:
 
     def load(self, stage_id: str) -> dict | None:
         """Record dello stadio (con hash verificato) oppure `None` se non esiste."""
+        # il nome del file deriva dallo stage_id; la lettura ricalcola l'hash interno e rifiuta un record alterato
         path = self.records / f"V5_RECORD_{mr._key(stage_id)}.json"
         return mr.StageStore._read(path, "record_sha256")
 
@@ -156,6 +182,8 @@ class DKExecutor:
 
     def __init__(self, *, data_dir: Path, sleep=time.sleep, call_fn=None,
                  normalize_fn=None, instruction_fn=None):
+        """Memorizza la cartella dei dati e le funzioni sostituibili nei test (pausa tra i tentativi,
+        chiamata al modello, normalizzazione, lettura dell'istruzione). Non fa nulla di costoso."""
         self.data_dir = Path(data_dir)
         self._sleep = sleep
         self._call_fn = call_fn
@@ -169,6 +197,7 @@ class DKExecutor:
         congelato). Restituisce pacchetto, esecuzione D e provenienza (hash del
         pacchetto, del prompt e del record D di origine).
         """
+        # istruzione originale dell'incidente (senza ground truth): nei test arriva da una funzione finta
         if self._instruction_fn is not None:
             instruction = self._instruction_fn(self.data_dir, row["case_id"])
         else:
@@ -177,18 +206,22 @@ class DKExecutor:
             )
             instruction = _source_instruction(
                 data_dir=self.data_dir, case_id=row["case_id"])
+        # esecuzione di D (la traiettoria degli strumenti) dal record congelato
         diagnostic_run = d_record["receipt"]["artifact"]["diagnostic_run"]
         package = prepare_k_no_cause(
             original_instruction=instruction, diagnostic_run=diagnostic_run,
             phase="discovery", allowed_tool_names=ALLOWED_TOOLS,
         )
         messages = package["messages"]
+        # controlli di sicurezza: due messaggi (sistema e utente), prompt di sistema con l'hash congelato,
+        # nessuna chiamata a modelli fatta finora
         if (
             [m["role"] for m in messages] != ["system", "user"]
             or package["system_prompt_sha256"] != K_NO_CAUSE_SYSTEM_SHA256
             or package["model_api_calls"] != 0
         ):
             raise ValueError("Pacchetto K senza causa non conforme al prompt congelato")
+        # provenienza: permette di risalire, da ogni nuovo record, al pacchetto, al prompt e al record D di partenza
         return {
             "package": package, "diagnostic_run": diagnostic_run,
             "provenance": {
@@ -215,6 +248,7 @@ class DKExecutor:
         modello); 5) segnala se l'errore e' di trasporto e quindi ritentabile.
         """
         messages = prepared["package"]["messages"]
+        # nei test la chiamata al modello e' finta; in produzione si usa il trasporto reale (LangChain)
         if self._call_fn is not None:
             payload = [dict(m) for m in messages]
             call = self._call_fn(row["model_provider"], row["model_id"], payload)
@@ -227,10 +261,13 @@ class DKExecutor:
                        HumanMessage(content=messages[1]["content"])]
             call = one_ck_call_candidate(
                 row["model_provider"], row["model_id"], payload)
+        # riepilogo della chiamata, senza il testo della risposta: errore, tentativi API, token, motivo di fine, durata
         summary = {k: call.get(k) for k in (
             "provider_error", "api_attempts", "usage", "finish_reason",
             "elapsed_seconds")}
+        # politica di formato V5.1: restituisce il testo da usare e il formato riconosciuto
         text, fmt = apply_policy(call.get("raw_response"))
+        # copia della chiamata per la ricevuta: se non ci sono errori, ci si mette il testo gia' passato dalla politica
         for_receipt = dict(call)
         if call.get("provider_error") is None and text is not None:
             for_receipt["raw_response"] = text
@@ -248,6 +285,8 @@ class DKExecutor:
                 call=for_receipt, diagnostic_run=prepared["diagnostic_run"],
             )
         except blocked as exc:
+            # ricevuta rifiutata dal contratto strict V4: si registra come esito (RECEIPT_REJECTED),
+            # non e' un errore del modello e non si ritenta (secondo valore = False)
             return {
                 "status": mr.STATUS_RECEIPT_REJECTED, "receipt": None,
                 "format": fmt,
@@ -255,6 +294,7 @@ class DKExecutor:
                 "error_summary": {"code": "V4_RECEIPT_REJECTED",
                                   "detail": str(exc)[:200]},
             }, False, summary
+        # si riprova solo se l'errore e' del provider E di trasporto (rete, timeout): un errore sul contenuto non si ritenta
         retriable = (receipt["status"] == "PROVIDER_ERROR"
                      and ck_error_is_transport(call))
         return {"status": receipt["status"], "receipt": receipt,
@@ -293,12 +333,17 @@ def run_dk_stage(row: dict, *, source: SourceDRecords, store: mr.StageStore,
     create-only con identita', esito, formato e provenienza.
     """
     stage_id = row["stage_id"]
+    # 1) stadio gia' fatto: non si rifa'
     if store.load_record(stage_id) is not None:
         return mr.ACTION_ALREADY
+    # 2) claim senza record = tentativo interrotto (ORFANO): potrebbe aver gia' chiamato il modello,
+    #    quindi non si riesegue da soli
     if store.load_claim(stage_id) is not None:
         log(f"  ORFANO {stage_id}: claim senza record, NON riesegue")
         return mr.ACTION_ORPHAN
 
+    # 3) record D del run congelato: se manca si aspetta; se D non e' completo, K non ha evidenze
+    #    e lo stadio si registra come bloccato, senza chiamare il modello
     parent_id = d_parent_id(row)
     d_record = source.load(parent_id)
     if d_record is None:
@@ -307,6 +352,7 @@ def run_dk_stage(row: dict, *, source: SourceDRecords, store: mr.StageStore,
         _blocked(store, row, parent_id, d_record["status"])
         return mr.ACTION_BLOCKED
 
+    # 4) preparazione offline: se fallisce non si crea il claim e il lotto si ferma
     try:
         prepared = executor.prepare(row, d_record)
     except Exception as exc:  # noqa: BLE001 - ferma il lotto, nessun claim
@@ -314,6 +360,8 @@ def run_dk_stage(row: dict, *, source: SourceDRecords, store: mr.StageStore,
             + mr._redact(str(exc), secrets)[:300])
         return mr.ACTION_PREPARE_FAILED
 
+    # 5) claim create-only: "prenota" lo stadio con un file creato solo se non esiste, cosi' due esecuzioni
+    #    non possono lavorare sullo stesso stadio
     try:
         claim = store.claim(stage_id, {
             **_identity_fields(row), "protocol": PROTOCOL,
@@ -323,12 +371,15 @@ def run_dk_stage(row: dict, *, source: SourceDRecords, store: mr.StageStore,
     started = time.monotonic()
     started_at = mr._now()
     error_summary = None
+    # 6) l'unica chiamata al modello (con al piu' un retry per errori di trasporto)
     try:
         outcome = executor.run(row, prepared)
         if (type(outcome) is not dict
                 or outcome.get("status") not in mr.EXECUTOR_STATUSES):
             raise mr.StoreError("Esito dell'esecutore non valido")
     except Exception as exc:  # noqa: BLE001 - dopo il claim: registra e basta
+        # il traceback si mostra solo a schermo (con i segreti oscurati) e non si salva;
+        # nel record resta solo il tipo di errore e l'hash del messaggio
         text = mr._redact(traceback.format_exc(), secrets)
         log("  ECCEZIONE nello stadio (traceback sotto, solo qui, non salvato):")
         log(text[-1500:])
@@ -340,6 +391,7 @@ def run_dk_stage(row: dict, *, source: SourceDRecords, store: mr.StageStore,
         outcome = {"status": mr.STATUS_PROVIDER_ERROR, "receipt": None,
                    "format": None, "provenance": None}
 
+    # 7) record finale: identita' dello stadio, esito, formato, provenienza e tempi
     body = {
         "protocol": PROTOCOL, "runner_version": VERSION,
         **_identity_fields(row),
@@ -380,6 +432,8 @@ def run_dk_matrix(rows: list[dict], *, source: SourceDRecords,
     counts: dict[str, int] = {}
     started = time.monotonic()
     executed = 0
+    # motivo dell'arresto: "max_stages" (tetto di stadi eseguiti), "time_budget" (tempo massimo),
+    # "prepare_failed" (preparazione fallita), None (tutte le righe esaminate)
     stopped = None
     for row in rows:
         if max_stages is not None and executed >= max_stages:
@@ -423,9 +477,12 @@ def compare_with_frozen(rows: list[dict], *, source: SourceDRecords,
     tabella di conteggi.
     """
     cells = []
+    # by_model e by_harness: per ogni modello (o harness), quante volte compare ciascuna etichetta
+    # nel K con causa e nel K senza causa
     by_model: dict[str, dict[str, dict[str, int]]] = {}
     by_harness: dict[str, dict[str, dict[str, int]]] = {}
     for row in rows:
+        # etichetta del K del run congelato (con la causa di C) e di quello nuovo (senza causa)
         frozen = _k_label(source.load(row["stage_id"]))
         ablated = _k_label(store.load_record(row["stage_id"]))
         cells.append({"stage_id": row["stage_id"], "case_id": row["case_id"],
