@@ -7,6 +7,8 @@ e unita' NON dimostra misura vera, causalita' o trasferibilita'.
 La definizione scientifica e' congelata nel documento
 docs/ood/RQ2_V2_K_QUALITY_RUBRIC_PREREG_2026-11-15.md.
 """
+# Nota: il documento di preregistrazione citato sopra non e' incluso in questo repository. E' un documento di
+# lavoro conservato dall'autore (vedi la "Nota sui riferimenti" in docs/INDICE_DOCUMENTAZIONE.md).
 from __future__ import annotations
 
 from collections import defaultdict
@@ -18,8 +20,10 @@ from evaluation.rq2_evidence_bundle import (
 )
 from evaluation.rq2_output_contracts import ContractError, validate_candidate_rule
 
+# Versione della rubrica e stato dichiarato nel risultato: analisi offline, senza ground truth e solo meccanica.
 VERSION = "rq2_v2_k_quality_rubric_v0"
 STATUS = "K_QUALITY_OFFLINE_GT_FREE_MECHANICAL_ONLY"
+# Caratteri "di parola": un termine conta come presente solo se non e' preceduto ne' seguito da questi caratteri.
 _WORD_CHAR = r"A-Za-z0-9_"
 
 
@@ -39,6 +43,10 @@ def _literal_occurs(term: str, observation: str) -> bool:
 
 
 def _signature(condition: dict) -> tuple:
+    """Firma del segnale di una condizione: (metrica, unita', aggregazione, finestra in secondi).
+
+    Condizioni con la stessa firma riguardano lo stesso segnale e si possono confrontare tra loro.
+    """
     return (
         condition["metric"], condition["unit"],
         condition["aggregation"], condition["window_seconds"],
@@ -46,7 +54,13 @@ def _signature(condition: dict) -> tuple:
 
 
 def _contradictory_all(conditions: list, combination: str) -> bool:
-    """Rileva SOLO intersezioni numeriche vuote di vincoli su stesso segnale."""
+    """Rileva SOLO intersezioni numeriche vuote di vincoli su stesso segnale.
+
+    Con combinazione "all" tutte le condizioni devono valere insieme. Per ogni segnale si tengono le uguaglianze, il
+    limite inferiore piu' stretto (> o >=) e il limite superiore piu' stretto (< o <=); l'intersezione e' vuota se
+    per esempio ci sono due uguaglianze diverse, oppure "> 5" insieme a "< 3". Con altre combinazioni restituisce
+    False. Restituisce True se trova una contraddizione.
+    """
     if combination != "all":
         return False
     by_signal = defaultdict(list)
@@ -57,7 +71,9 @@ def _contradictory_all(conditions: list, combination: str) -> bool:
         equalities = {c["threshold"] for c in group if c["operator"] == "=="}
         if len(equalities) > 1:
             return True
-        lower = None  # (value, strict)
+        # Limiti come coppie (valore, vero se il limite e' stretto); si tiene il piu' stretto: il valore piu'
+        # alto per il limite inferiore, il piu' basso per quello superiore (a pari valore, quello stretto).
+        lower = None
         upper = None
         for condition in group:
             value = condition["threshold"]
@@ -72,11 +88,13 @@ def _contradictory_all(conditions: list, combination: str) -> bool:
                 if (upper is None or candidate[0] < upper[0]
                         or candidate[0] == upper[0] and candidate[1]):
                     upper = candidate
+        # Vuota se il limite inferiore supera quello superiore, o coincidono e almeno uno dei due e' stretto.
         if lower is not None and upper is not None:
             if lower[0] > upper[0] or (
                 lower[0] == upper[0] and (lower[1] or upper[1])
             ):
                 return True
+        # Un'uguaglianza che cade fuori dai limiti rende l'intersezione vuota.
         if equalities:
             equality = next(iter(equalities))
             if lower is not None and (
@@ -101,7 +119,18 @@ def evaluate_k_quality(
 
     Categorie di ledger BLOCKED_DEPENDENCY e PROVIDER_ERROR si contano nel
     report esterno, NON si inventa un raw JSON per farle passare qui.
+
+    Argomenti: `raw_json` testo JSON grezzo della K; `tool_trajectory` traiettoria dei tool della run D da cui la K
+    nasce (per ricavare le evidenze citabili); `allowed_tool_names` nomi dei tool ammessi.
+
+    Restituisce un dizionario con l'esito (`k_outcome`: INVALID_OUTPUT, INSUFFICIENT_EVIDENCE o CANDIDATE), i
+    conteggi (evidenze citate, osservazioni non vuote e troncate, segnali, condizioni, corrispondenze letterali di
+    metrica e unita') e il verdetto sulla formalizzabilita' (da verificare, oppure contraddittoria). I campi che
+    dicono "verificato" (unita' fisiche, soglie, correttezza diagnostica, trasferimento causale, test OOD) restano
+    sempre False. Solleva `KQualityReviewBlocked` se la risposta non e' testo, se contiene possibile contaminazione
+    da ground truth o se la provenienza di D non e' verificabile.
     """
+    # --- 1. Controlli iniziali: testo, assenza di parole da ground truth, traiettoria D con provenienza valida.
     if type(raw_json) is not str:
         raise KQualityReviewBlocked("Raw K response required")
     if FORBIDDEN.search(raw_json):
@@ -114,6 +143,7 @@ def evaluate_k_quality(
     except EvidenceBundleError as exc:
         raise KQualityReviewBlocked("Source D provenance is not auditable") from exc
 
+    # Risultato di base: tutto cio' che richiederebbe una verifica vera resta False o zero.
     base = {
         "version": VERSION,
         "status": STATUS,
@@ -137,11 +167,13 @@ def evaluate_k_quality(
         "record_or_files_written": False,
     }
 
+    # --- 2. Contratto: se la K non lo rispetta, l'esito e' INVALID_OUTPUT.
     try:
         rule = validate_candidate_rule(raw_json, allowed_evidence_ids=ids)
     except ContractError:
         return {**base, "k_outcome": "INVALID_OUTPUT"}
 
+    # --- 3. Evidenze citate dalla K: quante, quante non vuote e quante troncate.
     refs = set(rule["evidence_ids"])
     selected = [
         item for item in bundle["evidence"]
@@ -160,9 +192,11 @@ def evaluate_k_quality(
         return {**common, "k_outcome": "INSUFFICIENT_EVIDENCE"}
 
     if rule["status"] != "candidate":
-        # Defensive: existing strict validator should already reject this.
+        # Difensivo: il validatore rigoroso esistente dovrebbe gia' rifiutare questo stato.
         raise KQualityReviewBlocked("Unexpected candidate status")
 
+    # --- 4. Corrispondenze letterali: la metrica (e metrica + unita') di ogni segnale richiesto compare come parola
+    # intera in almeno una delle osservazioni citate? E' solo una coincidenza di testo, non una prova di misura.
     texts = [
         item["observation_text"] for item in selected
         if not item["observation_is_empty"]
@@ -180,6 +214,7 @@ def evaluate_k_quality(
         ):
             metric_unit_hits += 1
 
+    # --- 5. Condizioni contraddittorie: la K non e' formalizzabile se le condizioni "all" non possono valere insieme.
     contradiction = _contradictory_all(
         rule["conditions"], rule["combination"],
     )

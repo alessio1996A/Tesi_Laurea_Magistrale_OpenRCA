@@ -22,10 +22,13 @@ from evaluation.rq2_protocol_identity_preflight import preview_protocol_identity
 from evaluation.rq2_source_bound_d_preflight import preview_discovery_d_config
 from evaluation.rq2_stage_binding import ALLOWED_TOOLS
 
+# Identita' del pilot: un solo stage D, caso di discovery q050, modello Sonnet, variante A1.
 VERSION = "rq2_v2_sonnet_sourcebound_ledger_v1"
 PROTOCOL = "rq2_v2_sonnet_q050_d_sourcebound_pilot_v1"
 STAGE_ID = PROTOCOL + ":cloudbed-1_q050:sonnet:A1:D"
+# ID esatto del modello del pilot.
 MODEL_ID = "claude-sonnet-5-5"
+# Percorsi (relativi alla radice dei dati) di release, claim e record del pilot: separati dagli archivi V1.
 RELATIVE_ROOT = Path("data/rq2_v2_provenance/sonnet_q050_d_pilot_v1")
 RELEASE_RELATIVE = RELATIVE_ROOT / "release_v1.json"
 CLAIM_RELATIVE = RELATIVE_ROOT / "claims" / "pilot_d_claim_v1.json"
@@ -33,8 +36,11 @@ RECORD_RELATIVE = RELATIVE_ROOT / "records" / "pilot_d_record_v1.json"
 # Da impostare solo in un commit successivo, DOPO preregistrazione, pin
 # runtime/codice, verifica budget e approvazione di UNA sola D a pagamento.
 EXPECTED_RELEASE_SHA256: str | None = None
+# Dimensione massima di un file del ledger (circa 20 MB).
 MAX_BYTES = 20_000_000
+# Impronta SHA-256 valida: 64 cifre esadecimali minuscole.
 HASH_RE = re.compile(r"[0-9a-f]{64}\Z")
+# Chiavi vietate nei record: ground truth, etichette e punteggi non devono mai finire nel ledger.
 FORBIDDEN = frozenset((
     "ground_truth", "ground_truth_reason", "scoring_points",
     "reference_fault_types", "true_fault_type", "true_label",
@@ -47,10 +53,12 @@ class SonnetPilotBlocked(ValueError):
 
 
 def _hash(raw: bytes) -> str:
+    """Impronta SHA-256 (in esadecimale) di una sequenza di byte."""
     return hashlib.sha256(raw).hexdigest()
 
 
 def _forbid_gt(value) -> None:
+    """Rifiuta (con `SonnetPilotBlocked`) chiavi non testuali o presenti in `FORBIDDEN`, anche se annidate."""
     if type(value) is dict:
         for key, item in value.items():
             if type(key) is not str or key.lower() in FORBIDDEN:
@@ -62,6 +70,10 @@ def _forbid_gt(value) -> None:
 
 
 def _canonical(value) -> bytes:
+    """JSON canonico (chiavi ordinate, senza spazi, UTF-8) di un valore senza chiavi di ground truth.
+
+    Solleva `SonnetPilotBlocked` se il valore non e' serializzabile o supera `MAX_BYTES`.
+    """
     _forbid_gt(value)
     try:
         data = json.dumps(value, ensure_ascii=False, sort_keys=True,
@@ -74,10 +86,12 @@ def _canonical(value) -> bytes:
 
 
 def _digest(value) -> str:
+    """Impronta SHA-256 della forma canonica di un valore."""
     return _hash(_canonical(value))
 
 
 def _safe_path(path: Path) -> Path:
+    """Restituisce il percorso solo se e' assoluto, senza `..` e non e' un link simbolico; altrimenti errore."""
     if not isinstance(path, Path) or not path.is_absolute() or ".." in path.parts:
         raise SonnetPilotBlocked("Absolute path without traversal required")
     if path.is_symlink():
@@ -86,6 +100,10 @@ def _safe_path(path: Path) -> Path:
 
 
 def _read_json(path: Path) -> dict:
+    """Legge un file JSON e lo restituisce, solo se e' un dizionario scritto in forma canonica.
+
+    Rifiuta file mancanti o piu' grandi di `MAX_BYTES`, JSON illeggibile e byte diversi dalla forma canonica.
+    """
     _safe_path(path)
     if not path.is_file() or path.stat().st_size > MAX_BYTES:
         raise SonnetPilotBlocked("Missing/oversized record")
@@ -100,6 +118,7 @@ def _read_json(path: Path) -> dict:
 
 
 def _write_once(path: Path, obj: dict) -> None:
+    """Scrive `obj` in forma canonica con creazione ESCLUSIVA: se il file esiste gia' e' un errore (nessun retry)."""
     payload = _canonical(obj)
     _safe_path(path)
     if path.exists():
@@ -120,7 +139,13 @@ def source_binding(*, data_dir: Path, repo_dir: Path) -> dict:
 
     Legge solo input di manifest/split, sorgenti Python e HEAD locale.
     Non legge ground truth, risultati V1 o OOD test come osservazioni.
+
+    Argomenti (per nome): `data_dir` cartella dei dati e `repo_dir` checkout git del codice. Restituisce un
+    dizionario con commit, impronte del grafo V2, del runner RQ1, dei due CSV, dell'anteprima e dell'istruzione,
+    la configurazione proposta e l'impronta complessiva (`source_binding_sha256`). Solleva `SonnetPilotBlocked` se
+    qualcosa non coincide o se il repository non e' pulito.
     """
+    # --- 1. Percorsi sicuri.
     root, repo = _safe_path(data_dir), _safe_path(repo_dir)
     if not root.is_dir() or not repo.is_dir():
         raise SonnetPilotBlocked("Missing data/repository directory")
@@ -131,6 +156,7 @@ def source_binding(*, data_dir: Path, repo_dir: Path) -> dict:
         root / "data/processed/benchmark_inputs_market.csv",
     ):
         _safe_path(source)
+    # --- 2. Anteprima dello stage D e identita' del protocollo RQ1: impronte e configurazione devono coincidere.
     preview = preview_discovery_d_config(
         data_dir=root, case_id="cloudbed-1_q050", logical_model="sonnet",
         harness="A1", proposed_model_name=MODEL_ID,
@@ -152,6 +178,7 @@ def source_binding(*, data_dir: Path, repo_dir: Path) -> dict:
         or proposal.get("output_contract_mode") != "v2_enforce"
     ):
         raise SonnetPilotBlocked("Source or D config mismatch")
+    # --- 3. Grafo V2 e stato del repository: HEAD e' un commit a 40 cifre e non ci sono modifiche non salvate.
     graph_file = repo / "src/agent/rq2_v2_graph_engine.py"
     _safe_path(graph_file)
     if not graph_file.is_file():
@@ -169,6 +196,7 @@ def source_binding(*, data_dir: Path, repo_dir: Path) -> dict:
         raise SonnetPilotBlocked("Repository commit cannot be certified") from exc
     if dirty or not re.fullmatch(r"[0-9a-f]{40}", head):
         raise SonnetPilotBlocked("Unclean or unpinned repository")
+    # --- 4. Legame finale: tutte le identita' insieme, con la loro impronta complessiva.
     bound = {
         "protocol": PROTOCOL, "stage_id": STAGE_ID,
         "code_commit": head,
@@ -187,7 +215,14 @@ def source_binding(*, data_dir: Path, repo_dir: Path) -> dict:
 
 def read_frozen_release(*, data_dir: Path, binding: dict,
                         release_sha256: str | None = None) -> dict:
-    """Nessuna release attiva finché EXPECTED_RELEASE_SHA256 e' None."""
+    """Nessuna release attiva finché EXPECTED_RELEASE_SHA256 e' None.
+
+    Legge la release del pilot e verifica che approvi UNA sola D: impronta uguale a quella indicata (argomento o
+    costante), campi esatti, legame al `binding` (sorgenti e commit), una sola D con modello, harness e contratto
+    attesi, al massimo 7 richieste al modello, nessun retry, 4096 token al massimo, timeout 300 secondi,
+    limite di spesa tra 0 e 100 dollari e test OOD bloccato. Restituisce la release. Solleva `SonnetPilotBlocked`
+    se l'impronta manca o se un controllo fallisce.
+    """
     pin = release_sha256 if release_sha256 is not None else EXPECTED_RELEASE_SHA256
     if type(pin) is not str or not HASH_RE.fullmatch(pin):
         raise SonnetPilotBlocked("NO_API: scientific release SHA not pinned")
@@ -240,10 +275,14 @@ def read_frozen_release(*, data_dir: Path, binding: dict,
 
 
 class RQ2V2SonnetPilotLedger:
-    """Source-bound ledger reale: una D, claim prima delle richieste, no retry."""
+    """Ledger reale legato ai sorgenti (source-bound): una sola D, claim prima delle richieste, nessun retry."""
 
     def __init__(self, *, data_dir: Path, repo_dir: Path,
                  release_sha256: str | None = None):
+        """Prepara i percorsi del ledger (cartelle dei dati e del repository, impronta della release approvata).
+
+        Non crea nulla: controlla solo che ogni componente dei percorsi sia sicuro.
+        """
         self.data_dir = _safe_path(data_dir)
         self.repo_dir = _safe_path(repo_dir)
         # L'hash approvato si passa al momento del pilot: nessun commit
@@ -265,6 +304,7 @@ class RQ2V2SonnetPilotLedger:
             _safe_path(path)
 
     def _gate(self) -> tuple[dict, dict]:
+        """Controlli pre-API: legame ai sorgenti e release approvata; restituisce (binding, release)."""
         binding = source_binding(data_dir=self.data_dir, repo_dir=self.repo_dir)
         release = read_frozen_release(
             data_dir=self.data_dir, binding=binding,
@@ -273,6 +313,10 @@ class RQ2V2SonnetPilotLedger:
         return binding, release
 
     def _verify_claim(self, *, required: bool = False) -> dict | None:
+        """Legge e convalida il claim; None se non esiste (errore se `required=True`), errore se e' corrotto.
+
+        Controlla chiavi esatte, schema, stage, modello, tentativo numero 1, impronta della release e del claim.
+        """
         if not self.claim_path.exists() and not self.claim_path.is_symlink():
             if required:
                 raise SonnetPilotBlocked("Missing original claim")
@@ -296,6 +340,11 @@ class RQ2V2SonnetPilotLedger:
         return claim
 
     def _verify_record(self, claim: dict | None) -> dict | None:
+        """Legge e convalida il record; None se non esiste, errore se e' corrotto o se non coincide con il claim.
+
+        Controlla chiavi esatte, legame con il claim e con i sorgenti, impronta del record e che stato, impronta
+        delle evidenze e problema coincidano con una nuova classificazione della run (`_classify`).
+        """
         if not self.record_path.exists() and not self.record_path.is_symlink():
             return None
         record = _read_json(self.record_path)
@@ -325,6 +374,13 @@ class RQ2V2SonnetPilotLedger:
 
     @staticmethod
     def _classify(run: dict) -> tuple[str, str | None, str | None]:
+        """Classifica la run D: restituisce (stato, impronta delle evidenze, problema).
+
+        La run deve avere l'identita' del pilot (caso, variante, modello, budget, contratto), altrimenti
+        `SonnetPilotBlocked`. Poi: errore di esecuzione -> EXECUTION_ERROR_REVIEW; evidenze non verificabili ->
+        INVALID_OUTPUT; JSON o contratto V2 non validi -> INVALID_OUTPUT (problema D_JSON_CONTRACT); altrimenti
+        RECORDED_COMPLETE.
+        """
         if (
             type(run) is not dict
             or run.get("case_id") != "cloudbed-1_q050"
@@ -360,6 +416,11 @@ class RQ2V2SonnetPilotLedger:
         return "RECORDED_COMPLETE", evidence_hash, None
 
     def audit_restart(self) -> dict:
+        """Rilegge claim e record, controlla che non ci siano file estranei e restituisce lo stato del ledger.
+
+        Un claim senza record e' "irrisolto" (`unresolved_claim`): richiede un controllo manuale, il retry
+        automatico e' sempre escluso.
+        """
         binding, _release = self._gate()
         claim = self._verify_claim()
         if claim is not None and claim["source_binding_sha256"] != binding["source_binding_sha256"]:
@@ -385,6 +446,10 @@ class RQ2V2SonnetPilotLedger:
         }
 
     def claim_stage(self) -> dict:
+        """Crea il claim della D (il tentativo e' dichiarato PRIMA delle richieste), una sola volta.
+
+        Rifiuta se esiste gia' un claim o un record (nessun retry). Restituisce un breve riepilogo con l'impronta.
+        """
         binding, _release = self._gate()
         status = self.audit_restart()
         if status["claim_exists"] or status["record_exists"]:
@@ -403,6 +468,12 @@ class RQ2V2SonnetPilotLedger:
                 "status": "CLAIM_WITHOUT_ARTIFACT", "automatic_retry": False}
 
     def record_stage(self, *, diagnostic_run: dict) -> dict:
+        """Registra l'esito della D in modo create-only e lo rilegge subito; restituisce un breve riepilogo.
+
+        Argomento (per nome): `diagnostic_run`, la run diagnostica prodotta dal grafo. Serve un claim gia' creato,
+        un record non ancora presente e sorgenti invariati dopo il claim. Lo stato (completo o non valido) viene
+        ricavato dal contenuto, mai dichiarato dal chiamante.
+        """
         binding, _release = self._gate()
         self.audit_restart()
         claim = self._verify_claim(required=True)

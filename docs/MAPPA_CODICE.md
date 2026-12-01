@@ -24,7 +24,7 @@ Non modificare a mano: si rigenera con lo stesso comando.
 | Gruppo | Moduli | Bloccati da hash | Commenti completi | Da fare |
 |---|---:|---:|---:|---:|
 | A. Nucleo del codice finale | 105 | 25 | 80 | 0 |
-| B. Fuori dal nucleo, conservati perche' richiesti da test o preflight | 13 | 0 | 10 | 3 |
+| B. Fuori dal nucleo, conservati perche' richiesti da test o preflight | 13 | 0 | 13 | 0 |
 
 ## A. Nucleo del codice finale (da mantenere e documentare)
 
@@ -219,6 +219,6 @@ Non modificare a mano: si rigenera con lo stesso comando.
 
 | Modulo | Righe | Scopo (prima riga della docstring) | Protezione | Commenti |
 |---|---:|---|---|---|
-| `evaluation/rq2_v2_k_quality_rubric.py` | 198 | Rubrica K preregistrata RQ2-V2, SOLO analisi offline e GT-free. | - | da fare (EN 1, senza docstring 1) |
-| `evaluation/rq2_v2_sonnet_c_contentblocks_v2.py` | 509 | RQ2 V2 — C Content Blocks V2: protocollo tecnico successore sul discovery q050. | - | da fare (EN 0, senza docstring 9) |
-| `evaluation/rq2_v2_sonnet_pilot_ledger.py` | 436 | Ledger scientifico V2 per UN solo pilot Sonnet D reale, separato da V1. | - | da fare (EN 0, senza docstring 15) |
+| `evaluation/rq2_v2_k_quality_rubric.py` | 233 | Rubrica K preregistrata RQ2-V2, SOLO analisi offline e GT-free. | - | completo |
+| `evaluation/rq2_v2_sonnet_c_contentblocks_v2.py` | 593 | RQ2 V2 — C Content Blocks V2: protocollo tecnico successore sul discovery q050. | - | completo |
+| `evaluation/rq2_v2_sonnet_pilot_ledger.py` | 507 | Ledger scientifico V2 per UN solo pilot Sonnet D reale, separato da V1. | - | completo |

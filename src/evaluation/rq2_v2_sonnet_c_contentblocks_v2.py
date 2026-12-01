@@ -34,25 +34,33 @@ from evaluation.rq2_v2_sonnet_pilot_ledger import (
     source_binding,
 )
 
+# Identita' dello stage: protocollo C V2 sul caso di discovery q050, modello Sonnet, variante A1, stage C.
 VERSION = "rq2_v2_sonnet_c_contentblocks_v2"
 PROTOCOL = "rq2_v2_sonnet_q050_c_contentblocks_v2"
 STAGE_ID = PROTOCOL + ":cloudbed-1_q050:sonnet:A1:C"
+# Percorsi (relativi alla radice dei dati) di release, claim e record di C: separati da quelli di D e dalla C V1.
 C_ROOT = Path("data/rq2_v2_provenance/sonnet_q050_c_contentblocks_v2")
 C_RELEASE = C_ROOT / "release_v1.json"
 C_CLAIM = C_ROOT / "claims" / "cause_claim_v1.json"
 C_RECORD = C_ROOT / "records" / "cause_record_v1.json"
 EXPECTED_C_RELEASE_SHA256 = None  # Nessuna API prima della nuova release V2.
+# Politica di estrazione del testo dalla risposta: solo blocchi di testo (niente thinking, signature o tool-use).
 CONTENT_EXTRACTION_POLICY = "text_blocks_only_v1"
 
+# Commit e impronte dello stage D genitore, gia' registrato e congelato: la C usa solo la sua traiettoria di tool,
+# riletta e verificata contro questi valori.
 PARENT_CODE_COMMIT = "bf2b0a0a67977a65c79d47ada4b07e825eaf8dff"
 PARENT_SOURCE_SHA256 = "05c1c12072432e6ee7332802142dd709a6a9adfbf71845615274bbd927240f0b"
 PARENT_RELEASE_SHA256 = "c07e0aaa19b6cc1826e532c7da89e856c68e73975be84f572a727c09c7580813"
 PARENT_CLAIM_SHA256 = "ec058cb6f061f9c342b4a54a7aa037b1d8de7242ba6b91c17cf22976a66dc29e"
 PARENT_RECORD_SHA256 = "521ed45b3dfefe6fd6c21427ca1c4ac0d03edbb1608bf80cbc424109c9f1a009"
 PARENT_BUNDLE_SHA256 = "f63f1f0fd744497acc92814d8aabf80fb30cb08d8e5244ec62501d29052154d6"
+# Impronte attese del pacchetto di prompt di C e del suo prompt di sistema (congelati).
 C_PACKAGE_SHA256 = "49422ee1f91909514acc3cdf5868aa5c4e73990392804fe7b1fa8dec950e333f"
 C_SYSTEM_SHA256 = "81a5800500b3fafc23af4b7643e79a3d206c3ca6c80f6924514001ec85dc2a42"
+# Impronta SHA-256 valida: 64 cifre esadecimali minuscole.
 SHA_RE = re.compile(r"[0-9a-f]{64}\Z")
+# Tariffe usate dal codice per STIMARE il costo, in dollari per milione di token (ingresso e uscita): non e' la fattura.
 INPUT_PRICE = Decimal("2.00")
 OUTPUT_PRICE = Decimal("10.00")
 
@@ -92,6 +100,11 @@ def _read_parent(data_dir: Path) -> dict:
 
 
 def _original_instruction(data_dir: Path, binding: dict) -> str:
+    """Legge l'istruzione originale del caso q050 dal manifest senza etichette e ne verifica l'impronta.
+
+    Rifiuta un manifest con colonne di ground truth o punteggi, una riga mancante o duplicata, e un'istruzione la
+    cui impronta SHA-256 non coincide con `binding["instruction_sha256"]`. Restituisce il testo dell'istruzione.
+    """
     manifest = _safe_path(data_dir / "data/processed/benchmark_inputs_market.csv")
     with manifest.open("r", encoding="utf-8-sig", newline="") as fh:
         reader = csv.DictReader(fh)
@@ -109,7 +122,13 @@ def _original_instruction(data_dir: Path, binding: dict) -> str:
 
 
 def preview_c(*, data_dir: Path, repo_dir: Path) -> tuple[dict, dict]:
-    """Sola lettura e calcolo in memoria, nessun client/claim/API."""
+    """Sola lettura e calcolo in memoria, nessun client/claim/API.
+
+    Passi: (1) legame ai sorgenti; (2) rilettura e verifica del D genitore; (3) istruzione originale senza
+    etichette; (4) le evidenze di D devono essere quelle congelate (8 osservazioni, 3 troncate); (5) il pacchetto
+    di prompt di C deve avere le impronte congelate e non essere pronto per le API. Restituisce la coppia
+    (identita' di C con la sua impronta, pacchetto di prompt). Solleva `CauseStageBlocked` se qualcosa non coincide.
+    """
     data_dir, repo_dir = _safe_path(Path(data_dir)), _safe_path(Path(repo_dir))
     if not data_dir.is_dir() or not repo_dir.is_dir():
         raise CauseStageBlocked("Missing source roots")
@@ -154,6 +173,13 @@ def preview_c(*, data_dir: Path, repo_dir: Path) -> tuple[dict, dict]:
 
 
 def read_c_release(*, data_dir: Path, binding: dict, release_sha256: str | None) -> dict:
+    """Legge la release di C e verifica che approvi UNA sola chiamata; restituisce la release.
+
+    L'impronta della release deve essere indicata (argomento o `EXPECTED_C_RELEASE_SHA256`): senza impronta non c'e'
+    nessuna API. La release deve avere esattamente i campi attesi e valori precisi: una sola richiesta al modello,
+    nessun retry, 4096 token al massimo, timeout 300 secondi, limite di spesa tra 0 e 100 dollari, versioni di
+    runtime uguali a quelle attese e test OOD bloccato. Solleva `CauseStageBlocked` se un controllo fallisce.
+    """
     pin = release_sha256 if release_sha256 is not None else EXPECTED_C_RELEASE_SHA256
     if type(pin) is not str or not SHA_RE.fullmatch(pin):
         raise CauseStageBlocked("NO_API: C release SHA absent")
@@ -204,6 +230,10 @@ def extract_visible_response(content) -> tuple[str, str, int, int]:
     L'estrattore RQ1 e' gia' collaudato con blocchi Anthropic. Il tipo e i
     conteggi vengono registrati come diagnostica: nessun testo di reasoning.
     Risposte senza testo rimangono vuote/INVALID_OUTPUT, mai riparate.
+
+    Argomento: `content`, il contenuto della risposta (testo semplice oppure lista di blocchi).
+    Restituisce (testo, tipo di contenuto "str"/"list"/"unsupported", blocchi di testo, blocchi non di testo).
+    Solleva `CauseStageBlocked` se la lista ha piu' di 256 blocchi.
     """
     if type(content) is str:
         return content, "str", int(bool(content)), 0
@@ -226,6 +256,11 @@ class CauseLedger:
     """Nuovo ledger C ContentBlocks V2, isolato dalla C V1 invalida."""
 
     def __init__(self, *, data_dir: Path, repo_dir: Path, release_sha256=None):
+        """Prepara i percorsi del ledger C (cartelle dei dati e del repository, impronta della release).
+
+        Non crea nulla: controlla solo che ogni componente dei percorsi sia sicuro (assoluto, senza `..` e senza
+        link simbolici).
+        """
         self.data_dir = _safe_path(Path(data_dir))
         self.repo_dir = _safe_path(Path(repo_dir))
         self.release_sha256 = release_sha256
@@ -238,6 +273,7 @@ class CauseLedger:
             _safe_path(p)
 
     def _gate(self):
+        """Controlli pre-API: anteprima di C e release approvata; restituisce (identita', pacchetto, release)."""
         binding, package = preview_c(
             data_dir=self.data_dir, repo_dir=self.repo_dir,
         )
@@ -248,6 +284,11 @@ class CauseLedger:
         return binding, package, release
 
     def _verify_claim(self):
+        """Legge e convalida il claim di C; restituisce None se non esiste, errore se e' corrotto.
+
+        Controlla chiavi esatte, schema, ID dello stage, impronta della release, record genitore, tentativo numero 1
+        e impronta del claim.
+        """
         if not self.claim_path.exists():
             return None
         claim = _read_json(self.claim_path)
@@ -268,7 +309,15 @@ class CauseLedger:
 
     @staticmethod
     def _classify(rec: dict, package: dict) -> tuple[str, str | None, str | None]:
-        """Stato C fail-closed e contabilità controllata prima del readback."""
+        """Stato C fail-closed e contabilità controllata prima del readback.
+
+        Argomenti: `rec` ricevuta della chiamata (risposta grezza, errore, token, costo, blocchi di contenuto) e
+        `package` pacchetto di prompt. Restituisce (stato, decisione di C, problema). Prima controlla che la ricevuta
+        sia ben formata: una richiesta, conteggi di token e costo coerenti con le tariffe, blocchi di contenuto
+        sensati (altrimenti `CauseStageBlocked`). Poi: errore del fornitore -> EXECUTION_ERROR_REVIEW; consumi
+        incompleti -> EXECUTION_ERROR_REVIEW; risposta che non rispetta il contratto di C -> INVALID_OUTPUT;
+        altrimenti RECORDED_COMPLETE con la decisione.
+        """
         if (rec.get("observed_model_requests") != 1
                 or type(rec.get("raw_response")) not in (str, type(None))
                 or (rec.get("execution_error") is not None
@@ -314,6 +363,11 @@ class CauseLedger:
         return "RECORDED_COMPLETE", valid["decision"], None
 
     def _verify_record(self, claim, package):
+        """Legge e convalida il record di C; restituisce None se non esiste, errore se e' corrotto.
+
+        Controlla chiavi esatte, legame con il claim e con il genitore, impronta del record, una sola richiesta e
+        che stato, decisione e problema coincidano con una nuova classificazione (`_classify`).
+        """
         if not self.record_path.exists():
             return None
         rec = _read_json(self.record_path)
@@ -345,6 +399,11 @@ class CauseLedger:
         return rec
 
     def audit_restart(self):
+        """Rilegge claim e record e controlla che non ci siano file estranei; restituisce lo stato del ledger.
+
+        Un claim senza record e' "irrisolto" (`unresolved_claim`) e richiede un controllo manuale: il retry
+        automatico e' sempre escluso.
+        """
         binding, package, _release = self._gate()
         claim = self._verify_claim()
         if claim is not None and claim["c_binding_sha256"] != binding["c_binding_sha256"]:
@@ -368,6 +427,10 @@ class CauseLedger:
         }
 
     def claim_stage(self):
+        """Crea il claim di C (il tentativo e' dichiarato PRIMA della chiamata), una sola volta.
+
+        Rifiuta se esiste gia' un claim o un record (nessun retry). Restituisce il claim con la sua impronta.
+        """
         binding, package, release = self._gate()
         audit = self.audit_restart()
         if audit["claim_exists"] or audit["record_exists"]:
@@ -391,6 +454,12 @@ class CauseLedger:
                      response_content_kind: str = "not_observed",
                      text_blocks_observed: int = 0,
                      nontext_blocks_observed: int = 0):
+        """Registra l'esito della chiamata a C in modo create-only; restituisce un breve riepilogo.
+
+        Argomenti (per nome): risposta grezza, eventuale errore (solo il tipo), se i consumi sono completi, token
+        di ingresso e di uscita, stima del costo e riepilogo dei blocchi di contenuto. Serve un claim gia' creato e
+        il genitore non deve essere cambiato. Dopo la scrittura il record viene riletto e riverificato.
+        """
         binding, package, release = self._gate()
         self.audit_restart()
         claim = self._verify_claim()
@@ -431,9 +500,21 @@ class CauseLedger:
 def run_one_c(*, data_dir: Path, repo_dir: Path,
               release_sha256: str | None = None,
               confirm_paid_api: bool = False) -> dict:
-    """Una chiamata al provider, con risultato create-only e nessun retry."""
+    """Una chiamata al provider, con risultato create-only e nessun retry.
+
+    Argomenti (per nome): `data_dir` e `repo_dir` cartelle dei dati e del repository, `release_sha256` impronta della
+    release di C approvata, `confirm_paid_api` conferma esplicita della spesa (di default False).
+
+    Passi: (1) conferma esplicita; (2) controlli (anteprima, release approvata, versioni di runtime, nessun claim
+    precedente); (3) creazione del modello e claim PRIMA di chiamarlo; (4) una sola chiamata, con estrazione del
+    testo visibile e dei consumi; (5) registrazione dell'esito e riletura finale. Restituisce un riepilogo con
+    stato, decisione, impronte, consumi e stima del costo (non e' la fattura). Solleva `CauseStageBlocked` se un
+    controllo fallisce.
+    """
+    # --- 1. Conferma esplicita della spesa.
     if confirm_paid_api is not True:
         raise CauseStageBlocked("Explicit C API confirmation required")
+    # --- 2. Controlli: anteprima, release approvata, versioni di runtime esatte, nessun claim precedente.
     ledger = CauseLedger(
         data_dir=data_dir, repo_dir=repo_dir, release_sha256=release_sha256,
     )
@@ -444,6 +525,7 @@ def run_one_c(*, data_dir: Path, repo_dir: Path,
             raise CauseStageBlocked("Runtime drift")
     if ledger.audit_restart()["claim_exists"]:
         raise CauseStageBlocked("No retry: existing C claim")
+    # --- 3. Modello e claim: il tentativo viene dichiarato nel ledger prima di invocare il modello.
     # Factory senza richieste HTTP; lo stage sara' reclamato prima di invoke.
     model = crea_modello_rq2("anthropic", MODEL_ID)
     claim = ledger.claim_stage()
@@ -452,6 +534,7 @@ def run_one_c(*, data_dir: Path, repo_dir: Path,
         SystemMessage(content=package["messages"][0]["content"]),
         HumanMessage(content=package["messages"][1]["content"]),
     ]
+    # --- 4. Una sola chiamata: testo visibile, consumi e costo stimato; in caso di eccezione si salva solo il tipo.
     raw, error, usage_complete = None, None, False
     inputs, outputs, cost = None, None, None
     kind, text_count, other_count = "not_observed", 0, 0
@@ -475,6 +558,7 @@ def run_one_c(*, data_dir: Path, repo_dir: Path,
     except Exception as exc:
         # Non archiviare il testo del provider: puo' includere dati sensibili.
         error = type(exc).__name__
+    # --- 5. Registrazione create-only dell'esito e riletura finale del ledger.
     receipt = ledger.record_stage(
         raw_response=raw, execution_error=error,
         token_usage_complete=usage_complete, input_tokens=inputs,
