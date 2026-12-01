@@ -41,7 +41,10 @@ from evaluation.rq2_v2_unified_scientific_ledger_preflight import (
     RELEASE_FILE,
 )
 
+# Versione del dispatcher finto: compare nei rapporti.
 VERSION = "rq2_v2_unified_offline_fake_dispatcher_v0"
+# File "marcatore" che deve esistere nella radice dei dati e contenere ESATTAMENTE questi byte: dichiara che la
+# radice e' una cartella temporanea di prova (solo sintetica), non i dati veri.
 MARKER = ".rq2_v2_unified_fake_dispatch_only"
 MARKER_BYTES = b"RQ2_V2_UNIFIED_FAKE_DISPATCH_NO_API\n"
 
@@ -56,6 +59,12 @@ class SimulatedProviderFailure(RuntimeError):
 
 @dataclass(frozen=True)
 class OfflineStageResponse:
+    """Risposta di uno stage dal gateway finto.
+
+    Campi:
+      output  risultato dello stage: un dizionario (la run diagnostica) per D, il testo JSON grezzo per C e K;
+      meter   contatori simulati dello stage (richieste, token, costo), da archiviare insieme al risultato.
+    """
     output: object
     meter: dict
 
@@ -64,20 +73,43 @@ class OfflineFakeGateway:
     """Contratto da implementare SOLO in un test con LLMS e tool finti."""
 
     def run_d(self, *, case_id: str, model: str, harness: str) -> OfflineStageResponse:
+        """Stage D (diagnosi con i tool): il test restituisce una run diagnostica finta (`output` e' un dizionario).
+
+        Argomenti (per nome): `case_id` caso di discovery, `model` modello logico, `harness` variante dell'agente.
+        Puo' sollevare `SimulatedProviderFailure` per simulare un errore del fornitore.
+        """
         raise NotImplementedError
 
     def run_c(self, *, package: dict, model: str) -> OfflineStageResponse:
+        """Stage C (ipotesi sulla causa): il test restituisce il testo JSON grezzo della risposta (`output` e' str).
+
+        Argomenti (per nome): `package` pacchetto di prompt preparato da D, `model` modello logico.
+        Puo' sollevare `SimulatedProviderFailure`.
+        """
         raise NotImplementedError
 
     def run_k(self, *, package: dict, model: str) -> OfflineStageResponse:
+        """Stage K (regola candidata): il test restituisce il testo JSON grezzo della risposta (`output` e' str).
+
+        Argomenti (per nome): `package` pacchetto di prompt preparato da D e C, `model` modello logico.
+        Puo' sollevare `SimulatedProviderFailure`.
+        """
         raise NotImplementedError
 
 
 def _gate(ledger: UnifiedScientificLedger, gateway: OfflineFakeGateway) -> None:
+    """Blocca tutto se non si e' dentro una simulazione sicura; non restituisce nulla.
+
+    Controlli, nell'ordine: (1) il ledger e' proprio quello scientifico G4F; (2) il gateway e' un
+    `OfflineFakeGateway`; (3) la radice dei dati ha il marcatore "solo fake" e NON contiene dati veri
+    (`Market.zip`, `data/processed`, `data/rq2`, `data/results`); (4) la release e' quella sintetica di prova;
+    (5) il ledger passa l'audit di ripartenza. Solleva `OfflineDispatchBlocked` al primo controllo che fallisce.
+    """
     if type(ledger) is not UnifiedScientificLedger:
         raise OfflineDispatchBlocked("G4F scientific ledger required")
     if not isinstance(gateway, OfflineFakeGateway):
         raise OfflineDispatchBlocked("Only fake offline gateway permitted")
+    # Radice dei dati: serve il marcatore e non devono esistere i dati veri.
     root = ledger.data
     marker = root / MARKER
     if (
@@ -104,6 +136,11 @@ def _gate(ledger: UnifiedScientificLedger, gateway: OfflineFakeGateway) -> None:
 
 
 def _sid(*, case_id: str, model: str, harness: str, stage: str) -> str:
+    """Costruisce l'ID dello stage: `<protocollo>:<caso>:<modello>:<harness>:<D|C|K>`.
+
+    Accetta solo casi di discovery, modelli e harness del piano unificato: un caso fuori da `DISCOVERY` (cioe' un
+    caso OOD) viene rifiutato con `OfflineDispatchBlocked`.
+    """
     if (
         case_id not in DISCOVERY or model not in MODELS
         or harness not in HARNESSES or stage not in ("D", "C", "K")
@@ -113,6 +150,12 @@ def _sid(*, case_id: str, model: str, harness: str, stage: str) -> str:
 
 
 def _classify_d(run: dict, *, case_id: str, model: str, harness: str) -> str:
+    """Classifica l'esito dello stage D: restituisce "RECORDED_COMPLETE" oppure "INVALID_OUTPUT".
+
+    Passi: (1) la run deve essere un dizionario senza errore di esecuzione (altrimenti `OfflineDispatchBlocked`,
+    perche' qui non si inventano ricevute); (2) la provenienza dei tool deve passare l'audit
+    (`audit_captured_v2_d`); (3) l'output deve essere un JSON valido e rispettare il contratto V2.
+    """
     if type(run) is not dict:
         raise OfflineDispatchBlocked("Fake D did not return a dict")
     if run.get("error") is not None:
@@ -135,6 +178,12 @@ def _classify_d(run: dict, *, case_id: str, model: str, harness: str) -> str:
 
 
 def _classify_ck(raw: str, *, stage: str, d_run: dict) -> str:
+    """Classifica la risposta grezza di C o K: restituisce "RECORDED_COMPLETE" oppure "INVALID_OUTPUT".
+
+    Argomenti: `raw` testo JSON del modello, `stage` "C" o "K", `d_run` run D da cui si ricavano le evidenze.
+    Il testo e' valido solo se rispetta il contratto dello stage (`validate_cause_probe` per C,
+    `validate_candidate_rule` per K) e cita soltanto ID di evidenza presenti nella traiettoria dei tool di D.
+    """
     bundle = build_evidence_bundle(
         d_run["tool_trajectory"], allowed_tool_names=ALLOWED_TOOLS,
     )
@@ -152,6 +201,9 @@ def _save_blocked(
     ledger: UnifiedScientificLedger, *,
     case_id: str, model: str, harness: str, stages: tuple[str, ...],
 ) -> None:
+    """Registra gli stage dipendenti indicati come BLOCKED_DEPENDENCY (senza risultato), perche' lo stage
+    precedente e' fallito o non e' valido. `stages` e' l'elenco delle lettere da bloccare, per esempio ("C", "K").
+    """
     for stage in stages:
         sid = _sid(case_id=case_id, model=model, harness=harness, stage=stage)
         ledger.record_stage(
@@ -165,7 +217,20 @@ def run_offline_fake_triplet(
     *, ledger: UnifiedScientificLedger, gateway: OfflineFakeGateway,
     case_id: str, model: str, harness: str, original_instruction: str,
 ) -> dict:
-    """Una tripla D/C/K, effettivo claim/record G4F e grafi/provider FAKE."""
+    """Una tripla D/C/K, effettivo claim/record G4F e grafi/provider FAKE.
+
+    Argomenti (per nome): `ledger` ledger scientifico G4F, `gateway` gateway finto del test, `case_id` caso di
+    discovery, `model` modello logico, `harness` variante, `original_instruction` istruzione originale senza
+    etichette (stringa non vuota, al massimo 6000 caratteri).
+
+    Passi: D (diagnosi) -> C (ipotesi sulla causa) -> K (regola candidata). Per ogni stage si fa il claim, si chiama
+    il gateway finto, si classifica l'esito e lo si registra nel ledger. Se uno stage fallisce o non e' valido, gli
+    stage successivi vengono registrati come BLOCKED_DEPENDENCY e la funzione termina.
+
+    Restituisce un dizionario con `stage_status` (stato di D, C e K), `can_execute_api` False e
+    `real_model_requests` 0. Solleva `OfflineDispatchBlocked` se la simulazione non e' sicura o una risposta
+    finta e' malformata.
+    """
     _gate(ledger, gateway)
     if (
         type(original_instruction) is not str
@@ -179,6 +244,7 @@ def run_offline_fake_triplet(
         )
         for stage in ("D", "C", "K")
     }
+    # --- Stage D: claim nel ledger, poi chiamata al gateway finto.
     model_id = ledger.rows[ids["D"]]["model_id"]
     state = {}
     ledger.claim_stage(stage_id=ids["D"], model_id=model_id)
@@ -186,6 +252,8 @@ def run_offline_fake_triplet(
         d_result = gateway.run_d(
             case_id=case_id, model=model, harness=harness,
         )
+    # Errore simulato del fornitore: si registra PROVIDER_ERROR con contatori a zero (costo UNKNOWN) e si bloccano
+    # C e K. Lo stesso schema si ripete per C e K piu' sotto.
     except SimulatedProviderFailure as exc:
         ledger.record_stage(
             stage_id=ids["D"], model_id=model_id, status="PROVIDER_ERROR",
@@ -214,6 +282,7 @@ def run_offline_fake_triplet(
             "can_execute_api": False, "real_model_requests": 0,
         }
 
+    # D ha risposto: si classifica l'esito e lo si registra. Se non e' completo, C e K restano bloccati.
     if type(d_result) is not OfflineStageResponse:
         raise OfflineDispatchBlocked("Malformed D fake gateway response")
     d_run = d_result.output
@@ -236,6 +305,7 @@ def run_offline_fake_triplet(
             "can_execute_api": False, "real_model_requests": 0,
         }
 
+    # --- Stage C: si prepara il pacchetto di prompt a partire da D, poi claim e chiamata al gateway finto.
     cause_package = prepare_cause_probe(
         original_instruction=original_instruction, diagnostic_run=d_run,
         allowed_tool_names=ALLOWED_TOOLS,
@@ -287,6 +357,8 @@ def run_offline_fake_triplet(
             "can_execute_api": False, "real_model_requests": 0,
         }
 
+    # --- Stage K: pacchetto costruito da D e dalla risposta di C. Anche un errore o un output non valido di K
+    # viene registrato (non c'e' nessuno stage successivo da bloccare).
     rule_package = prepare_candidate_rule(
         original_instruction=original_instruction,
         diagnostic_run=d_run, cause_raw_json=c_result.output,
@@ -320,6 +392,7 @@ def run_offline_fake_triplet(
             stage_id=ids["K"], model_id=model_id, status=state["K"],
             artifact={"raw_response": k_result.output, "stage_meter": k_result.meter},
         )
+    # Esito finale della tripla: nessuna API reale e' stata chiamata.
     return {
         "stage_status": state,
         "can_execute_api": False,

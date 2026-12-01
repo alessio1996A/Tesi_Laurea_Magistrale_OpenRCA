@@ -24,7 +24,7 @@ Non modificare a mano: si rigenera con lo stesso comando.
 | Gruppo | Moduli | Bloccati da hash | Commenti completi | Da fare |
 |---|---:|---:|---:|---:|
 | A. Nucleo del codice finale | 105 | 25 | 80 | 0 |
-| B. Fuori dal nucleo, conservati perche' richiesti da test o preflight | 13 | 0 | 4 | 9 |
+| B. Fuori dal nucleo, conservati perche' richiesti da test o preflight | 13 | 0 | 7 | 6 |
 
 ## A. Nucleo del codice finale (da mantenere e documentare)
 
@@ -203,9 +203,9 @@ Non modificare a mano: si rigenera con lo stesso comando.
 | `evaluation/rq2_langchain_bridge_source_trace.py` | 203 | RQ2 pre-freeze: inspect exact installed LangChain/SDK bridge SOURCE only. | - | completo |
 | `evaluation/rq2_langchain_fake_http_invoke.py` | 287 | RQ2 prefreeze FINAL targeted offline invoke: real LangChain+SDK, fake HTTP 503. | - | completo |
 | `evaluation/rq2_langchain_parameter_mock_probe.py` | 249 | Offline RQ2 LangChain-to-SDK configuration forwarding probe. | - | completo |
-| `evaluation/rq2_v2_unified_dispatcher_offline.py` | 327 | G4G: orchestratore D→C→K con vero ledger scientifico, SOLO FAKE. | - | da fare (EN 0, senza docstring 9) |
-| `evaluation/rq2_v2_unified_live_dispatcher.py` | 284 | G4K — dispatcher RQ2-V2 unificato, LIVE disabilitato di default. | - | da fare (EN 0, senza docstring 4) |
-| `evaluation/rq2_v2_unified_single_stage_dispatcher.py` | 297 | G4I: dispatcher unico RQ2-V2 per UN SOLO stage, per ora FAKE-ONLY. | - | da fare (EN 0, senza docstring 4) |
+| `evaluation/rq2_v2_unified_dispatcher_offline.py` | 400 | G4G: orchestratore D→C→K con vero ledger scientifico, SOLO FAKE. | - | completo |
+| `evaluation/rq2_v2_unified_live_dispatcher.py` | 328 | G4K — dispatcher RQ2-V2 unificato, LIVE disabilitato di default. | - | completo |
+| `evaluation/rq2_v2_unified_single_stage_dispatcher.py` | 333 | G4I: dispatcher unico RQ2-V2 per UN SOLO stage, per ora FAKE-ONLY. | - | completo |
 
 **Giornale sintetico V2 e archivio degli artefatti**
 

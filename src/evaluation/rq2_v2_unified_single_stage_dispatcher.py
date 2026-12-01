@@ -33,9 +33,12 @@ from evaluation.rq2_v2_unified_scientific_ledger import (
 )
 from evaluation.rq2_v2_unified_scientific_ledger_preflight import RELEASE_FILE
 
+# Versione del dispatcher finto a stage singolo: compare nel risultato.
 VERSION = "rq2_v2_unified_single_stage_dispatcher_fake_v0"
+# Marcatore "solo fake": file che deve stare nella radice di prova e contenere ESATTAMENTE questi byte.
 MARKER = ".rq2_v2_unified_single_stage_fake_only"
 MARKER_BYTES = b"RQ2_V2_UNIFIED_SINGLE_STAGE_FAKE_NO_API\n"
+# Riferimento di approvazione della release sintetica: l'unico ammesso in questo modulo.
 FAKE_RELEASE_REFERENCE = "SYNTHETIC_APPROVAL_NOT_REAL"
 
 
@@ -46,8 +49,15 @@ class UnifiedSingleStageBlocked(RuntimeError):
 def _require_fake_only(
     *, ledger: UnifiedScientificLedger, gateway: OfflineFakeGateway,
 ) -> None:
-    if type(ledger) is not UnifiedScientificLedger or not isinstance(
-        gateway, OfflineFakeGateway
+    """Blocca tutto se non si e' in una simulazione sicura "solo fake"; non restituisce nulla.
+
+    Controlli: (1) ledger scientifico G4F e gateway finto; (2) la radice dei dati sta sotto la cartella temporanea
+    del sistema, senza link simbolici; (3) esiste il marcatore "solo fake" e non c'e' nessun dato vero (nessun
+    `Market.zip`, nessuna cartella `data/results` o `data/rq2*`; in `data/processed` solo il manifest di prova);
+    (4) la release e' quella sintetica, con limite 0.20 USD e fase discovery; (5) audit di ripartenza del ledger.
+    Solleva `UnifiedSingleStageBlocked` al primo controllo che fallisce.
+    """
+    if type(ledger) is not UnifiedScientificLedger or not isinstance(        gateway, OfflineFakeGateway
     ):
         raise UnifiedSingleStageBlocked("Only audited ledger and fake gateway")
     root = ledger.data
@@ -94,6 +104,14 @@ def _require_fake_only(
 def _bound_probe(
     *, ledger: UnifiedScientificLedger, preview: dict,
 ) -> dict:
+    """Ricostruisce il pacchetto di prompt di uno stage C o K e lo lega all'anteprima.
+
+    Passi: (1) legge dal ledger il D (e, per K, anche il C) gia' registrato come completo; (2) prepara il pacchetto
+    con `prepare_cause_probe` (C) o `prepare_candidate_rule` (K); (3) controlla che hash del pacchetto e del prompt
+    di sistema coincidano con quelli dell'anteprima e che il pacchetto non sia pronto per le API. Restituisce il
+    pacchetto. Solleva `UnifiedSingleStageBlocked` se manca uno stage genitore valido, se si chiede D o se gli
+    hash non coincidono.
+    """
     stage_id = preview["stage_id"]
     stage = preview["stage"]
     stem = stage_id.rsplit(":", 1)[0]
@@ -134,6 +152,10 @@ def _bound_probe(
 def _blocked_descendants(
     *, ledger: UnifiedScientificLedger, preview: dict,
 ) -> list[str]:
+    """Registra come BLOCKED_DEPENDENCY gli stage che dipendono da quello appena fallito.
+
+    Da D si bloccano C e K, da C si blocca K, da K non si blocca nulla. Restituisce l'elenco degli ID registrati.
+    """
     stage = preview["stage"]
     to_block = ("C", "K") if stage == "D" else (
         ("K",) if stage == "C" else ()
@@ -153,6 +175,7 @@ def _blocked_descendants(
 
 
 def _simulated_provider_error() -> dict:
+    """Artefatto per un errore simulato del fornitore: contatori a zero, costo UNKNOWN, nessun tetto di spesa."""
     # Solo il gateway finto puo' generare questa eccezione;
     # l'errore e' simulato PRIMA di una chiamata HTTP reale.
     return {
@@ -180,13 +203,21 @@ def run_one_unified_stage_fake(
     Se D/C fallisce, archivia anche gli stage figli come
     BLOCKED_DEPENDENCY, senza nuove richieste né claim ai figli.
     Crash o ricevuta ambigua dopo il claim: resta orphan, niente retry.
+
+    Argomenti (per nome): `data_dir` e `repo_dir` cartelle di prova (sotto la cartella temporanea), `stage_id` stage
+    da eseguire, `expected_commit` commit git atteso, `approved_release_sha256` hash della release sintetica,
+    `gateway` gateway finto. Restituisce un dizionario con stato, hash del record, stage figli bloccati e flag che
+    escludono API reali e test OOD. Solleva `UnifiedSingleStageBlocked` se la simulazione non e' sicura o se
+    l'anteprima o la risposta finta non sono coerenti.
     """
+    # --- 1. Ledger e controllo "solo fake" (radice temporanea, marcatore, release sintetica).
     ledger = UnifiedScientificLedger(
         data_dir=data_dir, repo_dir=repo_dir,
         expected_commit=expected_commit,
         approved_release_sha256=approved_release_sha256,
     )
     _require_fake_only(ledger=ledger, gateway=gateway)
+    # --- 2. Anteprima dello stage: pronta, senza permessi di esecuzione e coerente con identita' e release.
     preview = preview_one_unified_stage(
         data_dir=data_dir, repo_dir=repo_dir,
         stage_id=stage_id,
@@ -205,6 +236,7 @@ def run_one_unified_stage_fake(
     ):
         raise UnifiedSingleStageBlocked("Preflight authority or identity drift")
 
+    # --- 3. Per C e K si ricostruisce il pacchetto di prompt legato all'anteprima.
     stage = preview["stage"]
     package = _bound_probe(ledger=ledger, preview=preview) if (
         stage in ("C", "K")
@@ -212,6 +244,8 @@ def run_one_unified_stage_fake(
     # Ogni operazione che puo' fallire PRE-CLAIM e' conclusa.
     # Il claim e' l'ultima operazione prima del callback fake.
     ledger.claim_stage(stage_id=stage_id, model_id=preview["model_id"])
+    # --- 4. Esecuzione tramite il gateway finto, con i socket bloccati. Un errore simulato del fornitore diventa
+    # PROVIDER_ERROR; altrimenti la risposta viene controllata e classificata.
     try:
         with network_forbidden():
             if stage == "D":
@@ -267,6 +301,8 @@ def run_one_unified_stage_fake(
                 "stage_meter": response.meter,
             }
 
+    # --- 5. Registrazione dell'esito; se lo stage non e' completo si bloccano i figli; il ledger non deve
+    # avere claim rimasti orfani.
     persisted = ledger.record_stage(
         stage_id=stage_id, model_id=preview["model_id"],
         status=status, artifact=artifact,

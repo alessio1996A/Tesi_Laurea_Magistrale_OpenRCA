@@ -40,6 +40,7 @@ from evaluation.rq2_v2_unified_single_stage_dispatcher import (
     _bound_probe, _blocked_descendants,
 )
 
+# Versione del dispatcher: compare nel risultato.
 VERSION = "rq2_v2_unified_live_single_stage_dispatcher_blocked_v0"
 
 # L'opt-in deve essere ESATTO e presente PRIMA dell'import in un processo
@@ -56,8 +57,12 @@ def runtime_live_optin() -> bool:
     return os.environ.get(LIVE_OPT_IN_ENV) == LIVE_OPT_IN_EXACT
 
 
+# Calcolato UNA volta sola quando il modulo viene importato: cambiare la variabile d'ambiente dopo non ha effetto.
+# I test lo sostituiscono con `patch.object`.
 LIVE_API_ENABLED = runtime_live_optin()
+# Riferimento di approvazione dei test sintetici: nel percorso live viene sempre rifiutato.
 FAKE_APPROVAL = "SYNTHETIC_APPROVAL_NOT_REAL"
+# Formati ammessi: hash SHA-256 della release (64 cifre esadecimali minuscole) e commit git (40 cifre).
 SHA256 = re.compile(r"[0-9a-f]{64}\Z")
 SHA1 = re.compile(r"[0-9a-f]{40}\Z")
 
@@ -71,6 +76,12 @@ def _eligibility(
     approved_release_sha256: str, expected_commit: str,
     external_approval_reference: str,
 ) -> None:
+    """Verifica che l'esecuzione a pagamento sia autorizzata; non restituisce nulla.
+
+    Servono, insieme: l'opt-in del processo (`LIVE_API_ENABLED`), la conferma esplicita `confirm_paid_api=True`,
+    l'ID dello stage approvato, l'hash SHA-256 della release approvata, il commit git atteso e un riferimento di
+    approvazione esterno che non sia quello sintetico. Se manca qualcosa solleva `RQ2V2LiveDispatchBlocked`.
+    """
     if LIVE_API_ENABLED is not True:
         raise RQ2V2LiveDispatchBlocked("Live RQ2-V2 API permanently disabled")
     if confirm_paid_api is not True:
@@ -94,6 +105,14 @@ def _prepare(
     approved_stage_id: str, approved_release_sha256: str,
     expected_commit: str, external_approval_reference: str,
 ) -> dict:
+    """Controlli prima del claim: stage approvato, release reale e anteprima dello stage coerente.
+
+    Passi: (1) lo stage richiesto e' quello approvato; (2) la release nel ledger e' reale (non sintetica), di
+    discovery, con budget approvato e protocollo congelato, e porta il riferimento di approvazione esterno;
+    (3) l'anteprima `preview_one_unified_stage` e' pronta e coerente con stage, commit e hash della release, e
+    non abilita ne' claim scientifici, ne' API, ne' test OOD. Restituisce l'anteprima.
+    Solleva `RQ2V2LiveDispatchBlocked` al primo controllo che fallisce.
+    """
     if stage_id != approved_stage_id:
         raise RQ2V2LiveDispatchBlocked("Stage not independently approved")
     release = _read(ledger.data / RELEASE_FILE)
@@ -125,6 +144,10 @@ def _prepare(
 
 
 def _rq1_config(preview: dict, *, repo_dir: Path, data_dir: Path):
+    """Configurazione RQ1 per lo stage D, costruita dai valori dell'anteprima (il codice RQ1 non cambia).
+
+    Usa lo schema di varianti "current" e il contratto di output "v2_enforce".
+    """
     return ExperimentConfig(
         variant=preview["harness"],
         case_id=preview["case_id"],
@@ -140,6 +163,10 @@ def _rq1_config(preview: dict, *, repo_dir: Path, data_dir: Path):
 
 
 def _known_pre_request_error() -> dict:
+    """Ricevuta di errore per uno stage il cui client del modello non e' stato creato.
+
+    Lo stato e' PROVIDER_ERROR con contatori a zero e costo UNKNOWN, perche' l'errore avviene PRIMA di ogni richiesta.
+    """
     # SDK construction fallita PRIMA di model.invoke: nessuna API e'
     # stata deliberatamente invocata, costo comunque UNKNOWN.
     return {
@@ -166,12 +193,22 @@ def run_one_claimed_unified_stage(
     approved_stage_id: str,
     confirm_paid_api: bool = False,
 ) -> dict:
-    """Live-capable entrypoint, **blocked until explicitly activated**.
+    """Punto di ingresso che puo' lavorare con le API vere, **bloccato finche' non viene attivato esplicitamente**.
 
-    Il caller deve fornire pin EXTERNAL, legati a una reale approvazione
-    del singolo pilot; il digest passato dal caller NON e' una firma.
-    Non catturare e ritentare le eccezioni ambigue dopo il claim.
+    Il chiamante deve fornire pin ESTERNI, legati a una reale approvazione del singolo pilot; il digest passato dal
+    chiamante NON e' una firma. Non catturare e ritentare le eccezioni ambigue dopo il claim.
+
+    Argomenti (per nome): `data_dir` e `repo_dir` cartelle dei dati e del repository; `stage_id` stage da eseguire e
+    `approved_stage_id` stage approvato (devono coincidere); `expected_commit` commit git atteso;
+    `approved_release_sha256` hash SHA-256 della release approvata; `external_approval_reference` riferimento di
+    approvazione esterno; `confirm_paid_api` conferma esplicita della spesa (di default False).
+
+    Esegue UN solo stage: controlli, claim nel ledger, una chiamata (D con il grafo RQ1, C/K con una sola chiamata
+    senza tool), registrazione dell'esito e blocco degli stage figli se lo stage non e' completo. Restituisce un
+    dizionario con stato, hash del record, consumi dichiarati e flag che escludono retry automatici e test OOD.
+    Solleva `RQ2V2LiveDispatchBlocked` se un controllo fallisce.
     """
+    # --- 1. Autorizzazioni: opt-in del processo, conferma a pagamento e pin indipendenti.
     _eligibility(
         confirm_paid_api=confirm_paid_api,
         approved_stage_id=approved_stage_id,
@@ -179,6 +216,7 @@ def run_one_claimed_unified_stage(
         expected_commit=expected_commit,
         external_approval_reference=external_approval_reference,
     )
+    # --- 2. Ledger scientifico (create-only) legato a commit e release approvati.
     if stage_id != approved_stage_id:
         raise RQ2V2LiveDispatchBlocked("Not the approved discovery stage")
     ledger = UnifiedScientificLedger(
@@ -186,6 +224,7 @@ def run_one_claimed_unified_stage(
         expected_commit=expected_commit,
         approved_release_sha256=approved_release_sha256,
     )
+    # --- 3. Controlli PRE-CLAIM: release reale e anteprima dello stage; per C/K anche il pacchetto di prompt.
     preview = _prepare(
         ledger=ledger, stage_id=stage_id,
         approved_stage_id=approved_stage_id,
@@ -197,10 +236,12 @@ def run_one_claimed_unified_stage(
         _bound_probe(ledger=ledger, preview=preview)
         if preview["stage"] in ("C", "K") else None
     )
+    # --- 4. Claim dello stage: da qui in poi niente retry automatici.
     # Tutti i controlli PRE-CLAIM completati. Nessuna seconda
     # invocazione automatica: dopo un claim orfano serve audit manuale.
     ledger.claim_stage(stage_id=stage_id, model_id=preview["model_id"])
 
+    # --- 5a. Stage D: si crea il modello e si esegue il grafo RQ1 con la configurazione dello stage.
     if preview["stage"] == "D":
         try:
             model = crea_modello_rq2(
@@ -224,6 +265,7 @@ def run_one_claimed_unified_stage(
                 stage_id=stage_id,
                 logical_model=preview["logical_model"], run=result,
             )
+    # --- 5b. Stage C/K: un solo messaggio di sistema e uno utente, una sola chiamata, nessun tool.
     else:
         messages = package["messages"]
         if (
@@ -252,6 +294,7 @@ def run_one_claimed_unified_stage(
             call=call, diagnostic_run=d["artifact"]["diagnostic_run"],
         )
 
+    # --- 6. Registrazione dell'esito nel ledger; se lo stage non e' completo si bloccano gli stage figli.
     saved = ledger.record_stage(
         stage_id=stage_id,
         model_id=preview["model_id"],
@@ -266,6 +309,7 @@ def run_one_claimed_unified_stage(
     if audited["orphan_claims"]:
         raise RQ2V2LiveDispatchBlocked("Unresolved claims require manual audit")
 
+    # --- 7. Esito sintetico: nessun retry automatico, test OOD ancora bloccati, nessun tetto di spesa garantito.
     return {
         "version": VERSION,
         "stage_id": stage_id,
