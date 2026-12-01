@@ -23,7 +23,7 @@ Non modificare a mano: si rigenera con lo stesso comando.
 
 | Gruppo | Moduli | Bloccati da hash | Commenti completi | Da fare |
 |---|---:|---:|---:|---:|
-| A. Nucleo del codice finale | 105 | 25 | 75 | 5 |
+| A. Nucleo del codice finale | 105 | 25 | 76 | 4 |
 | B. Fuori dal nucleo, conservati perche' richiesti da test o preflight | 13 | 0 | 0 | 13 |
 
 ## A. Nucleo del codice finale (da mantenere e documentare)
@@ -90,7 +90,7 @@ Non modificare a mano: si rigenera con lo stesso comando.
 | `evaluation/experiment_runner.py` | 1145 | (nessuna docstring di modulo) | hash git RQ1 | bloccato |
 | `evaluation/ood_class_inventory.py` | 256 | Controlled label inventory for phase-2 OOD cases. Evaluation-only, NOT agent code. | SHA-256 congelato | bloccato |
 | `evaluation/ood_holdout_preflight.py` | 169 | Inventario OOD preliminare, GT-free, in sola lettura. | SHA-256 congelato | bloccato |
-| `evaluation/rq1_coverage_stratification.py` | 435 | RQ1 esplorativo: l'effetto delle otto regole, per copertura della classe del guasto. | - | da fare (EN 0, senza docstring 13) |
+| `evaluation/rq1_coverage_stratification.py` | 518 | RQ1 esplorativo: l'effetto delle otto regole, per copertura della classe del guasto. | - | completo |
 | `evaluation/rq1_normalization.py` | 503 | RQ1: risultati di EVALUATION20 normalizzati rispetto ad A0 (richiesta del relatore, 19 novembre). | - | completo |
 | `evaluation/v2_case_window_audit.py` | 218 | Audit in sola lettura delle finestre degli esperimenti V1. | SHA-256 congelato | bloccato |
 | `evaluation/v2_cohort_selector.py` | 452 | V2.5: proposta riproducibile di una NUOVA coorte GT-free, solo development. | - | completo |
