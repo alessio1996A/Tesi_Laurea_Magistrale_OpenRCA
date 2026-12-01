@@ -1,8 +1,8 @@
 # Dati sperimentali
 
 Risultati finali degli esperimenti. I percorsi sono quelli che il codice legge e scrive (relativi alla radice del
-progetto) e che citano le note tecniche. **Non vanno modificati né rinominati**: molti file sono a sola creazione e
-hanno uno SHA-256 registrato accanto o nelle note.
+progetto) e che citano i documenti in `docs/`. **Non vanno modificati né rinominati**: molti file sono a sola creazione e
+hanno uno SHA-256 registrato accanto o nei documenti.
 
 I dati grezzi di OpenRCA (metriche, log, trace) non sono qui: `data/raw/` e `data/processed/` sono ignorati da git e
 si riempiono scaricando il benchmark originale.

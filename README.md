@@ -121,7 +121,6 @@ src/
   tests/        Test offline (senza chiamate ai modelli), compresi quelli di EVALUATION20
 data/          Risultati sperimentali finali di RQ1 e RQ2 (descrizione in data/README.md)
 docs/           Sintesi del progetto (PDF), risultati RQ1, esito L2, mappa del codice, come funziona il codice
-tools/controllo_codice/   Controllo dei commenti e generatore della mappa del codice
 pytest.ini, requirements.txt
 ```
 
@@ -145,7 +144,7 @@ In Colab: `!python -m pytest`.
 - **Dataset.** I dati grezzi di OpenRCA (metriche, log, trace) non sono nel repository: si scaricano dal
   benchmark originale.
 - **Risultati.** Predizioni, punteggi ufficiali e report delle analisi finali (RQ1 e RQ2) sono in `data/`, con gli
-  stessi percorsi che usa il codice e che citano le note tecniche; elenco e provenienza in [data/README.md](data/README.md).
+  stessi percorsi che usa il codice e che citano i documenti in `docs/`; elenco e provenienza in [data/README.md](data/README.md).
   Le campagne di sviluppo (8 incidenti) e le prove preliminari di RQ2 non sono nel repository: restano nell'archivio
   dell'autore.
 - **Chiavi API.** Mai nel repository: variabili d'ambiente o Secrets di Colab.
@@ -153,8 +152,8 @@ In Colab: `!python -m pytest`.
   Appartengono alla cronologia originale del lavoro, conservata dall'autore in archivio: questo repository
   contiene lo stato finale del progetto. Gli identificativi dei protocolli e i percorsi dei moduli sono
   rimasti invariati proprio perché compaiono nei record e negli hash congelati.
-- **Moduli protetti da hash.** Alcuni file sorgente sono verificati da hash (elenco in
-  [tools/controllo_codice/LEGGIMI.md](tools/controllo_codice/LEGGIMI.md)): non vanno modificati nemmeno nei commenti.
+- **Moduli protetti da hash.** Alcuni file sorgente sono verificati da hash (25 file; elenco e SHA-256 in
+  [docs/COME_FUNZIONA_IL_CODICE.md](docs/COME_FUNZIONA_IL_CODICE.md#5-i-file-bloccati-da-hash)): non vanno modificati nemmeno nei commenti.
 - **Codice rimosso.** Dallo stato finale sono stati tolti 44 moduli che nessun risultato richiede (campagne RQ1
   storiche, audit in sola lettura, script manuali, prototipi RQ2 precedenti a V5) e i 36 file di test che li
   riguardavano. Restano nella cronologia git, ultimo commit che li contiene: `386ba18`.
@@ -167,3 +166,7 @@ In Colab: `!python -m pytest`.
 - [RQ1: risultati normalizzati rispetto ad A0](docs/RQ1_risultati.md)
 - [RQ2: esito della verifica operativa](docs/RQ2_esito_L2.md)
 - [Mappa del codice](docs/MAPPA_CODICE.md)
+
+## 9. Licenza
+
+Codice e documenti sono rilasciati con licenza MIT: vedi [LICENSE](LICENSE).

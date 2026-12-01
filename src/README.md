@@ -1,7 +1,7 @@
 # Guida al codice (`src/`)
 
 Come orientarsi tra i moduli. Per l'elenco completo, con lo scopo di ogni file, la protezione da hash e lo
-stato dei commenti: [../docs/MAPPA_CODICE.md](../docs/MAPPA_CODICE.md). Il flusso di RQ1 e RQ2, passo per passo: [../docs/COME_FUNZIONA_IL_CODICE.md](../docs/COME_FUNZIONA_IL_CODICE.md).
+protezione da hash: [../docs/MAPPA_CODICE.md](../docs/MAPPA_CODICE.md). Il flusso di RQ1 e RQ2, passo per passo: [../docs/COME_FUNZIONA_IL_CODICE.md](../docs/COME_FUNZIONA_IL_CODICE.md).
 
 I percorsi dei moduli compaiono nei record sperimentali e negli hash congelati: per questo non sono stati
 rinominati né spostati, anche dove il nome è storico (`v2_*`, `rq2_v3_*`).
@@ -63,9 +63,8 @@ Comandi in [../README.md](../README.md), sezione 6.
 ## Regole da rispettare quando si modifica il codice
 
 - **25 file sono protetti da un hash** e non vanno toccati nemmeno nei commenti (tra questi `agent/tools.py`,
-  `agent/prompts.py`, `evaluation/experiment_runner.py`, i moduli `rq2_k_*`). L'elenco e il controllo sono in
-  [../tools/controllo_codice/LEGGIMI.md](../tools/controllo_codice/LEGGIMI.md).
+  `agent/prompts.py`, `evaluation/experiment_runner.py`, i moduli `rq2_k_*`). L'elenco e gli SHA-256 sono in
+  [../docs/COME_FUNZIONA_IL_CODICE.md](../docs/COME_FUNZIONA_IL_CODICE.md#5-i-file-bloccati-da-hash).
 - Le classi Pydantic e le funzioni `@tool` non hanno docstring di proposito: la docstring verrebbe inviata
   al modello come descrizione dello schema o del tool.
-- Dopo una modifica ai soli commenti:
-  `python tools/controllo_codice/controlla_solo_commenti.py --base HEAD`.
+- Dopo qualsiasi modifica: `python -m pytest` (i test controllano anche gli hash git dei file RQ1 bloccati).

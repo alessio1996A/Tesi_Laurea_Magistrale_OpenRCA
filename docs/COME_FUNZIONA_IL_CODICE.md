@@ -3,7 +3,7 @@
 Questa guida spiega, in parole semplici, **che cosa fa il codice di `src/` e in che ordine**, per le due domande di ricerca
 della tesi. Non sostituisce i commenti nei moduli né la tesi: serve a orientarsi, per esempio prima di una discussione.
 
-- Per l'elenco completo dei moduli (scopo, protezione da hash, stato dei commenti): [MAPPA_CODICE.md](MAPPA_CODICE.md).
+- Per l'elenco completo dei moduli (scopo e protezione da hash): [MAPPA_CODICE.md](MAPPA_CODICE.md).
 - Per i numeri dei risultati: [RQ1_risultati.md](RQ1_risultati.md), [RQ2_esito_L2.md](RQ2_esito_L2.md) e la
   [sintesi del progetto](Sintesi_progetto_OpenRCA.pdf).
 - I termini tecnici (ground truth, claim, L1, ...) sono nel [glossario](#2-parole-da-conoscere).
@@ -405,11 +405,29 @@ Venticinque file sorgente non si possono modificare, **nemmeno nei commenti**, p
 registrano l'hash: cambiare un carattere farebbe fallire i controlli.
 
 - **Hash git RQ1** (controllati da `rq2_protocol_identity_preflight.py`): `agent/graph_engine.py`, `model_factory.py`, `prompts.py`, `tool_factory.py`, `tools.py`; `evaluation/experiment_config.py`, `experiment_runner.py`, `evaluation20_campaign.py`, `evaluation20_preregister.py`; `harness/evidence_builder.py`, `harness/signal_catalog.py`, `harness/rules/rule_container_cpu.py`; `output/v2_task_contract.py`.
-- **SHA-256 congelati** (in `tools/controllo_codice/controlla_solo_commenti.py`): `evaluation/rq2_k_catalog.py`, `rq2_k_l1_preflight.py`, `rq2_k_l1_protocol.py`, `rq2_k_l2_execute.py`, `rq2_k_l2_scoring.py`, `rq2_k_records.py`, `rq2_k_rule_evaluation.py`, `rq2_k_rule_executor.py`, `rq2_rule_group_scorer.py`, `ood_class_inventory.py`, `ood_holdout_preflight.py`, `v2_case_window_audit.py`, e `agent/tools.py` (che sta in entrambi gli elenchi).
+- **SHA-256 congelati** (valori nella tabella qui sotto): `evaluation/rq2_k_catalog.py`, `rq2_k_l1_preflight.py`, `rq2_k_l1_protocol.py`, `rq2_k_l2_execute.py`, `rq2_k_l2_scoring.py`, `rq2_k_records.py`, `rq2_k_rule_evaluation.py`, `rq2_k_rule_executor.py`, `rq2_rule_group_scorer.py`, `ood_class_inventory.py`, `ood_holdout_preflight.py`, `v2_case_window_audit.py`, e `agent/tools.py` (che sta in entrambi gli elenchi).
 
 Per questo alcuni di questi file hanno commenti in inglese o senza docstring: sono rimasti com'erano.
-Il controllo `python tools/controllo_codice/controlla_solo_commenti.py --base <riferimento>` dimostra che, rispetto a un
-riferimento git, sono cambiati solo commenti e docstring, e che nessun file bloccato è stato toccato.
+
+Gli hash git dei file RQ1 sono scritti in `evaluation/rq2_protocol_identity_preflight.py` e li controllano i test.
+Gli SHA-256 dei 13 file dell'elenco "SHA-256 congelati" sono questi; si verificano da `src/` con
+`sha256sum <file>` (su Windows: `Get-FileHash <file> -Algorithm SHA256`):
+
+| File (relativo a `src/`) | SHA-256 |
+| --- | --- |
+| `agent/tools.py` | `ec677c2f26d36109df3a6c614f5903333ddaa1b9e13e8c2cce844e5de464fab0` |
+| `evaluation/ood_class_inventory.py` | `548b9fdcdb87f00a9c5bf917c17e0abbde08b97b5732c26d632903f761a55d81` |
+| `evaluation/ood_holdout_preflight.py` | `10d4f328e530753c1b6b2805bf3ed6302e7291b1be148620c2cbdd848bd515d7` |
+| `evaluation/rq2_k_catalog.py` | `c11d8b96f7210f6249ab9e8760d653e7442f14c2250263e48e3b08f2bc38e11f` |
+| `evaluation/rq2_k_l1_preflight.py` | `673ab046419f8866665c83b383c22f41a072efdbb1d89a7a92b6ea3d07953e46` |
+| `evaluation/rq2_k_l1_protocol.py` | `8de0ab363bad887512e6cd2811045210f709b569ad8e714092114306f7991065` |
+| `evaluation/rq2_k_l2_execute.py` | `1b79ed35068b12b906371e7950badd3926be6e7ad03f86859303fa04c7d371e4` |
+| `evaluation/rq2_k_l2_scoring.py` | `6287f51abf0dbbec1d19d2eb3f7094063a542fdfc5f717a6eea40c19d7eec388` |
+| `evaluation/rq2_k_records.py` | `3a0a1641dfd6cef7660ab75794b0518462f8391e969e4326f024ed3eb3451982` |
+| `evaluation/rq2_k_rule_evaluation.py` | `43b1dd98379ff49a50ccabada609b2e05ae4193a57bad03f4a5828fd2acda5de` |
+| `evaluation/rq2_k_rule_executor.py` | `ed105d707dabb91f700409565fb55f075fa474fb0b712129a3d5798c1c3df1d8` |
+| `evaluation/rq2_rule_group_scorer.py` | `c66c921d6b7e9d7274a2cedd2f7092976818b44cd3b08755c344b044648a6020` |
+| `evaluation/v2_case_window_audit.py` | `ebddc1312543e5b8eb8847c1c4267549681b895dbad93e82b4685abc501b68f0` |
 
 ---
 
@@ -418,9 +436,7 @@ riferimento git, sono cambiati solo commenti e docstring, e che nessun file bloc
 Dalla radice del progetto, con le dipendenze di `requirements.txt` installate (nessuna chiave API: i test sono offline):
 
 ```bash
-python -m pytest                                                        # tutti i test
-python tools/controllo_codice/controlla_solo_commenti.py --base HEAD    # solo commenti cambiati, file bloccati intatti
-python tools/controllo_codice/genera_mappa_codice.py                    # rigenera docs/MAPPA_CODICE.md
+python -m pytest        # tutti i test offline
 ```
 
 Le chiavi dei modelli non sono mai nel repository: si leggono solo dalle variabili d'ambiente (o dai Secrets di Colab).

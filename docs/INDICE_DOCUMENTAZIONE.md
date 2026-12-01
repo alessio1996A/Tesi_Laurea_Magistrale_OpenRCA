@@ -15,7 +15,7 @@ pipeline D→C→K, verifica L1/L2, ablazione D→K, che cosa si può e non si p
 | [Come funziona il codice](COME_FUNZIONA_IL_CODICE.md) | Il flusso di RQ1 e di RQ2 passo per passo, con diagrammi: configurazione, preregistrazione, campagna, harness, agente, verifica L1/L2, ablazione D→K, file bloccati da hash |
 | [RQ1: risultati normalizzati rispetto ad A0](RQ1_risultati.md) | I 300 tentativi di EVALUATION20: punteggio, token e tempo, medie di cella, multipli rispetto ad A0, intervalli di confidenza, limiti |
 | [RQ2: esito della verifica operativa L2](RQ2_esito_L2.md) | Verdetto `NON_VERIFICATA` sull'unica regola ammessa; che cosa si può e non si può affermare |
-| [Mappa del codice](MAPPA_CODICE.md) | Ogni modulo di `src/`: scopo, protezione da hash, stato dei commenti (generata da `tools/controllo_codice/genera_mappa_codice.py`) |
+| [Mappa del codice](MAPPA_CODICE.md) | Ogni modulo di `src/`: scopo e protezione da hash |
 
 Altri punti di partenza: [README principale](../README.md) (obiettivi, varianti, risultati finali, come eseguire i
 test) e [guida ai moduli](../src/README.md) (come orientarsi tra le cartelle di `src/`).
