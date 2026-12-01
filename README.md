@@ -129,7 +129,7 @@ Guida ai moduli: [src/README.md](src/README.md). Indice dei documenti: [docs/IND
 ## 6. Eseguire i test
 
 I test sono offline: non chiamano alcun modello e non richiedono chiavi API. Dalla radice del progetto,
-con le dipendenze di `requirements.txt` installate.
+con le dipendenze di `requirements.txt` installate (`pip install -r requirements.txt`, che include `pytest`).
 
 La configurazione sta in `pytest.ini` (percorsi dei moduli compresi): non serve impostare variabili d'ambiente.
 
