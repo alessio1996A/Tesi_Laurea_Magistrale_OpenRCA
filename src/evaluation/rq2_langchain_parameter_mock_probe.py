@@ -8,6 +8,28 @@ then inspects the SDK request configuration BEFORE dispatch.
 
 This does NOT certify HTTP retry/timeout behavior or unlock any RQ2 calls.
 """
+# GUIDA ALLA LETTURA (in italiano). La docstring qui sopra e' il testo mostrato da `--help` e resta in inglese.
+#
+# Che cosa fa
+#   Costruisce in locale gli oggetti LangChain per Google e per Anthropic con chiavi SINTETICHE, dentro un blocco che
+#   vieta qualunque socket, e ispeziona le impostazioni di retry e di timeout PRIMA che parta una richiesta.
+#   Controlla che i valori scelti vengano inoltrati davvero all'SDK:
+#     - Google: 1 tentativo (`max_retries=1`) e timeout di 300 secondi, che nell'SDK diventano 300000 millisecondi;
+#     - Anthropic: nessun retry (`max_retries=0`) e timeout di 300 secondi.
+#
+# Che cosa NON fa
+#   Non usa dati, ground truth, chiavi vere, risposte dei modelli o connessioni. NON certifica il comportamento HTTP
+#   di retry e timeout e non sblocca nessuna chiamata di RQ2 (a quello servono `rq2_langchain_fake_http_invoke` e le
+#   prove successive).
+#
+# Contenuto
+#   - costanti: timeout di prova, tentativi attesi e chiavi sintetiche (riusate dalle altre prove);
+#   - `RQ2BridgeMockBlocked`: errore "istantanea cambiata, accesso alla rete o configurazione inoltrata diversa";
+#   - `validate_trace`: controlla l'esito dell'ispezione dei sorgenti e che i blocchi di produzione siano chiusi;
+#   - `network_forbidden`: contesto che blocca tutti i socket (anche localhost);
+#   - `probe_google_langchain_parameters`, `probe_anthropic_langchain_parameters`: le due prove;
+#   - `_sdk_timeout_seconds`: legge un timeout che puo' essere un numero o una struttura;
+#   - `run_mock_parameter_probe`: la prova completa; `main`: riga di comando.
 from __future__ import annotations
 
 import argparse
@@ -21,20 +43,32 @@ from evaluation.rq2_langchain_bridge_source_trace import (
     trace_exact_bridge_sources,
 )
 
+# Versione della prova: compare nel risultato.
 VERSION = "rq2_langchain_parameter_mock_probe_v0"
+# Timeout di prova, in secondi, passato ai modelli costruiti in locale.
 TEST_TIMEOUT_SECONDS = 300.0
+# Valore passato come `max_retries` al modello Google e atteso come `attempts` nelle opzioni di retry dell'SDK.
 GOOGLE_ATTEMPTS = 1
+# Valore passato come `max_retries` al modello Anthropic e atteso nel client dell'SDK.
 ANTHROPIC_RETRIES = 0
+# Chiavi finte: servono solo a costruire gli oggetti e non sono mai valide.
 SYNTHETIC_GOOGLE_KEY = "synthetic-google-never-authorized"
 SYNTHETIC_ANTHROPIC_KEY = "sk-ant-synthetic-never-authorized"
 
 
 class RQ2BridgeMockBlocked(RuntimeError):
-    """Snapshot drift, network attempt or unexpected forwarded configuration."""
+    """Errore: istantanea cambiata, tentativo di accesso alla rete o configurazione inoltrata diversa dall'attesa."""
 
 
 def validate_trace(trace: dict) -> None:
-    """Require exact pinned source and closed release before any SDK imports."""
+    """Richiede l'esito dell'ispezione dei sorgenti fissati e la release ancora chiusa.
+
+    Il controllo avviene prima di importare qualunque SDK.
+
+    Argomento: `trace`, il dizionario restituito da `trace_exact_bridge_sources`.
+    Solleva `RQ2BridgeMockBlocked` se lo stato non e' quello atteso, se un prerequisito e' cambiato, se un blocco di
+    produzione risulta aperto o se l'ispezione dichiara richieste ai provider.
+    """
     if not isinstance(trace, dict) or trace.get("status") != (
         "EXACT_SOURCE_BRIDGE_INSPECTED_FOR_REVIEW_NOT_SDK_HTTP_CERTIFIED"
     ):
@@ -57,8 +91,9 @@ def validate_trace(trace: dict) -> None:
 
 @contextlib.contextmanager
 def network_forbidden():
-    """Socket-level deny-all, including localhost; only synthetic objects allowed."""
+    """Contesto che blocca tutti i socket (anche verso localhost): sono ammessi solo oggetti sintetici."""
     def forbid(*_args, **_kwargs):
+        """Sostituisce le funzioni di connessione: qualunque tentativo solleva `RQ2BridgeMockBlocked`."""
         raise RQ2BridgeMockBlocked("Network access forbidden during offline probe")
     with patch.object(socket.socket, "connect", forbid), patch.object(
         socket.socket, "connect_ex", forbid
@@ -67,7 +102,11 @@ def network_forbidden():
 
 
 def probe_google_langchain_parameters() -> dict:
-    """Build one fake-key client and inspect the generated SDK request config."""
+    """Costruisce un client Google con chiave finta e ispeziona la configurazione di richiesta generata per l'SDK.
+
+    Controlla che i tentativi (`attempts`) e il timeout in millisecondi arrivino alle opzioni HTTP dell'SDK, senza
+    invocare `generate_content`. Il client viene sempre chiuso. Restituisce i valori letti.
+    """
     from langchain_google_genai import ChatGoogleGenerativeAI
     from langchain_core.messages import HumanMessage
 
@@ -108,7 +147,10 @@ def probe_google_langchain_parameters() -> dict:
 
 
 def _sdk_timeout_seconds(value: object) -> float | None:
-    """Anthropic/httpx2 timeout may be a float or a timeout structure."""
+    """Timeout in secondi: per Anthropic/httpx2 puo' essere un numero oppure una struttura con il campo `read`.
+
+    Restituisce il valore come numero decimale, oppure None se il formato non e' riconosciuto.
+    """
     if type(value) in (int, float):
         return float(value)
     read = getattr(value, "read", None)
@@ -116,7 +158,11 @@ def _sdk_timeout_seconds(value: object) -> float | None:
 
 
 def probe_anthropic_langchain_parameters() -> dict:
-    """Inspect LangChain client kwargs and SDK object without calling messages."""
+    """Ispeziona i parametri del client LangChain per Anthropic e l'oggetto SDK, senza chiamare `messages.create`.
+
+    Controlla che retry e timeout arrivino sia ai parametri del client sia all'oggetto SDK locale, che viene sempre
+    chiuso. Restituisce i valori letti.
+    """
     from langchain_anthropic import ChatAnthropic
 
     model = ChatAnthropic(
@@ -127,12 +173,12 @@ def probe_anthropic_langchain_parameters() -> dict:
         max_tokens=4096,
     )
     params = model._client_params
-    # Never include client_params in output: that object contains the fake key.
+    # Non si mette mai `client_params` nell'output: quell'oggetto contiene la chiave finta.
     if params.get("max_retries") != ANTHROPIC_RETRIES:
         raise RQ2BridgeMockBlocked("Anthropic max_retries not forwarded")
     if params.get("timeout") != TEST_TIMEOUT_SECONDS:
         raise RQ2BridgeMockBlocked("Anthropic timeout not forwarded")
-    sdk_client = model._client  # local construction ONLY
+    sdk_client = model._client  # costruzione solo locale
     try:
         sdk_retries = getattr(sdk_client, "max_retries", None)
         sdk_timeout = _sdk_timeout_seconds(getattr(sdk_client, "timeout", None))
@@ -153,9 +199,14 @@ def probe_anthropic_langchain_parameters() -> dict:
 
 
 def run_mock_parameter_probe(*, repo_dir: Path) -> dict:
+    """Esegue la prova completa per Google e Anthropic e restituisce il risultato (nessuna chiamata di rete).
+
+    Passi: (1) ispeziona i sorgenti esatti e ne convalida l'esito; (2) esegue le due prove dentro il blocco dei
+    socket. Argomento (per nome): `repo_dir`, cartella del repository.
+    """
     trace = trace_exact_bridge_sources(repo_dir=Path(repo_dir))
     validate_trace(trace)
-    # The deny-all is installed BEFORE importing the provider LangChain wrappers.
+    # Il blocco dei socket e' attivo PRIMA di importare i wrapper LangChain dei provider.
     with network_forbidden():
         google = probe_google_langchain_parameters()
         anthropic = probe_anthropic_langchain_parameters()
@@ -184,6 +235,7 @@ def run_mock_parameter_probe(*, repo_dir: Path) -> dict:
 
 
 def main() -> None:
+    """Riga di comando: esegue la prova e stampa il risultato in JSON (chiavi ordinate)."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo-dir", required=True, type=Path)
     args = parser.parse_args()
