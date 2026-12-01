@@ -11,7 +11,7 @@ Fonte: grafo degli import (`ast`), 118 moduli non di test sotto `src/`. Colonne:
 importano, presenza di un blocco `__main__`, numero di file di test che citano il nome del modulo. I moduli con importato-da 0 e senza
 `__main__` non sono per questo inutili (le otto regole vengono caricate con `import_module`).
 
-### A.1 Nucleo del codice finale (gruppo A, 104 moduli)
+### A.1 Nucleo del codice finale (gruppo A, 105 moduli)
 
 **Agente (grafi, prompt, tool)** (8 moduli, 2.617 righe)
 
@@ -163,7 +163,7 @@ importano, presenza di un blocco `__main__`, numero di file di test che citano i
 | `evaluation/rq2_stage_binding.py` | 325 | 16 |  | 4 |
 | `evaluation/rq2_toolfree_fake_transport.py` | 282 | 1 |  | 2 |
 
-**RQ2 D→K (ablazione) e scoring offline di A** (4 moduli, 1.827 righe)
+**RQ2 D→K (ablazione) e scoring offline di A** (5 moduli, 2.026 righe)
 
 | Modulo | Righe | Importato da | `__main__` | File di test |
 |---|---:|---:|:-:|---:|
@@ -171,17 +171,17 @@ importano, presenza di un blocco `__main__`, numero di file di test che citano i
 | `evaluation/rq2_dk_ablation.py` | 439 | 2 |  | 3 |
 | `evaluation/rq2_dk_l1_l2.py` | 678 | 0 | sì | 1 |
 | `evaluation/rq2_dk_run_cli.py` | 212 | 0 | sì | 1 |
+| `evaluation/rq2_fault_type_eval_policy.py` | 199 | 1 |  | 4 |
 
-### A.2 Fuori dal nucleo, conservati (gruppo B, 14 moduli)
+### A.2 Fuori dal nucleo, conservati (gruppo B, 13 moduli)
 
 Nessun punto d'ingresso dei risultati finali li raggiunge, ma restano perche' un test dei moduli del nucleo li importa, un altro
 modulo rimasto li importa, oppure il preflight di release (`SOURCE_PATHS`) ne calcola l'hash.
 
-**Politica di valutazione per tipo di guasto e preflight D** (2 moduli, 422 righe)
+**Preflight D con sorgenti vincolate** (1 moduli, 223 righe)
 
 | Modulo | Righe | Importato da | `__main__` | File di test |
 |---|---:|---:|:-:|---:|
-| `evaluation/rq2_fault_type_eval_policy.py` | 199 | 1 |  | 4 |
 | `evaluation/rq2_source_bound_d_preflight.py` | 223 | 1 | sì | 1 |
 
 **Dispatcher V2 e sonde LangChain** (6 moduli, 1.490 righe)
@@ -199,9 +199,9 @@ modulo rimasto li importa, oppure il preflight di release (`SOURCE_PATHS`) ne ca
 
 | Modulo | Righe | Importato da | `__main__` | File di test |
 |---|---:|---:|:-:|---:|
-| `evaluation/rq2_v2_artifact_store.py` | 353 | 1 |  | 3 |
+| `evaluation/rq2_v2_artifact_store.py` | 353 | 1 |  | 2 |
 | `evaluation/rq2_v2_isolation_policy.py` | 100 | 1 |  | 1 |
-| `evaluation/rq2_v2_unified_synthetic_journal.py` | 498 | 0 |  | 4 |
+| `evaluation/rq2_v2_unified_synthetic_journal.py` | 498 | 0 |  | 3 |
 
 **Rubrica K e ledger del pilot Sonnet C** (3 moduli, 1.143 righe)
 

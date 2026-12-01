@@ -56,15 +56,16 @@ codice resta nella cronologia git: per esempio `git show 386ba18:src/evaluation/
 
 ## Test
 
-`src/tests/` contiene i test offline dei moduli; `../tests/` quelli di EVALUATION20. Nessun test chiama un
-modello. Comandi in [../README.md](../README.md), sezione 6.
+`src/tests/` contiene i test offline dei moduli, compresi quelli di EVALUATION20, e tre script di supporto ai test
+(`rq2_v2_sync_*_probe.py`, `rq2_v2_unified_release_dossier_offline.py`). Nessun test chiama un modello.
+Comandi in [../README.md](../README.md), sezione 6.
 
 ## Regole da rispettare quando si modifica il codice
 
 - **25 file sono protetti da un hash** e non vanno toccati nemmeno nei commenti (tra questi `agent/tools.py`,
   `agent/prompts.py`, `evaluation/experiment_runner.py`, i moduli `rq2_k_*`). L'elenco e il controllo sono in
-  [../tools/refactoring/LEGGIMI.md](../tools/refactoring/LEGGIMI.md).
+  [../tools/controllo_codice/LEGGIMI.md](../tools/controllo_codice/LEGGIMI.md).
 - Le classi Pydantic e le funzioni `@tool` non hanno docstring di proposito: la docstring verrebbe inviata
   al modello come descrizione dello schema o del tool.
 - Dopo una modifica ai soli commenti:
-  `python tools/refactoring/controlla_solo_commenti.py --base HEAD`.
+  `python tools/controllo_codice/controlla_solo_commenti.py --base HEAD`.

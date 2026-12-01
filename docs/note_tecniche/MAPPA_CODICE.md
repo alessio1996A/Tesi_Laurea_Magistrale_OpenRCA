@@ -1,6 +1,6 @@
 # Mappa del codice
 
-Generata da `tools/refactoring/genera_mappa_codice.py` a partire da `tools/refactoring/elenco_moduli.md`.
+Generata da `tools/controllo_codice/genera_mappa_codice.py` a partire da `tools/controllo_codice/elenco_moduli.md`.
 Non modificare a mano: si rigenera con lo stesso comando.
 
 ## Come leggere questa mappa
@@ -10,21 +10,21 @@ Non modificare a mano: si rigenera con lo stesso comando.
   un altro modulo rimasto o il preflight di release (che ne calcola l'hash) richiedono: per questo restano.
   Il codice delle campagne storiche, degli audit e delle prove preliminari e' stato rimosso dallo stato finale e si recupera
   dalla cronologia git (commit 386ba18). I percorsi dei moduli rimasti non sono stati spostati ne' rinominati: compaiono nei record e negli hash.
-- **Protezione**: alcuni file sono verificati da un hash (SHA-256 congelati in `tools/refactoring/controlla_solo_commenti.py`; hash git dei sorgenti RQ1 in
+- **Protezione**: alcuni file sono verificati da un hash (SHA-256 congelati in `tools/controllo_codice/controlla_solo_commenti.py`; hash git dei sorgenti RQ1 in
   `evaluation/rq2_protocol_identity_preflight.py`). Cambiare anche un solo carattere, commenti compresi, fa fallire quei controlli:
   restano com'erano, anche se i loro commenti sono in inglese o in italiano misto.
 - **Commenti**: "completo" = commenti e docstring in italiano e nessuna funzione senza docstring; "da fare" = c'e' ancora
   almeno un blocco probabilmente inglese o una funzione senza docstring (la lingua e' stimata con un'euristica).
   Le classi Pydantic e le funzioni `@tool` non hanno docstring di proposito: la docstring verrebbe inviata al modello.
-- Verifica del refactoring: `python tools/refactoring/controlla_solo_commenti.py --base <riferimento git>` dimostra che, rispetto
+- Verifica del refactoring: `python tools/controllo_codice/controlla_solo_commenti.py --base <riferimento git>` dimostra che, rispetto
   al riferimento, sono cambiati solo commenti e docstring (albero sintattico identico) e che nessun file protetto e' stato toccato.
 
 ## Riepilogo
 
 | Gruppo | Moduli | Bloccati da hash | Commenti completi | Da fare |
 |---|---:|---:|---:|---:|
-| A. Nucleo del codice finale | 104 | 25 | 74 | 5 |
-| B. Fuori dal nucleo, conservati perche' richiesti da test o preflight | 14 | 0 | 0 | 14 |
+| A. Nucleo del codice finale | 105 | 25 | 74 | 6 |
+| B. Fuori dal nucleo, conservati perche' richiesti da test o preflight | 13 | 0 | 0 | 13 |
 
 ## A. Nucleo del codice finale (da mantenere e documentare)
 
@@ -186,14 +186,14 @@ Non modificare a mano: si rigenera con lo stesso comando.
 | `evaluation/rq2_dk_ablation.py` | 439 | RQ2 - ablazione D->K: lo stadio K SENZA il passo C (nessun file congelato modificato). | - | da fare (EN 0, senza docstring 2) |
 | `evaluation/rq2_dk_l1_l2.py` | 678 | RQ2 - ablazione D->K: L1 e L2 applicati alle candidate di K senza causa (esplorativo, post hoc). | - | da fare (EN 0, senza docstring 14) |
 | `evaluation/rq2_dk_run_cli.py` | 212 | RQ2 - ablazione D->K: riga di comando per PowerShell e Colab (check, run, summary, compare). | - | completo |
+| `evaluation/rq2_fault_type_eval_policy.py` | 199 | RQ2-A frozen-CANDIDATE class normalization and offline-only scoring. | - | da fare (EN 5, senza docstring 3) |
 
 ## B. Fuori dal nucleo, conservati perche' richiesti da test o preflight
 
-**Politica di valutazione per tipo di guasto e preflight D**
+**Preflight D con sorgenti vincolate**
 
 | Modulo | Righe | Scopo (prima riga della docstring) | Protezione | Commenti |
 |---|---:|---|---|---|
-| `evaluation/rq2_fault_type_eval_policy.py` | 199 | RQ2-A frozen-CANDIDATE class normalization and offline-only scoring. | - | da fare (EN 5, senza docstring 3) |
 | `evaluation/rq2_source_bound_d_preflight.py` | 223 | Read-only, GT-free RQ2 discovery D preflight on the ORIGINAL manifest. | - | da fare (EN 4, senza docstring 2) |
 
 **Dispatcher V2 e sonde LangChain**

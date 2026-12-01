@@ -29,9 +29,9 @@ Si lavora su un ramo a parte e si confronta sempre con un commit di partenza not
 
 ## Controlli (dalla radice del progetto)
 
-    python tools/refactoring/controlla_solo_commenti.py --base HEAD      # modifiche non ancora committate
-    python tools/refactoring/controlla_solo_commenti.py --base HEAD --consenti-cancellazioni   # come sopra, ammettendo cancellazioni di file non protetti
-    python tools/refactoring/controlla_solo_commenti.py --base main                  # tutto il ramo di lavoro rispetto a main
+    python tools/controllo_codice/controlla_solo_commenti.py --base HEAD      # modifiche non ancora committate
+    python tools/controllo_codice/controlla_solo_commenti.py --base HEAD --consenti-cancellazioni   # come sopra, ammettendo cancellazioni di file non protetti
+    python tools/controllo_codice/controlla_solo_commenti.py --base main                  # tutto il ramo di lavoro rispetto a main
 
 Se si usa un ramo come riferimento, deve essere aggiornato (`git fetch origin`, meglio `origin/<ramo>`): un riferimento indietro mostrerebbe "modifiche" non dovute al refactoring.
 
@@ -41,10 +41,9 @@ e di nessuna funzione `@tool` e' cambiata.
 
 Poi i test completi (devono dare lo stesso esito di prima della modifica):
 
-    $env:PYTHONPATH = "src;src/tests"; python -m pytest src/tests -q -p no:cacheprovider      # PowerShell
-    PYTHONPATH=src:src/tests python -m pytest src/tests -q -p no:cacheprovider                 # Colab/Linux
+    python -m pytest        # la configurazione e' in pytest.ini (PowerShell, Linux e Colab con `!`)
 
 ## Mappa del codice
 
-`docs/note_tecniche/MAPPA_CODICE.md` si rigenera con `python tools/refactoring/genera_mappa_codice.py` (legge `tools/refactoring/elenco_moduli.md`): per ogni modulo mostra gruppo, scopo,
+`docs/note_tecniche/MAPPA_CODICE.md` si rigenera con `python tools/controllo_codice/genera_mappa_codice.py` (legge `tools/controllo_codice/elenco_moduli.md`): per ogni modulo mostra gruppo, scopo,
 protezione da hash e stato dei commenti (misurato).

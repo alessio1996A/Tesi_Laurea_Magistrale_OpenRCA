@@ -3,7 +3,7 @@
 
 Che cosa fa
 -----------
-Legge l'elenco dei moduli per gruppo (`tools/refactoring/elenco_moduli.md`),
+Legge l'elenco dei moduli per gruppo (`tools/controllo_codice/elenco_moduli.md`),
 che assegna ogni modulo di `src/` a un gruppo (A nucleo; B fuori dal nucleo ma conservato perche' richiesto da test o preflight),
 e per ogni modulo riporta: righe, scopo (prima riga della docstring del modulo), protezione da hash e stato dei commenti.
 
@@ -15,8 +15,8 @@ La lingua e' stimata con due piccoli elenchi di parole (euristica): puo' sbaglia
 vengono contati a parte come "incerti" e non fanno scattare "da fare".
 
 Uso (dalla radice del progetto)
-    python tools/refactoring/genera_mappa_codice.py            # riscrive docs/note_tecniche/MAPPA_CODICE.md
-    python tools/refactoring/genera_mappa_codice.py --stdout   # stampa soltanto
+    python tools/controllo_codice/genera_mappa_codice.py            # riscrive docs/note_tecniche/MAPPA_CODICE.md
+    python tools/controllo_codice/genera_mappa_codice.py --stdout   # stampa soltanto
 Sola lettura sul codice: scrive un solo file, la mappa.
 """
 from __future__ import annotations
@@ -33,7 +33,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from controlla_solo_commenti import FROZEN_BLOB_SHA1, FROZEN_SHA256  # noqa: E402  (stesso elenco del controllore)
 
-DOC_CONSOLIDAMENTO = "tools/refactoring/elenco_moduli.md"
+DOC_CONSOLIDAMENTO = "tools/controllo_codice/elenco_moduli.md"
 USCITA = "docs/note_tecniche/MAPPA_CODICE.md"
 
 # Parole molto frequenti in inglese e in italiano, per stimare la lingua di un commento.
@@ -182,7 +182,7 @@ def costruisci(radice: Path) -> str:
     righe += [
         "# Mappa del codice",
         "",
-        "Generata da `tools/refactoring/genera_mappa_codice.py` a partire da `tools/refactoring/elenco_moduli.md`.",
+        "Generata da `tools/controllo_codice/genera_mappa_codice.py` a partire da `tools/controllo_codice/elenco_moduli.md`.",
         "Non modificare a mano: si rigenera con lo stesso comando.",
         "",
         "## Come leggere questa mappa",
@@ -192,13 +192,13 @@ def costruisci(radice: Path) -> str:
         "  un altro modulo rimasto o il preflight di release (che ne calcola l'hash) richiedono: per questo restano.",
         "  Il codice delle campagne storiche, degli audit e delle prove preliminari e' stato rimosso dallo stato finale e si recupera",
         "  dalla cronologia git (commit 386ba18). I percorsi dei moduli rimasti non sono stati spostati ne' rinominati: compaiono nei record e negli hash.",
-        "- **Protezione**: alcuni file sono verificati da un hash (SHA-256 congelati in `tools/refactoring/controlla_solo_commenti.py`; hash git dei sorgenti RQ1 in",
+        "- **Protezione**: alcuni file sono verificati da un hash (SHA-256 congelati in `tools/controllo_codice/controlla_solo_commenti.py`; hash git dei sorgenti RQ1 in",
         "  `evaluation/rq2_protocol_identity_preflight.py`). Cambiare anche un solo carattere, commenti compresi, fa fallire quei controlli:",
         "  restano com'erano, anche se i loro commenti sono in inglese o in italiano misto.",
         "- **Commenti**: \"completo\" = commenti e docstring in italiano e nessuna funzione senza docstring; \"da fare\" = c'e' ancora",
         "  almeno un blocco probabilmente inglese o una funzione senza docstring (la lingua e' stimata con un'euristica).",
         "  Le classi Pydantic e le funzioni `@tool` non hanno docstring di proposito: la docstring verrebbe inviata al modello.",
-        "- Verifica del refactoring: `python tools/refactoring/controlla_solo_commenti.py --base <riferimento git>` dimostra che, rispetto",
+        "- Verifica del refactoring: `python tools/controllo_codice/controlla_solo_commenti.py --base <riferimento git>` dimostra che, rispetto",
         "  al riferimento, sono cambiati solo commenti e docstring (albero sintattico identico) e che nessun file protetto e' stato toccato.",
         "",
         "## Riepilogo",

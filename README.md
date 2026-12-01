@@ -81,7 +81,7 @@ incidenti, 10.000 estrazioni, seme 20261119, non corretto per confronti multipli
 - Sui **token** l'harness fa risparmiare con Sonnet e Haiku e costa di più con Gemini (A1 e A1_8R).
 - I multipli rispetto ad A0 sono ingranditi dal fatto che A0 ha punteggi bassi: accanto al multiplo va
   letta la differenza assoluta e il suo intervallo, riportati in
-  [docs/note_tecniche/RQ1_NORMALIZZAZIONE_RISULTATI_2026-11-19.md](docs/note_tecniche/RQ1_NORMALIZZAZIONE_RISULTATI_2026-11-19.md).
+  [docs/note_tecniche/RQ1_risultati.md](docs/note_tecniche/RQ1_risultati.md).
 - I modelli non vengono confrontati tra loro: i token sono contati in modo diverso da provider diversi.
 
 **Limiti.** Analisi post hoc di dati congelati; una esecuzione per cella, quindi la variabilità tra esecuzioni non
@@ -107,7 +107,7 @@ causa) e **K** (proposta di una pseudo-regola deterministica). 4 incidenti × 3 
 verifica ha funzionato come filtro e la regola non selettiva non è entrata nell'harness. Non si afferma che un
 LLM non possa produrre regole verificabili per queste classi: il risultato riguarda una regola, un campione di
 10 gruppi e 3 positivi. Dettagli, limiti e cause plausibili (ipotesi, non provate):
-[docs/note_tecniche/RQ2_ESITO_L2_2026-11-16.md](docs/note_tecniche/RQ2_ESITO_L2_2026-11-16.md) e, per l'ablazione D→K,
+[docs/note_tecniche/RQ2_esito_L2.md](docs/note_tecniche/RQ2_esito_L2.md) e, per l'ablazione D→K,
 nella [sintesi del progetto](docs/Sintesi_progetto_OpenRCA.pdf) (pagine 10–11).
 
 ## 5. Struttura del repository
@@ -118,12 +118,11 @@ src/
   harness/      Evidenze, rilevatori di anomalie, otto regole, pianificatore, contesto strutturale/temporale
   output/       Contratti di output e validazione JSON per task
   evaluation/   Configurazione, runner, scoring, campagne RQ1 e pipeline RQ2 (D→C→K, verifica L1/L2)
-  tests/        Test offline (senza chiamate ai modelli)
-tests/          Test di EVALUATION20 (campagna, preflight, preregistrazione)
+  tests/        Test offline (senza chiamate ai modelli), compresi quelli di EVALUATION20
 data/          Risultati sperimentali finali di RQ1 e RQ2 (descrizione in data/README.md)
 docs/           Sintesi del progetto (PDF) e note_tecniche/ (risultati RQ1, esito L2, mappa del codice)
-tools/          Strumenti per il controllo dei commenti e per la mappa del codice
-requirements.txt
+tools/controllo_codice/   Controllo dei commenti e generatore della mappa del codice
+pytest.ini, requirements.txt
 ```
 
 Guida ai moduli: [src/README.md](src/README.md). Indice dei documenti: [docs/note_tecniche/INDICE_DOCUMENTAZIONE.md](docs/note_tecniche/INDICE_DOCUMENTAZIONE.md).
@@ -133,18 +132,13 @@ Guida ai moduli: [src/README.md](src/README.md). Indice dei documenti: [docs/not
 I test sono offline: non chiamano alcun modello e non richiedono chiavi API. Dalla radice del progetto,
 con le dipendenze di `requirements.txt` installate.
 
-PowerShell (PyCharm):
-
-```powershell
-$env:PYTHONPATH = "src;."
-python -m pytest src/tests tests -q -p no:cacheprovider
-```
-
-Linux / Google Colab:
+La configurazione sta in `pytest.ini` (percorsi dei moduli compresi): non serve impostare variabili d'ambiente.
 
 ```bash
-PYTHONPATH=src:. python -m pytest src/tests tests -q -p no:cacheprovider
+python -m pytest
 ```
+
+In Colab: `!python -m pytest`.
 
 ## 7. Dati, riproducibilità e cronologia
 
@@ -160,7 +154,7 @@ PYTHONPATH=src:. python -m pytest src/tests tests -q -p no:cacheprovider
   contiene lo stato finale del progetto. Gli identificativi dei protocolli e i percorsi dei moduli sono
   rimasti invariati proprio perché compaiono nei record e negli hash congelati.
 - **Moduli protetti da hash.** Alcuni file sorgente sono verificati da hash (elenco in
-  [tools/refactoring/LEGGIMI.md](tools/refactoring/LEGGIMI.md)): non vanno modificati nemmeno nei commenti.
+  [tools/controllo_codice/LEGGIMI.md](tools/controllo_codice/LEGGIMI.md)): non vanno modificati nemmeno nei commenti.
 - **Codice rimosso.** Dallo stato finale sono stati tolti 44 moduli che nessun risultato richiede (campagne RQ1
   storiche, audit in sola lettura, script manuali, prototipi RQ2 precedenti a V5) e i 36 file di test che li
   riguardavano. Restano nella cronologia git, ultimo commit che li contiene: `386ba18`.
@@ -169,6 +163,6 @@ PYTHONPATH=src:. python -m pytest src/tests tests -q -p no:cacheprovider
 
 - [Sintesi del progetto (PDF, 12 pagine)](docs/Sintesi_progetto_OpenRCA.pdf)
 - [Indice delle note tecniche](docs/note_tecniche/INDICE_DOCUMENTAZIONE.md)
-- [RQ1: risultati normalizzati rispetto ad A0](docs/note_tecniche/RQ1_NORMALIZZAZIONE_RISULTATI_2026-11-19.md)
-- [RQ2: esito della verifica operativa](docs/note_tecniche/RQ2_ESITO_L2_2026-11-16.md)
+- [RQ1: risultati normalizzati rispetto ad A0](docs/note_tecniche/RQ1_risultati.md)
+- [RQ2: esito della verifica operativa](docs/note_tecniche/RQ2_esito_L2.md)
 - [Mappa del codice](docs/note_tecniche/MAPPA_CODICE.md)

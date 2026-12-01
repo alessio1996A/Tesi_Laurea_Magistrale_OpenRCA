@@ -12,9 +12,9 @@ pipeline D→C→K, verifica L1/L2, ablazione D→K, che cosa si può e non si p
 
 | Documento | Contenuto |
 | --- | --- |
-| [RQ1: risultati normalizzati rispetto ad A0](RQ1_NORMALIZZAZIONE_RISULTATI_2026-11-19.md) | I 300 tentativi di EVALUATION20: punteggio, token e tempo, medie di cella, multipli rispetto ad A0, intervalli di confidenza, limiti |
-| [RQ2: esito della verifica operativa L2](RQ2_ESITO_L2_2026-11-16.md) | Verdetto `NON_VERIFICATA` sull'unica regola ammessa; che cosa si può e non si può affermare |
-| [Mappa del codice](MAPPA_CODICE.md) | Ogni modulo di `src/`: scopo, protezione da hash, stato dei commenti (generata da `tools/refactoring/genera_mappa_codice.py`) |
+| [RQ1: risultati normalizzati rispetto ad A0](RQ1_risultati.md) | I 300 tentativi di EVALUATION20: punteggio, token e tempo, medie di cella, multipli rispetto ad A0, intervalli di confidenza, limiti |
+| [RQ2: esito della verifica operativa L2](RQ2_esito_L2.md) | Verdetto `NON_VERIFICATA` sull'unica regola ammessa; che cosa si può e non si può affermare |
+| [Mappa del codice](MAPPA_CODICE.md) | Ogni modulo di `src/`: scopo, protezione da hash, stato dei commenti (generata da `tools/controllo_codice/genera_mappa_codice.py`) |
 
 Altri punti di partenza: [README principale](../../README.md) (obiettivi, varianti, risultati finali, come eseguire i
 test) e [guida al codice](../../src/README.md) (come orientarsi tra i moduli).

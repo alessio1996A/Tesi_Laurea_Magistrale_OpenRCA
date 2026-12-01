@@ -20,10 +20,10 @@ Cosa verifica
    al provider senza che nessuno se ne accorga. Per documentare questi oggetti si usano solo commenti `#`.
 
 Uso (PowerShell, dalla radice del progetto)
-    python .\\tools\\refactoring\\controlla_solo_commenti.py --base <commit o ramo di partenza>
-    python .\\tools\\refactoring\\controlla_solo_commenti.py --base HEAD        # modifiche non ancora committate
-    python .\\tools\\refactoring\\controlla_solo_commenti.py --base HEAD --consenti-cancellazioni   # pulizia del codice
-Colab:  !python tools/refactoring/controlla_solo_commenti.py --base <commit o ramo di partenza>
+    python .\\tools\\controllo_codice\\controlla_solo_commenti.py --base <commit o ramo di partenza>
+    python .\\tools\\controllo_codice\\controlla_solo_commenti.py --base HEAD        # modifiche non ancora committate
+    python .\\tools\\controllo_codice\\controlla_solo_commenti.py --base HEAD --consenti-cancellazioni   # pulizia del codice
+Colab:  !python tools/controllo_codice/controlla_solo_commenti.py --base <commit o ramo di partenza>
 Codice di uscita 0 = tutto in regola; 1 = almeno un controllo fallito.
 """
 from __future__ import annotations
