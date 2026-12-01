@@ -1,14 +1,14 @@
 # Mappa del codice
 
-Generata da `tools/refactoring/genera_mappa_codice.py` a partire dall'Appendice A del documento di consolidamento
-(`docs/CONSOLIDAMENTO_SCIENTIFICO_E_OPERATIVO_2026-11-16.md`). Non modificare a mano: si rigenera con lo stesso comando.
+Generata da `tools/refactoring/genera_mappa_codice.py` a partire da `tools/refactoring/elenco_moduli.md`.
+Non modificare a mano: si rigenera con lo stesso comando.
 
 ## Come leggere questa mappa
 
 - I moduli sono divisi in **gruppi** secondo il grafo degli import dai punti d'ingresso che hanno prodotto i risultati.
   "Fuori dal nucleo" significa "non necessario al codice finale", **non** "eliminabile": i percorsi compaiono nei record,
   negli addendum e negli hash, quindi nessun modulo viene spostato, rinominato o cancellato prima della consegna.
-- **Protezione**: alcuni file sono verificati da un hash (SHA-256 del consolidamento, sez. 7.2; hash git dei sorgenti RQ1 in
+- **Protezione**: alcuni file sono verificati da un hash (SHA-256 congelati in `tools/refactoring/controlla_solo_commenti.py`; hash git dei sorgenti RQ1 in
   `evaluation/rq2_protocol_identity_preflight.py`). Cambiare anche un solo carattere, commenti compresi, fa fallire quei controlli:
   restano com'erano, anche se i loro commenti sono in inglese o in italiano misto.
 - **Commenti**: "completo" = commenti e docstring in italiano e nessuna funzione senza docstring; "da fare" = c'e' ancora
@@ -38,7 +38,7 @@ Generata da `tools/refactoring/genera_mappa_codice.py` a partire dall'Appendice 
 | `agent/prompts.py` | 170 | (nessuna docstring di modulo) | hash git RQ1 | bloccato |
 | `agent/rq2_v2_graph_engine.py` | 183 | Esecutore diagnostico sperimentale RQ2-V2: sola provenance dei tool. | - | completo |
 | `agent/tool_factory.py` | 207 | (nessuna docstring di modulo) | hash git RQ1 | bloccato |
-| `agent/tools.py` | 918 | (nessuna docstring di modulo) | SHA-256 consolidamento + hash git RQ1 | bloccato |
+| `agent/tools.py` | 918 | (nessuna docstring di modulo) | SHA-256 congelato + hash git RQ1 | bloccato |
 | `agent/variant_names.py` | 103 | Nomenclatura delle varianti OpenRCA e lettura degli esperimenti storici. | - | completo |
 | `agent/verify_graph.py` | 560 | Variante LangGraph A1_VERIFY: esplorazione, verifiche mirate, finale. | - | completo |
 
@@ -89,9 +89,9 @@ Generata da `tools/refactoring/genera_mappa_codice.py` a partire dall'Appendice 
 | `evaluation/evaluation20_preregister.py` | 266 | Preregistrazione create-only delle 300 run EVALUATION20, senza API. | hash git RQ1 | bloccato |
 | `evaluation/experiment_config.py` | 218 | (nessuna docstring di modulo) | hash git RQ1 | bloccato |
 | `evaluation/experiment_runner.py` | 1146 | (nessuna docstring di modulo) | hash git RQ1 | bloccato |
-| `evaluation/ood_class_inventory.py` | 257 | Controlled label inventory for phase-2 OOD cases. Evaluation-only, NOT agent code. | SHA-256 consolidamento | bloccato |
-| `evaluation/ood_holdout_preflight.py` | 170 | Inventario OOD preliminare, GT-free, in sola lettura. | SHA-256 consolidamento | bloccato |
-| `evaluation/v2_case_window_audit.py` | 219 | Audit in sola lettura delle finestre degli esperimenti V1. | SHA-256 consolidamento | bloccato |
+| `evaluation/ood_class_inventory.py` | 257 | Controlled label inventory for phase-2 OOD cases. Evaluation-only, NOT agent code. | SHA-256 congelato | bloccato |
+| `evaluation/ood_holdout_preflight.py` | 170 | Inventario OOD preliminare, GT-free, in sola lettura. | SHA-256 congelato | bloccato |
+| `evaluation/v2_case_window_audit.py` | 219 | Audit in sola lettura delle finestre degli esperimenti V1. | SHA-256 congelato | bloccato |
 | `evaluation/v2_cohort_selector.py` | 453 | V2.5: proposta riproducibile di una NUOVA coorte GT-free, solo development. | - | completo |
 | `evaluation/v2_preregister.py` | 267 | V2.6: prepara un piano preregistrato per 40 run, nessuna chiamata LLM. | - | completo |
 
@@ -99,14 +99,14 @@ Generata da `tools/refactoring/genera_mappa_codice.py` a partire dall'Appendice 
 
 | Modulo | Righe | Scopo (prima riga della docstring) | Protezione | Commenti |
 |---|---:|---|---|---|
-| `evaluation/rq2_k_catalog.py` | 270 | RQ2-K: catalogo dei KPI misurato sui SOLI incidenti discovery (sola lettura). | SHA-256 consolidamento | bloccato |
-| `evaluation/rq2_k_l1_preflight.py` | 466 | RQ2-K: preflight L1 delle regole candidate (GT-FREE, solo lettura). | SHA-256 consolidamento | bloccato |
-| `evaluation/rq2_k_l1_protocol.py` | 458 | RQ2-K: congelamento del protocollo L1/L2 e run L1 sui 4 incidenti di discovery. | SHA-256 consolidamento | bloccato |
-| `evaluation/rq2_k_l2_execute.py` | 442 | RQ2-K L2a: esecuzione della regola congelata sui gruppi temporali dei sigillati, SENZA ground truth. | SHA-256 consolidamento | bloccato |
-| `evaluation/rq2_k_l2_scoring.py` | 281 | RQ2-K L2b: valutazione CON ground truth delle decisioni L2a. Processo SEPARATO da L2a. | SHA-256 consolidamento | bloccato |
-| `evaluation/rq2_k_records.py` | 93 | RQ2-K: lettura delle regole K dai record V5 (sola lettura, nessuna etichetta). | SHA-256 consolidamento | bloccato |
-| `evaluation/rq2_k_rule_evaluation.py` | 228 | RQ2-K: valutazione CON riferimento di una regola K gia' eseguita (processo GT-only). | SHA-256 consolidamento | bloccato |
-| `evaluation/rq2_k_rule_executor.py` | 302 | RQ2-K: esecutore deterministico delle regole candidate (GT-free). | SHA-256 consolidamento | bloccato |
+| `evaluation/rq2_k_catalog.py` | 270 | RQ2-K: catalogo dei KPI misurato sui SOLI incidenti discovery (sola lettura). | SHA-256 congelato | bloccato |
+| `evaluation/rq2_k_l1_preflight.py` | 466 | RQ2-K: preflight L1 delle regole candidate (GT-FREE, solo lettura). | SHA-256 congelato | bloccato |
+| `evaluation/rq2_k_l1_protocol.py` | 458 | RQ2-K: congelamento del protocollo L1/L2 e run L1 sui 4 incidenti di discovery. | SHA-256 congelato | bloccato |
+| `evaluation/rq2_k_l2_execute.py` | 442 | RQ2-K L2a: esecuzione della regola congelata sui gruppi temporali dei sigillati, SENZA ground truth. | SHA-256 congelato | bloccato |
+| `evaluation/rq2_k_l2_scoring.py` | 281 | RQ2-K L2b: valutazione CON ground truth delle decisioni L2a. Processo SEPARATO da L2a. | SHA-256 congelato | bloccato |
+| `evaluation/rq2_k_records.py` | 93 | RQ2-K: lettura delle regole K dai record V5 (sola lettura, nessuna etichetta). | SHA-256 congelato | bloccato |
+| `evaluation/rq2_k_rule_evaluation.py` | 228 | RQ2-K: valutazione CON riferimento di una regola K gia' eseguita (processo GT-only). | SHA-256 congelato | bloccato |
+| `evaluation/rq2_k_rule_executor.py` | 302 | RQ2-K: esecutore deterministico delle regole candidate (GT-free). | SHA-256 congelato | bloccato |
 | `evaluation/rq2_k_rule_inventory.py` | 108 | RQ2-K: inventario delle regole candidate rispetto al catalogo dei KPI (solo lettura). | - | completo |
 | `evaluation/rq2_k_run_audit.py` | 175 | RQ2: audit di sola lettura del run V5 (registro delle decisioni, riga 10). | - | completo |
 | `evaluation/rq2_k_run_integrity.py` | 381 | RQ2: verifica di integrita' e provenance dei record del run V5 (SOLA LETTURA). | - | completo |
@@ -171,7 +171,7 @@ Generata da `tools/refactoring/genera_mappa_codice.py` a partire dall'Appendice 
 | `evaluation/rq2_probe_adapter.py` | 232 | Assemblaggio SOLO OFFLINE dei prompt RQ2 per C (cause) e K (regola candidata). | - | completo |
 | `evaluation/rq2_protocol_identity_preflight.py` | 224 | Impronte RQ2 offline prima del congelamento, con parita' rispetto ai sorgenti RQ1 congelati. | - | completo |
 | `evaluation/rq2_provider_policy_source_audit.py` | 237 | RQ2 read-only provider retry/timeout *source* inventory, NOT network verification. | - | completo |
-| `evaluation/rq2_rule_group_scorer.py` | 189 | RQ2-C offline-only GROUP-LEVEL rule outcome scorer (proposal V0). | SHA-256 consolidamento | bloccato |
+| `evaluation/rq2_rule_group_scorer.py` | 189 | RQ2-C offline-only GROUP-LEVEL rule outcome scorer (proposal V0). | SHA-256 congelato | bloccato |
 | `evaluation/rq2_sdk_retry_mock_probe.py` | 276 | RQ2: sandboxed SDK retry-behavior probe, no external HTTP, no model invocations. | - | completo |
 | `evaluation/rq2_stage_artifact_store.py` | 463 | RQ2: archivio di ARTEFATTI DI STADIO legato al sorgente, a sola creazione (nessuna esecuzione). | - | completo |
 | `evaluation/rq2_stage_binding.py` | 326 | Collegamento (binding) SOLO OFFLINE dei pacchetti di prompt C/K di RQ2 agli stadi della bozza di workflow. | - | completo |

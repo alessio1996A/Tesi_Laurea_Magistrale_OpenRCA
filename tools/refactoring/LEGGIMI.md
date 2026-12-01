@@ -8,7 +8,7 @@ Si lavora su un ramo a parte e si confronta sempre con un commit di partenza not
 1. Si modificano **solo** commenti (`#`), docstring e righe vuote. Nessuna istruzione, nome, costante, stringa, prompt,
    etichetta di guasto, identificativo del benchmark o nome di API.
 2. **25 file non si toccano nemmeno con un commento**, perche' un hash li protegge:
-   - 13 con SHA-256 congelato nel consolidamento (sez. 7.2): `agent/tools.py` e i moduli `rq2_k_*`, `rq2_rule_group_scorer`,
+   - 13 con SHA-256 congelato (consolidamento del 16 novembre 2026, sez. 7.2; i valori sono in `controlla_solo_commenti.py`): `agent/tools.py` e i moduli `rq2_k_*`, `rq2_rule_group_scorer`,
      `ood_class_inventory`, `ood_holdout_preflight`, `v2_case_window_audit`;
    - 13 con hash git verificato da `evaluation/rq2_protocol_identity_preflight.py` (sorgenti RQ1 di EVALUATION20: `agent/prompts.py`,
      `graph_engine.py`, `model_factory.py`, `tool_factory.py`, `harness/evidence_builder.py`, `signal_catalog.py`,
@@ -43,5 +43,5 @@ Poi i test completi (devono dare lo stesso esito di prima della modifica):
 
 ## Mappa del codice
 
-`docs/MAPPA_CODICE.md` si rigenera con `python tools/refactoring/genera_mappa_codice.py`: per ogni modulo mostra gruppo, scopo,
+`docs/note_tecniche/MAPPA_CODICE.md` si rigenera con `python tools/refactoring/genera_mappa_codice.py` (legge `tools/refactoring/elenco_moduli.md`): per ogni modulo mostra gruppo, scopo,
 protezione da hash e stato dei commenti (misurato).

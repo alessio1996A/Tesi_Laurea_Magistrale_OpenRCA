@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
-"""Genera `docs/MAPPA_CODICE.md`: la mappa dei moduli del progetto, con lo stato del refactoring dei commenti.
+"""Genera `docs/note_tecniche/MAPPA_CODICE.md`: la mappa dei moduli del progetto, con lo stato del refactoring dei commenti.
 
 Che cosa fa
 -----------
-Legge l'Appendice A del documento di consolidamento (`docs/CONSOLIDAMENTO_SCIENTIFICO_E_OPERATIVO_2026-11-16.md`),
+Legge l'elenco dei moduli per gruppo (`tools/refactoring/elenco_moduli.md`),
 che assegna ogni modulo di `src/` a un gruppo (A nucleo, B1/B2 storici in sola conservazione, C1/C2 archiviabili),
 e per ogni modulo riporta: righe, scopo (prima riga della docstring del modulo), protezione da hash e stato dei commenti.
 
@@ -15,7 +15,7 @@ La lingua e' stimata con due piccoli elenchi di parole (euristica): puo' sbaglia
 vengono contati a parte come "incerti" e non fanno scattare "da fare".
 
 Uso (dalla radice del progetto)
-    python tools/refactoring/genera_mappa_codice.py            # riscrive docs/MAPPA_CODICE.md
+    python tools/refactoring/genera_mappa_codice.py            # riscrive docs/note_tecniche/MAPPA_CODICE.md
     python tools/refactoring/genera_mappa_codice.py --stdout   # stampa soltanto
 Sola lettura sul codice: scrive un solo file, la mappa.
 """
@@ -33,8 +33,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from controlla_solo_commenti import FROZEN_BLOB_SHA1, FROZEN_SHA256  # noqa: E402  (stesso elenco del controllore)
 
-DOC_CONSOLIDAMENTO = "docs/CONSOLIDAMENTO_SCIENTIFICO_E_OPERATIVO_2026-11-16.md"
-USCITA = "docs/MAPPA_CODICE.md"
+DOC_CONSOLIDAMENTO = "tools/refactoring/elenco_moduli.md"
+USCITA = "docs/note_tecniche/MAPPA_CODICE.md"
 
 # Parole molto frequenti in inglese e in italiano, per stimare la lingua di un commento.
 PAROLE_EN = set("the of and to in is are for with this that from not be as by on or an it if when only no per its "
@@ -63,7 +63,7 @@ def lingua(testo: str) -> str | None:
 
 
 def leggi_gruppi(radice: Path) -> OrderedDict:
-    """{gruppo: [(sottogruppo, [percorso, ...]), ...]} letto dall'Appendice A del documento di consolidamento."""
+    """{gruppo: [(sottogruppo, [percorso, ...]), ...]} letto da `elenco_moduli.md`."""
     righe = (radice / DOC_CONSOLIDAMENTO).read_text(encoding="utf-8").splitlines()
     inizio = next(i for i, r in enumerate(righe) if r.startswith("## Appendice A"))
     gruppi: OrderedDict = OrderedDict((g, []) for g in NOMI_GRUPPI)
@@ -174,7 +174,7 @@ def costruisci(radice: Path) -> str:
                 st = stato(rel, m)
                 protez = []
                 if rel in FROZEN_SHA256:
-                    protez.append("SHA-256 consolidamento")
+                    protez.append("SHA-256 congelato")
                 if rel in FROZEN_BLOB_SHA1:
                     protez.append("hash git RQ1")
                 dettaglio = st if st != "da fare" else f"da fare (EN {m['en']}, senza docstring {m['senza_doc']})"
@@ -185,15 +185,15 @@ def costruisci(radice: Path) -> str:
     righe += [
         "# Mappa del codice",
         "",
-        "Generata da `tools/refactoring/genera_mappa_codice.py` a partire dall'Appendice A del documento di consolidamento",
-        "(`" + DOC_CONSOLIDAMENTO + "`). Non modificare a mano: si rigenera con lo stesso comando.",
+        "Generata da `tools/refactoring/genera_mappa_codice.py` a partire da `tools/refactoring/elenco_moduli.md`.",
+        "Non modificare a mano: si rigenera con lo stesso comando.",
         "",
         "## Come leggere questa mappa",
         "",
         "- I moduli sono divisi in **gruppi** secondo il grafo degli import dai punti d'ingresso che hanno prodotto i risultati.",
         "  \"Fuori dal nucleo\" significa \"non necessario al codice finale\", **non** \"eliminabile\": i percorsi compaiono nei record,",
         "  negli addendum e negli hash, quindi nessun modulo viene spostato, rinominato o cancellato prima della consegna.",
-        "- **Protezione**: alcuni file sono verificati da un hash (SHA-256 del consolidamento, sez. 7.2; hash git dei sorgenti RQ1 in",
+        "- **Protezione**: alcuni file sono verificati da un hash (SHA-256 congelati in `tools/refactoring/controlla_solo_commenti.py`; hash git dei sorgenti RQ1 in",
         "  `evaluation/rq2_protocol_identity_preflight.py`). Cambiare anche un solo carattere, commenti compresi, fa fallire quei controlli:",
         "  restano com'erano, anche se i loro commenti sono in inglese o in italiano misto.",
         "- **Commenti**: \"completo\" = commenti e docstring in italiano e nessuna funzione senza docstring; \"da fare\" = c'e' ancora",
@@ -215,7 +215,7 @@ def costruisci(radice: Path) -> str:
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description="Genera la mappa del codice (docs/MAPPA_CODICE.md)")
+    ap = argparse.ArgumentParser(description="Genera la mappa del codice (docs/note_tecniche/MAPPA_CODICE.md)")
     ap.add_argument("--root", default=".", help="radice del repository (default: cartella corrente)")
     ap.add_argument("--stdout", action="store_true", help="stampa la mappa invece di scriverla")
     args = ap.parse_args(argv)

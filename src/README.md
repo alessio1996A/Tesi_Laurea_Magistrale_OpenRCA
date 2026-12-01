@@ -1,7 +1,7 @@
 # Guida al codice (`src/`)
 
 Come orientarsi tra i moduli. Per l'elenco completo, con lo scopo di ogni file, la protezione da hash e lo
-stato dei commenti: [../docs/MAPPA_CODICE.md](../docs/MAPPA_CODICE.md).
+stato dei commenti: [../docs/note_tecniche/MAPPA_CODICE.md](../docs/note_tecniche/MAPPA_CODICE.md).
 
 I percorsi dei moduli compaiono nei record sperimentali e negli hash congelati: per questo non sono stati
 rinominati né spostati, anche dove il nome è storico (`v2_*`, `rq2_v3_*`).

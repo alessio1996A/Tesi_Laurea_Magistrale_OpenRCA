@@ -3,7 +3,7 @@
 
 Cosa verifica
 -------------
-1. I 25 file bloccati da hash non sono stati toccati: i 13 con SHA-256 congelato (docs/CONSOLIDAMENTO..., sez. 7.2) e i
+1. I 25 file bloccati da hash non sono stati toccati: i 13 con SHA-256 congelato (consolidamento del 16 novembre 2026, sez. 7.2) e i
    13 con hash git SHA-1 verificato da `rq2_protocol_identity_preflight` (uno, `agent/tools.py`, e' in entrambi gli elenchi).
    In piu', cerca da solo nel codice ogni hash che coincide con un file sorgente del progetto (protezioni non elencate).
 2. Nessun file di `src/` e' stato cancellato, rinominato o spostato rispetto al riferimento (`--base`).
@@ -33,7 +33,7 @@ import re
 import sys
 from pathlib import Path
 
-# SHA-256 congelati (docs/CONSOLIDAMENTO_SCIENTIFICO_E_OPERATIVO_2026-11-16.md, sez. 7.2). Percorsi relativi a `src/`.
+# SHA-256 congelati (consolidamento del 16 novembre 2026, sez. 7.2, documento conservato nell'archivio dell'autore). Percorsi relativi a `src/`.
 FROZEN_SHA256 = {
     "evaluation/rq2_k_l1_preflight.py": "673ab046419f8866665c83b383c22f41a072efdbb1d89a7a92b6ea3d07953e46",
     "evaluation/rq2_k_l1_protocol.py": "8de0ab363bad887512e6cd2811045210f709b569ad8e714092114306f7991065",

@@ -81,7 +81,7 @@ incidenti, 10.000 estrazioni, seme 20261119, non corretto per confronti multipli
 - Sui **token** l'harness fa risparmiare con Sonnet e Haiku e costa di più con Gemini (A1 e A1_8R).
 - I multipli rispetto ad A0 sono ingranditi dal fatto che A0 ha punteggi bassi: accanto al multiplo va
   letta la differenza assoluta e il suo intervallo, riportati in
-  [docs/RQ1_NORMALIZZAZIONE_RISULTATI_2026-11-19.md](docs/RQ1_NORMALIZZAZIONE_RISULTATI_2026-11-19.md).
+  [docs/note_tecniche/RQ1_NORMALIZZAZIONE_RISULTATI_2026-11-19.md](docs/note_tecniche/RQ1_NORMALIZZAZIONE_RISULTATI_2026-11-19.md).
 - I modelli non vengono confrontati tra loro: i token sono contati in modo diverso da provider diversi.
 
 **Limiti.** Analisi post hoc di dati congelati; una esecuzione per cella, quindi la variabilità tra esecuzioni non
@@ -107,8 +107,8 @@ causa) e **K** (proposta di una pseudo-regola deterministica). 4 incidenti × 3 
 verifica ha funzionato come filtro e la regola non selettiva non è entrata nell'harness. Non si afferma che un
 LLM non possa produrre regole verificabili per queste classi: il risultato riguarda una regola, un campione di
 10 gruppi e 3 positivi. Dettagli, limiti e cause plausibili (ipotesi, non provate):
-[docs/RQ2_ESITO_L2_2026-11-16.md](docs/RQ2_ESITO_L2_2026-11-16.md) e
-[docs/RQ2_ABLAZIONE_DK_RISULTATI_2026-11-18.md](docs/RQ2_ABLAZIONE_DK_RISULTATI_2026-11-18.md).
+[docs/note_tecniche/RQ2_ESITO_L2_2026-11-16.md](docs/note_tecniche/RQ2_ESITO_L2_2026-11-16.md) e, per l'ablazione D→K,
+nella [sintesi del progetto](docs/Sintesi_progetto_OpenRCA.pdf) (pagine 10–11).
 
 ## 5. Struttura del repository
 
@@ -121,12 +121,12 @@ src/
   tests/        Test offline (senza chiamate ai modelli)
 tests/          Test di EVALUATION20 (campagna, preflight, preregistrazione)
 data/rq2/       Release dei dati di discovery di RQ2
-docs/           Risultati, protocolli, registro delle decisioni, mappa del codice
+docs/           Sintesi del progetto (PDF) e note_tecniche/ (risultati RQ1, esito L2, mappa del codice)
 tools/          Strumenti per il controllo dei commenti e per la mappa del codice
 requirements.txt
 ```
 
-Guida ai moduli: [src/README.md](src/README.md). Indice dei documenti: [docs/INDICE_DOCUMENTAZIONE.md](docs/INDICE_DOCUMENTAZIONE.md).
+Guida ai moduli: [src/README.md](src/README.md). Indice dei documenti: [docs/note_tecniche/INDICE_DOCUMENTAZIONE.md](docs/note_tecniche/INDICE_DOCUMENTAZIONE.md).
 
 ## 6. Eseguire i test
 
@@ -151,7 +151,7 @@ PYTHONPATH=src:. python -m pytest src/tests tests -q -p no:cacheprovider
 - **Dataset.** I dati grezzi di OpenRCA (metriche, log, trace) non sono nel repository: si scaricano dal
   benchmark originale.
 - **Risultati.** Le predizioni, i punteggi ufficiali e i report delle analisi sono, per ora, su Google Drive
-  (`Tesi_OpenRCA/data/results/…`); i documenti in `docs/` riportano i nomi dei file e gli SHA-256 dei report.
+  (`Tesi_OpenRCA/data/results/…`); le note in `docs/note_tecniche/` riportano i nomi dei file e gli SHA-256 dei report.
 - **Chiavi API.** Mai nel repository: variabili d'ambiente o Secrets di Colab.
 - **Cronologia.** I documenti citano commit e tag dello sviluppo (per esempio `6747eecc…`, `ddb2ca49…`).
   Appartengono alla cronologia originale del lavoro, conservata dall'autore in archivio: questo repository
@@ -162,8 +162,8 @@ PYTHONPATH=src:. python -m pytest src/tests tests -q -p no:cacheprovider
 
 ## 8. Documentazione
 
-- [Indice dei documenti](docs/INDICE_DOCUMENTAZIONE.md)
-- [Architettura del sistema](docs/ARCHITETTURA_E_RISULTATI_V3.md)
-- [RQ1: risultati normalizzati rispetto ad A0](docs/RQ1_NORMALIZZAZIONE_RISULTATI_2026-11-19.md)
-- [RQ2: esito della verifica operativa](docs/RQ2_ESITO_L2_2026-11-16.md)
-- [Mappa del codice](docs/MAPPA_CODICE.md)
+- [Sintesi del progetto (PDF, 12 pagine)](docs/Sintesi_progetto_OpenRCA.pdf)
+- [Indice delle note tecniche](docs/note_tecniche/INDICE_DOCUMENTAZIONE.md)
+- [RQ1: risultati normalizzati rispetto ad A0](docs/note_tecniche/RQ1_NORMALIZZAZIONE_RISULTATI_2026-11-19.md)
+- [RQ2: esito della verifica operativa](docs/note_tecniche/RQ2_ESITO_L2_2026-11-16.md)
+- [Mappa del codice](docs/note_tecniche/MAPPA_CODICE.md)
