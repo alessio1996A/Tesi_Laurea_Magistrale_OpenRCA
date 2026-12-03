@@ -1,6 +1,9 @@
-# Harness Engineering per la Root Cause Analysis con agenti LLM
+# Harness Engineering for LLM-based Root Cause Analysis
 
 Tesi di laurea magistrale in Ingegneria Informatica — Alessio Tornabene, Università degli Studi di Catania.
+Relatore: Prof. Giovanni Morana. Anno accademico 2025/2026.
+
+**Testo completo della tesi:** [docs/Tesi_Magistrale_Harness_Engineering_RCA.pdf](docs/Tesi_Magistrale_Harness_Engineering_RCA.pdf).
 
 Il progetto studia come un **harness deterministico** (raccolta e selezione delle evidenze, regole
 diagnostiche, pianificazione delle verifiche) possa rendere più accurato ed efficiente un agente LLM che
@@ -120,7 +123,7 @@ src/
   evaluation/   Configurazione, runner, scoring, campagne RQ1 e pipeline RQ2 (D→C→K, verifica L1/L2)
   tests/        Test offline (senza chiamate ai modelli), compresi quelli di EVALUATION20
 data/          Risultati sperimentali finali di RQ1 e RQ2 (descrizione in data/README.md)
-docs/           Sintesi del progetto (PDF), risultati RQ1, esito L2, mappa del codice, come funziona il codice
+docs/          Tesi (PDF), sintesi del progetto (PDF), risultati RQ1, esito L2, mappa del codice, come funziona il codice
 pytest.ini, requirements.txt
 ```
 
@@ -160,6 +163,7 @@ In Colab: `!python -m pytest`.
 
 ## 8. Documentazione
 
+- [Testo della tesi (PDF)](docs/Tesi_Magistrale_Harness_Engineering_RCA.pdf)
 - [Sintesi del progetto (PDF, 12 pagine)](docs/Sintesi_progetto_OpenRCA.pdf)
 - [Indice dei documenti](docs/INDICE_DOCUMENTAZIONE.md)
 - [Come funziona il codice: flusso di RQ1 e RQ2](docs/COME_FUNZIONA_IL_CODICE.md)

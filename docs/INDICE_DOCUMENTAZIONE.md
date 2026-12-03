@@ -1,7 +1,11 @@
 # Documentazione
 
-Il testo della tesi è il documento di riferimento. Qui ci sono la sintesi del progetto, una guida al codice e i documenti
-tecnici da cui provengono i numeri.
+Il testo della tesi è il documento di riferimento. Qui ci sono la tesi in PDF, la sintesi del progetto, una guida al codice
+e i documenti tecnici da cui provengono i numeri.
+
+## Testo della tesi
+
+[Tesi_Magistrale_Harness_Engineering_RCA.pdf](Tesi_Magistrale_Harness_Engineering_RCA.pdf): *Harness Engineering for LLM-based Root Cause Analysis*, versione finale (dicembre 2026).
 
 ## Sintesi del progetto
 
